@@ -444,7 +444,7 @@ function groState() {
 function renderWelcome() {
   const st = S.settings;
   $('#root').innerHTML = '<main class="welcome">' +
-    '<div class="row">' + UI.logo + '<span class="wm">fork yeah<b>.</b></span></div>' +
+    '<div class="row">' + UI.logo + '<span class="wm">shawki<b>.</b></span></div>' +
     '<div class="seg" style="align-self:flex-start"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></div>' +
     '<div class="center">' + charSvg('shawki', 170, 'Shawki') + '</div>' +
     '<div class="bubble big"><b>' + esc(t('welcomeHi')) + '</b><p>' + esc(t('welcomeSub')) + '</p></div>' +
@@ -461,7 +461,7 @@ function renderToday() {
   const next = m.meals.find(x => !x.done);
   const water = l.water || 0, gGoal = glassesGoal();
   const offsets = [34, 104, 150, 104, 34, 104, 150];
-  let h = '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">fork yeah<b>.</b></span></div><div class="pills">' +
+  let h = '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">shawki<b>.</b></span></div><div class="pills">' +
     '<span class="pill saff">' + UI.flame + streak() + '</span><span class="pill blue">' + UI.drop + fmtL(water * 0.25) + ' L</span></div></header>';
   h += '<div class="coach"><button class="coach-btn" data-act="greet" aria-label="' + esc(t('askShawki')) + '">' + charSvg('shawki', 84) + '</button><div class="bubble">' + esc(pickTip(m)) + '</div></div>';
   h += '<section class="card" style="margin:6px 16px 0"><div class="row between"><span class="h3">' + esc(m.info.preview ? t('previewDay') : t('dayWeek', { d: m.info.d + 1, w: m.info.week })) + '</span><span class="h3 terra">' + fmt(Math.abs(m.left)) + ' <small>' + esc(t(m.left >= 0 ? 'kcalLeft' : 'kcalOver')) + '</small></span></div>' +
@@ -519,7 +519,7 @@ function foodResults() {
 }
 
 function renderNoPlan() {
-  return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">fork yeah<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
+  return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">shawki<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
     '<div class="bubble big"><b>' + esc(t('noPlanTitle')) + '</b><p>' + esc(t('noPlanBody')) + '</p></div>' +
     '<div class="stack" style="margin-top:16px"><label class="btn pri block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
 }
@@ -706,7 +706,7 @@ function renderSettings() {
     '<div style="padding:12px 0"><label class="btn sec block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="link" data-act="template">' + esc(t('template')) + '</button></div>' +
     '<div class="srow2"><span><span class="b block">' + esc(t('groPrices')) + '</span><span class="tiny muted b">' + esc(t('pricesLine', { s: PRICE_SOURCE.store, d: prettyDate(PRICE_SOURCE.date) })) + '</span></span></div></div>';
   h += '<div class="h3 sec-title">' + esc(t('yourData')) + '</div><div class="card"><p class="small muted b" style="margin:0 0 12px">' + esc(t('dataHint')) + '</p><div class="stack"><button class="btn sec block" data-act="backup">' + esc(t('backup')) + '</button><label class="btn sec block">' + esc(t('restore')) + '<input type="file" class="sr" id="restoreIn" accept=".json,application/json"></label><button class="btn ghost block coral" data-act="wipe">' + esc(t('startOver')) + '</button></div></div>';
-  h += '<p class="tiny muted b center" style="margin:24px 0 8px">fork yeah. · ' + esc(p.source ? t('planBy', { s: p.source }) : '') + '</p>';
+  h += '<p class="tiny muted b center" style="margin:24px 0 8px">shawki. · ' + esc(p.source ? t('planBy', { s: p.source }) : '') + '</p>';
   return h + '</div>';
 }
 function foodChip(id, label, mode, act) {
@@ -721,7 +721,7 @@ function render() {
   if (!S.settings.onboarded) { renderWelcome(); return; }
   const y = window.scrollY;
   const body = noPlan() && ['today', 'plan', 'groceries'].includes(ui.tab) ? renderNoPlan() : ui.tab === 'today' ? renderToday() : ui.tab === 'plan' ? renderPlan() : ui.tab === 'groceries' ? renderGroceries() : ui.tab === 'progress' ? renderProgress() : renderSettings();
-  $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="Fork Yeah"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
+  $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="Shawki"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
   if (ui.tab === 'progress') drawWeight();
   window.scrollTo(0, y);
 }
@@ -878,7 +878,7 @@ function restoreJSON(txt) {
 }
 function groceryText() {
   const { g } = groState(), rg = groRange(), items = buildGrocery(rg.dates);
-  let s = 'Fork Yeah · ' + t('avgFor', { n: rg.n }) + '\n';
+  let s = 'Shawki · ' + t('avgFor', { n: rg.n }) + '\n';
   GCATS.forEach(([cid, en, ar]) => {
     const list = items.filter(e => e.cat === cid && !g.checked[e.id]);
     if (list.length) s += '\n' + (L() === 'ar' ? ar : en) + '\n' + list.map(e => '- ' + nm(e) + ' (' + e.qty + (e.price != null ? ', ' + money(e.price) : '') + ')').join('\n') + '\n';
@@ -1035,8 +1035,8 @@ document.addEventListener('click', async e => {
     case 'cdel': st.custom = st.custom.filter(x => x.id !== b.dataset.id); save('settings'); render(); break;
     case 'usePlan': st.activePlan = b.dataset.id; st.target = null; ui.planDay = null; save('settings'); render(); break;
     case 'delPlan': S.plans = S.plans.filter(p => p.id !== b.dataset.id); if (st.activePlan === b.dataset.id) st.activePlan = BASE_PLAN.id; save('plans', 'settings'); render(); break;
-    case 'template': saveFile('fork-yeah-template.csv', templateCSV(), 'text/csv'); break;
-    case 'backup': saveFile('fork-yeah-backup-' + today() + '.json', backupJSON(), 'application/json'); break;
+    case 'template': saveFile('shawki-template.csv', templateCSV(), 'text/csv'); break;
+    case 'backup': saveFile('shawki-backup-' + today() + '.json', backupJSON(), 'application/json'); break;
     case 'wipe': sheet('<div class="h2">' + esc(t('startOver')) + '</div><p>' + esc(t('wipeConfirm')) + '</p><form data-form="wipe"><input class="inp" id="wipeIn" autocomplete="off" aria-label="DELETE"><div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="closeSheet">' + esc(t('cancel')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('delete')) + '</button></div></form>'); break;
     case 'closeSheet': closeSheet(); break;
     case 'remLater': b.closest('.remind').remove(); break;

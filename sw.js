@@ -1,5 +1,5 @@
-/* Fork Yeah offline cache. Bump VERSION when you publish a new build. */
-const VERSION = 'fy-2026-11-29-2';
+/* Shawki offline cache. Bump VERSION when you publish a new build. */
+const VERSION = 'fy-2026-11-29-3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

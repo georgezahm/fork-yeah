@@ -1,6 +1,6 @@
-# Fork Yeah
+# Shawki
 
-A friendly meal-plan and weight-loss web app. Upload a meal plan spreadsheet from your dietitian and Fork Yeah gives you:
+A friendly meal-plan and weight-loss web app. Upload a meal plan spreadsheet from your dietitian and Shawki gives you:
 
 - **Today**: your meals as a path, calories left, water in litres, steps, and little extras with about 1,000 foods.
 - **Plan**: the 7-day menu with recipes and mix and match between days.

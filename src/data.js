@@ -1,4 +1,4 @@
-/* Fork Yeah data: foods you don't eat, grocery canon with La Valeur prices, extra-food list, tips, badges */
+/* Shawki data: foods you don't eat, grocery canon with La Valeur prices, extra-food list, tips, badges */
 const PRICE_SOURCE = { store: 'La Valeur Mazraat Yachouh', date: '2026-11-29', currency: 'USD' };
 
 const FOOD_CATS = [

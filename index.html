@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF6EA">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Fork Yeah">
-<title>Fork Yeah</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%23D2572B'/%3E%3Crect x='52' y='60' width='12' height='34' rx='6' fill='%23FFF4E6'/%3E%3Crect x='74' y='46' width='12' height='48' rx='6' fill='%23FFF4E6'/%3E%3Crect x='96' y='32' width='12' height='62' rx='6' fill='%23FFF4E6'/%3E%3Crect x='52' y='82' width='56' height='18' rx='9' fill='%23FFF4E6'/%3E%3Crect x='73' y='92' width='14' height='44' rx='7' fill='%23FFF4E6'/%3E%3Cpath d='M124 22 L127 30 L135 33 L127 36 L124 44 L121 36 L113 33 L121 30 Z' fill='%23F2A93B'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="Shawki">
+<title>Shawki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%23D2572B'/%3E%3Cg transform='translate(0.00 0.00) scale(1.0000)'%3E%3Cg transform='translate(32 22) scale(.8)'%3E%3Cpath d='M52 104 H68 L70 134 Q70 142 60 142 Q50 142 50 134 Z' fill='%23FFF6EA'/%3E%3Crect x='36' y='4' width='12' height='44' rx='6' fill='%23FFF6EA'/%3E%3Crect x='54' y='4' width='12' height='44' rx='6' fill='%23FFF6EA'/%3E%3Crect x='72' y='4' width='12' height='44' rx='6' fill='%23FFF6EA'/%3E%3Cpath d='M22 46 Q22 34 34 34 H86 Q98 34 98 46 V68 Q98 100 72 110 H48 Q22 100 22 68 Z' fill='%23FFF6EA'/%3E%3Ccircle cx='47' cy='64' r='8' fill='%23D2572B'/%3E%3Ccircle cx='73' cy='64' r='8' fill='%23D2572B'/%3E%3Cpath d='M50 80 Q60 91 70 80' stroke='%23D2572B' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M100 -8 L104 3 L115 7 L104 11 L100 22 L96 11 L85 7 L96 3 Z' fill='%23F2A93B'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -241,7 +241,7 @@ details.cat .chips{padding-bottom:14px;margin-top:0}
 </head>
 <body>
 <div id="root"></div>
-<script>/* Fork Yeah plan parser: reads .xlsx / .csv in the browser (or Node, with an injected inflate) and finds a meal plan in it. */
+<script>/* Shawki plan parser: reads .xlsx / .csv in the browser (or Node, with an injected inflate) and finds a meal plan in it. */
 (function (root) {
   'use strict';
 
@@ -782,7 +782,7 @@ details.cat .chips{padding-bottom:14px;margin-top:0}
   if (typeof module !== 'undefined') module.exports = root.FYParse;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
-<script>/* Fork Yeah data: foods you don't eat, grocery canon with La Valeur prices, extra-food list, tips, badges */
+<script>/* Shawki data: foods you don't eat, grocery canon with La Valeur prices, extra-food list, tips, badges */
 const PRICE_SOURCE = { store: 'La Valeur Mazraat Yachouh', date: '2026-11-29', currency: 'USD' };
 
 const FOOD_CATS = [
@@ -1179,17 +1179,17 @@ const UI = {
   camera: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
   apple: '<svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FDE3DA"/><path d="M20 30c-4 3-10-3-10-10 0-5 4-7 7-6 1 .4 2 .9 3 .9s2-.5 3-.9c3-1 7 1 7 6 0 7-6 13-10 10z" fill="#E05A3A"/><path d="M20 14c0-3 2-5 4-5" stroke="#7A9A3A" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
   android: '<svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#EEF3E4"/><path d="M11 22a9 9 0 0 1 18 0z" fill="#7A9A3A"/><rect x="11" y="23" width="18" height="9" rx="3" fill="#7A9A3A"/><circle cx="16" cy="18" r="1.4" fill="#fff"/><circle cx="24" cy="18" r="1.4" fill="#fff"/><path d="M14 11l2 3M26 11l-2 3" stroke="#7A9A3A" stroke-width="2" stroke-linecap="round"/></svg>',
-  logo: '<svg width="34" height="34" viewBox="0 0 160 160" aria-hidden="true"><rect width="160" height="160" rx="40" fill="#D2572B"/><rect x="52" y="60" width="12" height="34" rx="6" fill="#FFF6EA"/><rect x="74" y="46" width="12" height="48" rx="6" fill="#FFF6EA"/><rect x="96" y="32" width="12" height="62" rx="6" fill="#FFF6EA"/><rect x="52" y="82" width="56" height="18" rx="9" fill="#FFF6EA"/><rect x="73" y="92" width="14" height="44" rx="7" fill="#FFF6EA"/><path d="M124 22 L127 30 L135 33 L127 36 L124 44 L121 36 L113 33 L121 30 Z" fill="#F2A93B"/></svg>'
+  logo: '<svg width="34" height="34" viewBox="0 0 160 160" aria-hidden="true"><rect width="160" height="160" rx="40" fill="#D2572B"/><g transform="translate(32 22) scale(.8)"><path d="M52 104 H68 L70 134 Q70 142 60 142 Q50 142 50 134 Z" fill="#FFF6EA"/><rect x="36" y="4" width="12" height="44" rx="6" fill="#FFF6EA"/><rect x="54" y="4" width="12" height="44" rx="6" fill="#FFF6EA"/><rect x="72" y="4" width="12" height="44" rx="6" fill="#FFF6EA"/><path d="M22 46 Q22 34 34 34 H86 Q98 34 98 46 V68 Q98 100 72 110 H48 Q22 100 22 68 Z" fill="#FFF6EA"/><circle cx="47" cy="64" r="8" fill="#D2572B"/><circle cx="73" cy="64" r="8" fill="#D2572B"/><path d="M50 80 Q60 91 70 80" stroke="#D2572B" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M100 -8 L104 3 L115 7 L104 11 L100 22 L96 11 L85 7 L96 3 Z" fill="#F2A93B"/></g></svg>'
 };
 </script>
 <script>const I18N = {
   en: {
     welcomeLater: 'Look around first', noPlanTitle: 'Let\u2019s add your meal plan', noPlanBody: 'Upload the spreadsheet from your dietitian (.xlsx or .csv). It stays on this phone only.',
     takePhoto: 'Take a photo', fromGallery: 'Choose from gallery', connectPhone: 'Connect phone', copyManual: 'Select the link and copy it.', stepsSynced: '{n} steps added from your phone',
-    connectTitle: 'Connect your phone\u2019s steps', connectIntro: 'Your phone already counts your steps. Here\u2019s how to send them to Fork Yeah.',
-    iphoneTitle: 'iPhone (Apple Health)', iphoneSteps: 'Open the Shortcuts app and tap + to make a new shortcut.|Add \u201cFind Health Samples\u201d. Set Type to Steps and Start Date to Today.|Add \u201cCalculate Statistics\u201d and pick Sum.|Add \u201cURL\u201d. Paste your link below, then add the Sum result right after it.|Add \u201cOpen URLs\u201d. Name the shortcut \u201cFork Yeah steps\u201d.|Run it once and allow Health access. Fork Yeah opens with today\u2019s steps filled in.',
+    connectTitle: 'Connect your phone\u2019s steps', connectIntro: 'Your phone already counts your steps. Here\u2019s how to send them to Shawki.',
+    iphoneTitle: 'iPhone (Apple Health)', iphoneSteps: 'Open the Shortcuts app and tap + to make a new shortcut.|Add \u201cFind Health Samples\u201d. Set Type to Steps and Start Date to Today.|Add \u201cCalculate Statistics\u201d and pick Sum.|Add \u201cURL\u201d. Paste your link below, then add the Sum result right after it.|Add \u201cOpen URLs\u201d. Name the shortcut \u201cShawki steps\u201d.|Run it once and allow Health access. Shawki opens with today\u2019s steps filled in.',
     yourLink: 'Your link', copyLink: 'Copy link', iphoneAuto: 'Tip: in Shortcuts > Automation, run it every evening so your steps arrive by themselves.',
-    androidTitle: 'Android (Health Connect)', androidBody: 'Android only lets real installed apps read steps. That arrives when Fork Yeah moves to its own app. For now, tap Add steps and type the number from your phone\u2019s health app.',
+    androidTitle: 'Android (Health Connect)', androidBody: 'Android only lets real installed apps read steps. That arrives when Shawki moves to its own app. For now, tap Add steps and type the number from your phone\u2019s health app.',
     tabToday: 'Today', tabPlan: 'Plan', tabGroceries: 'Groceries', tabProgress: 'Progress', tabSettings: 'Settings',
     slot_breakfast: 'Breakfast', slot_snack1: 'Morning snack', slot_lunch: 'Lunch', slot_snack2: 'Afternoon snack', slot_dinner: 'Dinner', slot_snack3: 'Evening snack', slot_snack4: 'Late snack',
     kcal: 'kcal', kg: 'kg', friend: 'friend', day: 'Day', dayN: 'Day {d}', week: 'Week', date: 'Date', same: 'same', current: 'today’s plan',
@@ -1233,13 +1233,13 @@ const UI = {
     lowWarn: 'This is very low. Please check with a doctor or dietitian before going under 1,200 kcal a day.', calHint: 'Pick another number and portions grow or shrink to match.',
     you: 'You', name: 'Name', language: 'Language', height: 'Height (cm)', heightHint: 'Used to work out km and calories burnt', planStarted: 'Plan started',
     waterSteps: 'Water and steps', waterDay: 'Water a day', glassesLine: 'That’s {g} glasses of 250 ml', stepsGoal: 'Steps goal', stepsHow: 'On the Today screen, tap Connect phone to send steps from your iPhone\u2019s Health app, or type them yourself.',
-    reminders: 'Meal reminders', notifTurnOn: 'Turn on reminders', notifOn: 'Reminders are on', notifBlocked: 'Pop-up reminders aren’t allowed here, so reminders show inside the app.', notifHint: 'Reminders show when Fork Yeah is open.',
+    reminders: 'Meal reminders', notifTurnOn: 'Turn on reminders', notifOn: 'Reminders are on', notifBlocked: 'Pop-up reminders aren’t allowed here, so reminders show inside the app.', notifHint: 'Reminders show when Shawki is open.',
     foodsNo: 'Foods you don’t eat', foodsHint: 'Tap once for “don’t like”, twice for “allergy”, three times to undo. Meals and groceries change to match.',
     nHidden: '{n} hidden', allEaten: 'all eaten', dislike: 'don’t like', allergy: 'allergy', otherFood: 'Another food', otherFoodPh: 'Another food, e.g. coriander',
     planPrices: 'Plan and prices', nDays: '{n} days', inUse: 'In use', uploadPlan: 'Upload a new plan', template: 'Download a blank plan template', groPrices: 'Grocery prices', pricesLine: '{s} · {d}',
     yourData: 'Your data', dataHint: 'Everything is saved on this phone. Save a backup now and then so you can move to a new phone. Photos stay on this phone only.',
     backup: 'Save a backup', restore: 'Restore a backup', startOver: 'Start over', wipeConfirm: 'This deletes your meals, weights, photos and plans on this phone. Type DELETE to confirm.',
-    restoreOk: 'Backup restored', restoreBad: 'That is not a Fork Yeah backup.', downloadFail: 'The file could not be saved here.', fileErr: 'That file could not be read. Try .xlsx or .csv.',
+    restoreOk: 'Backup restored', restoreBad: 'That is not a Shawki backup.', downloadFail: 'The file could not be saved here.', fileErr: 'That file could not be read. Try .xlsx or .csv.',
     reviewTitle: 'Check your plan', reviewName: 'Plan name', reviewTarget: 'Daily calories', reviewFound: 'Found {d} days, {m} meals, {r} recipes, {f} flex meals and {s} swaps.', reviewSave: 'Looks right, use it',
     reviewNone: 'No meal plan found in that file. Make sure it has meals called Breakfast, Lunch, Dinner or Snack, and days like Day 1 or Monday. The blank template shows a layout that works.',
     remindTitle: '{m} time',
@@ -1251,10 +1251,10 @@ const UI = {
   ar: {
     welcomeLater: 'اتفرّج أول', noPlanTitle: 'يلا نزيد خطة أكلك', noPlanBody: 'حمّل الجدول من أخصائي التغذية (.xlsx أو .csv). بيضل على هالتلفون بس.',
     takePhoto: 'صوّر', fromGallery: 'اختار من الصور', connectPhone: 'اربط التلفون', copyManual: 'نقّي الرابط وانسخو.', stepsSynced: 'انزادت {n} خطوة من تلفونك',
-    connectTitle: 'اربط خطوات تلفونك', connectIntro: 'تلفونك أصلا عم يعدّ خطواتك. هيك بتبعتها لـFork Yeah.',
-    iphoneTitle: 'آيفون (Apple Health)', iphoneSteps: 'افتح تطبيق Shortcuts واكبس + لتعمل اختصار جديد.|زيد \u201cFind Health Samples\u201d. اختار Type: Steps و Start Date: Today.|زيد \u201cCalculate Statistics\u201d واختار Sum.|زيد \u201cURL\u201d. الصق الرابط تحت، وبعدو زيد نتيجة Sum.|زيد \u201cOpen URLs\u201d. سمّي الاختصار \u201cFork Yeah steps\u201d.|شغّلو مرة وسمحلو يوصل للصحة. Fork Yeah بيفتح وخطوات اليوم معبّاية.',
+    connectTitle: 'اربط خطوات تلفونك', connectIntro: 'تلفونك أصلا عم يعدّ خطواتك. هيك بتبعتها لشوقي.',
+    iphoneTitle: 'آيفون (Apple Health)', iphoneSteps: 'افتح تطبيق Shortcuts واكبس + لتعمل اختصار جديد.|زيد \u201cFind Health Samples\u201d. اختار Type: Steps و Start Date: Today.|زيد \u201cCalculate Statistics\u201d واختار Sum.|زيد \u201cURL\u201d. الصق الرابط تحت، وبعدو زيد نتيجة Sum.|زيد \u201cOpen URLs\u201d. سمّي الاختصار \u201cشوقي steps\u201d.|شغّلو مرة وسمحلو يوصل للصحة. شوقي بيفتح وخطوات اليوم معبّاية.',
     yourLink: 'رابطك', copyLink: 'انسخ الرابط', iphoneAuto: 'نصيحة: بـShortcuts > Automation خليه يشتغل كل مسا لتوصل خطواتك لحالها.',
-    androidTitle: 'أندرويد (Health Connect)', androidBody: 'أندرويد بيسمح بس للتطبيقات المنزّلة تقرا الخطوات. هيدا بيجي لما يصير Fork Yeah تطبيق خاص. هلق، اكبس زيد خطوات واكتب الرقم من تطبيق الصحة.',
+    androidTitle: 'أندرويد (Health Connect)', androidBody: 'أندرويد بيسمح بس للتطبيقات المنزّلة تقرا الخطوات. هيدا بيجي لما يصير شوقي تطبيق خاص. هلق، اكبس زيد خطوات واكتب الرقم من تطبيق الصحة.',
     tabToday: 'اليوم', tabPlan: 'الخطة', tabGroceries: 'التسوق', tabProgress: 'التقدم', tabSettings: 'الإعدادات',
     slot_breakfast: 'الفطور', slot_snack1: 'سناك الصبح', slot_lunch: 'الغدا', slot_snack2: 'سناك بعد الضهر', slot_dinner: 'العشا', slot_snack3: 'سناك المسا', slot_snack4: 'سناك متأخر',
     kcal: 'سعرة', kg: 'كغ', friend: 'صديقي', day: 'يوم', dayN: 'اليوم {d}', week: 'أسبوع', date: 'التاريخ', same: 'نفسها', current: 'خطة اليوم',
@@ -1262,7 +1262,7 @@ const UI = {
     welcomeHi: 'أهلا! أنا شوقي، مدرّب الأكل تبعك.', welcomeSub: 'رح ساعدك بوجباتك كل يوم، وحضّرلك لائحة التسوق، وشجّعك.',
     welcomeName: 'شو بدك سمّيك؟', setStart: 'إيمتى بتبلش خطتك؟', welcomeUse: 'بلّش بخطتي 1,400 سعرة', welcomeUpload: 'حمّل خطتي',
     storageOff: 'هالمتصفح ما عم يحفظ المعلومات، فرح تروح العلامات لما تسكّر.',
-    askShawki: 'اطلب نصيحة من شوقي', dayWeek: 'اليوم {d} · الأسبوع {w}', previewDay: 'معاينة اليوم 1', kcalLeft: 'سعرة باقية', kcalOver: 'سعرة زيادة',
+    askشوقي: 'اطلب نصيحة من شوقي', dayWeek: 'اليوم {d} · الأسبوع {w}', previewDay: 'معاينة اليوم 1', kcalLeft: 'سعرة باقية', kcalOver: 'سعرة زيادة',
     mealsOf: '{a} من {b} وجبات', startsTomorrow: 'خطتك بتبلش بكرا.', startsIn: 'خطتك بتبلش بعد {n} أيام.', changeDay: 'غيّر اليوم',
     upNext: 'الجاية', afterLeft: 'بعدها: باقي {n} سعرة', afterOver: 'بعدها: زيادة {n} سعرة', iAteIt: 'أكلتها', notEaten: 'ما أكلتها', mixMatch: 'بدّل الوجبة', eaten: 'مأكولة',
     allDone: 'خلصت كل وجبات اليوم', allDoneSub: 'برافو. بكرا بداية جديدة.', contains: 'فيها {f}',
@@ -1298,13 +1298,13 @@ const UI = {
     lowWarn: 'هيدا كتير قليل. استشير طبيب أو أخصائي تغذية قبل ما تنزل تحت 1,200 سعرة باليوم.', calHint: 'اختار رقم تاني والحصص بتكبر أو بتصغر لتناسب.',
     you: 'إنت', name: 'الاسم', language: 'اللغة', height: 'الطول (سم)', heightHint: 'منستعملو لنحسب الكيلومترات والسعرات المحروقة', planStarted: 'بلشت الخطة',
     waterSteps: 'المي والخطوات', waterDay: 'المي باليوم', glassesLine: 'يعني {g} كبايات 250 مل', stepsGoal: 'هدف الخطوات', stepsHow: 'بشاشة اليوم، اكبس اربط التلفون لتبعت الخطوات من تطبيق الصحة بالآيفون، أو اكتبها إنت.',
-    reminders: 'تذكير الوجبات', notifTurnOn: 'شغّل التذكير', notifOn: 'التذكير شغال', notifBlocked: 'الإشعارات مش مسموحة هون، فالتذكير بيبين جوا التطبيق.', notifHint: 'التذكير بيبين وقت Fork Yeah مفتوح.',
+    reminders: 'تذكير الوجبات', notifTurnOn: 'شغّل التذكير', notifOn: 'التذكير شغال', notifBlocked: 'الإشعارات مش مسموحة هون، فالتذكير بيبين جوا التطبيق.', notifHint: 'التذكير بيبين وقت شوقي مفتوح.',
     foodsNo: 'أكل ما بتاكلو', foodsHint: 'كبسة وحدة “ما بحبو”، كبستين “حساسية”، تلاتة لترجع. الوجبات والتسوق بيتغيروا معها.',
     nHidden: '{n} مخفي', allEaten: 'كلو مأكول', dislike: 'ما بحبو', allergy: 'حساسية', otherFood: 'أكل تاني', otherFoodPh: 'أكل تاني، مثلا كزبرة',
     planPrices: 'الخطة والأسعار', nDays: '{n} أيام', inUse: 'مستعملة', uploadPlan: 'حمّل خطة جديدة', template: 'نزّل نموذج خطة فاضي', groPrices: 'أسعار التسوق', pricesLine: '{s} · {d}',
     yourData: 'معلوماتك', dataHint: 'كل شي محفوظ على هالتلفون. اعمل نسخة احتياطية كل فترة لتقدر تنقلها لتلفون جديد. الصور بتضل على هالتلفون بس.',
     backup: 'احفظ نسخة احتياطية', restore: 'رجّع نسخة احتياطية', startOver: 'بلّش من جديد', wipeConfirm: 'هيدا بيمحي وجباتك وأوزانك وصورك وخططك على هالتلفون. اكتب DELETE لتأكد.',
-    restoreOk: 'رجعت النسخة', restoreBad: 'هيدي مش نسخة من Fork Yeah.', downloadFail: 'ما قدرنا نحفظ الملف هون.', fileErr: 'ما قدرنا نقرا هالملف. جرّب .xlsx أو .csv.',
+    restoreOk: 'رجعت النسخة', restoreBad: 'هيدي مش نسخة من شوقي.', downloadFail: 'ما قدرنا نحفظ الملف هون.', fileErr: 'ما قدرنا نقرا هالملف. جرّب .xlsx أو .csv.',
     reviewTitle: 'تأكد من خطتك', reviewName: 'اسم الخطة', reviewTarget: 'السعرات اليومية', reviewFound: 'لقينا {d} أيام، {m} وجبات، {r} وصفات، {f} وجبات حرة و{s} بدائل.', reviewSave: 'مظبوط، استعملها',
     reviewNone: 'ما لقينا خطة أكل بهالملف. تأكد إنو فيه وجبات اسمها Breakfast أو Lunch أو Dinner أو Snack، وأيام متل Day 1 أو Monday. النموذج الفاضي بيورجيك ترتيب بيمشي.',
     remindTitle: 'وقت {m}',
@@ -1762,7 +1762,7 @@ function groState() {
 function renderWelcome() {
   const st = S.settings;
   $('#root').innerHTML = '<main class="welcome">' +
-    '<div class="row">' + UI.logo + '<span class="wm">fork yeah<b>.</b></span></div>' +
+    '<div class="row">' + UI.logo + '<span class="wm">shawki<b>.</b></span></div>' +
     '<div class="seg" style="align-self:flex-start"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></div>' +
     '<div class="center">' + charSvg('shawki', 170, 'Shawki') + '</div>' +
     '<div class="bubble big"><b>' + esc(t('welcomeHi')) + '</b><p>' + esc(t('welcomeSub')) + '</p></div>' +
@@ -1779,7 +1779,7 @@ function renderToday() {
   const next = m.meals.find(x => !x.done);
   const water = l.water || 0, gGoal = glassesGoal();
   const offsets = [34, 104, 150, 104, 34, 104, 150];
-  let h = '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">fork yeah<b>.</b></span></div><div class="pills">' +
+  let h = '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">shawki<b>.</b></span></div><div class="pills">' +
     '<span class="pill saff">' + UI.flame + streak() + '</span><span class="pill blue">' + UI.drop + fmtL(water * 0.25) + ' L</span></div></header>';
   h += '<div class="coach"><button class="coach-btn" data-act="greet" aria-label="' + esc(t('askShawki')) + '">' + charSvg('shawki', 84) + '</button><div class="bubble">' + esc(pickTip(m)) + '</div></div>';
   h += '<section class="card" style="margin:6px 16px 0"><div class="row between"><span class="h3">' + esc(m.info.preview ? t('previewDay') : t('dayWeek', { d: m.info.d + 1, w: m.info.week })) + '</span><span class="h3 terra">' + fmt(Math.abs(m.left)) + ' <small>' + esc(t(m.left >= 0 ? 'kcalLeft' : 'kcalOver')) + '</small></span></div>' +
@@ -1837,7 +1837,7 @@ function foodResults() {
 }
 
 function renderNoPlan() {
-  return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">fork yeah<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
+  return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">shawki<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
     '<div class="bubble big"><b>' + esc(t('noPlanTitle')) + '</b><p>' + esc(t('noPlanBody')) + '</p></div>' +
     '<div class="stack" style="margin-top:16px"><label class="btn pri block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
 }
@@ -2024,7 +2024,7 @@ function renderSettings() {
     '<div style="padding:12px 0"><label class="btn sec block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="link" data-act="template">' + esc(t('template')) + '</button></div>' +
     '<div class="srow2"><span><span class="b block">' + esc(t('groPrices')) + '</span><span class="tiny muted b">' + esc(t('pricesLine', { s: PRICE_SOURCE.store, d: prettyDate(PRICE_SOURCE.date) })) + '</span></span></div></div>';
   h += '<div class="h3 sec-title">' + esc(t('yourData')) + '</div><div class="card"><p class="small muted b" style="margin:0 0 12px">' + esc(t('dataHint')) + '</p><div class="stack"><button class="btn sec block" data-act="backup">' + esc(t('backup')) + '</button><label class="btn sec block">' + esc(t('restore')) + '<input type="file" class="sr" id="restoreIn" accept=".json,application/json"></label><button class="btn ghost block coral" data-act="wipe">' + esc(t('startOver')) + '</button></div></div>';
-  h += '<p class="tiny muted b center" style="margin:24px 0 8px">fork yeah. · ' + esc(p.source ? t('planBy', { s: p.source }) : '') + '</p>';
+  h += '<p class="tiny muted b center" style="margin:24px 0 8px">shawki. · ' + esc(p.source ? t('planBy', { s: p.source }) : '') + '</p>';
   return h + '</div>';
 }
 function foodChip(id, label, mode, act) {
@@ -2039,7 +2039,7 @@ function render() {
   if (!S.settings.onboarded) { renderWelcome(); return; }
   const y = window.scrollY;
   const body = noPlan() && ['today', 'plan', 'groceries'].includes(ui.tab) ? renderNoPlan() : ui.tab === 'today' ? renderToday() : ui.tab === 'plan' ? renderPlan() : ui.tab === 'groceries' ? renderGroceries() : ui.tab === 'progress' ? renderProgress() : renderSettings();
-  $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="Fork Yeah"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
+  $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="Shawki"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
   if (ui.tab === 'progress') drawWeight();
   window.scrollTo(0, y);
 }
@@ -2196,7 +2196,7 @@ function restoreJSON(txt) {
 }
 function groceryText() {
   const { g } = groState(), rg = groRange(), items = buildGrocery(rg.dates);
-  let s = 'Fork Yeah · ' + t('avgFor', { n: rg.n }) + '\n';
+  let s = 'Shawki · ' + t('avgFor', { n: rg.n }) + '\n';
   GCATS.forEach(([cid, en, ar]) => {
     const list = items.filter(e => e.cat === cid && !g.checked[e.id]);
     if (list.length) s += '\n' + (L() === 'ar' ? ar : en) + '\n' + list.map(e => '- ' + nm(e) + ' (' + e.qty + (e.price != null ? ', ' + money(e.price) : '') + ')').join('\n') + '\n';
@@ -2353,8 +2353,8 @@ document.addEventListener('click', async e => {
     case 'cdel': st.custom = st.custom.filter(x => x.id !== b.dataset.id); save('settings'); render(); break;
     case 'usePlan': st.activePlan = b.dataset.id; st.target = null; ui.planDay = null; save('settings'); render(); break;
     case 'delPlan': S.plans = S.plans.filter(p => p.id !== b.dataset.id); if (st.activePlan === b.dataset.id) st.activePlan = BASE_PLAN.id; save('plans', 'settings'); render(); break;
-    case 'template': saveFile('fork-yeah-template.csv', templateCSV(), 'text/csv'); break;
-    case 'backup': saveFile('fork-yeah-backup-' + today() + '.json', backupJSON(), 'application/json'); break;
+    case 'template': saveFile('shawki-template.csv', templateCSV(), 'text/csv'); break;
+    case 'backup': saveFile('shawki-backup-' + today() + '.json', backupJSON(), 'application/json'); break;
     case 'wipe': sheet('<div class="h2">' + esc(t('startOver')) + '</div><p>' + esc(t('wipeConfirm')) + '</p><form data-form="wipe"><input class="inp" id="wipeIn" autocomplete="off" aria-label="DELETE"><div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="closeSheet">' + esc(t('cancel')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('delete')) + '</button></div></form>'); break;
     case 'closeSheet': closeSheet(); break;
     case 'remLater': b.closest('.remind').remove(); break;

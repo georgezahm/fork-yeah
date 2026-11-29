@@ -1,4 +1,4 @@
-/* Fork Yeah plan parser: reads .xlsx / .csv in the browser (or Node, with an injected inflate) and finds a meal plan in it. */
+/* Shawki plan parser: reads .xlsx / .csv in the browser (or Node, with an injected inflate) and finds a meal plan in it. */
 (function (root) {
   'use strict';
 

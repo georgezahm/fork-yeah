@@ -1,4 +1,4 @@
-"""Build Fork Yeah.
+"""Build Shawki.
    python3 tools/build.py           -> index.html and icons/ in the repo root (public, no built-in plan)
    python3 tools/build.py --with-plan private/plan.json -> build/index.html (single file with a built-in plan)
 """
@@ -8,17 +8,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
 rd = lambda p: open(p, encoding='utf-8').read()
 
-def logo_png(size, bg='#D2572B', pad=0.0, rounded=False):
-    S = 4; N = size * S
-    im = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    if rounded: d.rounded_rectangle([0, 0, N - 1, N - 1], radius=int(N * 0.25), fill=bg)
-    else: d.rectangle([0, 0, N, N], fill=bg)
-    inner = N * (1 - 2 * pad); off = N * pad; k = inner / 160
-    def rr(x, y, w, h, r, c): d.rounded_rectangle([off + x * k, off + y * k, off + (x + w) * k, off + (y + h) * k], radius=r * k, fill=c)
-    for x, y, w, h, r in [(52, 60, 12, 34, 6), (74, 46, 12, 48, 6), (96, 32, 12, 62, 6), (52, 82, 56, 18, 9), (73, 92, 14, 44, 7)]: rr(x, y, w, h, r, '#FFF6EA')
-    pts = [(124, 22), (127, 30), (135, 33), (127, 36), (124, 44), (121, 36), (113, 33), (121, 30)]
-    d.polygon([(off + a * k, off + b * k) for a, b in pts], fill='#F2A93B')
-    return im.resize((size, size), Image.LANCZOS)
+LOGO_INNER = open(os.path.join(ROOT, 'tools', 'logo-inner.svg'), encoding='utf-8').read().strip()
+
+def logo_svg(rx=36, pad=0.0):
+    k = 1 - 2 * pad; off = 160 * pad
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="%s" fill="#D2572B"/>'
+            '<g transform="translate(%.2f %.2f) scale(%.4f)">%s</g></svg>') % (rx, off, off, k, LOGO_INNER)
+
+def logo_png(size, pad=0.0, rounded=False):
+    """Renders the logo with rsvg-convert (librsvg). Square tile unless rounded."""
+    import subprocess, tempfile
+    with tempfile.NamedTemporaryFile('w', suffix='.svg', delete=False) as f:
+        f.write(logo_svg(40 if rounded else 0, pad)); p = f.name
+    out = subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size), p], capture_output=True, check=True).stdout
+    os.unlink(p)
+    return Image.open(io.BytesIO(out)).convert('RGBA')
 
 def png_bytes(im):
     b = io.BytesIO(); im.save(b, 'PNG', optimize=True); return b.getvalue()
@@ -35,7 +39,7 @@ def foods_json():
     return json.dumps(out, separators=(',', ':'), ensure_ascii=False)
 
 def build(plan_json, pwa):
-    svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="36" fill="#D2572B"/><rect x="52" y="60" width="12" height="34" rx="6" fill="#FFF4E6"/><rect x="74" y="46" width="12" height="48" rx="6" fill="#FFF4E6"/><rect x="96" y="32" width="12" height="62" rx="6" fill="#FFF4E6"/><rect x="52" y="82" width="56" height="18" rx="9" fill="#FFF4E6"/><rect x="73" y="92" width="14" height="44" rx="7" fill="#FFF4E6"/><path d="M124 22 L127 30 L135 33 L127 36 L124 44 L121 36 L113 33 L121 30 Z" fill="#F2A93B"/></svg>'
+    svg = logo_svg()
     svgu = 'data:image/svg+xml,' + svg.replace('#', '%23').replace('"', "'").replace('<', '%3C').replace('>', '%3E')
     h = rd(os.path.join(SRC, 'shell.html'))
     h = h.replace('/*ICON_SVG*/', svgu)
