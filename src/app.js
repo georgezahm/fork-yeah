@@ -1,0 +1,1127 @@
+{
+'use strict';
+/* ---------- basics ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => Math.round(Number(n) || 0).toLocaleString('en-US');
+const fmtL = v => String(Number(Number(v).toFixed(2)));
+const money = n => '$' + (Math.round(n * 100) / 100).toFixed(2);
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const SLOT_ORDER = ['breakfast', 'snack1', 'lunch', 'snack2', 'dinner', 'snack3', 'snack4'];
+const DEFAULT_TIMES = { breakfast: '08:00', snack1: '11:00', lunch: '13:30', snack2: '16:30', dinner: '19:30', snack3: '21:00', snack4: '22:00' };
+const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const slotGroup = s => (/^snack/.test(s) ? 'snack' : s);
+
+let storageOK = true;
+const mem = {};
+const store = {
+  get(k, d) {
+    if (k in mem) return mem[k];
+    try { const v = localStorage.getItem('fy2:' + k); return v == null ? d : JSON.parse(v); } catch (e) { storageOK = false; return d; }
+  },
+  set(k, v) { mem[k] = v; try { localStorage.setItem('fy2:' + k, JSON.stringify(v)); } catch (e) { storageOK = false; } }
+};
+try { localStorage.setItem('fy2:probe', '1'); localStorage.removeItem('fy2:probe'); } catch (e) { storageOK = false; }
+
+/* ---------- state ---------- */
+const HAS_BASE = !!DEFAULT_PLAN;
+const BASE_PLAN = HAS_BASE ? Object.assign({}, DEFAULT_PLAN, { id: 'base1400', name: (DEFAULT_PLAN && DEFAULT_PLAN.source ? DEFAULT_PLAN.source.replace(/^dietitian\s+/i, '') + ' · ' : '') + '1,400 kcal', builtin: true, target: 1400, double: true, notes: [] })
+  : { id: 'none', name: '', builtin: true, empty: true, days: [], recipes: [], flex: [], swaps: [], tips: [], notes: [], target: 1400 };
+const DEF = { name: '', lang: 'en', start: '2026-11-30', target: null, height: null, waterL: 2.5, stepsGoal: 8000, times: Object.assign({}, DEFAULT_TIMES), excl: { salmon: 'dislike', tuna: 'dislike' }, custom: [], onboarded: false, activePlan: HAS_BASE ? 'base1400' : 'none', groDays: 7 };
+const S = {
+  settings: Object.assign({}, DEF, store.get('settings', {})),
+  plans: store.get('plans', null) || [BASE_PLAN],
+  choices: store.get('choices', {}),
+  kover: store.get('kover', {}),
+  logs: store.get('logs', {}),
+  weights: store.get('weights', []),
+  goal: store.get('goal', null),
+  gro: store.get('gro', {}),
+  badges: store.get('badges', {}),
+  photos: []
+};
+S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
+S.plans = S.plans.filter(p => !p.builtin);
+S.plans.unshift(BASE_PLAN);
+const save = (...keys) => keys.forEach(k => store.set(k, S[k]));
+const ui = { tab: 'today', open: new Set(), planDay: null, q: '', wRange: 21, wSel: null, pending: null, greeted: false };
+
+/* ---------- i18n ---------- */
+const L = () => (S.settings.lang === 'ar' ? 'ar' : 'en');
+function t(k, v) {
+  let s = (I18N[L()] && I18N[L()][k]) || I18N.en[k] || k;
+  if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
+  return s;
+}
+const nm = o => (L() === 'ar' && o.ar ? o.ar : o.en);
+const slotName = s => t('slot_' + s);
+
+/* ---------- dates ---------- */
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const pISO = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const today = () => iso(new Date());
+const addDays = (s, n) => { const d = pISO(s); d.setDate(d.getDate() + n); return iso(d); };
+const diffDays = (a, b) => Math.round((pISO(b) - pISO(a)) / 864e5);
+const prettyDate = s => pISO(s).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { day: 'numeric', month: 'short' });
+function fmtTime(hm) {
+  const [h, m] = String(hm || '00:00').split(':').map(Number);
+  const pm = h >= 12, h12 = ((h + 11) % 12) + 1;
+  return h12 + ':' + pad(m) + ' ' + (L() === 'ar' ? (pm ? 'م' : 'ص') : (pm ? 'PM' : 'AM'));
+}
+const toMin = hm => { const [h, m] = String(hm || '0:0').split(':').map(Number); return h * 60 + m; };
+
+/* ---------- plan maths ---------- */
+const plan = () => { const a = S.plans.find(p => p.id === S.settings.activePlan); if (a && !(a.empty && S.plans.length > 1)) return a; return S.plans.find(p => !p.empty) || S.plans[0]; };
+const noPlan = () => !plan().days.length;
+const planBase = () => plan().target || 1400;
+const target = () => Number(S.settings.target) || planBase();
+const scaleF = () => target() / planBase();
+const planLen = () => Math.max(1, plan().days.length);
+function dayInfo(date) {
+  const idx = diffDays(S.settings.start, date);
+  const lg = S.logs[date];
+  const preview = idx < 0;
+  let d = preview ? 0 : idx % planLen();
+  if (lg && lg.day != null && lg.day < planLen()) d = lg.day;
+  return { d, idx, preview, week: preview ? 0 : Math.floor(idx / planLen()) + 1 };
+}
+function cycleStart(date) {
+  const info = dayInfo(date);
+  return info.preview ? S.settings.start : addDays(S.settings.start, Math.floor(info.idx / planLen()) * planLen());
+}
+function lg(date) {
+  const x = S.logs[date] || (S.logs[date] = {});
+  x.done = x.done || {}; x.extras = x.extras || []; x.notified = x.notified || {}; x.swaps = x.swaps || {};
+  if (x.water == null) x.water = 0;
+  return x;
+}
+function excluded() {
+  const out = [];
+  for (const id in S.settings.excl) {
+    const f = FOODS.find(x => x.id === id);
+    if (f && S.settings.excl[id]) out.push(Object.assign({}, f, { mode: S.settings.excl[id] }));
+  }
+  (S.settings.custom || []).forEach(c => { if (c.mode) out.push({ id: c.id, en: c.label, ar: c.label, kw: new RegExp(reEsc(c.label.toLowerCase())), cat: null, mode: c.mode }); });
+  return out;
+}
+const optText = o => ((o.title || '') + ' ' + (o.items || []).map(i => i.text).join(' ')).toLowerCase();
+const hitsIn = (txt, ex) => ex.filter(f => f.kw.test(txt));
+function optAt(src) {
+  const day = plan().days[src.d]; if (!day) return null;
+  const m = day.meals.find(x => x.slot === src.s); if (!m) return null;
+  return m.options[src.o] || null;
+}
+function resolve(date, d, meal, ex) {
+  ex = ex || excluded();
+  const pid = plan().id;
+  const sw = date && S.logs[date] && S.logs[date].swaps && S.logs[date].swaps[meal.slot];
+  if (sw && optAt(sw)) { const o = optAt(sw); return { opt: o, src: sw, auto: false, hits: hitsIn(optText(o), ex), swapped: 'day' }; }
+  const ch = ((S.choices[pid] || {})[d] || {})[meal.slot];
+  if (ch && typeof ch === 'object' && optAt(ch)) { const o = optAt(ch); return { opt: o, src: ch, auto: false, hits: hitsIn(optText(o), ex), swapped: 'always' }; }
+  const n = meal.options.length;
+  let i = typeof ch === 'number' && ch < n ? ch : 0;
+  const h = hitsIn(optText(meal.options[i]), ex);
+  if (h.length && n > 1) {
+    for (let j = 0; j < n; j++) if (j !== i && !hitsIn(optText(meal.options[j]), ex).length) return { opt: meal.options[j], src: { d, s: meal.slot, o: j }, auto: true, autoFood: h[0], hits: [] };
+  }
+  return { opt: meal.options[i], src: { d, s: meal.slot, o: i }, auto: false, hits: h };
+}
+const baseK = src => { const o = (S.kover[plan().id] || {})[src.d + '.' + src.s + '.' + src.o]; if (o != null) return o; const op = optAt(src); return (op && op.kcal) || 0; };
+const dblCache = {};
+function doubleSlot(d) {
+  const p = plan();
+  if (!p.double) return null;
+  const key = p.id + ':' + d + ':' + JSON.stringify((S.choices[p.id] || {})[d] || {});
+  if (key in dblCache) return dblCache[key];
+  const day = p.days[d]; if (!day) return null;
+  const ex = excluded();
+  const rows = day.meals.map(m => ({ s: m.slot, k: baseK(resolve(null, d, m, ex).src) }));
+  const base = rows.reduce((a, r) => a + r.k, 0);
+  let best = null, bd = 1e9;
+  rows.filter(r => /^snack/.test(r.s)).forEach(r => { const diff = Math.abs(base + r.k - planBase()); if (diff < bd) { bd = diff; best = r.s; } });
+  return (dblCache[key] = best);
+}
+function mealsFor(date, d) {
+  const day = plan().days[d] || { meals: [] };
+  const ex = excluded(), f = scaleF(), dbl = doubleSlot(d);
+  const l = (date && S.logs[date]) || {};
+  return day.meals.map(m => {
+    const r = resolve(date, d, m, ex);
+    const isDbl = dbl === m.slot;
+    let k = baseK(r.src);
+    if (r.opt && r.opt.flex && l.flex != null && plan().flex[l.flex] && plan().flex[l.flex].kcal) k = plan().flex[l.flex].kcal;
+    k = Math.round(k * (isDbl ? 2 : 1) * f);
+    return { slot: m.slot, meal: m, r, k, dbl: isDbl, done: !!(l.done || {})[m.slot], time: S.settings.times[m.slot] || DEFAULT_TIMES[m.slot] || '12:00' };
+  });
+}
+function dayModel(date) {
+  const info = dayInfo(date);
+  const meals = mealsFor(date, info.d);
+  const l = S.logs[date] || { extras: [] };
+  const extras = (l.extras || []).reduce((s, e) => s + (Number(e.k) || 0), 0);
+  const eaten = meals.filter(m => m.done).reduce((s, m) => s + m.k, 0) + extras;
+  const planned = meals.reduce((s, m) => s + m.k, 0);
+  return { info, meals, eaten, planned, extras, left: target() - eaten };
+}
+const FRAC = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
+function fmtNum(v, unit) {
+  if (/^(g|ml|kg)$/i.test(unit || '')) return String(Math.max(5, Math.round(v / 5) * 5));
+  if (/^(eggs?|pieces?|slices?|nuts|cakes)$/i.test(unit || '')) { const hv = Math.max(0.5, Math.round(v * 2) / 2); return (Math.floor(hv) || '') + (hv % 1 ? '½' : ''); }
+  const q = Math.round(v * 4) / 4, w = Math.floor(q), fr = q - w;
+  const fs = fr === 0.25 ? '¼' : fr === 0.5 ? '½' : fr === 0.75 ? '¾' : '';
+  return (w ? String(w) : (fs ? '' : '0')) + fs;
+}
+function scaleText(s, f) {
+  if (Math.abs(f - 1) < 0.01) return s;
+  return String(s).replace(/(\d+(?:\.\d+)?\s*\/\s*\d+|\d+(?:\.\d+)?|[½¼¾⅓⅔])(\s*)(g|ml|kg|cups?|tbsp|tsp|slices?|pieces?|eggs?|small|medium|large|nuts|cakes)?\b/gi, (m, num, sp, unit) => {
+    let v = /\//.test(num) ? num.split('/').reduce((a, b) => parseFloat(a) / parseFloat(b)) : (FRAC[num] != null ? FRAC[num] : parseFloat(num));
+    if (!isFinite(v)) return m;
+    return fmtNum(v * f, unit) + sp + (unit || '');
+  });
+}
+function swapsFor(f, ex) {
+  const rows = plan().swaps || [];
+  const matched = rows.filter(r => f.kw.test(r.option.toLowerCase()));
+  const groups = new Set(matched.map(r => r.group));
+  let c = rows.filter(r => groups.has(r.group) && !matched.includes(r) && !hitsIn(r.option.toLowerCase(), ex).length).slice(0, 3).map(r => r.option + (r.portion ? ', ' + r.portion : ''));
+  if (!c.length && f.cat && FALLBACK_SWAPS[f.cat]) c = FALLBACK_SWAPS[f.cat].filter(s => !hitsIn(s.toLowerCase(), ex).length).slice(0, 3);
+  return c;
+}
+const dispTitle = x => { const f = (x.dbl ? 2 : 1) * scaleF(); return Math.abs(f - 1) < 0.01 ? x.r.opt.title : scaleText(x.r.opt.title, f); };
+const mealIcon = o => (o && o.flex ? 'flex' : pickIcon(o ? o.title + ' ' + (o.items[0] ? o.items[0].text : '') : ''));
+
+/* ---------- body numbers ---------- */
+const latestKg = () => { const ws = S.weights.slice().sort((a, b) => a.d < b.d ? -1 : 1); return ws.length ? ws[ws.length - 1].kg : null; };
+const glassesGoal = () => Math.max(1, Math.round((Number(S.settings.waterL) || 2.5) * 4));
+function stepStats(steps) {
+  const stride = S.settings.height ? S.settings.height * 0.415 / 100 : 0.75;
+  const kg = latestKg() || 75;
+  return { km: steps * stride / 1000, kcal: steps * 0.00057 * kg };
+}
+
+/* ---------- small ui ---------- */
+function toast(msg) {
+  const old = $('.toast'); if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2600);
+}
+function sheet(html, cls) {
+  closeSheet();
+  const bg = document.createElement('div');
+  bg.className = 'sheet-bg';
+  bg.innerHTML = '<div class="sheet ' + (cls || '') + '" role="dialog" aria-modal="true"><div class="grab"></div>' + html + '</div>';
+  bg.addEventListener('click', e => { if (e.target === bg) closeSheet(); });
+  document.body.appendChild(bg);
+  document.body.style.overflow = 'hidden';
+  const f = bg.querySelector('input[data-autofocus]');
+  if (f) setTimeout(() => f.focus(), 250);
+}
+function closeSheet() { const s = $('.sheet-bg'); if (s) s.remove(); document.body.style.overflow = ''; }
+function scene(html, cls, ms) {
+  const old = $('.scene'); if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'scene ' + (cls || '');
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+  el.innerHTML = html;
+  document.body.appendChild(el);
+  if (ms) setTimeout(() => { if (el.isConnected) el.remove(); }, ms);
+  return el;
+}
+function pop(charName, title, body, color) {
+  const old = $('.pop'); if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'pop'; el.setAttribute('role', 'status');
+  el.style.background = color || '#F2A93B';
+  el.innerHTML = charSvg(charName, 64) + '<div><b>' + esc(title) + '</b><div>' + esc(body) + '</div></div>';
+  el.addEventListener('click', () => el.remove());
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2800);
+}
+async function saveFile(name, data, mime) {
+  if (inFrame) {
+    try {
+      const c = window.claude;
+      const d = c && typeof c.use === 'function' ? await c.use('downloads') : null;
+      if (d) { await d.save({ filename: name, data }); toast(t('saved')); return true; }
+    } catch (e) { if (e && e.code === 'declined') return false; }
+    toast(t('downloadFail')); return false;
+  }
+  try {
+    const url = URL.createObjectURL(new Blob([data], { type: mime }));
+    const a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+    return true;
+  } catch (e) { toast(t('downloadFail')); return false; }
+}
+
+/* ---------- photos (on this phone only) ---------- */
+const PDB = {
+  db: null,
+  open() {
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise((res, rej) => {
+      try {
+        const r = indexedDB.open('forkyeah', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('photos', { keyPath: 'week' });
+        r.onsuccess = () => res(this.db = r.result);
+        r.onerror = () => rej(r.error);
+      } catch (e) { rej(e); }
+    });
+  },
+  async tx(mode, fn) {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const tr = db.transaction('photos', mode), r = fn(tr.objectStore('photos'));
+      tr.oncomplete = () => res(r && r.result); tr.onerror = () => rej(tr.error);
+    });
+  },
+  all() { return this.tx('readonly', s => s.getAll()); },
+  put(rec) { return this.tx('readwrite', s => s.put(rec)); },
+  del(week) { return this.tx('readwrite', s => s.delete(week)); },
+  clear() { return this.tx('readwrite', s => s.clear()); }
+};
+async function loadPhotos() {
+  try { S.photos = ((await PDB.all()) || []).sort((a, b) => a.week < b.week ? -1 : 1); } catch (e) { S.photos = []; }
+  if (ui.tab === 'progress') render();
+}
+function shrinkImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const sc = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = e => { URL.revokeObjectURL(url); rej(e); };
+    img.src = url;
+  });
+}
+
+/* ---------- streaks, tips, badges ---------- */
+const active = date => { const l = S.logs[date]; return !!(l && (Object.values(l.done || {}).some(Boolean) || (l.extras || []).length)); };
+function streak() {
+  let n = 0, d = today();
+  if (!active(d)) d = addDays(d, -1);
+  while (active(d)) { n++; d = addDays(d, -1); }
+  return n;
+}
+const daysShowed = () => Object.keys(S.logs).filter(active).length;
+const missedYesterday = () => Object.keys(S.logs).some(active) && !active(today()) && !active(addDays(today(), -1));
+let tipSeed = 0;
+function pickTip(m) {
+  const hr = new Date().getHours(), L2 = L() === 'ar' ? 1 : 0;
+  const done = m.meals.filter(x => x.done).length, n = m.meals.length;
+  const pool = [];
+  const add = (k, w) => { for (let i = 0; i < (w || 1); i++) pool.push(k); };
+  if (missedYesterday()) add('back', 4);
+  if (n && done === n) add('done', 4);
+  const st = streak(); if (st >= 2) add('streak', 2);
+  const l = S.logs[today()] || {};
+  const wantGlasses = Math.round(glassesGoal() * Math.min(1, Math.max(0, (hr - 8) / 12)));
+  if ((l.water || 0) < wantGlasses - 1) add('water', 2);
+  if (hr >= 12 && (l.steps || 0) < S.settings.stepsGoal / 2) add('steps');
+  add(hr < 12 ? 'morning' : hr < 17 ? 'midday' : 'evening', 3);
+  add('general', 2);
+  const cat = pool[(tipSeed + new Date().getDate()) % pool.length];
+  const list = TIPS[cat];
+  const tip = list[(tipSeed * 7 + new Date().getDate() + hr) % list.length][L2];
+  return tip.replace('{n}', st).replace('{m}', st + 1);
+}
+function checkBadges() {
+  const got = {}, logs = Object.values(S.logs);
+  if (logs.some(l => Object.values(l.done || {}).some(Boolean))) got.first = 1;
+  if (logs.some(l => l.full)) got.fullday = 1;
+  const st = streak();
+  if (st >= 3) got.streak3 = 1; if (st >= 7) got.streak7 = 1; if (st >= 21) got.streak21 = 1;
+  if (logs.some(l => (l.water || 0) >= glassesGoal())) got.water = 1;
+  if (logs.some(l => (l.steps || 0) >= S.settings.stepsGoal)) got.steps = 1;
+  if (S.weights.length) got.weigh = 1;
+  const lost = kgLost();
+  if (lost >= 1) got.kg1 = 1; if (lost >= 3) got.kg3 = 1;
+  if (S.photos.length) got.photo = 1;
+  if (Object.values(S.gro).some(g => g.complete)) got.cart = 1;
+  let fresh = null;
+  for (const k in got) if (!S.badges[k]) { S.badges[k] = today(); fresh = k; }
+  if (fresh) { save('badges'); const b = BADGES.find(x => x[0] === fresh); setTimeout(() => toast(t('badgeNew', { b: L() === 'ar' ? b[2] : b[1] })), 900); }
+}
+function kgLost() {
+  const ws = S.weights.slice().sort((a, b) => a.d < b.d ? -1 : 1);
+  if (ws.length < 2) return 0;
+  const f = S.settings.unit === 'lb' ? 1 / 2.2046 : 1;
+  return (ws[0].kg - ws[ws.length - 1].kg) * f;
+}
+
+/* ---------- groceries ---------- */
+function groRange() {
+  const n = Math.min(7, Math.max(1, S.settings.groDays || 7));
+  const info = dayInfo(today());
+  const startDate = info.preview ? S.settings.start : today();
+  const dates = []; for (let i = 0; i < n; i++) dates.push(addDays(startDate, i));
+  return { dates, n };
+}
+function buildGrocery(dates) {
+  const ex = excluded(), out = {}, f = scaleF();
+  dates.forEach(date => {
+    const info = dayInfo(date);
+    const d = info.preview ? diffDays(S.settings.start, date) % planLen() : info.d;
+    mealsFor(date, ((d % planLen()) + planLen()) % planLen()).forEach(m => {
+      if (!m.r.opt || m.r.opt.flex) return;
+      const mult = (m.dbl ? 2 : 1) * f;
+      m.r.opt.items.forEach(it => {
+        let work = ' ' + it.text.toLowerCase() + ' ';
+        const found = [];
+        for (const c of CANON) if (c.kw.test(work)) { found.push(c); work = work.replace(c.kw, ' '); }
+        const alt = /\bor\b/i.test(it.text);
+        if (!found.length) {
+          const name = (it.name || it.text).replace(/[,:].*$/, '').trim();
+          if (name.length < 3) return;
+          found.push({ id: 'o_' + name.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, '-'), en: name[0].toUpperCase() + name.slice(1), ar: name, cat: 'other', icon: pickIcon(name), buy: null, use: 0 });
+        }
+        found.forEach(c => {
+          const e = out[c.id] || (out[c.id] = Object.assign({}, c, { uses: 0, g: 0, n: 0, alt: true }));
+          e.uses++;
+          if (!alt) e.alt = false;
+          if (found.length === 1) {
+            const gm = it.text.match(/(\d+(?:\.\d+)?)\s*g\b/i);
+            const cnt = (it.qty + ' ' + it.text).match(/(?:^|\s)(\d+|½|¼)\s*(?:small|medium|large|eggs?|pieces?|fruit|cakes?)?(?:\s|$)/i);
+            if (gm) e.g += parseFloat(gm[1]) * mult;
+            else if (cnt && (c.id === 'eggs' || c.cat === 'fruit' || c.cat === 'treats' || /piece|cake/i.test(cnt[0]))) e.n += (cnt[1] === '½' ? 0.5 : cnt[1] === '¼' ? 0.25 : parseInt(cnt[1], 10)) * mult;
+            else if (c.id === 'eggs' || c.cat === 'fruit' || c.cat === 'treats') e.n += 1 * mult;
+            else e.g += (c.use || 0) * mult;
+          } else e.g += (c.use || 0) * mult;
+        });
+      });
+    });
+  });
+  Object.keys(out).forEach(id => { if (hitsIn(out[id].en.toLowerCase(), ex).length) delete out[id]; });
+  return Object.values(out).map(priceItem);
+}
+function priceItem(e) {
+  const b = e.buy, A = L() === 'ar';
+  e.price = null; e.qty = '';
+  if (!b) { e.qty = e.n ? t('nPieces', { n: Math.ceil(e.n) }) : t('meals', { n: e.uses }); return e; }
+  if (b.t === 'kg') {
+    const need = e.g + e.n * (b.each || 100);
+    const buy = Math.max(b.step, Math.ceil(need / b.step) * b.step);
+    e.price = buy / 1000 * b.perKg;
+    e.qty = (buy >= 1000 ? (buy / 1000) + ' kg' : buy + ' g') + (b.each ? ' · ' + t('aboutPieces', { n: Math.max(1, Math.round(buy / b.each)) }) : '');
+  } else if (b.t === 'pack') {
+    const need = (e.g + e.n * 30) * (b.raw || 1);
+    const packs = Math.max(1, Math.ceil(need / b.size));
+    e.price = packs * b.price;
+    e.qty = t(packs === 1 ? 'onePack' : 'nPacks', { n: packs }) + ' · ' + (b.size >= 1000 ? (b.size / 1000) + (e.id === 'oil' ? ' L' : ' kg') : b.size + (e.id === 'oil' ? ' ml' : ' g'));
+  } else if (b.t === 'count') {
+    const n = Math.max(1, Math.ceil(e.n || e.uses));
+    const packs = Math.ceil(n / b.size);
+    e.price = packs * b.price;
+    e.qty = t(packs === 1 ? 'onePackOf' : 'nPacksOf', { n: packs, s: b.size });
+  } else if (b.t === 'piece') {
+    const n = Math.max(1, Math.ceil(e.uses / (b.uses || 3)));
+    e.price = n * b.price;
+    e.qty = t('nPieces', { n });
+  } else if (b.t === 'each') {
+    const n = Math.max(1, Math.ceil(e.n || e.uses));
+    e.price = n * b.price;
+    e.qty = t('nPieces', { n });
+  }
+  if (e.alt) e.qty += ' · ' + t('orOption');
+  return e;
+}
+function groState() {
+  const wk = cycleStart(today());
+  if (!S.gro[wk]) S.gro[wk] = { checked: {}, extra: [] };
+  const keys = Object.keys(S.gro).sort();
+  while (keys.length > 8) delete S.gro[keys.shift()];
+  return { wk, g: S.gro[wk] };
+}
+
+/* ---------- render: welcome ---------- */
+function renderWelcome() {
+  const st = S.settings;
+  $('#root').innerHTML = '<main class="welcome">' +
+    '<div class="row">' + UI.logo + '<span class="wm">fork yeah<b>.</b></span></div>' +
+    '<div class="seg" style="align-self:flex-start"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></div>' +
+    '<div class="center">' + charSvg('shawki', 170, 'Shawki') + '</div>' +
+    '<div class="bubble big"><b>' + esc(t('welcomeHi')) + '</b><p>' + esc(t('welcomeSub')) + '</p></div>' +
+    '<label class="field"><span>' + esc(t('welcomeName')) + '</span><input class="inp" id="wName" autocomplete="given-name" placeholder="George" value="' + esc(st.name) + '"></label>' +
+    '<label class="field"><span>' + esc(t('setStart')) + '</span><input class="inp" id="wStart" type="date" value="' + esc(st.start) + '"></label>' +
+    '<div class="stack" style="margin-top:16px">' + (HAS_BASE ? '<button class="btn pri" data-act="welcomeGo">' + esc(t('welcomeUse')) + '</button><button class="btn sec" data-act="welcomeUpload">' + esc(t('welcomeUpload')) + '</button>' : '<button class="btn pri" data-act="welcomeUpload">' + esc(t('welcomeUpload')) + '</button><button class="btn sec" data-act="welcomeGo">' + esc(t('welcomeLater')) + '</button>') + '</div>' +
+    (!storageOK ? '<p class="note bad">' + esc(t('storageOff')) + '</p>' : '') + '</main>';
+}
+
+/* ---------- render: today ---------- */
+function renderToday() {
+  const date = today(), m = dayModel(date), st = S.settings, l = S.logs[date] || {};
+  const doneN = m.meals.filter(x => x.done).length, n = m.meals.length;
+  const next = m.meals.find(x => !x.done);
+  const water = l.water || 0, gGoal = glassesGoal();
+  const offsets = [34, 104, 150, 104, 34, 104, 150];
+  let h = '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">fork yeah<b>.</b></span></div><div class="pills">' +
+    '<span class="pill saff">' + UI.flame + streak() + '</span><span class="pill blue">' + UI.drop + fmtL(water * 0.25) + ' L</span></div></header>';
+  h += '<div class="coach"><button class="coach-btn" data-act="greet" aria-label="' + esc(t('askShawki')) + '">' + charSvg('shawki', 84) + '</button><div class="bubble">' + esc(pickTip(m)) + '</div></div>';
+  h += '<section class="card" style="margin:6px 16px 0"><div class="row between"><span class="h3">' + esc(m.info.preview ? t('previewDay') : t('dayWeek', { d: m.info.d + 1, w: m.info.week })) + '</span><span class="h3 terra">' + fmt(Math.abs(m.left)) + ' <small>' + esc(t(m.left >= 0 ? 'kcalLeft' : 'kcalOver')) + '</small></span></div>' +
+    '<div class="row" style="margin-top:10px"><div class="bar saff"><i style="width:' + (n ? Math.round(doneN / n * 100) : 0) + '%"></i></div><span class="small muted b">' + esc(t('mealsOf', { a: doneN, b: n })) + '</span></div>' +
+    (m.info.preview ? '<p class="small muted" style="margin:8px 0 0">' + esc(m.info.idx === -1 ? t('startsTomorrow') : t('startsIn', { n: -m.info.idx })) + '</p>' : '') +
+    '<button class="link" data-act="switchDay">' + esc(t('changeDay')) + '</button></section>';
+  h += '<div class="path">';
+  m.meals.forEach((x, i) => {
+    const off = offsets[i % offsets.length], isNext = next && next.slot === x.slot;
+    const icon = mealIcon(x.r.opt);
+    if (isNext) {
+      h += '<div class="node-row" style="margin-inline-start:' + off + 'px"><span class="ring"><button class="node next" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot)) + '">' + foodIcon(icon, 42) + '</button></span><span class="node-lbl"><b class="saff-ink">' + esc(t('upNext')) + '</b></span></div>';
+      const after = target() - m.eaten - x.k;
+      h += '<div class="callout"><span class="tail" style="inset-inline-start:' + (off + 30) + 'px"></span><div class="small muted b">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</div>' +
+        '<div class="h2">' + esc(dispTitle(x)) + '</div><div class="small muted b">' + esc(after >= 0 ? t('afterLeft', { n: fmt(after) }) : t('afterOver', { n: fmt(-after) })) + '</div>' +
+        (x.r.hits.length ? '<p class="note warn">' + esc(t('contains', { f: x.r.hits.map(nm).join(', ') })) + '</p>' : '') +
+        '<div class="row" style="margin-top:12px"><button class="btn pri flex1" data-act="toggle" data-slot="' + x.slot + '">' + esc(t('iAteIt')) + '</button><button class="btn sec flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + esc(t('mixMatch')) + '</button></div></div>';
+    } else {
+      h += '<div class="node-row" style="margin-inline-start:' + off + 'px"><button class="node ' + (x.done ? 'done' : 'todo') + '" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot) + (x.done ? ', ' + t('eaten') : '')) + '">' + foodIcon(icon, 40) + (x.done ? '<span class="tick">' + UI.check + '</span>' : '') + '</button>' +
+        '<span class="node-lbl"><span class="small muted b">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + '</span><span class="nt ' + (x.done ? 'strike' : '') + '">' + esc(dispTitle(x)) + '</span></span></div>';
+    }
+  });
+  if (!next && n) h += '<div class="callout done-call"><div class="h2">' + esc(t('allDone')) + '</div><div class="small muted b">' + esc(t('allDoneSub')) + '</div></div>';
+  h += '</div>';
+  // water
+  h += '<section class="card blue-card"><div class="row between"><span class="h3">' + esc(t('water')) + '</span><span class="h3 blue-ink">' + esc(t('litresOf', { a: fmtL(water * 0.25), b: st.waterL })) + '</span></div><div class="glasses" style="grid-template-columns:repeat(' + Math.min(gGoal, 10) + ',minmax(0,1fr))">';
+  for (let i = 0; i < gGoal; i++) h += '<button class="' + (i < water ? 'on' : '') + '" data-act="water" data-i="' + (i + 1) + '" aria-label="' + esc(t('glassN', { n: i + 1 })) + '">' + UI.glass + '</button>';
+  h += '</div><div class="small muted b" style="margin-top:8px">' + esc(t('waterGoalLine', { l: st.waterL, g: gGoal })) + ' · <button class="link inline" data-act="tab" data-v="setup">' + esc(t('changeGoal')) + '</button></div></section>';
+  // steps
+  const steps = l.steps || 0, ss = stepStats(steps);
+  h += '<section class="card green-card"><div class="row between"><span class="h3">' + esc(t('steps')) + '</span><span class="h3 green-ink">' + esc(t('stepsOf', { a: fmt(steps), b: fmt(st.stepsGoal) })) + '</span></div>' +
+    '<div class="row" style="margin-top:10px">' + UI.feet + '<div class="bar green"><i style="width:' + Math.min(100, Math.round(steps / st.stepsGoal * 100)) + '%"></i></div></div>' +
+    '<div class="grid2" style="margin-top:12px"><div class="mini green-bg"><b class="green-ink">' + ss.km.toFixed(1) + ' km</b><span>' + esc(t('walkedToday')) + '</span></div><div class="mini saff-bg"><b class="saff-ink2">' + fmt(ss.kcal) + ' ' + esc(t('kcal')) + '</b><span>' + esc(t('burntWalking')) + '</span></div></div>' +
+    '<div class="row between" style="margin-top:10px"><span class="small muted b">' + esc(steps >= st.stepsGoal ? t('stepsDone') : steps ? t('stepsMore', { n: fmt(st.stepsGoal - steps), m: Math.max(1, Math.round((st.stepsGoal - steps) / 110)) }) : t('stepsNone')) + '</span><span class="row"><button class="btn sec sm" data-act="connect">' + esc(t('connectPhone')) + '</button><button class="btn sec sm" data-act="steps">' + esc(steps ? t('updateSteps') : t('addSteps')) + '</button></span></div>' +
+    '<p class="tiny muted">' + esc(t('burntNote')) + '</p></section>';
+  // extras
+  const ex = l.extras || [];
+  h += '<section class="card"><div class="row between"><span class="h3">' + esc(t('extras')) + '</span>' + (m.extras ? '<span class="h3 terra">+' + fmt(m.extras) + ' ' + esc(t('kcal')) + '</span>' : '') + '</div><div class="small muted b">' + esc(t('extrasSub')) + '</div>';
+  if (ex.length) h += '<div class="stack" style="margin-top:12px;gap:8px">' + ex.map((e, i) => '<div class="xrow">' + foodTile(e.icon || 'plate', 22, 36) + '<span class="flex1 b">' + esc(e.n) + '</span><span class="b">' + fmt(e.k) + ' ' + esc(t('kcal')) + '</span><button class="iconbtn" data-act="delExtra" data-i="' + i + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') + '</div>';
+  h += '<div class="search"><label class="flex1"><span class="sr">' + esc(t('whatAte')) + '</span><input class="inp" id="foodQ" placeholder="' + esc(t('whatAtePh')) + '" value="' + esc(ui.q) + '" autocomplete="off"></label></div><div id="foodRes">' + foodResults() + '</div>';
+  h += '<div class="small muted b" style="margin-top:12px">' + esc(t('quickPicks')) + '</div><div class="stickers">' +
+    [['coffee', t('qCoffee'), 50], ['apple', t('qFruit'), 70], ['nuts', t('qNuts'), 90], ['pudding', t('qSweet'), 150]].map(q => '<button data-act="quick" data-icon="' + q[0] + '" data-n="' + esc(q[1]) + '" data-k="' + q[2] + '"><span class="stk" style="background:' + TILE_BG[q[0]] + '">' + foodIcon(q[0], 30) + '</span>' + esc(q[1]) + '<br>' + q[2] + '</button>').join('') +
+    '<button data-act="customExtra"><span class="stk dashed">' + UI.plus + '</span>' + esc(t('qOther')) + '</button></div></section>';
+  return h;
+}
+function foodResults() {
+  const q = ui.q.trim().toLowerCase();
+  if (!q) return '';
+  const words = q.split(/\s+/);
+  const list = FOOD_DB.filter(f => words.every(w => (f.en + ' ' + f.ar).toLowerCase().includes(w)))
+    .map(f => ({ f, s: (f.en.toLowerCase().startsWith(q) ? 0 : (' ' + f.en.toLowerCase()).includes(' ' + words[0]) ? 1 : 2) + f.en.length / 1000 }))
+    .sort((a, b) => a.s - b.s).slice(0, 8).map(x => x.f);
+  return '<div class="results">' + list.map(f => '<button class="res" data-act="addFood" data-i="' + FOOD_DB.indexOf(f) + '">' + foodTile(f.icon, 22, 36) + '<span class="flex1">' + esc(nm(f)) + '</span><b>' + f.k + ' ' + esc(t('kcal')) + '</b></button>').join('') +
+    '<button class="res own" data-act="customExtra" data-n="' + esc(ui.q.trim()) + '">' + UI.plus + '<span class="flex1">' + esc(t('addOwn', { q: ui.q.trim() })) + '</span></button></div>';
+}
+
+function renderNoPlan() {
+  return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">fork yeah<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
+    '<div class="bubble big"><b>' + esc(t('noPlanTitle')) + '</b><p>' + esc(t('noPlanBody')) + '</p></div>' +
+    '<div class="stack" style="margin-top:16px"><label class="btn pri block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
+}
+
+/* ---------- render: plan ---------- */
+function renderPlan() {
+  const p = plan(), info = dayInfo(today());
+  if (ui.planDay == null) ui.planDay = info.d;
+  const d = ui.planDay, ms = mealsFor(null, d), total = ms.reduce((s, x) => s + x.k, 0), f = scaleF();
+  let h = '<div class="page"><h1>' + esc(t('yourPlan')) + '</h1><p class="small muted b">' + esc(p.source ? t('planBy', { s: p.source }) : p.name) + '</p>';
+  h += '<div class="days">' + p.days.map((x, i) => '<button data-act="planDay" data-i="' + i + '" aria-pressed="' + (i === d) + '"><span>' + esc(t('day')) + '</span><b>' + (i + 1) + '</b></button>').join('') + '</div>';
+  const near = Math.abs(total - target()) <= 70;
+  h += '<div class="card row" style="margin-top:14px">' + (near ? '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7A9A3A"/><path d="M7 12.5l3.5 3.5L17 9" stroke="#FFF" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
+    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDay', { k: fmt(total), d: d + 1 })) + '</div><div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) })) + '</div></div></div>';
+  if (Math.abs(f - 1) > 0.01) h += '<p class="note warn">' + esc(t('scaledNote', { t: fmt(target()) })) + '</p>';
+  h += '<div class="stack" style="margin-top:14px">';
+  ms.forEach(x => {
+    const o = x.r.opt, key = 'p:' + d + ':' + x.slot, open = ui.open.has(key);
+    const alt = x.meal.options.length > 1 ? x.meal.options.filter(op => op !== o).map(op => op.title)[0] : '';
+    h += '<div class="card mcard"><button class="mhead" data-act="expand" data-k="' + key + '" aria-expanded="' + open + '">' +
+      '<span class="tilewrap">' + foodTile(mealIcon(o), 38, 58) + '</span>' +
+      '<span class="flex1"><span class="small muted b block">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</span><span class="h3 block">' + esc(dispTitle(x)) + '</span>' +
+      '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => i.name).join(', ') : '') + '</span></span></button>';
+    if (open) h += mealDetail(x, d, null);
+    h += '<div class="row" style="margin-top:10px">' + (o.recipe && p.recipes.some(r => r.id === o.recipe) ? '<button class="btn sec sm flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
+      (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-d="' + d + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>';
+  });
+  h += '</div>';
+  if ((p.tips || []).length) h += '<details class="card fold"><summary class="h3">' + esc(t('guidelines')) + UI.chev + '</summary><ul class="tips">' + p.tips.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></details>';
+  if ((p.swaps || []).length) {
+    const ex = excluded(), groups = [];
+    p.swaps.forEach(s => { let g = groups.find(x => x.name === s.group); if (!g) groups.push(g = { name: s.group, rows: [] }); g.rows.push(s); });
+    h += '<details class="card fold"><summary class="h3">' + esc(t('foodSwaps')) + UI.chev + '</summary><p class="small muted b">' + esc(t('swapsIntro')) + '</p>' + groups.map(g => '<div class="b" style="margin-top:12px">' + esc(g.name) + '</div>' + g.rows.map(r => '<div class="srow' + (hitsIn(r.option.toLowerCase(), ex).length ? ' x' : '') + '"><span class="flex1">' + esc(r.option) + '<span class="small muted block">' + esc(r.portion) + '</span></span><span class="small muted b">' + (r.kcal != null ? fmt(r.kcal) : '') + '</span></div>').join('')).join('') + '</details>';
+  }
+  return h + '</div>';
+}
+function mealDetail(x, d, date) {
+  const ex = excluded(), o = x.r.opt, f = (x.dbl ? 2 : 1) * scaleF();
+  let h = '<div class="detail">';
+  if (x.r.auto) h += '<p class="note info">' + esc(t('autoSwitched', { f: nm(x.r.autoFood) })) + '</p>';
+  x.r.hits.forEach(fd => {
+    if (fd.mode === 'allergy') h += '<p class="note bad">' + esc(t('allergyWarn', { f: nm(fd) })) + '</p>';
+    const sw = swapsFor(fd, ex);
+    if (sw.length) h += '<p class="note warn"><b>' + esc(t('swapFor', { f: nm(fd) })) + '</b> ' + esc(sw.join(' · ')) + '</p>';
+  });
+  if (o.flex) {
+    const l = (date && S.logs[date]) || {};
+    h += '<p class="small b" style="margin:8px 0 0">' + esc(t('flexPick')) + '</p><div class="chips">' + plan().flex.map((fl, i) => '<button class="chip" ' + (date ? 'data-act="flexpick" data-date="' + date + '" data-i="' + i + '"' : 'data-act="flex"') + ' aria-pressed="' + (l.flex === i) + '">' + esc(fl.name) + (fl.kcal ? ' · ' + fl.kcal : '') + '</button>').join('') + '</div>';
+  } else {
+    h += '<ul class="items">' + o.items.map(it => { const hit = hitsIn(it.text.toLowerCase(), ex).length; return '<li class="' + (hit ? 'x' : '') + '"><span>' + esc(it.qty ? it.name : scaleText(it.text, f)) + '</span>' + (it.qty ? '<span class="muted">' + esc(scaleText(it.qty, f)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+  }
+  h += '<button class="link" data-act="kcalEdit" data-d="' + x.r.src.d + '" data-s="' + x.r.src.s + '" data-o="' + x.r.src.o + '">' + esc(t('editKcal')) + '</button>';
+  return h + '</div>';
+}
+
+/* ---------- render: groceries ---------- */
+function renderGroceries() {
+  const { g } = groState(), rg = groRange(), items = buildGrocery(rg.dates);
+  const all = items.length + g.extra.length;
+  const doneN = items.filter(e => g.checked[e.id]).length + g.extra.filter(e => g.checked[e.id]).length;
+  const total = items.reduce((s, e) => s + (e.alt ? 0 : (e.price || 0)), 0), unpriced = items.filter(e => e.price == null && !e.alt).length, altN = items.filter(e => e.alt && e.price != null).length;
+    let h = '<div class="page has-bar"><h1>' + esc(t('tabGroceries')) + '</h1><div class="b" style="margin-top:10px">' + esc(t('howManyDays')) + '</div><div class="dpick">';
+  for (let i = 1; i <= 7; i++) h += '<button data-act="groDays" data-v="' + i + '" aria-pressed="' + (rg.n === i) + '">' + (i === 7 ? esc(t('week')) : i) + '</button>';
+  h += '</div><div class="small muted b" style="margin-top:8px">' + esc(t('groRange', { a: prettyDate(rg.dates[0]), b: prettyDate(rg.dates[rg.dates.length - 1]), s: PRICE_SOURCE.store, d: prettyDate(PRICE_SOURCE.date) })) + '</div>';
+  h += '<div class="card row" style="margin-top:14px"><div class="flex1"><div class="h3">' + esc(t('inCart', { a: doneN, b: all })) + '</div><div class="bar saff" style="margin-top:8px"><i style="width:' + (all ? Math.round(doneN / all * 100) : 0) + '%"></i></div></div><div class="end"><div class="big terra">' + money(total) + '</div><div class="tiny muted b">' + esc(t('avgTotal')) + '</div></div></div>';
+  h += '<p class="small muted b">' + esc(t('groAuto')) + (altN ? ' ' + t('altNote') : '') + '</p>';
+  GCATS.forEach(([cid, en, ar]) => {
+    const list = items.filter(e => e.cat === cid).sort((a, b) => nm(a).localeCompare(nm(b)));
+    if (!list.length) return;
+    h += '<div class="h3 sec-title">' + esc(L() === 'ar' ? ar : en) + '</div><div class="card list">' + list.map(e => '<button class="grow" data-act="gro" data-id="' + esc(e.id) + '" aria-pressed="' + !!g.checked[e.id] + '"><span class="box">' + UI.check + '</span>' + foodTile(e.icon, 26, 40) + '<span class="flex1"><span class="gname block">' + esc(nm(e)) + '</span><span class="small muted b">' + esc(e.qty) + '</span></span>' + (e.price != null ? '<span class="b price">' + money(e.price) + '</span>' : '<span class="noprice">' + esc(t('noPrice')) + '</span>') + '</button>').join('') + '</div>';
+  });
+  h += '<div class="h3 sec-title">' + esc(t('ownItems')) + '</div><div class="card list dashed">' + g.extra.map(e => '<div class="row"><button class="grow flex1" data-act="gro" data-id="' + esc(e.id) + '" aria-pressed="' + !!g.checked[e.id] + '"><span class="box">' + UI.check + '</span><span class="gname">' + esc(e.name) + '</span></button><button class="iconbtn" data-act="delGro" data-id="' + esc(e.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') +
+    '<form class="row" data-form="addGro" style="padding:10px 0"><label class="flex1"><span class="sr">' + esc(t('ownItems')) + '</span><input class="inp" id="groNew" placeholder="' + esc(t('ownPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
+  h += '</div><div class="totalbar"><div class="flex1"><div class="tiny muted b">' + esc(t('avgFor', { n: rg.n })) + '</div><div class="big">' + money(total) + (unpriced ? ' <small class="muted">' + esc(t('unpriced', { n: unpriced })) + '</small>' : '') + '</div></div><button class="btn pri sm" data-act="copyList">' + esc(t('copyList')) + '</button></div>';
+  return h;
+}
+
+/* ---------- render: progress ---------- */
+function renderProgress() {
+  const u = S.settings.unit || 'kg';
+  const ws = S.weights.slice().sort((a, b) => a.d < b.d ? -1 : 1);
+  let h = '<div class="page"><h1>' + esc(t('tabProgress')) + '</h1>';
+  if (ws.length) {
+    const a = ws[0], b = ws[ws.length - 1], lost = Math.round((a.kg - b.kg) * 10) / 10;
+    const goal = Number(S.goal) || null;
+    const pct = goal && a.kg > goal ? Math.max(0, Math.min(100, Math.round((a.kg - b.kg) / (a.kg - goal) * 100))) : null;
+    h += '<div class="card" style="margin-top:12px"><div class="wvs"><div><div class="small b muted">' + esc(t('day1')) + ' · ' + esc(prettyDate(a.d)) + '</div><div class="wbig muted2">' + a.kg + '</div><div class="small b muted2">' + u + '</div></div>' +
+      '<svg width="40" height="24" viewBox="0 0 40 24" aria-hidden="true" class="flipx"><path d="M4 12h28M24 4l8 8-8 8" stroke="#F2A93B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<div><div class="small b muted">' + esc(t('todayW')) + ' · ' + esc(prettyDate(b.d)) + '</div><div class="wbig terra">' + b.kg + '</div><div class="small b muted">' + u + '</div></div></div>' +
+      '<div class="lost">' + charSvg('zaytoun', 60) + '<div><div class="lostbig">' + esc(lost > 0 ? t('lighter', { n: lost, u }) : lost < 0 ? t('heavier', { n: -lost, u }) : t('same')) + '</div><div class="small b">' + esc(lost > 0 ? t('sinceDay1', { e: equiv(lost) }) : t('trendNote')) + '</div></div></div>' +
+      (pct != null ? '<div class="row" style="margin-top:12px"><div class="bar saff"><i style="width:' + pct + '%"></i></div><span class="small b muted">' + esc(t('toGoal', { p: pct, g: goal, u })) + '</span></div>' : '') + '</div>';
+    h += '<div class="card" style="margin-top:12px"><div class="row">' + [[21, t('r3w')], [90, t('r3m')], [0, t('rAll')]].map(r => '<button class="chip" data-act="wRange" data-v="' + r[0] + '" aria-pressed="' + (ui.wRange === r[0]) + '">' + esc(r[1]) + '</button>').join('') + '</div><div class="fig" id="wfig"><svg></svg></div></div>';
+  } else {
+    h += '<div class="card" style="margin-top:12px"><div class="lost">' + charSvg('zaytoun', 60) + '<div class="small b">' + esc(t('firstWeigh')) + '</div></div></div>';
+  }
+  h += '<button class="btn pri block" style="margin-top:14px" data-act="weigh">' + esc(t('logWeight')) + '</button>';
+  // photos
+  const wk = cycleStart(today()), mine = S.photos.find(p => p.week === wk);
+  h += '<div class="h3 sec-title">' + esc(t('photos')) + '</div><p class="small muted b" style="margin:0 0 10px">' + esc(t('photosHint')) + '</p>';
+  if (S.photos.length) {
+    const f = S.photos[0], lt = S.photos[S.photos.length - 1];
+    h += '<div class="grid2"><div class="ph first"><img alt="" src="' + esc(f.data) + '"><span>' + esc(t('photoStart', { d: prettyDate(f.date) })) + '</span></div>' +
+      (S.photos.length > 1 ? '<div class="ph latest"><img alt="" src="' + esc(lt.data) + '"><span>' + esc(t('photoLatest', { d: prettyDate(lt.date) })) + '</span></div>' : '<div class="ph add">' + photoButtons() + '</div>') + '</div>';
+    if (S.photos.length > 2) h += '<div class="thumbs">' + S.photos.slice(1, -1).map(p => '<img alt="" src="' + esc(p.data) + '">').join('') + '</div>';
+    if (S.photos.length > 1) h += '<div class="row wrapr" style="margin-top:10px">' + photoButtons(true) + (mine ? '<button class="btn ghost sm" data-act="delPhoto" data-w="' + esc(wk) + '">' + esc(t('remove')) + '</button>' : '') + '</div>';
+  } else h += '<div class="ph add wide"><span class="b">' + esc(t('addFirstPhoto')) + '</span>' + photoButtons() + '</div>';
+  // badges
+  const st = streak(), lost = kgLost();
+  const prog = { streak3: st / 3, streak7: st / 7, streak21: st / 21, kg1: lost / 1, kg3: lost / 3 };
+  h += '<div class="h3 sec-title">' + esc(t('badges')) + '</div><div class="badges">' + BADGES.map(b => {
+    const on = !!S.badges[b[0]], p = prog[b[0]];
+    return '<div class="badge">' + badgeSvg(b[5], b[6], on, 70) + '<b' + (on ? '' : ' class="muted"') + '>' + esc(L() === 'ar' ? b[2] : b[1]) + '</b><span class="tiny muted">' + esc(L() === 'ar' ? b[4] : b[3]) + '</span>' + (!on && p ? '<span class="bbar"><i style="width:' + Math.min(100, Math.round(p * 100)) + '%;background:' + b[5] + '"></i></span>' : '') + '</div>';
+  }).join('') + '</div>';
+  return h + '</div>';
+}
+function photoButtons(small) {
+  return '<label class="btn pri ' + (small ? 'sm' : '') + '">' + UI.camera + esc(t('takePhoto')) + '<input type="file" accept="image/*" capture="environment" class="sr photo-in"></label>' +
+    '<label class="btn sec ' + (small ? 'sm' : '') + '">' + esc(t('fromGallery')) + '<input type="file" accept="image/*" class="sr photo-in"></label>';
+}
+function equiv(kg) {
+  const k = Math.abs(kg);
+  return k >= 5 ? t('eqBig') : k >= 2 ? t('eqRice') : t('eqWater', { n: Math.max(1, Math.round(k * 2)) });
+}
+function drawWeight() {
+  const box = $('#wfig'); if (!box) return;
+  const s = box.querySelector('svg');
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight; if (!W) return;
+    let ws = S.weights.slice().sort((a, b) => a.d < b.d ? -1 : 1);
+    if (ui.wRange) { const from = addDays(today(), -ui.wRange); const inR = ws.filter(w => w.d >= from); if (inR.length >= 1) ws = inR; }
+    const vals = ws.map(w => w.kg).concat(S.goal ? [Number(S.goal)] : []);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (hi - lo < 2) { lo -= 1; hi += 1; }
+    const pl = 34, pr = 12, pt = 14, pb = 26;
+    const t0 = pISO(ws[0].d).getTime(), t1 = Math.max(t0 + 864e5, pISO(ws[ws.length - 1].d).getTime());
+    const X = d => pl + (ws.length === 1 ? 0.5 : (pISO(d).getTime() - t0) / (t1 - t0)) * (W - pl - pr);
+    const Y = v => pt + (hi - v) / (hi - lo) * (H - pt - pb);
+    let g = '';
+    [hi, (hi + lo) / 2, lo].forEach(v => { g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#F3E7D8" stroke-width="1.5"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" font-weight="800" fill="#B39A88">' + Math.round(v * 10) / 10 + '</text>'; });
+    if (S.goal) g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(Number(S.goal)) + '" y2="' + Y(Number(S.goal)) + '" stroke="#F2A93B" stroke-width="2" stroke-dasharray="5 5"/>';
+    if (ws.length > 1) {
+      const line = ws.map((w, i) => (i ? 'L' : 'M') + X(w.d).toFixed(1) + ' ' + Y(w.kg).toFixed(1)).join(' ');
+      g += '<path d="' + line + ' L' + X(ws[ws.length - 1].d).toFixed(1) + ' ' + (H - pb) + ' L' + X(ws[0].d).toFixed(1) + ' ' + (H - pb) + ' Z" fill="#FCE7BF" opacity=".55"/><path d="' + line + '" fill="none" stroke="#D2572B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    const sel = ui.wSel != null && ws[ui.wSel] ? ui.wSel : ws.length - 1;
+    ws.forEach((w, i) => { g += '<circle data-wi="' + i + '" cx="' + X(w.d) + '" cy="' + Y(w.kg) + '" r="' + (i === sel ? 8 : 5.5) + '" fill="' + (i === sel ? '#F2A93B' : '#FFF') + '" stroke="' + (i === sel ? '#FFF' : '#D2572B') + '" stroke-width="3" style="cursor:pointer"/>'; });
+    const sw = ws[sel], tx = Math.min(W - pr - 50, Math.max(pl + 50, X(sw.d))), ty = Y(sw.kg) > 50 ? Y(sw.kg) - 44 : Y(sw.kg) + 14;
+    g += '<rect x="' + (tx - 50) + '" y="' + ty + '" width="100" height="30" rx="10" fill="#4A3830"/><text x="' + tx + '" y="' + (ty + 20) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#FFF6EA">' + sw.kg + ' · ' + esc(prettyDate(sw.d)) + '</text>';
+    s.innerHTML = g;
+  };
+  draw();
+  if (window.ResizeObserver) { const ro = new ResizeObserver(draw); ro.observe(s); }
+}
+
+/* ---------- render: settings ---------- */
+function renderSettings() {
+  const st = S.settings, p = plan(), tg = target(), f = scaleF();
+  let h = '<div class="page"><h1>' + esc(t('tabSettings')) + '</h1>';
+  h += '<div class="card saff-border" style="margin-top:14px"><div class="h3">' + esc(t('dailyCal')) + '</div><div class="stepper"><button class="btn sec sq" data-act="cal" data-v="-100" aria-label="' + esc(t('less')) + '">' + UI.minus + '</button><div class="center"><div class="calbig">' + fmt(tg) + '</div><div class="small b muted">' + esc(t('kcalDay')) + '</div></div><button class="btn sec sq" data-act="cal" data-v="100" aria-label="' + esc(t('more')) + '">' + UI.plus + '</button></div>' +
+    (Math.abs(f - 1) < 0.01 ? '<p class="note good">' + esc(t('matchesPlan', { t: fmt(planBase()) })) + '</p>' : '<p class="note warn">' + esc(t('scaledNote', { t: fmt(tg) })) + '</p><button class="link" data-act="calReset">' + esc(t('backToPlan', { t: fmt(planBase()) })) + '</button>') +
+    (tg < 1200 ? '<p class="note bad">' + esc(t('lowWarn')) + '</p>' : '') + '<p class="small muted b">' + esc(t('calHint')) + '</p></div>';
+  h += '<div class="h3 sec-title">' + esc(t('you')) + '</div><div class="card list">' +
+    '<label class="srow2"><span class="b">' + esc(t('name')) + '</span><input class="inp sm" data-set="name" value="' + esc(st.name) + '" autocomplete="given-name"></label>' +
+    '<div class="srow2"><span class="b">' + esc(t('language')) + '</span><span class="seg sm"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></span></div>' +
+    '<label class="srow2"><span><span class="b block">' + esc(t('height')) + '</span><span class="tiny muted b">' + esc(t('heightHint')) + '</span></span><input class="inp sm" type="number" inputmode="numeric" min="120" max="230" placeholder="cm" data-set="height" value="' + esc(st.height || '') + '"></label>' +
+    '<label class="srow2"><span class="b">' + esc(t('planStarted')) + '</span><input class="inp sm" type="date" data-set="start" value="' + esc(st.start) + '"></label></div>';
+  h += '<div class="h3 sec-title">' + esc(t('waterSteps')) + '</div><div class="card">' +
+    '<div class="row between"><span class="b">' + esc(t('waterDay')) + '</span><span class="b blue-ink">' + st.waterL + ' L</span></div><input type="range" min="1" max="4" step="0.25" value="' + st.waterL + '" data-set="waterL" class="range blue" aria-label="' + esc(t('waterDay')) + '"><div class="tiny muted b">' + esc(t('glassesLine', { g: glassesGoal() })) + '</div>' +
+    '<div class="hr"></div><div class="row between"><span class="b">' + esc(t('stepsGoal')) + '</span><span class="b green-ink">' + fmt(st.stepsGoal) + '</span></div><input type="range" min="2000" max="20000" step="500" value="' + st.stepsGoal + '" data-set="stepsGoal" class="range green" aria-label="' + esc(t('stepsGoal')) + '">' +
+    '<p class="note good">' + esc(t('stepsHow')) + '</p></div>';
+  const slots = SLOT_ORDER.filter(s => p.days.some(d => d.meals.some(m => m.slot === s)));
+  h += '<div class="h3 sec-title">' + esc(t('reminders')) + '</div><div class="card list">' + slots.map(s => '<label class="srow2"><span class="b">' + esc(slotName(s)) + '</span><input class="inp sm time" type="time" data-time="' + s + '" value="' + esc(st.times[s] || DEFAULT_TIMES[s]) + '"></label>').join('') +
+    '<div style="padding:12px 0"><button class="btn ' + (notifState() === 'granted' ? 'sec' : 'saffb') + ' block" data-act="notify">' + esc(notifState() === 'granted' ? t('notifOn') : t('notifTurnOn')) + '</button>' + (notifState() === 'blocked' ? '<p class="tiny muted b">' + esc(t('notifBlocked')) + '</p>' : '<p class="tiny muted b">' + esc(t('notifHint')) + '</p>') + '</div></div>';
+  h += '<div class="h3 sec-title">' + esc(t('foodsNo')) + '</div><p class="small muted b" style="margin:0 0 8px">' + esc(t('foodsHint')) + '</p><div class="card">';
+  FOOD_CATS.forEach(c => {
+    const n = c.foods.filter(fd => st.excl[fd[0]]).length;
+    h += '<details class="cat"' + (ui.open.has('cat:' + c.id) || n ? ' open' : '') + ' data-cat="' + c.id + '"><summary><span class="b">' + esc(nm(c)) + '</span><span class="tiny muted b">' + esc(n ? t('nHidden', { n }) : t('allEaten')) + ' ' + UI.chev + '</span></summary><div class="chips">' +
+      c.foods.map(fd => foodChip(fd[0], L() === 'ar' ? fd[2] : fd[1], st.excl[fd[0]], 'food')).join('') + '</div></details>';
+  });
+  h += '<div class="chips" style="margin-top:12px">' + (st.custom || []).map(c => foodChip(c.id, c.label, c.mode, 'cfood') + '<button class="chip" data-act="cdel" data-id="' + esc(c.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button>').join('') + '</div>' +
+    '<form class="row" data-form="addFood" style="margin-top:10px"><label class="flex1"><span class="sr">' + esc(t('otherFood')) + '</span><input class="inp" id="foodNew" placeholder="' + esc(t('otherFoodPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
+  h += '<div class="h3 sec-title">' + esc(t('planPrices')) + '</div><div class="card list">' +
+    S.plans.filter(x => !x.empty).map(x => '<div class="srow2"><span><span class="b block">' + esc(x.name) + '</span><span class="tiny muted b">' + esc(t('nDays', { n: x.days.length })) + '</span></span>' + (x.id === p.id ? '<span class="chip on">' + esc(t('inUse')) + '</span>' : '<span class="row"><button class="btn sec sm" data-act="usePlan" data-id="' + esc(x.id) + '">' + esc(t('use')) + '</button>' + (!x.builtin ? '<button class="iconbtn" data-act="delPlan" data-id="' + esc(x.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button>' : '') + '</span>') + '</div>').join('') +
+    '<div style="padding:12px 0"><label class="btn sec block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="link" data-act="template">' + esc(t('template')) + '</button></div>' +
+    '<div class="srow2"><span><span class="b block">' + esc(t('groPrices')) + '</span><span class="tiny muted b">' + esc(t('pricesLine', { s: PRICE_SOURCE.store, d: prettyDate(PRICE_SOURCE.date) })) + '</span></span></div></div>';
+  h += '<div class="h3 sec-title">' + esc(t('yourData')) + '</div><div class="card"><p class="small muted b" style="margin:0 0 12px">' + esc(t('dataHint')) + '</p><div class="stack"><button class="btn sec block" data-act="backup">' + esc(t('backup')) + '</button><label class="btn sec block">' + esc(t('restore')) + '<input type="file" class="sr" id="restoreIn" accept=".json,application/json"></label><button class="btn ghost block coral" data-act="wipe">' + esc(t('startOver')) + '</button></div></div>';
+  h += '<p class="tiny muted b center" style="margin:24px 0 8px">fork yeah. · ' + esc(p.source ? t('planBy', { s: p.source }) : '') + '</p>';
+  return h + '</div>';
+}
+function foodChip(id, label, mode, act) {
+  return '<button class="chip ' + (mode === 'allergy' ? 'all' : mode === 'dislike' ? 'dis' : '') + '" data-act="' + act + '" data-id="' + esc(id) + '">' + esc(label) + (mode ? ' · ' + esc(t(mode === 'allergy' ? 'allergy' : 'dislike')) : '') + '</button>';
+}
+
+/* ---------- main render ---------- */
+const TABS = [['today', 'tabToday', 'navToday'], ['plan', 'tabPlan', 'navPlan'], ['groceries', 'tabGroceries', 'navCart'], ['progress', 'tabProgress', 'navProg'], ['setup', 'tabSettings', 'navSet']];
+function render() {
+  document.documentElement.lang = L();
+  document.documentElement.dir = L() === 'ar' ? 'rtl' : 'ltr';
+  if (!S.settings.onboarded) { renderWelcome(); return; }
+  const y = window.scrollY;
+  const body = noPlan() && ['today', 'plan', 'groceries'].includes(ui.tab) ? renderNoPlan() : ui.tab === 'today' ? renderToday() : ui.tab === 'plan' ? renderPlan() : ui.tab === 'groceries' ? renderGroceries() : ui.tab === 'progress' ? renderProgress() : renderSettings();
+  $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="Fork Yeah"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
+  if (ui.tab === 'progress') drawWeight();
+  window.scrollTo(0, y);
+}
+function go(tab) {
+  ui.tab = tab;
+  try { if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab); } catch (e) { }
+  render(); window.scrollTo(0, 0);
+}
+
+/* ---------- characters ---------- */
+function greet(force) {
+  if (!S.settings.onboarded) return;
+  const m = dayModel(today());
+  const back = missedYesterday();
+  const name = S.settings.name || t('friend');
+  if (back && !force) {
+    scene('<div class="sc-body">' + charSvg('batata', 210, 'Batata') + '<div class="sc-name">' + esc(t('batataName')) + '</div><div class="bubble big"><b>' + esc(t('backTitle')) + '</b><p>' + esc(t('backBody')) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('startToday')) + '</button></div>', 'cream');
+    return;
+  }
+  const hr = new Date().getHours();
+  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t(hr < 12 ? 'gMorning' : hr < 18 ? 'gAfternoon' : 'gEvening', { n: name })) + '</b><p>' + esc(pickTip(m)) + '</p></div><div class="halo">' + charSvg('shawki', 200, 'Shawki') + '</div><div class="sc-name terra">' + esc(t('shawkiName')) + '</div></div>' +
+    '<div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button><button class="btn sec block" data-act="anotherTip">' + esc(t('anotherTip')) + '</button></div>', 'cream');
+}
+function celebrateMeal(m) {
+  const left = m.meals.filter(x => !x.done).length;
+  pop('limoun', t('zesty'), t('mealDown', { a: m.meals.length - left, b: left }) + ' · ' + t('leftShort', { n: fmt(Math.max(0, m.left)) }), '#F2A93B');
+}
+function celebrateDay() {
+  scene('<div class="sc-body"><div class="crew">' + charSvg('limoun', 90) + charSvg('zaytoun', 150, 'Zaytoun') + charSvg('mayya', 90) + '</div><div class="sc-big">' + esc(t('dayDoneTitle')) + '</div><p class="sc-p">' + esc(t('dayDoneBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra', 6000);
+}
+function celebrateKg(kg) {
+  scene('<div class="sc-body"><div class="crew">' + charSvg('shawki', 90) + charSvg('zaytoun', 150, 'Zaytoun') + charSvg('limoun', 90) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
+}
+
+/* ---------- actions ---------- */
+function toggleMeal(slot) {
+  const date = today(), l = lg(date);
+  l.done[slot] = !l.done[slot];
+  const m = dayModel(date);
+  save('logs');
+  if (l.done[slot]) {
+    if (m.meals.length && m.meals.every(x => x.done)) { if (!l.full) { l.full = true; save('logs'); celebrateDay(); } }
+    else celebrateMeal(m);
+  }
+  checkBadges(); render();
+}
+function addExtra(n, k, icon) {
+  const l = lg(today());
+  l.extras.push({ n: String(n).slice(0, 60), k: Math.max(0, Math.round(Number(k) || 0)), icon: icon || pickIcon(n) });
+  ui.q = '';
+  save('logs'); checkBadges(); closeSheet(); render();
+}
+function openMealSheet(slot) {
+  const date = today(), info = dayInfo(date), x = mealsFor(date, info.d).find(z => z.slot === slot);
+  if (!x) return;
+  const o = x.r.opt;
+  sheet('<div class="row">' + foodTile(mealIcon(o), 34, 54) + '<div class="flex1"><div class="small muted b">' + esc(slotName(slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</div><div class="h2">' + esc(dispTitle(x)) + '</div></div></div>' + mealDetail(x, info.d, date) +
+    '<div class="stack" style="margin-top:14px"><button class="btn pri block" data-act="toggle" data-slot="' + slot + '" data-close="1">' + esc(x.done ? t('notEaten') : t('iAteIt')) + '</button><div class="row">' +
+    (o.recipe && plan().recipes.some(r => r.id === o.recipe) ? '<button class="btn sec flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
+    (o.flex ? '' : '<button class="btn sec flex1" data-act="mix" data-slot="' + slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>');
+}
+function openMix(slot, date, d) {
+  const info = date ? dayInfo(date) : { d };
+  const dd = date ? info.d : d;
+  const cur = mealsFor(date, dd).find(z => z.slot === slot);
+  if (!cur) return;
+  const f = scaleF(), ex = excluded(), grp = slotGroup(slot);
+  const cands = [];
+  plan().days.forEach((day, di) => day.meals.forEach(m => {
+    if (slotGroup(m.slot) !== grp) return;
+    m.options.forEach((o, oi) => {
+      if (o.flex || hitsIn(optText(o), ex).length) return;
+      const src = { d: di, s: m.slot, o: oi };
+      const k = Math.round(baseK(src) * (cur.dbl ? 2 : 1) * f);
+      cands.push({ o, src, k, diff: k - cur.k, cur: cur.r.src.d === di && cur.r.src.s === m.slot && cur.r.src.o === oi });
+    });
+  }));
+  const seen = new Set();
+  const list = cands.filter(c => { const key = c.o.title.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; }).sort((a, b) => Math.abs(a.diff) - Math.abs(b.diff));
+  ui.mix = { slot, date, d: dd, list, sel: list.findIndex(c => c.cur), all: false, always: !date };
+  drawMix();
+}
+function drawMix() {
+  const mx = ui.mix, shown = mx.list.map((c, i) => Object.assign({ i }, c)).filter(c => mx.all || Math.abs(c.diff) <= 50 || c.cur);
+  sheet('<div class="h2">' + esc(t('mixTitle', { m: slotName(mx.slot).toLowerCase() })) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(t('mixSub', { k: fmt(mx.list.find(c => c.cur) ? mx.list.find(c => c.cur).k : 0) })) + '</p>' +
+    '<div class="coach small-coach">' + charSvg('shawki', 60) + '<div class="bubble">' + esc(t('mixTip')) + '</div></div>' +
+    '<div class="row"><button class="chip" data-act="mixAll" data-v="0" aria-pressed="' + !mx.all + '">' + esc(t('within50')) + '</button><button class="chip" data-act="mixAll" data-v="1" aria-pressed="' + mx.all + '">' + esc(t('allMeals', { m: slotName(slotGroup(mx.slot) === 'snack' ? 'snack1' : mx.slot).toLowerCase() })) + '</button></div>' +
+    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + esc(c.o.title) + '</span><span class="small muted b">' + esc(t('dayN', { d: c.src.d + 1 }) + (c.src.o ? ' · ' + t('optionN', { n: c.src.o + 1 }) : '') + (c.cur ? ' · ' + t('current') : '')) + '</span></span><span class="end"><b class="block">' + fmt(c.k) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff)) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
+    (mx.date ? '<label class="checkrow"><input type="checkbox" id="mixAlways"' + (mx.always ? ' checked' : '') + '> ' + esc(t('useEvery', { d: mx.d + 1 })) + '</label>' : '') +
+    '<button class="btn pri block" style="margin-top:14px" data-act="mixApply">' + esc(mx.date ? t('swapToday') : t('useOnDay', { d: mx.d + 1 })) + '</button>');
+}
+function applyMix() {
+  const mx = ui.mix, c = mx.list[mx.sel]; if (!c) { closeSheet(); return; }
+  const pid = plan().id, always = mx.date ? !!($('#mixAlways') && $('#mixAlways').checked) : true;
+  const sameMeal = c.src.d === mx.d && c.src.s === mx.slot;
+  if (always) {
+    S.choices[pid] = S.choices[pid] || {}; S.choices[pid][mx.d] = S.choices[pid][mx.d] || {};
+    S.choices[pid][mx.d][mx.slot] = sameMeal ? c.src.o : c.src;
+    if (mx.date) { const l = lg(mx.date); delete l.swaps[mx.slot]; }
+  } else {
+    const l = lg(mx.date); l.swaps[mx.slot] = c.src;
+  }
+  save('choices', 'logs'); closeSheet(); toast(t('swapped')); render();
+}
+function openRecipe(id) {
+  const r = plan().recipes.find(x => x.id === id);
+  if (!r) return;
+  sheet('<div class="row">' + foodTile(pickIcon(r.name), 34, 54) + '<div class="flex1"><div class="h2">' + esc(r.name) + '</div><div class="small muted b">' + esc(r.time) + '</div></div></div>' +
+    '<p class="note info">' + esc(t('recipeNote')) + '</p>' +
+    (r.ingredients.length ? '<div class="h3" style="margin-top:14px">' + esc(t('ingredients')) + '</div><ul class="items">' + r.ingredients.map(i => '<li><span>' + esc(i) + '</span></li>').join('') + '</ul>' : '') +
+    (r.method ? '<div class="h3" style="margin-top:14px">' + esc(t('method')) + '</div><p>' + esc(r.method) + '</p>' : '') +
+    (r.tip ? '<p class="note good"><b>' + esc(t('tip')) + ':</b> ' + esc(r.tip) + '</p>' : '') +
+    '<button class="btn sec block" style="margin-top:12px" data-act="closeSheet">' + esc(t('close')) + '</button>');
+}
+function openFlex() {
+  const p = plan();
+  sheet('<div class="h2">' + esc(t('flexMeals')) + '</div><p class="small muted b">' + esc(t('flexIntro')) + '</p><div class="stack" style="gap:10px;margin-top:10px">' + p.flex.map(f => '<div class="card"><div class="row between"><span class="h3">' + esc(f.name) + '</span>' + (f.kcal ? '<b>' + fmt(f.kcal) + ' ' + esc(t('kcal')) + '</b>' : '') + '</div>' + (f.what ? '<div class="small">' + esc(f.what) + '</div>' : '') + (f.portion ? '<div class="small muted b">' + esc(f.portion) + '</div>' : '') + '</div>').join('') + '</div>' +
+    ((p.flexRules || []).length ? '<ul class="tips">' + p.flexRules.map(r => '<li>' + esc(r.replace(/^[•\s]+/, '')) + '</li>').join('') + '</ul>' : '') + '<button class="btn sec block" style="margin-top:12px" data-act="closeSheet">' + esc(t('close')) + '</button>');
+}
+function notifState() {
+  if (!('Notification' in window)) return 'blocked';
+  if (Notification.permission === 'granted') return 'granted';
+  if (Notification.permission === 'denied' || S.settings.notifyBlocked) return 'blocked';
+  return 'default';
+}
+async function askNotify() {
+  try {
+    if (!('Notification' in window)) throw 0;
+    const r = await Notification.requestPermission();
+    S.settings.notifyBlocked = r !== 'granted';
+    toast(t(r === 'granted' ? 'notifOn' : 'notifBlocked'));
+  } catch (e) { S.settings.notifyBlocked = true; toast(t('notifBlocked')); }
+  save('settings'); render();
+}
+function templateCSV() {
+  return 'Day,Meal,Option,Dish,Items,kcal\n' +
+    'Day 1,Breakfast,1,Boiled eggs plate,"3 boiled eggs; 1 cup cucumber and tomato; ½ whole-wheat pita (30 g)",350\n' +
+    'Day 1,Snack 1,1,Yogurt and fruit,"170 g plain low-fat yogurt; ½ small apple",140\n' +
+    'Day 1,Lunch,1,Chicken and rice,"120 g grilled chicken breast; ⅓ cup cooked rice; 2 cups salad; 1 tsp olive oil",335\n' +
+    'Day 1,Lunch,2,Fasolia w rez,"¾ cup white beans; 50 g lean beef; ⅓ cup cooked rice",335\n' +
+    'Day 1,Snack 2,1,Carrots and hummus,"1 medium carrot; 2 tbsp hummus",120\n' +
+    'Day 1,Dinner,1,Lentils and halloumi,"½ cup cooked lentils; 70 g light halloumi; 2 cups salad",370\n';
+}
+function backupJSON() { return JSON.stringify({ app: 'forkyeah', v: 2, saved: new Date().toISOString(), settings: S.settings, plans: S.plans.filter(p => !p.builtin), choices: S.choices, kover: S.kover, logs: S.logs, weights: S.weights, goal: S.goal, gro: S.gro, badges: S.badges }); }
+function restoreJSON(txt) {
+  let o; try { o = JSON.parse(txt); } catch (e) { o = null; }
+  if (!o || o.app !== 'forkyeah') { toast(t('restoreBad')); return; }
+  S.settings = Object.assign({}, DEF, o.settings || {});
+  S.plans = [BASE_PLAN].concat((o.plans || []).filter(p => p && p.days));
+  ['choices', 'kover', 'logs', 'gro', 'badges'].forEach(k => { S[k] = o[k] || {}; });
+  S.weights = o.weights || []; S.goal = o.goal || null;
+  save('settings', 'plans', 'choices', 'kover', 'logs', 'weights', 'goal', 'gro', 'badges');
+  toast(t('restoreOk')); render();
+}
+function groceryText() {
+  const { g } = groState(), rg = groRange(), items = buildGrocery(rg.dates);
+  let s = 'Fork Yeah · ' + t('avgFor', { n: rg.n }) + '\n';
+  GCATS.forEach(([cid, en, ar]) => {
+    const list = items.filter(e => e.cat === cid && !g.checked[e.id]);
+    if (list.length) s += '\n' + (L() === 'ar' ? ar : en) + '\n' + list.map(e => '- ' + nm(e) + ' (' + e.qty + (e.price != null ? ', ' + money(e.price) : '') + ')').join('\n') + '\n';
+  });
+  const ex = g.extra.filter(e => !g.checked[e.id]);
+  if (ex.length) s += '\n' + ex.map(e => '- ' + e.name).join('\n') + '\n';
+  return s;
+}
+async function handlePlanFile(file) {
+  if (!file) return;
+  try { reviewPlan(await FYParse.parseFile(file.name, await file.arrayBuffer(), FYParse.browserInflate)); }
+  catch (e) { toast(t('fileErr')); }
+}
+function reviewPlan(p) {
+  ui.pending = p;
+  if (!p.days.length) { sheet('<div class="h2">' + esc(t('reviewTitle')) + '</div><p class="note warn">' + esc(t('reviewNone')) + '</p><button class="btn pri block" data-act="template">' + esc(t('template')) + '</button>'); return; }
+  const meals = p.days.reduce((s, d) => s + d.meals.length, 0), d0 = p.days[0];
+  p.double = (p.notes || []).some(n => /double\s*(1|one)?\s*snack/i.test(n));
+  sheet('<div class="h2">' + esc(t('reviewTitle')) + '</div><form data-form="review"><label class="field"><span>' + esc(t('reviewName')) + '</span><input class="inp" id="rvName" value="' + esc(p.name) + '" required></label>' +
+    '<label class="field"><span>' + esc(t('reviewTarget')) + '</span><input class="inp" id="rvT" type="number" inputmode="numeric" min="800" max="5000" step="10" value="' + esc(p.target || '') + '" placeholder="1500"></label>' +
+    '<p class="small b">' + esc(t('reviewFound', { d: p.days.length, m: meals, r: p.recipes.length, f: p.flex.length, s: p.swaps.length })) + '</p>' +
+    '<div class="card"><div class="small muted b">' + esc(d0.label) + '</div><ul class="items">' + d0.meals.map(m => '<li><span><b>' + esc(slotName(m.slot)) + '</b> · ' + esc(m.options[0].title) + '</span><span class="muted">' + (m.options[0].kcal ? fmt(m.options[0].kcal) : '—') + '</span></li>').join('') + '</ul></div>' +
+    '<div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="closeSheet">' + esc(t('cancel')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('reviewSave')) + '</button></div></form>');
+}
+
+/* ---------- steps from the phone ---------- */
+const ARTIFACT_URL = 'https://claude.ai/artifact/7As3DkFSHfkH1k35iqEu2r';
+const stepsLink = () => (inFrame ? ARTIFACT_URL : location.href.split('#')[0]) + '#steps-';
+function openConnect() {
+  const steps = t('iphoneSteps').split('|');
+  sheet('<div class="h2">' + esc(t('connectTitle')) + '</div><p class="small muted b">' + esc(t('connectIntro')) + '</p>' +
+    '<div class="card"><div class="row">' + UI.apple + '<span class="h3">' + esc(t('iphoneTitle')) + '</span></div><ol class="steps-list">' + steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
+    '<label class="field"><span>' + esc(t('yourLink')) + '</span><input class="inp" id="linkBox" readonly value="' + esc(stepsLink()) + '"></label><button class="btn saffb block" style="margin-top:10px" data-act="copyLink">' + esc(t('copyLink')) + '</button>' +
+    '<p class="tiny muted b">' + esc(t('iphoneAuto')) + '</p></div>' +
+    '<div class="card"><div class="row">' + UI.android + '<span class="h3">' + esc(t('androidTitle')) + '</span></div><p class="small b">' + esc(t('androidBody')) + '</p></div>' +
+    '<button class="btn sec block" style="margin-top:14px" data-act="closeSheet">' + esc(t('close')) + '</button>');
+}
+function readStepsHash() {
+  const mm = location.hash.match(/^#steps-(\d{1,6})/);
+  if (!mm) return false;
+  const l = lg(today()), before = l.steps || 0;
+  l.steps = parseInt(mm[1], 10); save('logs');
+  try { history.replaceState(null, '', '#today'); } catch (e) { }
+  ui.tab = 'today';
+  setTimeout(() => { if (before < S.settings.stepsGoal && l.steps >= S.settings.stepsGoal) pop('limoun', t('stepsGoalTitle'), t('stepsGoalBody'), '#7A9A3A'); else toast(t('stepsSynced', { n: fmt(l.steps) })); checkBadges(); }, 600);
+  return true;
+}
+
+/* ---------- reminders ---------- */
+function checkReminders() {
+  if (!S.settings.onboarded) return;
+  const date = today(), m = dayModel(date);
+  if (m.info.preview) return;
+  const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes(), l = lg(date);
+  for (const x of m.meals) {
+    const tm = toMin(x.time);
+    if (!x.done && !l.notified[x.slot] && nowMin >= tm && nowMin < tm + 120) {
+      l.notified[x.slot] = true; save('logs');
+      const title = t('remindTitle', { m: slotName(x.slot) }), body = x.r.opt.title + ' · ' + fmt(x.k) + ' ' + t('kcal');
+      try { if (notifState() === 'granted') new Notification(title, { body, tag: 'fy-' + x.slot }); } catch (e) { }
+      const old = $('.remind'); if (old) old.remove();
+      const el = document.createElement('div');
+      el.className = 'remind'; el.setAttribute('role', 'alert');
+      el.innerHTML = '<div class="row">' + charSvg('shawki', 48) + '<div class="flex1"><b>' + esc(title) + '</b><div class="small">' + esc(body) + '</div></div></div><div class="row" style="margin-top:10px"><button class="btn sec sm flex1" data-act="remLater">' + esc(t('later')) + '</button><button class="btn pri sm flex1" data-act="remDone" data-slot="' + x.slot + '">' + esc(t('iAteIt')) + '</button></div>';
+      document.body.appendChild(el);
+      break;
+    }
+  }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', async e => {
+  const wi = e.target.closest('[data-wi]');
+  if (wi) { ui.wSel = Number(wi.getAttribute('data-wi')); drawWeight(); return; }
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const a = b.dataset.act, st = S.settings;
+  switch (a) {
+    case 'tab': closeSheet(); go(b.dataset.v); break;
+    case 'lang': st.lang = b.dataset.v; save('settings'); render(); break;
+    case 'welcomeGo': case 'welcomeUpload':
+      st.name = ($('#wName').value || '').trim().slice(0, 40); st.start = $('#wStart').value || today(); st.onboarded = true; save('settings');
+      if (a === 'welcomeUpload') { go('setup'); setTimeout(() => { const i = $('#planIn'); if (i) i.click(); }, 300); } else { go('today'); greet(); }
+      break;
+    case 'greet': tipSeed++; greet(true); break;
+    case 'anotherTip': tipSeed++; greet(true); break;
+    case 'closeScene': { const s = b.closest('.scene'); if (s) s.remove(); render(); break; }
+    case 'toggle': if (b.dataset.close) closeSheet(); toggleMeal(b.dataset.slot); break;
+    case 'mealSheet': openMealSheet(b.dataset.slot); break;
+    case 'expand': { const k = b.dataset.k; ui.open.has(k) ? ui.open.delete(k) : ui.open.add(k); render(); break; }
+    case 'mix': closeSheet(); openMix(b.dataset.slot, b.dataset.date || null, b.dataset.d != null ? Number(b.dataset.d) : null); break;
+    case 'mixAll': ui.mix.all = b.dataset.v === '1'; drawMix(); break;
+    case 'mixPick': { const al = $('#mixAlways'); if (al) ui.mix.always = al.checked; ui.mix.sel = Number(b.dataset.i); drawMix(); break; }
+    case 'mixApply': applyMix(); break;
+    case 'recipe': openRecipe(b.dataset.id); break;
+    case 'flex': openFlex(); break;
+    case 'flexpick': { const l = lg(b.dataset.date), i = Number(b.dataset.i); l.flex = l.flex === i ? null : i; save('logs'); closeSheet(); render(); break; }
+    case 'switchDay': {
+      const info = dayInfo(today());
+      sheet('<div class="h2">' + esc(t('switchTitle')) + '</div><p class="small muted b">' + esc(t('switchHint')) + '</p><div class="chips">' + plan().days.map((d, i) => '<button class="chip" data-act="setDay" data-i="' + i + '" aria-pressed="' + (info.d === i) + '">' + esc(t('dayN', { d: i + 1 })) + '</button>').join('') + '</div>');
+      break;
+    }
+    case 'setDay': { const l = lg(today()); l.day = Number(b.dataset.i); save('logs'); closeSheet(); render(); break; }
+    case 'water': {
+      const l = lg(today()), i = Number(b.dataset.i), before = l.water; l.water = l.water === i ? i - 1 : i; save('logs');
+      const goal = glassesGoal();
+      if (before < goal && l.water >= goal) pop('mayya', t('sipTitle'), t('waterDone'), '#5AB4E5');
+      else if (before < goal / 2 && l.water >= goal / 2 && l.water < goal) pop('mayya', t('sipTitle'), t('waterHalf', { n: goal - l.water }), '#5AB4E5');
+      checkBadges(); render(); break;
+    }
+    case 'connect': openConnect(); break;
+    case 'copyLink': { const link = stepsLink(); try { await navigator.clipboard.writeText(link); toast(t('copied')); } catch (err) { const i = $('#linkBox'); if (i) { i.select(); } toast(t('copyManual')); } break; }
+    case 'steps': {
+      const l = lg(today());
+      sheet('<div class="h2">' + esc(t('stepsTitle')) + '</div><p class="small muted b">' + esc(t('stepsSheetHint')) + '</p><form data-form="steps"><label class="field"><span>' + esc(t('steps')) + '</span><input class="inp" id="stepsIn" type="number" inputmode="numeric" min="0" max="100000" value="' + esc(l.steps || '') + '" data-autofocus></label><button class="btn pri block" style="margin-top:14px" type="submit">' + esc(t('save')) + '</button></form>');
+      break;
+    }
+    case 'quick': addExtra(b.dataset.n, b.dataset.k, b.dataset.icon); break;
+    case 'addFood': { const f = FOOD_DB[Number(b.dataset.i)]; if (f) addExtra(nm(f), f.k, f.icon); break; }
+    case 'customExtra':
+      sheet('<div class="h2">' + esc(t('customTitle')) + '</div><form data-form="extra"><label class="field"><span>' + esc(t('whatWasIt')) + '</span><input class="inp" id="exN" value="' + esc(b.dataset.n || '') + '" required' + (b.dataset.n ? '' : ' data-autofocus') + '></label><label class="field"><span>' + esc(t('howManyKcal')) + '</span><input class="inp" id="exK" type="number" inputmode="numeric" min="0" max="3000" required' + (b.dataset.n ? ' data-autofocus' : '') + '></label><p class="tiny muted b">' + esc(t('kcalHelp')) + '</p><button class="btn pri block" style="margin-top:14px" type="submit">' + esc(t('add')) + '</button></form>');
+      break;
+    case 'delExtra': { const l = lg(today()); l.extras.splice(Number(b.dataset.i), 1); save('logs'); render(); break; }
+    case 'planDay': ui.planDay = Number(b.dataset.i); render(); break;
+    case 'kcalEdit': {
+      const src = { d: Number(b.dataset.d), s: b.dataset.s, o: Number(b.dataset.o) }, o = optAt(src);
+      ui.kedit = src;
+      sheet('<div class="h2">' + esc(t('editKcal')) + '</div><p class="small muted b">' + esc(o ? o.title : '') + '</p><p class="tiny muted b">' + esc(t('editKcalHint')) + '</p><form data-form="kcal"><label class="field"><span>' + esc(t('kcal')) + '</span><input class="inp" id="kIn" type="number" inputmode="numeric" min="0" max="3000" value="' + baseK(src) + '" data-autofocus></label><div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="kcalReset">' + esc(t('reset')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('save')) + '</button></div></form>');
+      break;
+    }
+    case 'kcalReset': { const pid = plan().id, k = ui.kedit; if (S.kover[pid] && k) delete S.kover[pid][k.d + '.' + k.s + '.' + k.o]; save('kover'); closeSheet(); render(); break; }
+    case 'groDays': st.groDays = Number(b.dataset.v); save('settings'); render(); break;
+    case 'gro': {
+      const { g } = groState(), id = b.dataset.id; g.checked[id] = !g.checked[id];
+      const items = buildGrocery(groRange().dates), all = items.length + g.extra.length;
+      g.complete = all > 0 && items.every(x => g.checked[x.id]) && g.extra.every(x => g.checked[x.id]);
+      save('gro'); checkBadges(); render(); break;
+    }
+    case 'delGro': { const { g } = groState(); g.extra = g.extra.filter(x => x.id !== b.dataset.id); save('gro'); render(); break; }
+    case 'copyList': { const txt = groceryText(); try { await navigator.clipboard.writeText(txt); toast(t('copied')); } catch (err) { sheet('<div class="h2">' + esc(t('copyList')) + '</div><textarea class="inp" rows="14" readonly>' + esc(txt) + '</textarea>'); } break; }
+    case 'wRange': ui.wRange = Number(b.dataset.v); ui.wSel = null; render(); break;
+    case 'weigh':
+      sheet('<div class="h2">' + esc(t('logWeight')) + '</div><p class="small muted b">' + esc(t('weighHint')) + '</p><form data-form="weight"><div class="grid2"><label class="field"><span>' + esc(t('kg')) + '</span><input class="inp" id="wKg" type="number" inputmode="decimal" step="0.1" min="20" max="400" required data-autofocus></label><label class="field"><span>' + esc(t('date')) + '</span><input class="inp" id="wDate" type="date" value="' + today() + '" max="' + today() + '"></label></div><label class="field"><span>' + esc(t('goalW')) + '</span><input class="inp" id="wGoal" type="number" inputmode="decimal" step="0.1" value="' + esc(S.goal || '') + '"></label>' +
+        (S.weights.length ? '<div class="small muted b" style="margin-top:12px">' + esc(t('history')) + '</div>' + S.weights.slice().sort((x, y) => x.d < y.d ? 1 : -1).slice(0, 6).map(w => '<div class="srow"><span class="flex1">' + esc(prettyDate(w.d)) + '</span><b>' + w.kg + '</b><button class="iconbtn" type="button" data-act="delW" data-d="' + esc(w.d) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') : '') +
+        '<button class="btn pri block" style="margin-top:14px" type="submit">' + esc(t('save')) + '</button></form>');
+      break;
+    case 'delW': S.weights = S.weights.filter(w => w.d !== b.dataset.d); save('weights'); closeSheet(); render(); break;
+    case 'delPhoto': try { await PDB.del(b.dataset.w); } catch (err) { } S.photos = S.photos.filter(p => p.week !== b.dataset.w); render(); break;
+    case 'cal': { const v = Math.min(3500, Math.max(1000, target() + Number(b.dataset.v))); st.target = v === planBase() ? null : v; save('settings'); render(); break; }
+    case 'calReset': st.target = null; save('settings'); render(); break;
+    case 'notify': askNotify(); break;
+    case 'food': { const id = b.dataset.id, cur = st.excl[id]; const nx = !cur ? 'dislike' : cur === 'dislike' ? 'allergy' : null; if (nx) st.excl[id] = nx; else delete st.excl[id]; save('settings'); render(); break; }
+    case 'cfood': { const c = st.custom.find(x => x.id === b.dataset.id); if (c) c.mode = c.mode === 'dislike' ? 'allergy' : 'dislike'; save('settings'); render(); break; }
+    case 'cdel': st.custom = st.custom.filter(x => x.id !== b.dataset.id); save('settings'); render(); break;
+    case 'usePlan': st.activePlan = b.dataset.id; st.target = null; ui.planDay = null; save('settings'); render(); break;
+    case 'delPlan': S.plans = S.plans.filter(p => p.id !== b.dataset.id); if (st.activePlan === b.dataset.id) st.activePlan = BASE_PLAN.id; save('plans', 'settings'); render(); break;
+    case 'template': saveFile('fork-yeah-template.csv', templateCSV(), 'text/csv'); break;
+    case 'backup': saveFile('fork-yeah-backup-' + today() + '.json', backupJSON(), 'application/json'); break;
+    case 'wipe': sheet('<div class="h2">' + esc(t('startOver')) + '</div><p>' + esc(t('wipeConfirm')) + '</p><form data-form="wipe"><input class="inp" id="wipeIn" autocomplete="off" aria-label="DELETE"><div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="closeSheet">' + esc(t('cancel')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('delete')) + '</button></div></form>'); break;
+    case 'closeSheet': closeSheet(); break;
+    case 'remLater': b.closest('.remind').remove(); break;
+    case 'remDone': b.closest('.remind').remove(); if (!lg(today()).done[b.dataset.slot]) toggleMeal(b.dataset.slot); break;
+  }
+});
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('[data-form]'); if (!f) return;
+  e.preventDefault();
+  const k = f.dataset.form, st = S.settings;
+  if (k === 'extra') { const n = $('#exN').value.trim(), kc = $('#exK').value; if (n && kc !== '') addExtra(n, kc); }
+  else if (k === 'steps') { const v = parseInt($('#stepsIn').value, 10); const l = lg(today()); const before = l.steps || 0; l.steps = isFinite(v) ? Math.max(0, v) : null; save('logs'); closeSheet(); if (before < st.stepsGoal && (l.steps || 0) >= st.stepsGoal) pop('limoun', t('stepsGoalTitle'), t('stepsGoalBody'), '#7A9A3A'); checkBadges(); render(); }
+  else if (k === 'kcal') { const pid = plan().id, v = $('#kIn').value, s = ui.kedit; S.kover[pid] = S.kover[pid] || {}; const key = s.d + '.' + s.s + '.' + s.o; if (v === '') delete S.kover[pid][key]; else S.kover[pid][key] = Math.max(0, Math.round(Number(v))); save('kover'); closeSheet(); render(); }
+  else if (k === 'addGro') { const v = $('#groNew').value.trim(); if (!v) return; const { g } = groState(); v.split(/\s*[,\n]\s*/).filter(Boolean).forEach(x => g.extra.push({ id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: x.slice(0, 60) })); g.complete = false; save('gro'); render(); setTimeout(() => { const i = $('#groNew'); if (i) i.focus(); }, 0); }
+  else if (k === 'weight') {
+    const v = parseFloat($('#wKg').value), d = $('#wDate').value || today(), gl = parseFloat($('#wGoal').value);
+    S.goal = isFinite(gl) ? Math.round(gl * 10) / 10 : null;
+    if (!(v > 20 && v < 400)) return;
+    const lostBefore = kgLost();
+    S.weights = S.weights.filter(w => w.d !== d); S.weights.push({ d, kg: Math.round(v * 10) / 10 });
+    save('weights', 'goal'); closeSheet(); checkBadges(); render();
+    const lostNow = kgLost();
+    if (Math.floor(lostNow) >= 1 && Math.floor(lostNow) > Math.floor(lostBefore)) celebrateKg(Math.round(lostNow * 10) / 10);
+    else toast(t('weightSaved'));
+  }
+  else if (k === 'addFood') { const v = $('#foodNew').value.trim(); if (!v) return; st.custom = st.custom || []; st.custom.push({ id: 'c' + Date.now().toString(36), label: v.slice(0, 40), mode: 'dislike' }); save('settings'); render(); }
+  else if (k === 'review') { const p = ui.pending; if (!p) return; p.name = $('#rvName').value.trim() || p.name; const tv = parseInt($('#rvT').value, 10); if (tv > 0) p.target = tv; S.plans.push(p); st.activePlan = p.id; st.target = null; ui.pending = null; ui.planDay = null; save('plans', 'settings'); closeSheet(); toast(t('saved')); go('today'); }
+  else if (k === 'wipe') {
+    if ($('#wipeIn').value.trim() !== 'DELETE') return;
+    try { Object.keys(localStorage).filter(x => x.startsWith('fy2:')).forEach(x => localStorage.removeItem(x)); } catch (err) { }
+    for (const x in mem) delete mem[x];
+    try { await PDB.clear(); } catch (err) { }
+    S.settings = Object.assign({}, DEF, { times: Object.assign({}, DEFAULT_TIMES) }); S.plans = [BASE_PLAN];
+    ['choices', 'kover', 'logs', 'gro', 'badges'].forEach(x => { S[x] = {}; }); S.weights = []; S.goal = null; S.photos = [];
+    closeSheet(); ui.tab = 'today'; render();
+  }
+});
+document.addEventListener('change', async e => {
+  const el = e.target, st = S.settings;
+  if (el.dataset && el.dataset.set) {
+    const key = el.dataset.set; let v = el.value;
+    if (key === 'height') v = v === '' ? null : Math.min(230, Math.max(120, Math.round(Number(v))));
+    if (key === 'waterL') v = Math.round(Number(v) * 4) / 4;
+    if (key === 'stepsGoal') v = Math.round(Number(v));
+    if (key === 'start' && !v) return;
+    st[key] = v; save('settings'); render();
+  } else if (el.dataset && el.dataset.time) {
+    st.times[el.dataset.time] = el.value || DEFAULT_TIMES[el.dataset.time];
+    const l = lg(today()); delete l.notified[el.dataset.time]; save('settings', 'logs');
+  } else if (el.id === 'planIn') { await handlePlanFile(el.files[0]); el.value = ''; }
+  else if (el.id === 'restoreIn') { const f = el.files[0]; if (f) restoreJSON(await f.text()); el.value = ''; }
+  else if (el.classList && el.classList.contains('photo-in')) {
+    const f = el.files[0]; if (!f) return;
+    try {
+      const rec = { week: cycleStart(today()), date: today(), data: await shrinkImage(f) };
+      try { await PDB.put(rec); } catch (err) { }
+      S.photos = S.photos.filter(p => p.week !== rec.week).concat([rec]).sort((a, b) => a.week < b.week ? -1 : 1);
+      checkBadges(); toast(t('photoSaved')); render();
+    } catch (err) { toast(t('fileErr')); }
+  }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.id === 'foodQ') { ui.q = el.value; const r = $('#foodRes'); if (r) r.innerHTML = foodResults(); }
+  else if (el.dataset && (el.dataset.set === 'waterL' || el.dataset.set === 'stepsGoal')) {
+    const lab = el.previousElementSibling && el.previousElementSibling.lastElementChild;
+    if (lab) lab.textContent = el.dataset.set === 'waterL' ? el.value + ' L' : fmt(el.value);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeSheet(); const s = $('.scene'); if (s) s.remove(); }
+  if (e.key === 'Enter' && e.target.id === 'foodQ') { e.preventDefault(); const first = $('#foodRes .res'); if (first) first.click(); }
+});
+document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.cat')) { const k = 'cat:' + d.dataset.cat; d.open ? ui.open.add(k) : ui.open.delete(k); } }, true);
+window.addEventListener('hashchange', () => { if (readStepsHash()) { render(); return; } const h = location.hash.slice(1); if (TABS.some(x => x[0] === h) && h !== ui.tab) { ui.tab = h; render(); } });
+
+/* ---------- start ---------- */
+const synced = readStepsHash();
+const h0 = location.hash.slice(1);
+if (TABS.some(x => x[0] === h0)) ui.tab = h0;
+render();
+if (S.settings.onboarded && ui.tab === 'today' && !synced) greet();
+loadPhotos().then(checkBadges);
+setInterval(checkReminders, 20000);
+setTimeout(checkReminders, 3000);
+let lastDay = today();
+setInterval(() => { if (today() !== lastDay) { lastDay = today(); render(); } }, 60000);
+}
