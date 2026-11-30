@@ -128,7 +128,7 @@ function optAt(src) {
   return m.options[src.o] || null;
 }
 // "Build your plate" meals: one pick per group (protein, carbs, vegetables...). Picks can be changed for a day or every week.
-const partTitle = parts => { const sh = t => String(t).split(/\s+or\s+|,|\(|\+/)[0].replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim(); const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; const out = s1 + (s2 ? ' with ' + s2.toLowerCase() : ''); return out.charAt(0).toUpperCase() + out.slice(1); };
+const partTitle = parts => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/)[0].replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim(); const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; const out = s1 + (s2 ? ' with ' + s2.toLowerCase() : ''); return out.charAt(0).toUpperCase() + out.slice(1); };
 function withParts(o, date, d, slot, ex) {
   if (!o || !o.parts) return { o, auto: null };
   const pid = plan().id;
@@ -242,18 +242,42 @@ function toast(msg) {
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2600);
 }
+let lastFocus = null, ignorePop = false, installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (ui.tab === 'today' && typeof render === 'function') render(); });
+function trapTab(e, box) {
+  if (e.key !== 'Tab') return;
+  const f = [...box.querySelectorAll('button:not([disabled]), [href], input:not(.sr):not([disabled]), select, textarea, label.btn, [tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  else if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+}
 function sheet(html, cls) {
-  closeSheet();
+  const had = !!$('.sheet-bg');
+  if (!had) lastFocus = document.activeElement;
+  removeSheet();
   const bg = document.createElement('div');
   bg.className = 'sheet-bg';
   bg.innerHTML = '<div class="sheet ' + (cls || '') + '" role="dialog" aria-modal="true"><div class="grab"></div>' + html + '</div>';
   bg.addEventListener('click', e => { if (e.target === bg) closeSheet(); });
+  bg.addEventListener('keydown', e => trapTab(e, bg.firstChild));
   document.body.appendChild(bg);
   document.body.style.overflow = 'hidden';
+  const sh = bg.firstChild, h = sh.querySelector('.h2, h2');
+  if (h) { if (!h.id) h.id = 'sheetH'; h.setAttribute('tabindex', '-1'); sh.setAttribute('aria-labelledby', h.id); }
   const f = bg.querySelector('input[data-autofocus]');
-  if (f) setTimeout(() => f.focus(), 250);
+  setTimeout(() => { (f || h || sh).focus({ preventScroll: true }); }, f ? 250 : 30);
+  if (!had) { try { history.pushState({ sheet: 1 }, '', location.href); } catch (e) { } }
 }
-function closeSheet() { const s = $('.sheet-bg'); if (s) s.remove(); document.body.style.overflow = ''; }
+function removeSheet() { stopScan(); const s = $('.sheet-bg'); if (s) s.remove(); document.body.style.overflow = ''; }
+function closeSheet() {
+  if (!$('.sheet-bg')) return;
+  removeSheet();
+  if (lastFocus && document.contains(lastFocus)) try { lastFocus.focus({ preventScroll: true }); } catch (e) { }
+  lastFocus = null;
+  if (history.state && history.state.sheet) { ignorePop = true; history.back(); }
+}
 function scene(html, cls, ms) {
   const old = $('.scene'); if (old) old.remove();
   const el = document.createElement('div');
@@ -261,6 +285,8 @@ function scene(html, cls, ms) {
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
   el.innerHTML = html;
   document.body.appendChild(el);
+  el.addEventListener('keydown', e => trapTab(e, el));
+  setTimeout(() => { const btn = el.querySelector('button'); if (btn) btn.focus({ preventScroll: true }); }, 50);
   if (ms) setTimeout(() => { if (el.isConnected) el.remove(); }, ms);
   return el;
 }
@@ -546,9 +572,12 @@ function renderToday() {
   const doneN = m.meals.filter(x => x.done).length, n = m.meals.length;
   const next = m.meals.find(x => !x.done);
   const water = l.water || 0, gGoal = glassesGoal();
-  const offsets = [34, 104, 150, 104, 34, 104, 150];
-  let h = '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">shawki<b>.</b></span></div><div class="pills">' +
+  const sk = Math.max(0.3, Math.min(1, (Math.min(window.innerWidth || 390, 520) - 210) / 180));
+  const offsets = [34, 104, 150, 104, 34, 104, 150].map(o => Math.round(o * sk));
+  let h = '<h1 class="sr">' + esc(t('tabToday')) + '</h1><header class="top"><div class="brand">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div><div class="pills">' +
     '<span class="pill saff">' + UI.flame + streak() + '</span><span class="pill blue">' + UI.drop + fmtL(water * 0.25) + ' L</span></div></header>';
+  const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (!standalone && !inFrame && !S.settings.a2hsDone) { const ios = /iphone|ipad|ipod/i.test(navigator.userAgent); h += '<section class="card a2hs"><div class="row between"><span class="h3">' + esc(t('a2hsTitle')) + '</span><button class="iconbtn" data-act="a2hsHide" aria-label="' + esc(t('close')) + '">' + UI.x + '</button></div><p class="small b" style="margin:6px 0 0">' + esc(ios ? t('a2hsIos') : t('a2hsAndroid')) + '</p>' + (installEvt ? '<button class="btn pri sm" style="margin-top:10px" data-act="a2hsInstall">' + esc(t('a2hsBtn')) + '</button>' : '') + '</section>'; }
   h += '<div class="coach"><button class="coach-btn" data-act="greet" aria-label="' + esc(t('askShawki')) + '">' + charSvg('shawki', 84) + '</button><div class="bubble">' + esc(pickTip(m)) + '</div></div>';
   h += '<section class="card" style="margin:6px 16px 0"><div class="row between"><span class="h3">' + esc(m.info.preview ? t('previewDay') : t('dayWeek', { d: m.info.d + 1, w: m.info.week })) + '</span><span class="h3 terra">' + fmt(Math.abs(m.left)) + ' <small>' + esc(t(m.left >= 0 ? 'kcalLeft' : 'kcalOver')) + '</small></span></div>' +
     '<div class="row" style="margin-top:10px"><div class="bar saff"><i style="width:' + (n ? Math.round(doneN / n * 100) : 0) + '%"></i></div><span class="small muted b">' + esc(t('mealsOf', { a: doneN, b: n })) + '</span></div>' +
@@ -567,7 +596,7 @@ function renderToday() {
         '<div class="row" style="margin-top:12px"><button class="btn pri flex1" data-act="toggle" data-slot="' + x.slot + '">' + esc(t('iAteIt')) + '</button><button class="btn sec flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + esc(t('mixMatch')) + '</button></div></div>';
     } else {
       h += '<div class="node-row" style="margin-inline-start:' + off + 'px"><button class="node ' + (x.done ? 'done' : 'todo') + '" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot) + (x.done ? ', ' + t('eaten') : '')) + '">' + foodIcon(icon, 40) + (x.done ? '<span class="tick">' + UI.check + '</span>' : '') + '</button>' +
-        '<span class="node-lbl"><span class="small muted b">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + '</span><span class="nt ' + (x.done ? 'strike' : '') + '">' + esc(dispTitle(x)) + '</span></span></div>';
+        '<span class="node-lbl"><span class="small muted b">' + esc(slotName(x.slot)) + ' · <span class="nw">' + fmtTime(x.time) + '</span></span><span class="nt ' + (x.done ? 'strike' : '') + '">' + esc(dispTitle(x)) + '</span></span></div>';
     }
   });
   if (!next && n) h += '<div class="callout done-call"><div class="h2">' + esc(t('allDone')) + '</div><div class="small muted b">' + esc(t('allDoneSub')) + '</div></div>';
@@ -581,17 +610,22 @@ function renderToday() {
   h += '<section class="card green-card"><div class="row between"><span class="h3">' + esc(t('steps')) + '</span><span class="h3 green-ink">' + esc(t('stepsOf', { a: fmt(steps), b: fmt(st.stepsGoal) })) + '</span></div>' +
     '<div class="row" style="margin-top:10px">' + UI.feet + '<div class="bar green"><i style="width:' + Math.min(100, Math.round(steps / st.stepsGoal * 100)) + '%"></i></div></div>' +
     '<div class="grid2" style="margin-top:12px"><div class="mini green-bg"><b class="green-ink">' + ss.km.toFixed(1) + ' km</b><span>' + esc(t('walkedToday')) + '</span></div><div class="mini saff-bg"><b class="saff-ink2">' + fmt(ss.kcal) + ' ' + esc(t('kcal')) + '</b><span>' + esc(t('burntWalking')) + '</span></div></div>' +
-    '<div class="row between" style="margin-top:10px"><span class="small muted b">' + esc(steps >= st.stepsGoal ? t('stepsDone') : steps ? t('stepsMore', { n: fmt(st.stepsGoal - steps), m: Math.max(1, Math.round((st.stepsGoal - steps) / 110)) }) : t('stepsNone')) + '</span><span class="row"><button class="btn sec sm" data-act="connect">' + esc(t('connectPhone')) + '</button><button class="btn sec sm" data-act="steps">' + esc(steps ? t('updateSteps') : t('addSteps')) + '</button></span></div>' +
+    '<p class="small muted b" style="margin:10px 0 0">' + esc(steps >= st.stepsGoal ? t('stepsDone') : steps ? t('stepsMore', { n: fmt(st.stepsGoal - steps), m: Math.max(1, Math.round((st.stepsGoal - steps) / 110)) }) : t('stepsNone')) + '</p><div class="grid2" style="margin-top:8px"><button class="btn sec sm" data-act="connect">' + esc(t('connectPhone')) + '</button><button class="btn sec sm" data-act="steps">' + esc(steps ? t('updateSteps') : t('addSteps')) + '</button></div>' +
     '<p class="tiny muted">' + esc(t('burntNote')) + '</p></section>';
   // extras
   const ex = l.extras || [];
   h += '<section class="card"><div class="row between"><span class="h3">' + esc(t('extras')) + '</span>' + (m.extras ? '<span class="h3 terra">+' + fmt(m.extras) + ' ' + esc(t('kcal')) + '</span>' : '') + '</div><div class="small muted b">' + esc(t('extrasSub')) + '</div>';
   if (ex.length) h += '<div class="stack" style="margin-top:12px;gap:8px">' + ex.map((e, i) => '<div class="xrow">' + foodTile(e.icon || 'plate', 22, 36) + '<span class="flex1 b">' + esc(e.n) + '</span><span class="b">' + fmt(e.k) + ' ' + esc(t('kcal')) + '</span><button class="iconbtn" data-act="delExtra" data-i="' + i + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') + '</div>';
-  h += '<div class="search"><label class="flex1"><span class="sr">' + esc(t('whatAte')) + '</span><input class="inp" id="foodQ" placeholder="' + esc(t('whatAtePh')) + '" value="' + esc(ui.q) + '" autocomplete="off"></label></div><div id="foodRes">' + foodResults() + '</div>';
+  h += '<div class="search"><label class="flex1"><span class="sr">' + esc(t('whatAte')) + '</span><input class="inp" id="foodQ" placeholder="' + esc(t('whatAtePh')) + '" value="' + esc(ui.q) + '" autocomplete="off"></label><button class="btn sec sq" data-act="scan" aria-label="' + esc(t('scanBarcode')) + '">' + UI.camera + '</button></div><div id="foodRes">' + foodResults() + '</div>';
   h += '<div class="small muted b" style="margin-top:12px">' + esc(t('quickPicks')) + '</div><div class="stickers">' +
     [['coffee', t('qCoffee'), 50], ['apple', t('qFruit'), 70], ['nuts', t('qNuts'), 90], ['pudding', t('qSweet'), 150]].map(q => '<button data-act="quick" data-icon="' + q[0] + '" data-n="' + esc(q[1]) + '" data-k="' + q[2] + '"><span class="stk" style="background:' + TILE_BG[q[0]] + '">' + foodIcon(q[0], 30) + '</span>' + esc(q[1]) + '<br>' + q[2] + '</button>').join('') +
     '<button data-act="customExtra"><span class="stk dashed">' + UI.plus + '</span>' + esc(t('qOther')) + '</button></div></section>';
   return h;
+}
+function lev(a, b) {
+  const m = a.length, n = b.length; let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[n];
 }
 function foodResults() {
   const q = ui.q.trim().toLowerCase();
@@ -600,13 +634,17 @@ function foodResults() {
   const list = FOOD_DB.filter(f => words.every(w => (f.en + ' ' + f.ar).toLowerCase().includes(w)))
     .map(f => ({ f, s: (f.en.toLowerCase().startsWith(q) ? 0 : (' ' + f.en.toLowerCase()).includes(' ' + words[0]) ? 1 : 2) + f.en.length / 1000 }))
     .sort((a, b) => a.s - b.s).slice(0, 8).map(x => x.f);
+  if (list.length < 3 && q.length >= 4) {
+    const near = (w, txt) => txt.split(/[^a-z\u0600-\u06ff]+/).some(x => x.length >= 3 && Math.abs(x.length - w.length) <= 2 && lev(w, x) <= (w.length >= 7 ? 2 : 1));
+    FOOD_DB.forEach(f => { if (list.length < 8 && !list.includes(f) && words.every(w => w.length < 4 ? f.en.toLowerCase().includes(w) : near(w, f.en.toLowerCase()))) list.push(f); });
+  }
   return '<div class="results">' + list.map(f => '<button class="res" data-act="addFood" data-i="' + FOOD_DB.indexOf(f) + '">' + foodTile(f.icon, 22, 36) + '<span class="flex1">' + esc(nm(f)) + '</span><b>' + f.k + ' ' + esc(t('kcal')) + '</b></button>').join('') +
     (q.length >= 3 ? '<button class="res own" data-act="offSearch">' + UI.plus + '<span class="flex1">' + esc(t('searchOnline', { q: ui.q.trim() })) + '<span class="tiny muted block">' + esc(t('needsNetShort')) + '</span></span></button>' : '') +
     '<button class="res own" data-act="customExtra" data-n="' + esc(ui.q.trim()) + '">' + UI.plus + '<span class="flex1">' + esc(t('addOwn', { q: ui.q.trim() })) + '</span></button></div>';
 }
 
 function renderNoPlan() {
-  return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">shawki<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
+  return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
     '<div class="bubble big"><b>' + esc(t('noPlanTitle')) + '</b><p>' + esc(t('noPlanBody')) + '</p></div>' +
     '<div class="stack" style="margin-top:16px"><label class="btn pri block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
 }
@@ -720,7 +758,7 @@ function renderProgress() {
     h += '<div class="card" style="margin-top:12px"><div class="wvs"><div><div class="small b muted">' + esc(t('day1')) + ' · ' + esc(prettyDate(a.d)) + '</div><div class="wbig muted2">' + a.kg + '</div><div class="small b muted2">' + u + '</div></div>' +
       '<svg width="40" height="24" viewBox="0 0 40 24" aria-hidden="true" class="flipx"><path d="M4 12h28M24 4l8 8-8 8" stroke="#F2A93B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '<div><div class="small b muted">' + esc(t('todayW')) + ' · ' + esc(prettyDate(b.d)) + '</div><div class="wbig terra">' + b.kg + '</div><div class="small b muted">' + u + '</div></div></div>' +
-      '<div class="lost">' + charSvg('zaytoun', 60) + '<div><div class="lostbig">' + esc(lost > 0 ? t('lighter', { n: lost, u }) : lost < 0 ? t('heavier', { n: -lost, u }) : t('same')) + '</div><div class="small b">' + esc(lost > 0 ? t('sinceDay1', { e: equiv(lost) }) : t('trendNote')) + '</div></div></div>' +
+      '<div class="lost">' + charSvg('zaytoun', 60) + '<div><div class="lostbig">' + esc(lost > 0 ? t('lighter', { n: lost, u }) : lost < 0 ? t('heavier', { n: -lost, u }) : t('sameDay1')) + '</div><div class="small b">' + esc(lost > 0 ? t('sinceDay1', { e: equiv(lost) }) : t('trendNote')) + '</div></div></div>' +
       (pct != null ? '<div class="row" style="margin-top:12px"><div class="bar saff"><i style="width:' + pct + '%"></i></div><span class="small b muted">' + esc(t('toGoal', { p: pct, g: goal, u })) + '</span></div>' : '') + '</div>';
     h += '<div class="card" style="margin-top:12px"><div class="row">' + [[21, t('r3w')], [90, t('r3m')], [0, t('rAll')]].map(r => '<button class="chip" data-act="wRange" data-v="' + r[0] + '" aria-pressed="' + (ui.wRange === r[0]) + '">' + esc(r[1]) + '</button>').join('') + '</div><div class="fig" id="wfig"><svg></svg></div></div>';
   } else {
@@ -732,8 +770,8 @@ function renderProgress() {
   h += '<div class="h3 sec-title">' + esc(t('photos')) + '</div><p class="small muted b" style="margin:0 0 10px">' + esc(t('photosHint')) + '</p>';
   if (S.photos.length) {
     const f = S.photos[0], lt = S.photos[S.photos.length - 1];
-    h += '<div class="grid2"><div class="ph first"><img alt="" src="' + esc(f.data) + '"><span>' + esc(t('photoStart', { d: prettyDate(f.date) })) + '</span></div>' +
-      (S.photos.length > 1 ? '<div class="ph latest"><img alt="" src="' + esc(lt.data) + '"><span>' + esc(t('photoLatest', { d: prettyDate(lt.date) })) + '</span></div>' : '<div class="ph add">' + photoButtons() + '</div>') + '</div>';
+    h += '<div class="grid2"><div class="ph first"><img alt="' + esc(t('photoAltFirst')) + '" src="' + esc(f.data) + '"><span>' + esc(t('photoStart', { d: prettyDate(f.date) })) + '</span></div>' +
+      (S.photos.length > 1 ? '<div class="ph latest"><img alt="' + esc(t('photoAltLatest')) + '" src="' + esc(lt.data) + '"><span>' + esc(t('photoLatest', { d: prettyDate(lt.date) })) + '</span></div>' : '<div class="ph add">' + photoButtons() + '</div>') + '</div>';
     if (S.photos.length > 2) h += '<div class="thumbs">' + S.photos.slice(1, -1).map(p => '<img alt="" src="' + esc(p.data) + '">').join('') + '</div>';
     if (S.photos.length > 1) h += '<div class="row wrapr" style="margin-top:10px">' + photoButtons(true) + (mine ? '<button class="btn ghost sm" data-act="delPhoto" data-w="' + esc(wk) + '">' + esc(t('remove')) + '</button>' : '') + '</div>';
   } else h += '<div class="ph add wide"><span class="b">' + esc(t('addFirstPhoto')) + '</span>' + photoButtons() + '</div>';
@@ -775,7 +813,7 @@ function drawWeight() {
       g += '<path d="' + line + ' L' + X(ws[ws.length - 1].d).toFixed(1) + ' ' + (H - pb) + ' L' + X(ws[0].d).toFixed(1) + ' ' + (H - pb) + ' Z" fill="#FCE7BF" opacity=".55"/><path d="' + line + '" fill="none" stroke="#D2572B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
     }
     const sel = ui.wSel != null && ws[ui.wSel] ? ui.wSel : ws.length - 1;
-    ws.forEach((w, i) => { g += '<circle data-wi="' + i + '" cx="' + X(w.d) + '" cy="' + Y(w.kg) + '" r="' + (i === sel ? 8 : 5.5) + '" fill="' + (i === sel ? '#F2A93B' : '#FFF') + '" stroke="' + (i === sel ? '#FFF' : '#D2572B') + '" stroke-width="3" style="cursor:pointer"/>'; });
+    ws.forEach((w, i) => { g += '<circle tabindex="0" role="button" aria-label="' + esc(w.kg + ' ' + (S.settings.unit || 'kg') + ', ' + prettyDate(w.d)) + '" data-wi="' + i + '" cx="' + X(w.d) + '" cy="' + Y(w.kg) + '" r="' + (i === sel ? 8 : 5.5) + '" fill="' + (i === sel ? '#F2A93B' : '#FFF') + '" stroke="' + (i === sel ? '#FFF' : '#D2572B') + '" stroke-width="3" style="cursor:pointer"/>'; });
     const sw = ws[sel], tx = Math.min(W - pr - 50, Math.max(pl + 50, X(sw.d))), ty = Y(sw.kg) > 50 ? Y(sw.kg) - 44 : Y(sw.kg) + 14;
     g += '<rect x="' + (tx - 50) + '" y="' + ty + '" width="100" height="30" rx="10" fill="#4A3830"/><text x="' + tx + '" y="' + (ty + 20) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#FFF6EA">' + sw.kg + ' · ' + esc(prettyDate(sw.d)) + '</text>';
     s.innerHTML = g;
@@ -834,13 +872,13 @@ function render() {
   if (!S.settings.onboarded || !unlocked()) { renderWelcome(); return; }
   const y = window.scrollY;
   const body = noPlan() && ['today', 'plan', 'groceries'].includes(ui.tab) ? renderNoPlan() : ui.tab === 'today' ? renderToday() : ui.tab === 'plan' ? renderPlan() : ui.tab === 'groceries' ? renderGroceries() : ui.tab === 'progress' ? renderProgress() : renderSettings();
-  $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="Shawki"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
+  $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="' + esc(t('mainMenu')) + '"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
   if (ui.tab === 'progress') drawWeight();
   window.scrollTo(0, y);
 }
 function go(tab) {
   ui.tab = tab;
-  try { if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab); } catch (e) { }
+  try { if (location.hash !== '#' + tab) history.pushState(null, '', '#' + tab); } catch (e) { }
   render(); window.scrollTo(0, 0);
 }
 
@@ -854,19 +892,35 @@ function greet(force) {
     scene('<div class="sc-body">' + charSvg('batata', 210, 'Batata') + '<div class="sc-name">' + esc(t('batataName')) + '</div><div class="bubble big"><b>' + esc(t('backTitle')) + '</b><p>' + esc(t('backBody')) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('startToday')) + '</button></div>', 'cream');
     return;
   }
+  if (!force && weeklyCheckin()) return;
   const hr = new Date().getHours();
   scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t(hr < 12 ? 'gMorning' : hr < 18 ? 'gAfternoon' : 'gEvening', { n: name })) + '</b><p>' + esc(pickTip(m)) + '</p></div><div class="halo">' + charSvg('shawki', 200, 'Shawki') + '</div><div class="sc-name terra">' + esc(t('shawkiName')) + '</div></div>' +
-    '<div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button><button class="btn sec block" data-act="anotherTip">' + esc(t('anotherTip')) + '</button></div>', 'cream');
+    '<div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button></div>', 'cream');
+}
+function weeklyCheckin() {
+  const st = S.settings, last = st.lastCheckin;
+  if (last && diffDays(last, today()) < 7) return false;
+  if (!last) { st.lastCheckin = today(); save('settings'); return false; }
+  const days = []; for (let i = 1; i <= 7; i++) days.push(addDays(today(), -i));
+  const logs = days.map(d => S.logs[d] || {});
+  const meals = logs.reduce((n, l) => n + Object.values(l.done || {}).filter(Boolean).length, 0);
+  const water = logs.filter(l => (l.water || 0) >= glassesGoal()).length;
+  const steps = Math.round(logs.reduce((n, l) => n + (l.steps || 0), 0) / 7);
+  const ws = S.weights.filter(w => w.d >= days[6]).sort((a, b) => a.d < b.d ? -1 : 1);
+  const wtxt = ws.length >= 2 ? t('ciWeight', { n: Math.round((ws[0].kg - ws[ws.length - 1].kg) * 10) / 10 }) : t('ciWeighIn');
+  st.lastCheckin = today(); save('settings');
+  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t('ciTitle')) + '</b><ul class="tips">' + [t('ciMeals', { n: meals }), t('ciWater', { n: water }), t('ciSteps', { n: fmt(steps) }), wtxt].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p>' + esc(meals >= 25 ? t('ciGreat') : t('ciKeep')) + '</p></div><div class="halo">' + charSvg('shawki', 170, 'Shawki') + '</div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button></div>', 'cream');
+  return true;
 }
 function celebrateMeal(m) {
   const left = m.meals.filter(x => !x.done).length;
   pop('limoun', t('zesty'), t('mealDown', { a: m.meals.length - left, b: left }) + ' · ' + t('leftShort', { n: fmt(Math.max(0, m.left)) }), '#F2A93B');
 }
 function celebrateDay() {
-  scene('<div class="sc-body"><div class="crew">' + charSvg('limoun', 90) + charSvg('zaytoun', 150, 'Zaytoun') + charSvg('mayya', 90) + '</div><div class="sc-big">' + esc(t('dayDoneTitle')) + '</div><p class="sc-p">' + esc(t('dayDoneBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra', 6000);
+  scene('<div class="sc-body"><div class="crew">' + charSvg('limoun', 110) + charSvg('zaytoun', 140, 'Zaytoun') + charSvg('mayya', 110) + '</div><div class="sc-big">' + esc(t('dayDoneTitle')) + '</div><p class="sc-p">' + esc(t('dayDoneBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra', 6000);
 }
 function celebrateKg(kg) {
-  scene('<div class="sc-body"><div class="crew">' + charSvg('shawki', 90) + charSvg('zaytoun', 150, 'Zaytoun') + charSvg('limoun', 90) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
+  scene('<div class="sc-body"><div class="crew">' + charSvg('shawki', 110) + charSvg('zaytoun', 140, 'Zaytoun') + charSvg('limoun', 110) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
 }
 
 /* ---------- actions ---------- */
@@ -880,6 +934,45 @@ function toggleMeal(slot) {
     else celebrateMeal(m);
   }
   checkBadges(); render();
+}
+/* ---------- barcode scan (camera + Open Food Facts; needs the internet) ---------- */
+let scanStop = null;
+function stopScan() { if (scanStop) { try { scanStop(); } catch (e) { } scanStop = null; } }
+async function openScan() {
+  sheet('<div class="h2" id="sheetH">' + esc(t('scanBarcode')) + '</div><p class="small muted b">' + esc(t('scanHint')) + '</p><div class="scanbox"><video id="scanV" playsinline muted></video></div><p class="small b" id="scanMsg" aria-live="polite"></p>' +
+    '<form data-form="scanManual" class="row" style="margin-top:8px"><label class="flex1"><span class="sr">' + esc(t('typeBarcode')) + '</span><input class="inp" id="scanIn" inputmode="numeric" placeholder="' + esc(t('typeBarcode')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.chev + '</button></form>' +
+    '<button class="btn sec block" style="margin-top:12px" data-act="closeSheet">' + esc(t('close')) + '</button>');
+  const v = $('#scanV'), msg = $('#scanMsg'), say = m => { if (msg) msg.textContent = m; };
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    v.srcObject = stream; await v.play();
+    let alive = true; scanStop = () => { alive = false; stream.getTracks().forEach(tr => tr.stop()); };
+    if ('BarcodeDetector' in window) {
+      const det = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
+      const tick = async () => { if (!alive || !document.contains(v)) { stopScan(); return; } try { const c = await det.detect(v); if (c.length) { stopScan(); lookupBarcode(c[0].rawValue); return; } } catch (e) { } setTimeout(tick, 300); };
+      tick();
+    } else {
+      say(t('scanLoading'));
+      await new Promise((res, rej) => { if (window.ZXing) return res(); const sc = document.createElement('script'); sc.src = 'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+      const reader = new window.ZXing.BrowserMultiFormatReader();
+      say('');
+      reader.decodeFromVideoElementContinuously(v, r => { if (r && alive) { stopScan(); try { reader.reset(); } catch (e) { } lookupBarcode(r.getText()); } });
+      const prev = scanStop; scanStop = () => { try { reader.reset(); } catch (e) { } prev(); };
+    }
+  } catch (e) { say(t('scanNoCam')); }
+}
+async function lookupBarcode(code) {
+  code = String(code || '').replace(/\D/g, ''); if (!code) return;
+  const mine = (store.get('codes', {}) || {})[code];
+  if (mine) { openQty({ n: mine.n, k: mine.k, icon: pickIcon(mine.n) }); return; }
+  const msg = $('#scanMsg'); if (msg) msg.textContent = t('searching');
+  try {
+    const r = await fetch('https://world.openfoodfacts.org/api/v2/product/' + code + '.json?fields=product_name,brands,nutriments,serving_size');
+    const j = await r.json(), p = j.product || {}, k = Math.round((p.nutriments || {})['energy-kcal_100g'] || 0);
+    if (j.status === 1 && p.product_name && k) { openQty({ n: [p.product_name, p.brands && p.brands.split(',')[0]].filter(Boolean).join(' · ').slice(0, 60), per100: k, icon: pickIcon(p.product_name), serving: p.serving_size || '' }); return; }
+    ui.scanCode = code;
+    sheet('<div class="h2" id="sheetH">' + esc(t('scanNotFound')) + '</div><p class="small muted b">' + esc(t('scanNotFoundBody')) + '</p><form data-form="extra"><label class="field"><span>' + esc(t('whatWasIt')) + '</span><input class="inp" id="exN" required data-autofocus></label><label class="field"><span>' + esc(t('howManyKcal')) + '</span><input class="inp" id="exK" type="number" inputmode="numeric" min="0" max="3000" required></label><button class="btn pri block" type="submit" style="margin-top:12px">' + esc(t('add')) + '</button></form>');
+  } catch (e) { if (msg) msg.textContent = t('offFail'); }
 }
 function openQty(q) {
   ui.qty = q;
@@ -941,7 +1034,8 @@ function openMix(slot, date, d) {
   scan(me, true);
   S.plans.filter(p => p.builtin && p.id !== me.id && p.days && p.days.length).sort((a, b) => Math.abs(a.target - me.target) - Math.abs(b.target - me.target)).forEach(p => scan(p, false));
   const seen = new Set();
-  const list = cands.filter(c => { const key = (c.o.title || '').toLowerCase() + '|' + c.k; if (seen.has(key)) return false; seen.add(key); return true; }).sort((a, b) => Math.abs(a.diff) - Math.abs(b.diff));
+  const favs = store.get('favs', []) || [];
+  const list = cands.filter(c => { const key = (c.o.title || '').toLowerCase() + '|' + c.k; if (seen.has(key)) return false; seen.add(key); return true; }).sort((a, b) => (favs.includes((b.o.title || '').toLowerCase()) - favs.includes((a.o.title || '').toLowerCase())) || Math.abs(a.diff) - Math.abs(b.diff));
   ui.mix = { slot, date, d: dd, list, sel: list.findIndex(c => c.cur), all: false, always: !date };
   drawMix();
 }
@@ -950,7 +1044,8 @@ function drawMix() {
   sheet('<div class="h2">' + esc(t('mixTitle', { m: slotName(mx.slot).toLowerCase() })) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(t('mixSub', { k: fmt(mx.list.find(c => c.cur) ? mx.list.find(c => c.cur).k : 0) })) + '</p>' +
     '<div class="coach small-coach">' + charSvg('shawki', 60) + '<div class="bubble">' + esc(t('mixTip')) + '</div></div>' +
     '<div class="row"><button class="chip" data-act="mixAll" data-v="0" aria-pressed="' + !mx.all + '">' + esc(t('within50')) + '</button><button class="chip" data-act="mixAll" data-v="1" aria-pressed="' + mx.all + '">' + esc(t('allMeals', { m: slotName(slotGroup(mx.slot) === 'snack' ? 'snack1' : mx.slot).toLowerCase() })) + '</button></div>' +
-    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + esc(c.o.title) + '</span><span class="small muted b">' + esc(c.from + (c.o.est ? ' · ' + t('estimate') : '') + (c.cur ? ' · ' + t('current') : '')) + '</span></span><span class="end"><b class="block">' + fmt(c.k) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff)) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
+    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(c.o.title) + '</span><span class="small muted b">' + esc(c.from + (c.o.est ? ' · ' + t('estimate') : '') + (c.cur ? ' · ' + t('current') : '')) + '</span></span><span class="end"><b class="block">' + fmt(c.k) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff)) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
+    (mx.list[mx.sel] ? '<button class="btn ghost sm" style="margin-top:10px" data-act="mixFav">' + esc((store.get('favs', []) || []).includes((mx.list[mx.sel].o.title || '').toLowerCase()) ? t('favOff') : t('favOn')) + '</button>' : '') +
     (mx.date ? '<label class="checkrow"><input type="checkbox" id="mixAlways"' + (mx.always ? ' checked' : '') + '> ' + esc(t('useEvery', { d: mx.d + 1 })) + '</label>' : '') +
     '<button class="btn pri block" style="margin-top:14px" data-act="mixApply">' + esc(mx.date ? t('swapToday') : t('useOnDay', { d: mx.d + 1 })) + '</button>');
 }
@@ -1040,7 +1135,7 @@ function reviewPlan(p) {
   p.double = (p.notes || []).some(n => /double\s*(1|one)?\s*snack/i.test(n));
   sheet('<div class="h2">' + esc(t('reviewTitle')) + '</div><form data-form="review"><label class="field"><span>' + esc(t('reviewName')) + '</span><input class="inp" id="rvName" value="' + esc(p.name) + '" required></label>' +
     '<label class="field"><span>' + esc(t('reviewTarget')) + '</span><input class="inp" id="rvT" type="number" inputmode="numeric" min="800" max="5000" step="10" value="' + esc(p.target || '') + '" placeholder="1500"></label>' +
-    '<p class="small b">' + esc(t('reviewFound', { d: p.days.length, m: meals, r: p.recipes.length, f: p.flex.length, s: p.swaps.length })) + '</p>' +
+    '<p class="small b">' + esc(t(p.days.length === 1 ? 'reviewFound1' : 'reviewFound', { d: p.days.length, m: meals, r: p.recipes.length, f: p.flex.length, s: p.swaps.length })) + '</p>' +
     '<div class="card"><div class="small muted b">' + esc(d0.label) + '</div><ul class="items">' + d0.meals.map(m => '<li><span><b>' + esc(slotName(m.slot)) + '</b> · ' + esc(m.options[0].title) + '</span><span class="muted">' + (m.options[0].kcal ? fmt(m.options[0].kcal) : '—') + '</span></li>').join('') + '</ul></div>' +
     '<div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="closeSheet">' + esc(t('cancel')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('reviewSave')) + '</button></div></form>');
 }
@@ -1131,6 +1226,7 @@ document.addEventListener('click', async e => {
     case 'mixAll': ui.mix.all = b.dataset.v === '1'; drawMix(); break;
     case 'mixPick': { const al = $('#mixAlways'); if (al) ui.mix.always = al.checked; ui.mix.sel = Number(b.dataset.i); drawMix(); break; }
     case 'mixApply': applyMix(); break;
+    case 'mixFav': { const c = ui.mix.list[ui.mix.sel]; if (!c) break; const k = (c.o.title || '').toLowerCase(); let fv = store.get('favs', []) || []; fv = fv.includes(k) ? fv.filter(x => x !== k) : fv.concat([k]); store.set('favs', fv); const al = $('#mixAlways'); if (al) ui.mix.always = al.checked; drawMix(); break; }
     case 'part': {
       const slot = b.dataset.slot, c = b.dataset.c, i = Number(b.dataset.i), d = Number(b.dataset.d), date = b.dataset.date || null, pid = plan().id;
       const always = !date || ($('#partAlways') && $('#partAlways').checked);
@@ -1168,6 +1264,9 @@ document.addEventListener('click', async e => {
     case 'qtyStep': { const i = $('#qN'); if (i) { i.value = Math.max(Number(i.min) || 0.5, (Number(i.value) || 0) + Number(b.dataset.v)); qtyLive(); } break; }
     case 'qtyAdd': { const q = ui.qty, v = Number($('#qN').value) || 0; if (!q || v <= 0) break; const k = q.per100 ? q.per100 * v / 100 : q.k * v; addExtra(q.per100 ? q.n + ' (' + v + ' g)' : (v === 1 ? q.n : q.n + ' × ' + fmtNum(v)), Math.round(k), q.icon); break; }
     case 'offSearch': offSearch(); break;
+    case 'scan': openScan(); break;
+    case 'a2hsHide': st.a2hsDone = true; save('settings'); render(); break;
+    case 'a2hsInstall': if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (err) { } installEvt = null; st.a2hsDone = true; save('settings'); render(); } break;
     case 'offPick': { const r = (ui.off || [])[Number(b.dataset.i)]; if (r) openQty({ n: r.n, per100: r.k100, icon: pickIcon(r.n), serving: r.serving }); break; }
     case 'customExtra':
       sheet('<div class="h2">' + esc(t('customTitle')) + '</div><form data-form="extra"><label class="field"><span>' + esc(t('whatWasIt')) + '</span><input class="inp" id="exN" value="' + esc(b.dataset.n || '') + '" required' + (b.dataset.n ? '' : ' data-autofocus') + '></label><label class="field"><span>' + esc(t('howManyKcal')) + '</span><input class="inp" id="exK" type="number" inputmode="numeric" min="0" max="3000" required' + (b.dataset.n ? ' data-autofocus' : '') + '></label><p class="tiny muted b">' + esc(t('kcalHelp')) + '</p><button class="btn pri block" style="margin-top:14px" type="submit">' + esc(t('add')) + '</button></form>');
@@ -1226,7 +1325,8 @@ document.addEventListener('submit', async e => {
   e.preventDefault();
   const k = f.dataset.form, st = S.settings;
   if (k === 'signup') { submitSignup(); return; }
-  if (k === 'extra') { const n = $('#exN').value.trim(), kc = $('#exK').value; if (n && kc !== '') addExtra(n, kc); }
+  if (k === 'extra') { const n = $('#exN').value.trim(), kc = $('#exK').value; if (ui.scanCode && n && kc !== '') { const c = store.get('codes', {}) || {}; c[ui.scanCode] = { n, k: Math.round(Number(kc)) }; store.set('codes', c); ui.scanCode = null; } if (n && kc !== '') addExtra(n, kc); }
+  else if (k === 'scanManual') { stopScan(); lookupBarcode($('#scanIn').value); }
   else if (k === 'steps') { const v = parseInt($('#stepsIn').value, 10); const l = lg(today()); const before = l.steps || 0; l.steps = isFinite(v) ? Math.max(0, v) : null; save('logs'); closeSheet(); if (before < st.stepsGoal && (l.steps || 0) >= st.stepsGoal) pop('limoun', t('stepsGoalTitle'), t('stepsGoalBody'), '#7A9A3A'); checkBadges(); render(); }
   else if (k === 'kcal') { const pid = plan().id, v = $('#kIn').value, s = ui.kedit; S.kover[pid] = S.kover[pid] || {}; const key = s.d + '.' + s.s + '.' + s.o; if (v === '') delete S.kover[pid][key]; else S.kover[pid][key] = Math.max(0, Math.round(Number(v))); save('kover'); closeSheet(); render(); }
   else if (k === 'addGro') { const v = $('#groNew').value.trim(); if (!v) return; const { g } = groState(); v.split(/\s*[,\n]\s*/).filter(Boolean).forEach(x => g.extra.push({ id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: x.slice(0, 60) })); g.complete = false; save('gro'); render(); setTimeout(() => { const i = $('#groNew'); if (i) i.focus(); }, 0); }
@@ -1257,7 +1357,7 @@ document.addEventListener('change', async e => {
   const el = e.target, st = S.settings;
   if (el.dataset && el.dataset.set) {
     const key = el.dataset.set; let v = el.value;
-    if (key === 'height') v = v === '' ? null : Math.min(230, Math.max(120, Math.round(Number(v))));
+    if (key === 'height') { if (v !== '' && (Number(v) < 120 || Number(v) > 230)) { toast(t('heightRange')); el.value = st.height || ''; return; } v = v === '' ? null : Math.round(Number(v)); }
     if (key === 'waterL') v = Math.round(Number(v) * 4) / 4;
     if (key === 'stepsGoal') v = Math.round(Number(v));
     if (key === 'start' && !v) return;
@@ -1287,10 +1387,26 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeSheet(); const s = $('.scene'); if (s) s.remove(); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-wi]')) { e.preventDefault(); ui.wSel = Number(e.target.getAttribute('data-wi')); drawWeight(); const c = $('[data-wi="' + ui.wSel + '"]'); if (c) c.focus(); }
   if (e.key === 'Enter' && e.target.id === 'foodQ') { e.preventDefault(); const first = $('#foodRes .res'); if (first) first.click(); }
 });
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.cat')) { const k = 'cat:' + d.dataset.cat; d.open ? ui.open.add(k) : ui.open.delete(k); } }, true);
+window.addEventListener('popstate', () => {
+  if (ignorePop) { ignorePop = false; return; }
+  if ($('.sheet-bg')) { removeSheet(); return; }
+  const sc = $('.scene'); if (sc) sc.remove();
+  const h = location.hash.slice(1) || 'today'; if (TABS.some(x => x[0] === h) && h !== ui.tab) { ui.tab = h; render(); window.scrollTo(0, 0); }
+});
 window.addEventListener('hashchange', () => { if (readStepsHash()) { render(); return; } const h = location.hash.slice(1); if (TABS.some(x => x[0] === h) && h !== ui.tab) { ui.tab = h; render(); } });
+
+/* ---------- weekly prices (data/prices.json, updated by a GitHub job on Sundays) ---------- */
+function applyPrices(pj) {
+  if (!pj || !pj.items) return;
+  CANON.forEach(c => { const v = pj.items[c.id]; if (!v || !c.buy) return; if (v.perKg && c.buy.t === 'kg') c.buy.perKg = v.perKg; if (v.price && c.buy.t !== 'kg') c.buy.price = v.price; });
+  if (pj.date) PRICE_SOURCE.date = pj.date;
+}
+applyPrices(store.get('prices', null));
+if (!inFrame) fetch('data/prices.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(pj => { if (pj && pj.items) { store.set('prices', pj); applyPrices(pj); if (ui.tab === 'groceries') render(); } }).catch(() => { });
 
 /* ---------- start ---------- */
 const synced = readStepsHash();
