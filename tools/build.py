@@ -28,11 +28,17 @@ def png_bytes(im):
     b = io.BytesIO(); im.save(b, 'PNG', optimize=True); return b.getvalue()
 
 def foods_json():
-    out = []
-    for l in open(os.path.join(ROOT, 'tools', 'foods.txt'), encoding='utf-8'):
+    out, seen = [], set()
+    lines = []
+    for fn in ('foods.txt', 'foods2.txt'):
+        p = os.path.join(ROOT, 'tools', fn)
+        if os.path.exists(p): lines += open(p, encoding='utf-8').read().splitlines()
+    for l in lines:
         l = l.strip()
         if not l or l.startswith('#'): continue
         name, icon, por = l.split('|')
+        if name.lower() in seen: continue
+        seen.add(name.lower())
         for p in por.split(';'):
             lab, k = p.rsplit('=', 1)
             out.append([name + ' (' + lab + ')', int(k), icon])

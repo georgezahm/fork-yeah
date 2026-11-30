@@ -1,0 +1,732 @@
+# More foods (v2). Same format: name|icon|portion=kcal;portion=kcal  (approximate, typical portions)
+## Lebanese and Middle Eastern, more
+Kibbeh nayyeh|meat|1 plate (150 g)=330;2 tbsp=90
+Kibbeh labanieh|bowl|1 bowl=420;1 cup=300
+Shish barak|bowl|1 bowl=480;1 cup=340
+Fasolia bi zeit|bowl|1 cup=210;1 plate=320
+Bamia bi lahme|bowl|1 cup=240;1 plate=360
+Mfarakeh|egg|1 plate=310;1 cup=220
+Batata harra|potato|1 cup=230;1 plate=380
+Makanek|meat|5 pieces=300;1 piece=60
+Sujuk|meat|5 slices=220;1 sandwich=520
+Arayes|bread|1 piece=260;2 pieces=520
+Lahm bi ajeen|bread|1 small=150;1 large=330
+Fatayer sabanekh|bread|1 small=120;1 large=260
+Sambousek cheese|bread|1 piece=90;5 pieces=450
+Sambousek meat|bread|1 piece=110;5 pieces=550
+Rkakat|bread|1 piece=95;5 pieces=475
+Kaak bi simsim|bread|1 ring=320;half=160
+Kaak asrouneh|bread|1 piece=60;5 pieces=300
+Fattet hummus|bowl|1 cup=330;1 plate=520
+Fattet djej|bowl|1 plate=620;1 cup=400
+Moghrabieh|bowl|1 plate=560;1 cup=380
+Freekeh with chicken|rice|1 plate=520;1 cup=350
+Riz a djej|rice|1 plate=600;1 cup=380
+Kafta bil saynieh|meat|1 portion=480;1 cup=340
+Siyadiyeh|fish|1 plate=580;1 cup=390
+Samke harra|fish|1 portion=380;half=190
+Chicken shawarma plate|chicken|1 plate=780;half=390
+Beef shawarma plate|meat|1 plate=850;half=425
+Chicken shawarma wrap|chicken|1 wrap=480;half=240
+Beef shawarma wrap|meat|1 wrap=530;half=265
+Falafel wrap|bread|1 wrap=420;half=210
+Toshka|bread|1 sandwich=520;half=260
+Halloumi sandwich|cheese|1 sandwich=390;half=195
+Labneh sandwich|bread|1 sandwich=330;half=165
+Foul sandwich|bread|1 sandwich=380;half=190
+Batata sandwich|bread|1 sandwich=450;half=225
+Tawook sandwich|chicken|1 sandwich=460;half=230
+Kafta sandwich|meat|1 sandwich=520;half=260
+Hindbeh|leaf|1 cup=140;1 plate=220
+Salatet malfouf|leaf|1 cup=60;1 bowl=120
+Salata arabieh|leaf|1 cup=70;1 bowl=140
+Batinjan rahib|bowl|1 cup=180;3 tbsp=80
+Mutabal|bowl|3 tbsp=90;1 cup=270
+Shanklish salad|cheese|1 cup=220;3 tbsp=110
+Mouhammara|jar|2 tbsp=110;1 small bowl=330
+Ful medames with oil|bowl|1 cup=260;1 plate=400
+Balila|bowl|1 cup=240;1 plate=380
+Msabaha|bowl|1 cup=360;3 tbsp=140
+Kishk soup|bowl|1 bowl=280;1 cup=200
+Adas bi hamod|bowl|1 bowl=300;1 cup=210
+Shorbet freekeh|bowl|1 bowl=220;1 cup=160
+Mahshi koussa with laban|bowl|3 pieces=330;6 pieces=660
+Malfouf mahshi|bowl|5 rolls=300;10 rolls=600
+Warak enab bil zeit|leaf|5 pieces=180;10 pieces=360
+Sfouf|pudding|1 piece=220;half=110
+Nammoura|pudding|1 piece=240;half=120
+Maamoul dates|pudding|1 piece=150;3 pieces=450
+Maamoul pistachio|pudding|1 piece=180;3 pieces=540
+Baklawa|pudding|1 piece=110;3 pieces=330
+Knefeh nabulsieh|pudding|1 portion=450;half=225
+Knefeh bi kaak|pudding|1 sandwich=650;half=325
+Halawet el jibn|pudding|1 piece=170;3 pieces=510
+Mafroukeh|pudding|1 portion=420;half=210
+Ashta with honey|pudding|1 small bowl=280;2 tbsp=100
+Meghli|pudding|1 cup=260;half cup=130
+Mouhalabieh|pudding|1 cup=240;half cup=120
+Riz bi haleeb|pudding|1 cup=250;half cup=125
+Ouwaymat|pudding|5 pieces=300;10 pieces=600
+Kellaj|pudding|1 piece=380;half=190
+Ghraybeh|pudding|1 piece=110;3 pieces=330
+Karabij with natef|pudding|1 piece=140;3 pieces=420
+Jallab|coffee|1 glass=180;1 large=280
+Tamarind juice|coffee|1 glass=150;1 large=230
+Ayran|yogurt|1 cup=90;1 bottle=150
+Laban ayran salted|yogurt|1 cup=90;1 large=160
+Arak|coffee|1 shot=90;2 shots=180
+Lebanese coffee with sugar|coffee|1 cup=45;2 cups=90
+## Gulf, Persian and Turkish
+Chicken machboos|rice|1 plate=650;1 cup=380
+Lamb mandi|rice|1 plate=780;1 cup=420
+Chicken kabsa|rice|1 plate=640;1 cup=370
+Harees|bowl|1 bowl=360;1 cup=250
+Luqaimat|pudding|5 pieces=280;10 pieces=560
+Ghormeh sabzi with rice|rice|1 plate=620;1 cup=300
+Fesenjan with rice|rice|1 plate=720;1 cup=380
+Chelo kebab|meat|1 plate=780;1 skewer=280
+Tahdig|rice|1 piece=260;2 pieces=520
+Ash reshteh|bowl|1 bowl=340;1 cup=240
+Doner kebab plate|meat|1 plate=820;half=410
+Iskender kebab|meat|1 plate=760;half=380
+Lahmacun|bread|1 piece=260;2 pieces=520
+Pide with cheese|bread|1 piece=620;half=310
+Gozleme spinach cheese|bread|1 piece=430;half=215
+Menemen|egg|1 plate=320;half=160
+Simit|bread|1 ring=280;half=140
+Borek cheese|bread|1 piece=320;half=160
+Turkish delight|choco|2 pieces=90;5 pieces=225
+Kunefe Turkish|pudding|1 portion=520;half=260
+Sutlac rice pudding|pudding|1 bowl=260;half=130
+Turkish tea with sugar|coffee|1 glass=25;3 glasses=75
+## Italian
+Pizza margherita slice|bread|1 slice=250;2 slices=500
+Pizza pepperoni slice|bread|1 slice=300;2 slices=600
+Pizza quattro formaggi slice|bread|1 slice=320;2 slices=640
+Pizza vegetarian slice|bread|1 slice=230;2 slices=460
+Calzone|bread|1 whole=900;half=450
+Spaghetti bolognese|pasta|1 plate=650;1 cup=330
+Spaghetti carbonara|pasta|1 plate=780;1 cup=400
+Penne arrabbiata|pasta|1 plate=520;1 cup=280
+Fettuccine alfredo|pasta|1 plate=900;1 cup=450
+Pasta pesto|pasta|1 plate=680;1 cup=360
+Lasagna beef|pasta|1 piece=480;half=240
+Ravioli cheese tomato sauce|pasta|1 plate=520;1 cup=300
+Gnocchi tomato sauce|potato|1 plate=480;1 cup=260
+Risotto mushroom|rice|1 plate=560;1 cup=320
+Bruschetta tomato|bread|1 piece=90;3 pieces=270
+Garlic bread|bread|1 slice=150;3 slices=450
+Caprese salad|cheese|1 plate=320;half=160
+Minestrone soup|bowl|1 bowl=180;1 cup=120
+Tiramisu|pudding|1 portion=420;half=210
+Panna cotta|pudding|1 cup=320;half=160
+Cannoli|pudding|1 piece=230;2 pieces=460
+Gelato|pudding|1 scoop=140;2 scoops=280
+Focaccia|bread|1 piece=250;half=125
+Arancini|rice|1 ball=230;3 balls=690
+## French and European
+Croissant butter|bread|1 piece=270;half=135
+Pain au chocolat|choco|1 piece=300;half=150
+Croque monsieur|cheese|1 sandwich=520;half=260
+Quiche lorraine|egg|1 slice=420;half=210
+Crepe nutella|choco|1 crepe=420;half=210
+Crepe ham cheese|cheese|1 crepe=390;half=195
+French onion soup|bowl|1 bowl=380;1 cup=250
+Ratatouille|bowl|1 cup=150;1 plate=240
+Beef bourguignon|meat|1 plate=560;1 cup=380
+Coq au vin|chicken|1 plate=520;1 cup=350
+Steak frites|meat|1 plate=950;half=475
+Eclair chocolate|choco|1 piece=260;2 pieces=520
+Macaron|pudding|1 piece=90;3 pieces=270
+Creme brulee|pudding|1 ramekin=340;half=170
+Paella|rice|1 plate=620;1 cup=350
+Spanish tortilla|egg|1 slice=230;2 slices=460
+Patatas bravas|potato|1 portion=380;half=190
+Churros|pudding|3 pieces=330;6 pieces=660
+Gazpacho|bowl|1 bowl=150;1 cup=100
+Greek salad|leaf|1 bowl=320;half=160
+Moussaka|meat|1 portion=520;half=260
+Souvlaki pita|meat|1 wrap=560;half=280
+Spanakopita|bread|1 piece=320;half=160
+Tzatziki|yogurt|3 tbsp=60;half cup=130
+Fish and chips|fish|1 portion=850;half=425
+Shepherd's pie|meat|1 portion=520;half=260
+Full English breakfast|egg|1 plate=850;half=425
+Scone with jam and cream|bread|1 scone=420;half=210
+Bratwurst in bun|meat|1 piece=480;half=240
+Schnitzel|meat|1 piece=520;half=260
+Apple strudel|pudding|1 slice=320;half=160
+Pierogi|bowl|5 pieces=380;10 pieces=760
+Goulash|meat|1 bowl=430;1 cup=300
+Swedish meatballs|meat|8 pieces=400;4 pieces=200
+## American and fast food
+Cheeseburger fast food|burger|1 burger=300;2 burgers=600
+Double cheeseburger|burger|1 burger=450;half=225
+Large beef burger with cheese|burger|1 burger=560;half=280
+Chicken burger crispy|burger|1 burger=520;half=260
+Grilled chicken burger|burger|1 burger=420;half=210
+Veggie burger|burger|1 burger=400;half=200
+Hot dog|meat|1 hot dog=290;2 hot dogs=580
+Chicken nuggets|chicken|6 pieces=280;9 pieces=420
+Fried chicken piece|chicken|1 breast=480;1 drumstick=190
+Chicken wings buffalo|chicken|6 wings=480;10 wings=800
+French fries medium|potato|1 medium=340;1 large=490
+Onion rings|potato|8 rings=410;half=205
+Mac and cheese|pasta|1 cup=400;1 bowl=600
+BBQ ribs|meat|half rack=650;3 ribs=330
+Pulled pork sandwich|meat|1 sandwich=560;half=280
+Philly cheesesteak|meat|1 sandwich=700;half=350
+Club sandwich|bread|1 sandwich=590;half=295
+BLT sandwich|bread|1 sandwich=440;half=220
+Tuna sandwich|fish|1 sandwich=390;half=195
+Turkey sandwich|bread|1 sandwich=360;half=180
+Grilled cheese sandwich|cheese|1 sandwich=400;half=200
+Caesar salad with chicken|leaf|1 bowl=520;half=260
+Cobb salad|leaf|1 bowl=600;half=300
+Coleslaw|leaf|half cup=150;1 cup=300
+Pancakes with syrup|bread|3 pancakes=520;1 pancake=170
+Waffle with syrup|bread|1 waffle=380;2 waffles=760
+French toast|bread|2 slices=360;1 slice=180
+Bagel with cream cheese|bread|1 bagel=420;half=210
+Bagel plain|bread|1 bagel=280;half=140
+Muffin blueberry|pudding|1 muffin=420;half=210
+Donut glazed|pudding|1 donut=260;2 donuts=520
+Donut chocolate filled|choco|1 donut=330;half=165
+Cinnamon roll|pudding|1 roll=420;half=210
+Brownie|choco|1 piece=230;2 pieces=460
+Cheesecake|pudding|1 slice=430;half=215
+Apple pie|pudding|1 slice=410;half=205
+Chocolate chip cookie|choco|1 cookie=160;3 cookies=480
+Milkshake chocolate|choco|1 medium=560;1 small=380
+Ice cream sundae|pudding|1 sundae=380;half=190
+## Mexican and Latin
+Chicken burrito|chicken|1 burrito=680;half=340
+Beef burrito|meat|1 burrito=740;half=370
+Burrito bowl chicken|bowl|1 bowl=620;half=310
+Chicken tacos|chicken|2 tacos=380;1 taco=190
+Beef tacos|meat|2 tacos=420;1 taco=210
+Fish tacos|fish|2 tacos=400;1 taco=200
+Quesadilla cheese|cheese|1 whole=520;half=260
+Chicken quesadilla|chicken|1 whole=600;half=300
+Nachos with cheese|choco|1 plate=680;half=340
+Guacamole|avocado|3 tbsp=90;half cup=230
+Salsa|tomato|3 tbsp=15;half cup=40
+Chili con carne|meat|1 bowl=380;1 cup=270
+Enchiladas chicken|chicken|2 pieces=560;1 piece=280
+Fajitas chicken|chicken|1 portion=550;half=275
+Empanada beef|bread|1 piece=300;2 pieces=600
+Arepa cheese|bread|1 arepa=350;half=175
+Ceviche|fish|1 cup=180;1 plate=280
+Rice and beans|rice|1 cup=310;1 plate=480
+## Indian and South Asian
+Butter chicken with rice|chicken|1 plate=780;1 cup curry=440
+Chicken tikka masala|chicken|1 cup=420;1 plate with rice=750
+Chicken tikka dry|chicken|6 pieces=280;3 pieces=140
+Lamb rogan josh|meat|1 cup=410;1 plate with rice=720
+Chicken biryani|rice|1 plate=650;1 cup=370
+Vegetable biryani|rice|1 plate=520;1 cup=300
+Palak paneer|cheese|1 cup=360;half cup=180
+Chana masala|lentils|1 cup=290;half cup=145
+Dal tadka|lentils|1 cup=230;half cup=115
+Aloo gobi|potato|1 cup=200;half cup=100
+Samosa vegetable|bread|1 piece=260;2 pieces=520
+Pakora|bread|5 pieces=300;3 pieces=180
+Naan plain|bread|1 naan=260;half=130
+Garlic naan|bread|1 naan=300;half=150
+Roti chapati|bread|1 piece=110;2 pieces=220
+Paratha|bread|1 piece=260;half=130
+Raita|yogurt|half cup=70;1 cup=140
+Mango lassi|yogurt|1 glass=260;1 large=400
+Masala chai with sugar|coffee|1 cup=110;1 large=170
+Gulab jamun|pudding|1 piece=150;2 pieces=300
+Dosa plain|bread|1 dosa=170;2 dosa=340
+Masala dosa|potato|1 dosa=380;half=190
+Idli|rice|2 pieces=120;4 pieces=240
+## Chinese and East Asian
+Fried rice chicken|rice|1 plate=620;1 cup=330
+Egg fried rice|rice|1 plate=560;1 cup=300
+Chicken chow mein|pasta|1 plate=620;1 cup=330
+Beef chow mein|pasta|1 plate=680;1 cup=360
+Sweet and sour chicken|chicken|1 cup=420;1 plate with rice=760
+Kung pao chicken|chicken|1 cup=380;1 plate with rice=700
+Orange chicken|chicken|1 cup=480;1 plate with rice=800
+Beef and broccoli|meat|1 cup=320;1 plate with rice=620
+Spring roll fried|bread|1 roll=150;3 rolls=450
+Dumplings steamed|bowl|5 pieces=250;10 pieces=500
+Dumplings fried|bowl|5 pieces=350;10 pieces=700
+Hot and sour soup|bowl|1 bowl=160;1 cup=95
+Wonton soup|bowl|1 bowl=230;1 cup=150
+Peking duck pancakes|meat|3 pancakes=380;6 pancakes=760
+Mapo tofu|bowl|1 cup=330;half cup=165
+Steamed bao pork|bread|1 bun=230;2 buns=460
+Sushi salmon nigiri|fish|2 pieces=120;6 pieces=360
+Sushi tuna nigiri|fish|2 pieces=110;6 pieces=330
+California roll|fish|6 pieces=260;8 pieces=350
+Salmon avocado roll|fish|6 pieces=300;8 pieces=400
+Spicy tuna roll|fish|6 pieces=290;8 pieces=390
+Tempura shrimp roll|fish|6 pieces=420;8 pieces=560
+Sashimi salmon|fish|5 pieces=180;10 pieces=360
+Edamame salted|bowl|1 cup=190;half cup=95
+Miso soup|bowl|1 bowl=60;2 bowls=120
+Chicken teriyaki with rice|chicken|1 plate=650;half=325
+Chicken katsu curry|chicken|1 plate=850;half=425
+Ramen tonkotsu|bowl|1 bowl=800;half=400
+Ramen shoyu|bowl|1 bowl=550;half=275
+Udon soup|bowl|1 bowl=450;half=225
+Yakitori chicken|chicken|2 skewers=180;4 skewers=360
+Gyoza|bowl|5 pieces=300;10 pieces=600
+Onigiri|rice|1 piece=200;2 pieces=400
+Mochi ice cream|pudding|1 piece=100;3 pieces=300
+Bibimbap|rice|1 bowl=600;half=300
+Korean fried chicken|chicken|5 pieces=600;3 pieces=360
+Bulgogi with rice|meat|1 plate=640;half=320
+Kimchi|leaf|half cup=20;1 cup=40
+Pad thai chicken|pasta|1 plate=680;half=340
+Pad see ew|pasta|1 plate=650;half=325
+Green curry chicken|chicken|1 cup=420;1 plate with rice=750
+Red curry beef|meat|1 cup=450;1 plate with rice=780
+Massaman curry|meat|1 cup=480;1 plate with rice=800
+Tom yum soup|bowl|1 bowl=150;1 cup=90
+Tom kha gai|bowl|1 bowl=320;1 cup=210
+Thai papaya salad|leaf|1 plate=150;half=75
+Pho beef|bowl|1 bowl=480;half=240
+Banh mi|bread|1 sandwich=520;half=260
+Vietnamese spring roll fresh|leaf|1 roll=110;3 rolls=330
+Nasi goreng|rice|1 plate=650;half=325
+Chicken satay with peanut sauce|chicken|4 skewers=380;2 skewers=190
+## African
+Jollof rice|rice|1 plate=520;1 cup=300
+Egusi soup|bowl|1 bowl=520;1 cup=350
+Fufu|bowl|1 ball=330;half=165
+Moroccan chicken tagine|chicken|1 plate=520;1 cup=330
+Couscous with vegetables|rice|1 plate=450;1 cup=260
+Shakshuka|egg|1 plate=330;half=165
+Injera|bread|1 piece=180;2 pieces=360
+Doro wat|chicken|1 cup=380;1 plate=560
+Bobotie|meat|1 portion=450;half=225
+Koshari|lentils|1 plate=700;1 cup=350
+Molokhia Egyptian with rice|rice|1 plate=480;1 cup=240
+Feteer meshaltet|bread|1 slice=320;half=160
+## Breakfast and cereals
+Cornflakes with milk|bowl|1 bowl=230;half bowl=115
+Granola with milk|bowl|1 bowl=420;half bowl=210
+Muesli with milk|bowl|1 bowl=340;half bowl=170
+Bran flakes with milk|bowl|1 bowl=210;half bowl=105
+Chocolate cereal with milk|choco|1 bowl=280;half bowl=140
+Overnight oats|bowl|1 jar=350;half jar=175
+Porridge with milk|bowl|1 bowl=280;half bowl=140
+Porridge with water|bowl|1 bowl=160;half bowl=80
+Chia pudding|bowl|1 cup=260;half cup=130
+Acai bowl|berries|1 bowl=480;half=240
+Smoothie bowl|berries|1 bowl=380;half=190
+Avocado toast|avocado|1 slice=250;2 slices=500
+Eggs benedict|egg|2 halves=650;1 half=325
+Scrambled eggs on toast|egg|1 plate=380;half=190
+Omelette cheese|omelet|2 eggs=300;3 eggs=430
+Omelette vegetable|omelet|2 eggs=220;3 eggs=310
+Egg white omelette|omelet|4 whites=110;6 whites=160
+Boiled egg|egg|1 egg=75;2 eggs=150
+Fried egg|egg|1 egg=90;2 eggs=180
+Toast with butter|bread|1 slice=130;2 slices=260
+Toast with jam|bread|1 slice=140;2 slices=280
+Toast with peanut butter|bread|1 slice=190;2 slices=380
+Rice cake with peanut butter|ricecake|1 cake=130;2 cakes=260
+Cottage cheese|cheese|half cup=100;1 cup=200
+Greek yogurt plain 0%|yogurt|1 cup (170 g)=100;1 tub=100
+Greek yogurt with honey|yogurt|1 cup=200;half=100
+Skyr|yogurt|1 cup=110;1 tub=100
+Fruit yogurt|yogurt|1 pot=140;2 pots=280
+Kefir|yogurt|1 cup=110;1 bottle=170
+## Snacks and sweets, more
+Protein bar|choco|1 bar=210;half=105
+Granola bar|choco|1 bar=130;2 bars=260
+Rice crackers|ricecake|10 crackers=120;20 crackers=240
+Pretzels|popcorn|1 handful=110;1 bag=380
+Potato chips|potato|1 small bag=150;1 large bag=530
+Tortilla chips|potato|1 handful=140;1 bag=500
+Popcorn butter|popcorn|1 cup=55;1 cinema medium=550
+Trail mix|nuts|1 handful=170;quarter cup=170
+Dark chocolate 85%|choco|2 squares=120;1 bar=600
+Milk chocolate bar|choco|1 bar (45 g)=240;2 squares=60
+White chocolate|choco|1 bar (45 g)=250;2 squares=60
+Chocolate wafer bar|choco|1 bar=220;2 fingers=105
+Caramel chocolate bar|choco|1 bar=230;half=115
+Peanut chocolate bar|choco|1 bar=250;half=125
+Hazelnut spread|jar|1 tbsp=100;2 tbsp=200
+Gummy bears|pudding|10 pieces=85;1 bag=350
+Marshmallows|pudding|4 pieces=90;10 pieces=230
+Lollipop|pudding|1 piece=50;2 pieces=100
+Jelly cup|pudding|1 cup=80;2 cups=160
+Frozen yogurt|yogurt|1 cup=220;half cup=110
+Ice cream cone|pudding|1 cone=250;1 kids cone=150
+Ice lolly fruit|pudding|1 lolly=70;2 lollies=140
+Digestive biscuit|choco|1 biscuit=70;3 biscuits=210
+Oreo-style cookie|choco|1 cookie=55;3 cookies=165
+Shortbread|pudding|1 finger=100;3 fingers=300
+Cupcake|pudding|1 cupcake=320;half=160
+Chocolate cake|choco|1 slice=400;half=200
+Carrot cake|pudding|1 slice=420;half=210
+Banana bread|bread|1 slice=230;2 slices=460
+Pound cake|pudding|1 slice=260;half=130
+Fruit tart|pudding|1 slice=320;half=160
+Chocolate mousse|choco|1 cup=360;half cup=180
+Rice pudding packaged|pudding|1 pot=140;2 pots=280
+## Fruit, more
+Apricots fresh|apple|2 apricots=35;4 apricots=70
+Plums|apple|2 plums=60;4 plums=120
+Nectarine|orange|1 medium=60;2=120
+Grapefruit|orange|half=50;1 whole=100
+Lychees|berries|10 pieces=65;20 pieces=130
+Persimmon kaki|orange|1 medium=120;half=60
+Guava|apple|1 medium=40;2=80
+Passion fruit|berries|2 fruits=35;4 fruits=70
+Papaya|orange|1 cup=60;half fruit=120
+Dragon fruit|berries|1 cup=100;half fruit=60
+Raspberries|berries|1 cup=65;half cup=32
+Blackberries|berries|1 cup=62;half cup=31
+Cantaloupe melon|orange|1 cup=55;1 slice=35
+Honeydew melon|orange|1 cup=60;1 slice=40
+Loquat akidinia|orange|5 pieces=50;10 pieces=100
+Mulberries tout|berries|1 cup=60;half cup=30
+Prickly pear sabbara|berries|2 fruits=80;4 fruits=160
+Green almonds fresh|nuts|1 cup=50;2 cups=100
+Jarenk green plums|apple|10 pieces=60;20 pieces=120
+Raisins|dates|2 tbsp=60;quarter cup=120
+Dried figs|dates|2 figs=95;4 figs=190
+Dried mango|dates|5 slices=160;1 bag=320
+Prunes|dates|3 prunes=70;6 prunes=140
+Medjool date|dates|1 date=65;3 dates=200
+Coconut fresh|nuts|1 piece (45 g)=160;half cup shredded=140
+## Vegetables and sides
+Steamed vegetables|broccoli|1 cup=55;2 cups=110
+Roasted vegetables with oil|broccoli|1 cup=150;2 cups=300
+Grilled zucchini|broccoli|1 cup=60;2 cups=120
+Grilled eggplant|broccoli|1 cup=90;2 cups=180
+Sauteed spinach|leaf|1 cup=90;half cup=45
+Sauteed mushrooms|mushroom|1 cup=110;half cup=55
+Corn on the cob|potato|1 ear=90;2 ears=180
+Sweet corn|potato|half cup=70;1 cup=140
+Green peas|leaf|half cup=60;1 cup=120
+Baked sweet potato|potato|1 medium=120;1 large=200
+Mashed potatoes|potato|1 cup=240;half cup=120
+Baked potato with butter|potato|1 medium=260;1 large=380
+Roast potatoes|potato|1 cup=260;5 pieces=300
+Hash brown|potato|1 piece=150;2 pieces=300
+Potato wedges|potato|1 portion=330;half=165
+Cauliflower rice|broccoli|1 cup=25;2 cups=50
+Zucchini noodles|broccoli|1 cup=20;2 cups=40
+Konjac noodles|bowl|100 g=10;200 g=20
+Quinoa salad|leaf|1 cup=280;half cup=140
+Tabbouleh with quinoa|leaf|1 cup=180;half cup=90
+Lentil salad|lentils|1 cup=230;half cup=115
+Chickpea salad|lentils|1 cup=260;half cup=130
+Beetroot salad|leaf|1 cup=90;half cup=45
+Rocca salad|leaf|1 bowl=60;1 bowl with oil=160
+## Proteins, plain
+Grilled salmon fillet|fish|150 g=310;100 g=205
+Baked white fish|fish|150 g=150;200 g=200
+Grilled shrimp|fish|150 g=150;10 shrimp=100
+Tuna in water|fish|1 can (120 g)=130;half can=65
+Tuna in oil drained|fish|1 can (120 g)=230;half can=115
+Sardines in oil|fish|1 can=200;half can=100
+Smoked salmon|fish|50 g=90;100 g=180
+Grilled chicken thigh|chicken|1 thigh=210;2 thighs=420
+Roast chicken leg with skin|chicken|1 leg=320;half=160
+Turkey breast slices|meat|3 slices=70;6 slices=140
+Lean beef steak|meat|150 g=300;200 g=400
+Ribeye steak|meat|200 g=580;300 g=870
+Lamb chops|meat|2 chops=420;4 chops=840
+Beef liver|meat|100 g=190;150 g=285
+Tofu firm|bowl|100 g=145;200 g=290
+Tempeh|bowl|100 g=190;50 g=95
+Halloumi grilled|cheese|2 slices (50 g)=160;100 g=320
+Akkawi cheese|cheese|2 slices (60 g)=170;100 g=280
+Feta cheese|cheese|30 g=80;60 g=160
+Mozzarella|cheese|30 g=85;1 ball (125 g)=300
+Cheddar slice|cheese|1 slice=110;2 slices=220
+Parmesan grated|cheese|1 tbsp=22;quarter cup=110
+Cream cheese light|cheese|1 tbsp=30;2 tbsp=60
+Protein shake with water|yogurt|1 scoop=120;2 scoops=240
+Protein shake with milk|yogurt|1 scoop=240;2 scoops=360
+## Bread and grains, more
+Pita whole wheat|bread|1 small=80;1 large=170
+Markouk bread|bread|1 sheet=150;half sheet=75
+Tortilla wrap|bread|1 wrap=180;1 large=280
+Whole grain wrap|bread|1 wrap=150;1 large=230
+Sourdough slice|bread|1 slice=120;2 slices=240
+Rye bread|bread|1 slice=80;2 slices=160
+Burger bun|bread|1 bun=150;half=75
+Brioche bun|bread|1 bun=220;half=110
+Baguette|bread|1 piece (10 cm)=180;half baguette=430
+Ciabatta roll|bread|1 roll=250;half=125
+Crackers whole wheat|bread|5 crackers=110;10 crackers=220
+Bulgur cooked|rice|1 cup=150;half cup=75
+Brown rice cooked|rice|1 cup=215;half cup=110
+Basmati rice cooked|rice|1 cup=210;half cup=105
+Couscous cooked|rice|1 cup=175;half cup=90
+Whole wheat pasta cooked|pasta|1 cup=175;half cup=90
+Egg noodles cooked|pasta|1 cup=220;half cup=110
+Rice noodles cooked|pasta|1 cup=190;half cup=95
+Oats dry|bowl|40 g=150;80 g=300
+## Drinks, more
+Cappuccino skim|coffee|1 regular=80;1 large=120
+Cappuccino whole milk|coffee|1 regular=130;1 large=190
+Latte oat milk|coffee|1 regular=150;1 large=220
+Flat white|coffee|1 cup=110;1 large=160
+Iced latte|coffee|1 regular=130;1 large=190
+Iced caramel latte|coffee|1 regular=250;1 large=350
+Frappuccino-style iced blended|coffee|1 regular=380;1 large=480
+Mocha|choco|1 regular=290;1 large=400
+Hot chocolate|choco|1 cup=200;1 large=320
+Espresso|coffee|1 shot=2;2 shots=5
+Americano|coffee|1 cup=10;1 large=15
+Matcha latte|coffee|1 regular=190;1 large=260
+Bubble tea|coffee|1 regular=320;1 large=450
+Fresh lemonade|lemon|1 glass=120;1 large=180
+Mint lemonade|lemon|1 glass=130;1 large=200
+Fresh carrot juice|carrot|1 glass=95;1 large=150
+Green smoothie|berries|1 glass=180;1 large=280
+Fruit cocktail juice|orange|1 glass=200;1 large=320
+Coconut water|nuts|1 cup=45;1 bottle=90
+Cola regular|coffee|1 can=140;1 bottle 500 ml=210
+Cola zero|coffee|1 can=0;1 bottle=1
+Lemon-lime soda|lemon|1 can=150;1 bottle=220
+Iced tea sweetened|coffee|1 bottle=180;1 glass=90
+Energy drink|coffee|1 can=110;1 large can=220
+Sports drink|coffee|1 bottle=130;half=65
+Beer regular|coffee|1 can=150;1 pint=210
+Beer light|coffee|1 can=100;1 pint=140
+Red wine|berries|1 glass (150 ml)=125;1 large glass=210
+White wine|coffee|1 glass (150 ml)=120;1 large glass=200
+Rosé wine|berries|1 glass (150 ml)=120;1 large glass=200
+Prosecco|coffee|1 glass=90;2 glasses=180
+Gin and tonic|lemon|1 glass=170;2 glasses=340
+Vodka soda|lemon|1 glass=100;2 glasses=200
+Whisky|coffee|1 shot=100;2 shots=200
+Mojito|leaf|1 glass=220;2 glasses=440
+Margarita|lemon|1 glass=270;2 glasses=540
+Pina colada|nuts|1 glass=450;half=225
+Aperol spritz|orange|1 glass=170;2 glasses=340
+## Sauces and extras
+Ketchup|tomato|1 tbsp=20;2 tbsp=40
+Mayonnaise|jar|1 tbsp=95;1 tsp=30
+Light mayonnaise|jar|1 tbsp=45;1 tsp=15
+Mustard|jar|1 tbsp=10;1 tsp=3
+Garlic sauce toum|jar|1 tbsp=90;2 tbsp=180
+Tahini sauce|jar|1 tbsp=60;2 tbsp=120
+Pesto|jar|1 tbsp=80;2 tbsp=160
+Ranch dressing|jar|1 tbsp=70;2 tbsp=140
+Caesar dressing|jar|1 tbsp=80;2 tbsp=160
+Balsamic vinegar|jar|1 tbsp=15;2 tbsp=30
+Soy sauce|jar|1 tbsp=10;2 tbsp=20
+Sweet chilli sauce|jar|1 tbsp=40;2 tbsp=80
+BBQ sauce|jar|1 tbsp=30;2 tbsp=60
+Honey|jar|1 tsp=21;1 tbsp=64
+Maple syrup|jar|1 tbsp=52;2 tbsp=104
+Sugar|jar|1 tsp=16;1 tbsp=48
+Butter|oil|1 tsp=34;1 tbsp=100
+Ghee|oil|1 tsp=40;1 tbsp=120
+Olive oil|oil|1 tsp=40;1 tbsp=120
+Peanut butter|jar|1 tsp=33;1 tbsp=95
+Almond butter|jar|1 tsp=33;1 tbsp=98
+Jam|jar|1 tsp=17;1 tbsp=50
+Cream cheese full|cheese|1 tbsp=50;2 tbsp=100
+Whipped cream|pudding|2 tbsp=50;half cup=150
+Sour cream|yogurt|1 tbsp=30;2 tbsp=60
+Pickles|cucumber|3 pieces=10;1 cup=20
+Olives green|olive|5 olives=25;10 olives=50
+Olives black|olive|5 olives=35;10 olives=70
+Mixed nuts salted|nuts|1 handful (30 g)=180;quarter cup=200
+Pistachios|nuts|20 nuts=80;1 handful (30 g)=170
+Cashews|nuts|10 nuts=90;1 handful (30 g)=165
+Sunflower seeds|nuts|1 tbsp=50;quarter cup=200
+Pumpkin seeds|nuts|1 tbsp=45;quarter cup=180
+Walnuts|nuts|4 halves=55;1 handful (30 g)=195
+Almonds|nuts|12 almonds=85;1 handful (30 g)=175
+## Regional brands and packaged snacks (approximate)
+Tarboush chocolate marshmallow|choco|1 piece=95;2 pieces=190
+Unica chocolate wafer|choco|1 bar=130;2 bars=260
+Crave Gandour dark chocolate|choco|1 bar=150;half=75
+Choco Prince biscuits|choco|1 pack=150;2 biscuits=75
+Wafe Up wafers|choco|6 wafers=150;3 wafers=75
+Tango Mango candy|pudding|1 piece=70;2 pieces=140
+Jumbo diet bar|choco|1 bar=100;2 bars=200
+Mak bar white chocolate|choco|1 bar=150;half=75
+Ehrmann high protein pudding|pudding|1 cup=150;half=75
+Grapeful protein bar|choco|1 bar=200;half=100
+Picon cheese triangle|cheese|1 triangle=40;3 triangles=120
+Laughing cow light|cheese|1 triangle=25;3 triangles=75
+Kiri cream cheese|cheese|1 square=60;2 squares=120
+Master potato chips|potato|1 small bag=150;1 large bag=500
+Doritos-style corn chips|potato|1 small bag=150;1 large bag=500
+Pringles-style crisps|potato|10 crisps=110;half tube=400
+Cheetos-style puffs|potato|1 small bag=160;1 large bag=480
+Kinder Bueno bar|choco|1 bar=120;2 bars=240
+Kinder chocolate bar|choco|1 bar=60;4 bars=240
+Twix-style bar|choco|1 finger=125;2 fingers=250
+Snickers-style bar|choco|1 bar=250;half=125
+Mars-style bar|choco|1 bar=230;half=115
+Bounty-style bar|choco|1 piece=140;2 pieces=280
+KitKat-style 4 fingers|choco|1 bar=210;2 fingers=105
+Galaxy-style milk chocolate|choco|1 bar (40 g)=220;4 squares=110
+Toblerone-style piece|choco|3 pieces=160;1 bar (50 g)=270
+Ferrero-style hazelnut chocolate|choco|1 piece=75;3 pieces=225
+M&M-style peanuts|choco|1 bag (45 g)=230;half=115
+Maltesers-style|choco|1 bag (37 g)=185;half=95
+Lotus-style biscuit|pudding|1 biscuit=40;4 biscuits=160
+Petit beurre biscuit|pudding|1 biscuit=25;5 biscuits=125
+Tuc-style crackers|bread|5 crackers=120;10 crackers=240
+Ritz-style crackers|bread|5 crackers=80;10 crackers=160
+Rice cake chocolate coated|ricecake|1 cake=85;2 cakes=170
+Corn cakes light|ricecake|1 cake=25;3 cakes=75
+Kaak sticks|bread|5 sticks=110;10 sticks=220
+Bread sticks grissini|bread|3 sticks=60;6 sticks=120
+Popped chips|potato|1 bag (23 g)=95;2 bags=190
+Seaweed snack|leaf|1 pack=30;2 packs=60
+Beef jerky|meat|1 bag (25 g)=80;2 bags=160
+Protein chips|potato|1 bag=140;half=70
+Protein cookie|choco|1 cookie=220;half=110
+Protein ice cream|pudding|half tub=180;1 tub=360
+Light ice cream stick|pudding|1 stick=90;2 sticks=180
+Magnum-style ice cream|pudding|1 stick=260;mini=120
+Cornetto-style cone|pudding|1 cone=200;mini=100
+Ice cream sandwich|pudding|1 piece=180;2 pieces=360
+Dairy milk drink chocolate|choco|1 bottle=200;half=100
+Flavoured milk strawberry|yogurt|1 bottle=180;half=90
+Protein milk drink|yogurt|1 bottle=150;half=75
+Chocolate milk light|choco|1 cup=130;1 bottle=180
+Laban drink bottle|yogurt|1 bottle=120;half=60
+Yogurt drink fruit|yogurt|1 bottle=130;half=65
+Danone-style dessert cup|pudding|1 cup=140;2 cups=280
+Creme caramel cup|pudding|1 cup=150;2 cups=300
+Kunafa ready dessert cup|pudding|1 cup=320;half=160
+## Lebanese chain and street food
+Zaatar manoushe with vegetables|bread|1 piece=600;half=300
+Cheese and zaatar manoushe|bread|1 piece=680;half=340
+Kishk manoushe|bread|1 piece=620;half=310
+Lahm bi ajeen large|bread|1 piece=520;half=260
+Chicken shawarma platter with fries|chicken|1 plate=1100;half=550
+Mixed grill platter|meat|1 plate=950;half=475
+Shish tawook platter|chicken|1 plate=850;half=425
+Kafta platter|meat|1 plate=900;half=450
+Fried kibbeh|meat|1 piece=170;3 pieces=510
+Falafel platter|bowl|1 plate=750;half=375
+Hummus with meat|bowl|1 plate=520;half=260
+Mezze plate mixed|bowl|1 plate=650;half=325
+Fattoush large|leaf|1 bowl=300;half=150
+Tabbouleh large|leaf|1 bowl=280;half=140
+Corn cup|potato|1 cup=180;1 large=300
+Turmos cup|lentils|1 cup=120;half=60
+Fresh fruit cocktail with ashta|pudding|1 cup=420;1 large=650
+Avocado cocktail|avocado|1 cup=480;1 large=720
+Strawberry cocktail|berries|1 cup=380;1 large=560
+Sahlab|pudding|1 cup=260;half=130
+Ka'ak with cheese|bread|1 piece=520;half=260
+Ka'ak with chocolate|choco|1 piece=600;half=300
+Croissant zaatar|bread|1 piece=290;half=145
+Croissant cheese|cheese|1 piece=330;half=165
+Croissant chocolate|choco|1 piece=360;half=180
+## Coffee shop and bakery
+Blueberry cheesecake slice|pudding|1 slice=450;half=225
+Red velvet cake slice|pudding|1 slice=480;half=240
+Lemon tart|pudding|1 slice=350;half=175
+Almond croissant|bread|1 piece=420;half=210
+Cinnamon swirl|pudding|1 piece=380;half=190
+Scone plain|bread|1 scone=280;half=140
+Brioche|bread|1 piece=200;half=100
+Danish pastry|pudding|1 piece=340;half=170
+Palmier|pudding|1 piece=180;2 pieces=360
+Madeleine|pudding|1 piece=100;3 pieces=300
+Financier|pudding|1 piece=130;2 pieces=260
+Cookie double chocolate large|choco|1 cookie=380;half=190
+Energy ball dates nuts|dates|1 ball=90;3 balls=270
+Banana muffin|pudding|1 muffin=380;half=190
+Bran muffin|bread|1 muffin=300;half=150
+Turkey and cheese croissant|cheese|1 piece=450;half=225
+Chicken pesto panini|chicken|1 panini=580;half=290
+Tuna panini|fish|1 panini=520;half=260
+Halloumi wrap|cheese|1 wrap=480;half=240
+Egg and avocado sandwich|egg|1 sandwich=420;half=210
+Chicken caesar wrap|chicken|1 wrap=520;half=260
+Quinoa bowl chicken|bowl|1 bowl=520;half=260
+Poke bowl salmon|fish|1 bowl=620;half=310
+Poke bowl tuna|fish|1 bowl=560;half=280
+Buddha bowl vegetarian|bowl|1 bowl=520;half=260
+Soup of the day vegetable|bowl|1 bowl=180;1 cup=120
+Lentil soup cup|lentils|1 cup=200;1 bowl=300
+Chicken noodle soup|bowl|1 bowl=180;1 cup=120
+Cream of mushroom soup|bowl|1 bowl=280;1 cup=190
+Pumpkin soup|bowl|1 bowl=200;1 cup=130
+Tomato soup|bowl|1 bowl=160;1 cup=110
+## Home cooking, more
+Grilled chicken with vegetables|chicken|1 plate=420;half=210
+Chicken stir fry|chicken|1 plate=450;1 cup=280
+Beef stir fry|meat|1 plate=520;1 cup=320
+Chicken curry homemade|chicken|1 cup=320;1 plate with rice=600
+Chicken soup homemade|bowl|1 bowl=220;1 cup=150
+Beef stew|meat|1 bowl=420;1 cup=300
+Meatballs in tomato sauce|meat|6 pieces=380;3 pieces=190
+Stuffed peppers|pepper|2 peppers=420;1 pepper=210
+Stuffed cabbage tomato sauce|leaf|5 rolls=320;10 rolls=640
+Baked fish with vegetables|fish|1 portion=360;half=180
+Salmon with rice and salad|fish|1 plate=620;half=310
+Tuna pasta salad|fish|1 bowl=480;1 cup=300
+Chicken pasta salad|chicken|1 bowl=520;1 cup=320
+Egg salad|egg|half cup=200;1 cup=400
+Potato salad|potato|1 cup=360;half cup=180
+Pasta salad vegetable|pasta|1 cup=280;half cup=140
+Grilled vegetables wrap|bread|1 wrap=380;half=190
+Veggie omelette wrap|omelet|1 wrap=360;half=180
+Bean burrito homemade|lentils|1 burrito=480;half=240
+Lentil curry|lentils|1 cup=260;1 plate with rice=520
+Chickpea curry|lentils|1 cup=290;1 plate with rice=550
+Vegetable soup homemade|bowl|1 bowl=150;1 cup=100
+Baked chicken breast|chicken|150 g=250;200 g=330
+Turkey burger patty|burger|1 patty=200;2 patties=400
+Beef burger patty lean|burger|1 patty (100 g)=220;2 patties=440
+Chicken sausage|meat|1 sausage=110;2 sausages=220
+Beef sausage|meat|1 sausage=180;2 sausages=360
+Hot dog sausage|meat|1 sausage=150;2 sausages=300
+Fried chicken strips|chicken|3 strips=330;5 strips=550
+Grilled halloumi salad|cheese|1 bowl=420;half=210
+Baked eggs with tomato|egg|1 dish=280;half=140
+Eggplant parmesan|cheese|1 portion=420;half=210
+Zucchini fritters|broccoli|3 pieces=240;6 pieces=480
+Vegetable lasagna|pasta|1 piece=380;half=190
+Spinach and ricotta cannelloni|pasta|3 pieces=420;6 pieces=840
+Mushroom pasta cream|pasta|1 plate=720;1 cup=380
+Shrimp pasta|fish|1 plate=620;1 cup=330
+Tuna steak|fish|150 g=200;200 g=270
+Grilled sea bass|fish|1 fillet=220;2 fillets=440
+Grilled sardines|fish|4 fish=240;8 fish=480
+Calamari fried|fish|1 portion=420;half=210
+Calamari grilled|fish|1 portion=220;half=110
+Mussels in sauce|fish|1 bowl=380;half=190
+Lobster tail|fish|1 tail=140;2 tails=280
+Crab sticks|fish|3 sticks=75;6 sticks=150
+## Drinks and juices, more
+Orange juice fresh|orange|1 glass=110;1 large=170
+Apple juice|apple|1 glass=115;1 large=170
+Pomegranate juice|berries|1 glass=135;1 large=200
+Mango juice|orange|1 glass=150;1 large=230
+Strawberry banana smoothie|berries|1 glass=220;1 large=330
+Protein smoothie|berries|1 glass=280;1 large=420
+Milk whole|yogurt|1 cup=150;half cup=75
+Milk skim|yogurt|1 cup=85;half cup=43
+Milk low fat|yogurt|1 cup=105;half cup=53
+Almond milk unsweetened|nuts|1 cup=35;half cup=18
+Oat milk|bowl|1 cup=120;half cup=60
+Soy milk|bowl|1 cup=100;half cup=50
+Kombucha|coffee|1 bottle=60;half=30
+Sparkling water flavoured|lemon|1 can=0;1 bottle=0
+Diet soda|coffee|1 can=1;1 bottle=2
+Tonic water|lemon|1 can=110;1 small bottle=70
+Ginger ale|lemon|1 can=125;1 small bottle=80
+Hibiscus tea sweetened|berries|1 glass=90;1 large=140
+Green tea|leaf|1 cup=2;2 cups=4
+Herbal tea|leaf|1 cup=2;2 cups=4
+Tea with milk and sugar|coffee|1 cup=60;2 cups=120
+Turkish coffee with sugar|coffee|1 cup=45;2 cups=90
+Nescafe 3-in-1|coffee|1 sachet=70;2 sachets=140
+Iced coffee sweetened|coffee|1 bottle=180;1 glass=120
+Cold brew black|coffee|1 cup=5;1 large=10

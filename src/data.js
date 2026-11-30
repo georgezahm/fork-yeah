@@ -260,16 +260,15 @@ const TIPS = {
 };
 
 const BADGES = [
-  ['first', 'First meal', 'أول وجبة', 'Ticked your first meal', 'علّمت أول وجبة', '#D2572B', 'plate'],
-  ['fullday', 'Clean sweep', 'نهار كامل', 'Every meal in one day', 'كل وجبات النهار', '#D2572B', 'check'],
-  ['streak3', '3-day streak', '3 أيام', 'Showed up 3 days in a row', '3 أيام ورا بعض', '#F2A93B', 'flame'],
-  ['streak7', '7-day streak', '7 أيام', 'Showed up 7 days in a row', '7 أيام ورا بعض', '#F2A93B', 'flame'],
-  ['streak21', '21-day habit', 'عادة 21 يوم', '21 days in a row', '21 يوم ورا بعض', '#E07AA0', 'flame'],
-  ['water', 'Well watered', 'مرتوي', 'Hit your water goal', 'وصلت لهدف المي', '#5AB4E5', 'drop'],
-  ['steps', 'Step it up', 'خطوة لقدام', 'Reached your steps goal', 'وصلت لهدف الخطوات', '#7A9A3A', 'steps'],
-  ['weigh', 'On the scale', 'عالميزان', 'Logged your first weight', 'سجلت أول وزن', '#7A9A3A', 'scale'],
-  ['kg1', 'First kilo', 'أول كيلو', '1 kg lighter than Day 1', 'كيلو أقل من أول يوم', '#7A9A3A', 'scale'],
-  ['kg3', 'Three kilos', 'تلات كيلو', '3 kg lighter than Day 1', '3 كيلو أقل من أول يوم', '#7A9A3A', 'scale'],
-  ['photo', 'Snapshot', 'صورة', 'Added your first weekly photo', 'زدت أول صورة', '#8A6BBE', 'camera'],
-  ['cart', 'Cart champion', 'بطل التسوق', 'Ticked a whole grocery list', 'علّمت كل لائحة التسوق', '#8A6BBE', 'cart']
+  // id, name EN, name AR, unit EN, unit AR, colour, glyph, levels
+  ['first', 'Meal ticker', 'مسجّل الوجبات', 'meals ticked', 'وجبة مسجّلة', '#D2572B', 'plate', [1, 25, 100, 300]],
+  ['fullday', 'Clean sweep', 'نهار كامل', 'full days', 'نهار كامل', '#D2572B', 'check', [1, 7, 30, 90]],
+  ['streak', 'Streak', 'ورا بعض', 'days in a row', 'يوم ورا بعض', '#F2A93B', 'flame', [3, 7, 21, 60]],
+  ['water', 'Well watered', 'مرتوي', 'days at your water goal', 'يوم بهدف المي', '#5AB4E5', 'drop', [1, 7, 30, 90]],
+  ['steps', 'Step it up', 'خطوة لقدام', 'days at your steps goal', 'يوم بهدف الخطوات', '#7A9A3A', 'steps', [1, 7, 30, 90]],
+  ['weigh', 'On the scale', 'عالميزان', 'weigh-ins', 'وزنة', '#7A9A3A', 'scale', [1, 10, 30, 60]],
+  ['kg', 'Lighter', 'أخف', 'kg since Day 1', 'كغ من أول يوم', '#7A9A3A', 'scale', [1, 3, 5, 10]],
+  ['photo', 'Snapshot', 'صورة', 'weekly photos', 'صورة أسبوعية', '#8A6BBE', 'camera', [1, 4, 12, 26]],
+  ['cart', 'Cart champion', 'بطل التسوق', 'full shopping lists', 'لائحة تسوق كاملة', '#8A6BBE', 'cart', [1, 4, 12, 26]]
 ];
+const TIER_NAMES = [['Bronze', 'برونزي'], ['Silver', 'فضي'], ['Gold', 'ذهبي'], ['Platinum', 'بلاتيني']];
