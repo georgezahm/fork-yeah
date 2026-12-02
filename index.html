@@ -231,12 +231,16 @@ details.cat .chips{padding-bottom:14px;margin-top:0}
 .halo{width:240px;height:240px;border-radius:50%;background:#FCE7BF;display:grid;place-items:center;animation:bob 3s ease-in-out infinite}
 .sc-name{font-weight:900;font-size:15px;color:var(--muted)}.sc-name.terra{color:var(--terra)}
 .sc-foot{display:flex;flex-direction:column;gap:12px;max-width:480px;margin:0 auto;width:100%}
-.crew{display:flex;align-items:flex-end;justify-content:center}.crew svg{animation:hop .6s cubic-bezier(.3,1.5,.5,1) both}.crew svg:nth-child(2){animation-delay:.12s}.crew svg:nth-child(3){animation-delay:.24s}
+.crew{display:flex;align-items:flex-end;justify-content:center}.crew svg{animation:hop .6s cubic-bezier(.3,1.5,.5,1) both}.crew > :nth-child(2) svg{animation-delay:.12s}.crew > :nth-child(3) svg{animation-delay:.24s}
+.cfig{margin:0;display:flex;flex-direction:column;align-items:center}.cfig figcaption{font-weight:900;font-size:15px;line-height:1.2;margin-top:2px}.pop .cfig figcaption{font-size:12px}
+.swc{width:26px;height:26px;accent-color:var(--terra);flex:none}
+.chip.grp{border-style:dashed;font-weight:900}
+.fold2 summary{cursor:pointer;color:var(--terra);padding:6px 0}
 .sc-big{font-weight:900;font-size:38px;line-height:1.08;text-align:center;text-shadow:0 3px 0 var(--terra-d)}
 .sc-p{margin:0;font-weight:800;font-size:18px;text-align:center;color:#FFE9DC}
 .pop{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(480px,calc(100vw - 24px));z-index:55;border-radius:20px;padding:10px 14px;display:flex;align-items:center;gap:10px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15);animation:popin .35s cubic-bezier(.3,1.4,.5,1)}
 .pop b{display:block;font-size:20px;font-weight:900}.pop div div{font-weight:800;font-size:14px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:800;z-index:70;max-width:90vw}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:800;z-index:70;max-width:90vw}
 .remind{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(500px,calc(100vw - 20px));z-index:58;background:#fff;border:2px solid var(--saff);border-bottom-width:5px;border-radius:20px;padding:12px 14px}
 .nt,.items li span,.gname,.callout .h2,.mhead .h3,.opt .b,.res span,.xrow span,.sheet .h2{unicode-bidi:plaintext}
 .steps-list{margin:10px 0 0;padding-inline-start:20px}.steps-list li{margin:6px 0;font-weight:700;font-size:15px}
@@ -1198,7 +1202,7 @@ const UI = {
 </script>
 <script>const I18N = {
   en: {
-    signupTitle: "Sign up", signupSub: "Tell me your name and your daily calories, then type the code you were given.", unlockTitle: "Welcome back!", unlockSub: "Shawki now has more meal plans. Type the code you were given to unlock them. Your meals, weight and photos stay as they are.", namePh: "Your first name", calLabel: "Daily calories", calDiet: "dietitian plan", calEst: "estimate", calHelp: "1,300, 1,400, 1,500, 1,700, 1,900, 2,200 and 2,300 come from your dietitian’s plans. Other numbers are estimates.", codeLabel: "Your code", codePh: "e.g. word-word-1234", startBtn: "Start", unlockBtn: "Unlock my plans", checking: "Checking…", codeBad: "That code doesn’t work. Check the spelling and try again.", codeNet: "Shawki needs the internet once to unlock your plans. Connect and try again.", needsNet: "Needs the internet once to unlock. After that it works offline.", healthNote: "Shawki is not medical advice. Check with your doctor first if you are under 18, pregnant, have diabetes or another medical condition, or have had an eating disorder.", deleteAll: "Delete everything", wipeConfirm: "This deletes your meals, weights, photos and plans on this phone. It can’t be undone. You’ll need your code to start again.", buildPlate: "Build your plate: pick one from each group", cat_protein: "Protein", cat_carbs: "Carbs", cat_vegetables: "Vegetables", cat_fat: "Fat", cat_dressing: "Dressing", cat_carb_or_fat: "Carb or fat", estMeal: "Estimate: these calories are not from your dietitian’s plan.", estimate: "estimate", planOption: "Plan option", adjustedNote: "Adjusted to 5 meals a day. Some meals and calories are estimates, not from your dietitian.", scaledNote: "Portions changed to fit {t} kcal. This is an estimate, not from your dietitian.", fruitPortions: "What counts as 1 fruit", heightWhy: "Needed once to check your goal weight is healthy.", goalNeedsHeight: "Add your height so Shawki can check your goal weight is healthy.", goalTooLow: "That goal is below a healthy weight for your height. Pick {k} kg or more.", fastTitle: "You’re losing weight fast", fastBody: "That’s more than about 1 kg a week for 3 weeks. Slow and steady is safer. Check in with your dietitian, and make sure you’re eating every meal.", okThanks: "OK, thanks",
+    signupTitle: "Sign up", signupSub: "Tell me your name and your daily calories, then type the code you were given.", unlockTitle: "Welcome back!", unlockSub: "Shawki now has more meal plans. Type the code you were given to unlock them. Your meals, weight and photos stay as they are.", namePh: "Your first name", calLabel: "Daily calories", calDiet: "dietitian plan", calEst: "estimate", calHelp: "1,300, 1,400, 1,500, 1,700, 1,900, 2,200 and 2,300 come from your dietitian’s plans. Other numbers are estimates.", codeLabel: "Your code", codePh: "e.g. word-word-1234", startBtn: "Start", unlockBtn: "Unlock my plans", checking: "Checking…", codeBad: "That code doesn’t work. Check the spelling and try again.", codeNet: "Shawki needs the internet once to unlock your plans. Connect and try again.", needsNet: "Needs the internet once to unlock. After that it works offline.", healthNote: "Shawki is not medical advice. Check with your doctor first if you are under 18, pregnant, have diabetes or another medical condition, or have had an eating disorder.", deleteAll: "Delete everything", wipeConfirm: "This deletes your meals, weights, photos and plans on this phone. It can’t be undone. You’ll need your code to start again.", buildPlate: "Build your plate: pick one from each group", cat_protein: "Protein", cat_carbs: "Carbs", cat_vegetables: "Vegetables", cat_fat: "Fat", cat_dressing: "Dressing", cat_carb_or_fat: "Carb or fat", estMeal: "Estimate: these calories are not from your dietitian’s plan.", estimate: "estimate", planOption: "Plan option", adjustedNote: "Adjusted to 5 meals a day. Some meals and calories are estimates, not from your dietitian.", scaledNote: "Portions changed to fit {t} calories. This is an estimate, not from your dietitian.", fruitPortions: "What counts as 1 fruit", heightWhy: "Needed once to check your goal weight is healthy.", goalNeedsHeight: "Add your height so Shawki can check your goal weight is healthy.", goalTooLow: "That goal is below a healthy weight for your height. Pick {k} kg or more.", fastTitle: "You’re losing weight fast", fastBody: "That’s more than about 1 kg a week for 3 weeks. Slow and steady is safer. Check in with your dietitian, and make sure you’re eating every meal.", okThanks: "OK, thanks",
     welcomeLater: 'Look around first', noPlanTitle: 'Let\u2019s add your meal plan', noPlanBody: 'Upload the spreadsheet from your dietitian (.xlsx or .csv). It stays on this phone only.',
     takePhoto: 'Take a photo', fromGallery: 'Choose from gallery', connectPhone: 'Connect phone', copyManual: 'Select the link and copy it.', stepsSynced: '{n} steps added from your phone',
     connectTitle: 'Connect your phone\u2019s steps', connectIntro: 'Your phone already counts your steps. Here\u2019s how to send them to Shawki.',
@@ -1207,14 +1211,14 @@ const UI = {
     androidTitle: 'Android (Health Connect)', androidBody: 'Android only lets real installed apps read steps. That arrives when Shawki moves to its own app. For now, tap Add steps and type the number from your phone\u2019s health app.',
     tabToday: 'Today', tabPlan: 'Plan', tabGroceries: 'Groceries', tabProgress: 'Progress', tabSettings: 'Settings',
     slot_breakfast: 'Breakfast', slot_snack1: 'Morning snack', slot_lunch: 'Lunch', slot_snack2: 'Afternoon snack', slot_dinner: 'Dinner', slot_snack3: 'Evening snack', slot_snack4: 'Late snack',
-    kcal: 'kcal', kg: 'kg', friend: 'friend', day: 'Day', dayN: 'Day {d}', week: 'Week', date: 'Date', same: 'same', current: 'today’s plan',
+    kcal: 'calories', kg: 'kg', friend: 'friend', day: 'Day', dayN: 'Day {d}', week: 'Week', date: 'Date', same: 'same', current: 'today’s plan',
     add: 'Add', remove: 'Remove', save: 'Save', saved: 'Saved', cancel: 'Cancel', close: 'Close', reset: 'Reset', delete: 'Delete', use: 'Use', later: 'Later', less: 'Less', more: 'More',
     welcomeHi: 'Hi! I’m Shawki, your food coach.', welcomeSub: 'I’ll walk you through your meals each day, keep your grocery list ready and cheer you on.',
-    welcomeName: 'What should I call you?', setStart: 'When does your plan start?', welcomeUse: 'Start with my 1,400 kcal plan', welcomeUpload: 'Upload my own plan',
+    welcomeName: 'What should I call you?', setStart: 'When does your plan start?', welcomeUse: 'Start with my 1,400 calories plan', welcomeUpload: 'Upload my own plan',
     storageOff: 'This browser is not saving data, so your ticks will be lost when you close it.',
-    askShawki: 'Ask Shawki for a tip', dayWeek: 'Day {d} · Week {w}', previewDay: 'Preview of Day 1', kcalLeft: 'kcal left', kcalOver: 'kcal over',
+    askShawki: 'Ask Shawki for a tip', dayWeek: 'Day {d} · Week {w}', previewDay: 'Preview of Day 1', kcalLeft: 'calories left', kcalOver: 'calories over',
     mealsOf: '{a} of {b} meals', startsTomorrow: 'Your plan starts tomorrow.', startsIn: 'Your plan starts in {n} days.', changeDay: 'Change day',
-    upNext: 'Up next', afterLeft: 'After this: {n} kcal left', afterOver: 'After this: {n} kcal over', iAteIt: 'I ate it', notEaten: 'I didn’t eat it', mixMatch: 'Mix and match', eaten: 'eaten',
+    upNext: 'Up next', afterLeft: 'After this: {n} calories left', afterOver: 'After this: {n} calories over', iAteIt: 'I ate it', notEaten: 'I didn’t eat it', mixMatch: 'Mix and match', eaten: 'eaten',
     allDone: 'All meals done today', allDoneSub: 'Well done. Tomorrow is a fresh start.', contains: 'Has {f}',
     water: 'Water', litresOf: '{a} of {b} L', glassN: 'Glass {n}', waterGoalLine: 'Your goal {l} L = {g} glasses of 250 ml', changeGoal: 'Change goal',
     steps: 'Steps', stepsOf: '{a} of {b}', walkedToday: 'walked today', burntWalking: 'burnt walking', stepsDone: 'Steps goal done!', stepsMore: '{n} more steps is about a {m}-minute walk', stepsNone: 'How many steps today?',
@@ -1223,13 +1227,13 @@ const UI = {
     extras: 'Little extras', extrasSub: 'Had something extra? Log it. No judgement here.', whatAte: 'What did you eat?', whatAtePh: 'What did you eat? e.g. manoushe', addOwn: 'Add “{q}” with my own calories',
     quickPicks: 'Quick picks', qCoffee: 'Coffee', qFruit: 'Fruit', qNuts: 'Nuts', qSweet: 'Sweet', qOther: 'Other',
     customTitle: 'Add something you ate', whatWasIt: 'What was it?', howManyKcal: 'How many calories?', kcalHelp: 'Not sure? Check the pack, or pick the closest food from the list.',
-    yourPlan: 'Your plan', planBy: '7-day menu by {s} · repeats every week', kcalOnDay: '{k} kcal on Day {d}', yourTarget: 'Your target is {t}.', extraSnackIn: 'The extra snack portion is built in.',
+    yourPlan: 'Your plan', planBy: '7-day menu by {s} · repeats every week', kcalOnDay: '{k} calories on Day {d}', yourTarget: 'Your target is {t}.', extraSnackIn: 'The extra snack portion is built in.',
     doubled: 'Doubled to reach your {t}', swappedIn: 'Swapped in by you', orAlt: 'or {a}',
     recipe: 'Recipe', flexMeals: 'Flex meals', guidelines: 'Plan guidelines', foodSwaps: 'Food swaps', swapsIntro: 'Swap foods in the same group and keep the portion. The calories stay about the same.',
     autoSwitched: 'Changed to the other option because this one has {f}.', allergyWarn: 'This has {f}, which you marked as an allergy. Don’t eat it as written.', swapFor: 'Swap {f} for:',
     flexPick: 'Flex meal: pick one', editKcal: 'Change calories', editKcalHint: 'Use this if your dietitian gave you a different number.',
-    mixTitle: 'Mix and match {m}', mixSub: 'Meals from your whole week, close to {k} kcal', mixTip: 'Same calories, different taste. Your grocery list changes by itself.',
-    within50: 'Within 50 kcal', allMeals: 'All {m} options', optionN: 'option {n}', useEvery: 'Use this every Day {d}', swapToday: 'Swap for today', useOnDay: 'Use on Day {d}', swapped: 'Swapped',
+    mixTitle: 'Mix and match {m}', mixSub: 'Meals from your whole week, close to {k} calories', mixTip: 'Same calories, different taste. Your grocery list changes by itself.',
+    within50: 'Within 50 calories', allMeals: 'All {m} options', optionN: 'option {n}', useEvery: 'Use this every Day {d}', swapToday: 'Swap for today', useOnDay: 'Use on Day {d}', swapped: 'Swapped',
     recipeNote: 'Use the amounts on your menu. The recipe shows how to cook it.', ingredients: 'Ingredients', method: 'How to make it', tip: 'Tip',
     flexIntro: 'Once a week, enjoy a meal you love. Pick one and keep to one plate.',
     switchTitle: 'Which menu day are you following today?', switchHint: 'Handy if you swapped days around. This only changes today.',
@@ -1244,8 +1248,8 @@ const UI = {
     photos: 'Weekly photos', photosHint: 'One photo a week, saved only on this phone. Same spot and same light help you see the change.',
     photoStart: 'Day 1 · {d}', photoLatest: 'Latest · {d}', addPhoto: 'Add this week’s photo', addFirstPhoto: 'Add your first photo', replacePhoto: 'Replace this week’s photo', photoSaved: 'Photo saved',
     badges: 'Badges', badgeNew: 'New badge: {b}',
-    dailyCal: 'Your daily calories', kcalDay: 'kcal a day', matchesPlan: 'This matches your {t} kcal plan. Your meals are exactly as written.', backToPlan: 'Go back to {t}',
-    lowWarn: 'This is very low. Please check with a doctor or dietitian before going under 1,200 kcal a day.', calHint: 'Pick another number and portions grow or shrink to match.',
+    dailyCal: 'Your daily calories', kcalDay: 'calories a day', matchesPlan: 'This matches your {t} calories plan. Your meals are exactly as written.', backToPlan: 'Go back to {t}',
+    lowWarn: 'This is very low. Please check with a doctor or dietitian before going under 1,200 calories a day.', calHint: 'Pick another number and portions grow or shrink to match.',
     you: 'You', name: 'Name', language: 'Language', height: 'Height (cm)', heightHint: 'Used to work out km and calories burnt', planStarted: 'Plan started',
     waterSteps: 'Water and steps', waterDay: 'Water a day', glassesLine: 'That’s {g} glasses of 250 ml', stepsGoal: 'Steps goal', stepsHow: 'On the Today screen, tap Connect phone to send steps from your iPhone\u2019s Health app, or type them yourself.',
     reminders: 'Meal reminders', notifTurnOn: 'Turn on reminders', notifOn: 'Reminders are on', notifBlocked: 'Pop-up reminders aren’t allowed here, so reminders show inside the app.', notifHint: 'Reminders show when Shawki is open.',
@@ -1259,10 +1263,10 @@ const UI = {
     remindTitle: '{m} time',
     gMorning: 'Good morning, {n}!', gAfternoon: 'Good afternoon, {n}!', gEvening: 'Good evening, {n}!', shawkiName: 'Shawki · your food coach', showToday: 'Show me today', anotherTip: 'Another tip',
     batataName: 'Batata · the calm coach', backTitle: 'Missed a day? No stress.', backBody: 'Even couch potatoes bounce back. One day doesn’t undo a week. Today is a fresh start.', startToday: 'Start today',
-    zesty: 'Zesty!', mealDown: '{a} done, {b} to go', leftShort: '{n} kcal left', dayDoneTitle: 'All meals done!', dayDoneBody: 'The whole crew is proud of you today.', forkYeah: 'Fork yeah!',
+    zesty: 'Zesty!', mealDown: '{a} done, {b} to go', leftShort: '{n} calories left', dayDoneTitle: 'All meals done!', dayDoneBody: 'The whole crew is proud of you today.', forkYeah: 'Fork yeah!',
     kgDownTitle: '{n} kg down since Day 1!', kgDownBody: 'Shawki, Limoun and Zaytoun are cheering for you.', sipTitle: 'Sip sip hooray!', waterDone: 'Water goal done for today.', waterHalf: 'Halfway there. {n} glasses to go.',
-    prevWeek: "Previous week", nextWeek: "Next week", kcalOnDate: "{k} kcal on {d}", planDayN: "Plan day {d}", shopNow: "Shopping now", groDates: "{a} to {b}: the same meals as in your Plan.", groAuto2: "Built from your meals. Tap × on anything you don’t need to buy.", dontNeed: "Don’t need {f}", removedN: "Removed ({n})", putBack: "Put back", unpriced2: "+ {n} items have no price yet", searchOnline: "Search online for “{q}”", needsNetShort: "Needs the internet", per100: "{k} kcal per 100 g", perPortion: "{k} kcal per portion", howManyGrams: "How many grams?", howMany: "How many portions?", searching: "Searching…", offSource: "From Open Food Facts. Calories are per 100 g.", offNone: "Nothing found online. Try another word, or add it with your own calories.", offFail: "Couldn’t search online. Check your internet and try again.", locked: "Not yet", nextAt: "Next level at {n}", remWeighTitle: "Morning weigh-in", remWeighBody: "Step on the scale before breakfast and log it.", remPhotoTitle: "Weekly photo", remPhotoBody: "It’s Monday: time for this week’s photo.", mondaySix: "Mondays at 6:00 AM", addToCalendar: "Add reminders to my phone’s calendar", calendarHint: "Downloads a calendar file with your meal times, the morning weigh-in and the Monday photo. Open it to add them. These reminders work even when Shawki is closed.", swapToday: "Swap for this day only", notifTurnOn: "Turn on in-app reminders", notifHint: "In-app reminders only show while Shawki is open. Use the calendar button for reminders when it’s closed.", deleteAll: "Delete everything", sameDay1: "Same as Day 1", reviewFound1: "Found 1 day, {m} meals, {r} recipes, {f} flex meals and {s} swaps.", contains: "Contains {f}", stepsMore: "{n} more steps: about a {m}-minute walk", burntNote: "Calories burnt are for your info. They don’t add to your food for the day.", ownPh: "Type an item, then tap +", firstWeigh: "Log your first weight to see your progress. Weigh in the morning, after using the toilet, before food.", backBody: "Everyone has off days. One day doesn’t undo a week. Today is a fresh start.", forkYeah: "Yalla!", mainMenu: "Main menu", photoAltFirst: "Your Day 1 photo", photoAltLatest: "Your latest photo", heightRange: "Height must be between 120 and 230 cm.", chartLabel: "Weight chart. Use Tab to move between weigh-ins.", chartSum: "From {a} {u} on {d} to {b} {u} now, over {n} weigh-ins.", scanBarcode: "Scan a barcode", scanHint: "Point the camera at the barcode on the pack. Needs the internet to find the calories.", typeBarcode: "Or type the barcode number", scanLoading: "Getting the scanner ready…", scanNoCam: "Couldn’t open the camera. Allow camera access, or type the barcode number below.", scanNotFound: "Product not found", scanNotFoundBody: "Type the name and the calories from the label once. Shawki will remember this barcode next time.", favOn: "☆ Save as a favourite", favOff: "★ Remove from favourites", ciTitle: "Your week with Shawki", ciMeals: "{n} meals ticked", ciWater: "{n} days at your water goal", ciSteps: "{n} steps a day on average", ciWeight: "{n} kg change this week", ciWeighIn: "Weigh in this week to see your trend", ciGreat: "Brilliant week. Keep the rhythm going.", ciKeep: "Every week is a fresh start. Pick one small thing to do better this week.", a2hsTitle: "Add Shawki to your home screen", a2hsIos: "In Safari, tap Share, then “Add to Home Screen”. Shawki then opens like an app, full screen.", a2hsAndroid: "In Chrome, tap ⋮, then “Install app” or “Add to Home screen”. Shawki then opens like an app, full screen.", a2hsBtn: "Install Shawki", photoAltWeek: "Your photo from {d}",
-    balTitle: 'Keep the day at {t} calories?', overTitle: 'This takes the day over {t} calories', underTitle: 'This leaves the day under {t} calories', balMore: 'The new {m} has {n} more calories.', balLess: 'The new {m} has {n} fewer calories.', balSuggest: 'Shawki suggests changing meals you haven’t eaten yet:', balPartial: 'Shawki can make up part of it by changing:', balAfter: 'The day will add up to {k} calories.', overNote: 'The day would come to about {k} calories: {n} over your {t}.', underNote: 'The day would come to about {k} calories: {n} under your {t}.', balYes: 'Swap and use these', balYesPart: 'Swap and change these', balJust: 'Only swap the {m}', balAnyway: 'Swap anyway', balDone: 'Swapped. The day still adds up.', insteadOf: 'instead of {a}', estShare: '{n} of these calories are estimates', levelName: '{k} calories a day', topUp: '(added to reach {t})', meals1: 'used in 1 meal', nPieces1: '1 piece'
+    prevWeek: "Previous week", nextWeek: "Next week", kcalOnDate: "{k} calories on {d}", planDayN: "Plan day {d}", shopNow: "Shopping now", groDates: "{a} to {b}: the same meals as in your Plan.", groAuto2: "Built from your meals. Tap × on anything you don’t need to buy.", dontNeed: "Don’t need {f}", removedN: "Removed ({n})", putBack: "Put back", unpriced2: "+ {n} items have no price yet", searchOnline: "Search online for “{q}”", needsNetShort: "Needs the internet", per100: "{k} calories per 100 g", perPortion: "{k} calories per portion", howManyGrams: "How many grams?", howMany: "How many portions?", searching: "Searching…", offSource: "From Open Food Facts. Calories are per 100 g.", offNone: "Nothing found online. Try another word, or add it with your own calories.", offFail: "Couldn’t search online. Check your internet and try again.", locked: "Not yet", nextAt: "Next level at {n}", remWeighTitle: "Morning weigh-in", remWeighBody: "Step on the scale before breakfast and log it.", remPhotoTitle: "Weekly photo", remPhotoBody: "It’s Monday: time for this week’s photo.", mondaySix: "Mondays at 6:00 AM", addToCalendar: "Add reminders to my phone’s calendar", calendarHint: "Downloads a calendar file with your meal times, the morning weigh-in and the Monday photo. Open it to add them. These reminders work even when Shawki is closed.", swapToday: "Swap for this day only", notifTurnOn: "Turn on in-app reminders", notifHint: "In-app reminders only show while Shawki is open. Use the calendar button for reminders when it’s closed.", deleteAll: "Delete everything", sameDay1: "Same as Day 1", reviewFound1: "Found 1 day, {m} meals, {r} recipes, {f} flex meals and {s} swaps.", contains: "Contains {f}", stepsMore: "{n} more steps: about a {m}-minute walk", burntNote: "Calories burnt are for your info. They don’t add to your food for the day.", ownPh: "Type an item, then tap +", firstWeigh: "Log your first weight to see your progress. Weigh in the morning, after using the toilet, before food.", backBody: "Everyone has off days. One day doesn’t undo a week. Today is a fresh start.", forkYeah: "Yalla!", mainMenu: "Main menu", photoAltFirst: "Your Day 1 photo", photoAltLatest: "Your latest photo", heightRange: "Height must be between 120 and 230 cm.", chartLabel: "Weight chart. Use Tab to move between weigh-ins.", chartSum: "From {a} {u} on {d} to {b} {u} now, over {n} weigh-ins.", scanBarcode: "Scan a barcode", scanHint: "Point the camera at the barcode on the pack. Needs the internet to find the calories.", typeBarcode: "Or type the barcode number", scanLoading: "Getting the scanner ready…", scanNoCam: "Couldn’t open the camera. Allow camera access, or type the barcode number below.", scanNotFound: "Product not found", scanNotFoundBody: "Type the name and the calories from the label once. Shawki will remember this barcode next time.", favOn: "☆ Save as a favourite", favOff: "★ Remove from favourites", ciTitle: "Your week with Shawki", ciMeals: "{n} meals ticked", ciWater: "{n} days at your water goal", ciSteps: "{n} steps a day on average", ciWeight: "{n} kg change this week", ciWeighIn: "Weigh in this week to see your trend", ciGreat: "Brilliant week. Keep the rhythm going.", ciKeep: "Every week is a fresh start. Pick one small thing to do better this week.", a2hsTitle: "Add Shawki to your home screen", a2hsIos: "In Safari, tap Share, then “Add to Home Screen”. Shawki then opens like an app, full screen.", a2hsAndroid: "In Chrome, tap ⋮, then “Install app” or “Add to Home screen”. Shawki then opens like an app, full screen.", a2hsBtn: "Install Shawki", photoAltWeek: "Your photo from {d}",
+    balTitle: 'Keep the day at {t} calories?', overTitle: 'This takes the day over {t} calories', underTitle: 'This leaves the day under {t} calories', balMore: 'The new {m} has {n} more calories.', balLess: 'The new {m} has {n} fewer calories.', balSuggest: 'Shawki suggests changing meals you haven’t eaten yet:', balPartial: 'Shawki can make up part of it by changing:', balAfter: 'The day will add up to {k} calories.', overNote: 'The day would come to about {k} calories: {n} over your {t}.', underNote: 'The day would come to about {k} calories: {n} under your {t}.', balYes: 'Swap and use these', balYesPart: 'Swap and change these', balJust: 'Only swap the {m}', balAnyway: 'Swap anyway', balDone: 'Swapped. The day still adds up.', insteadOf: 'instead of {a}', estShare: '{n} of these calories are estimates', levelName: '{k} calories a day', topUp: '(added to reach {t})', meals1: 'used in 1 meal', nPieces1: '1 piece', oops: 'Something went wrong', oopsBody: 'Shawki hit a problem showing this screen. Your meals, weight and photos are safe.', oopsBtn: 'Fix it and go to Today', calPendDiet: 'Your dietitian has a {k}-calorie plan. Tap Confirm to switch to it.', calPendEst: 'There’s no {k}-calorie plan from your dietitian, so Shawki will resize the closest plan. Those portions are estimates.', calConfirm: 'Confirm {k}', calSaved: 'Daily calories set to {k}', kcalExplain: 'Food labels often say kcal. It means the same as calories.', startedOn: 'Started on {d}', dayOfPlan: 'Day {n} of your plan', notStarted: 'Starts soon', restartPlan: 'Start again from today', restartBody: 'Your plan goes back to Day 1 today. Your meals, weight, photos and badges stay as they are.', restartYes: 'Start again', restarted: 'Your plan starts again today', hideNums: 'Hide my weight numbers', hideNumsHint: 'Progress shows habits instead of kilos. You can still log your weight.', hiddenTitle: 'Weigh-ins logged: {n}', hiddenBody: 'Last one on {d}. Numbers are hidden in Settings.', remindersHint: 'These show while Shawki is open. To get them when it’s closed, add them to your phone’s calendar below.', remLogTitle: 'Log your meals', remLogBody: 'Good morning! Tick each meal in Shawki when you eat it.', openToday: 'Open Today', noneOfThese: 'I don’t eat any of these', eatAllAgain: 'I eat these again', yourPlanSec: 'Your meal plan', planFromCal: 'Set by your daily calories above: a 7-day menu you can mix and match.', planOwn: 'Your own plan · {n} days', backToLevel: 'Go back to my calories plan', ownPlanQ: 'Have your own plan from a dietitian?', ownPlanHint: 'Upload it as a spreadsheet. It stays on this phone only.', pricesLine2: 'Average prices from {s}, checked every Sunday. Last update: {d}.', pricesHint: 'Updating prices needs the internet. They’re a guide: the shop’s price can differ.', soFar: 'so far', unpriced1: '1 item has no price yet', unpriced2: '{n} items have no price yet', rerollDay: 'Shuffle meals', rerollHint: 'Pick new meals for everything you haven’t locked', rerollNone: 'All meals are locked or eaten', rerolled: 'New meals picked. The day still adds up.', lockMeal: 'Lock', lockedMeal: 'Locked', lookAroundHint: 'See how Shawki works. You’ll need the code to get your meal plans.', noPlanBody2: 'Type the code you were given to get your meal plans, or upload a plan from your dietitian (.xlsx or .csv).', enterCode: 'Enter my code', notNow: 'Not now', matchesPlan: 'You’re on the {t}-calorie plan.', reminders: 'In-app reminders', groFromToday: 'Shop from today instead', codeTitle: 'Your code', codeSub: 'Type the code you were given to unlock your meal plans.'
   },
   ar: {
     signupTitle: "تسجيل", signupSub: "قلّي اسمك وكم سعرة بدك باليوم، وبعدين اكتب الرمز يلي عطوك ياه.", unlockTitle: "أهلا فيك من جديد!", unlockSub: "صار في خطط أكل أكتر بشوقي. اكتب الرمز يلي عطوك ياه لتفتحها. وجباتك ووزنك وصورك بيضلّوا متل ما هني.", namePh: "اسمك الأول", calLabel: "السعرات باليوم", calDiet: "خطة أخصائية", calEst: "تقدير", calHelp: "1,300 و1,400 و1,500 و1,700 و1,900 و2,200 و2,300 من خطط أخصائية التغذية. الأرقام التانية تقدير.", codeLabel: "الرمز", codePh: "مثلا word-word-1234", startBtn: "يلا نبلّش", unlockBtn: "افتح خططي", checking: "عم نتأكد…", codeBad: "هالرمز مش صحيح. تأكد من الكتابة وجرّب مرة تانية.", codeNet: "شوقي بحاجة للإنترنت مرة وحدة ليفتح خططك. اتصل وجرّب مرة تانية.", needsNet: "بحاجة للإنترنت مرة وحدة ليفتح. بعدها بيشتغل بلا إنترنت.", healthNote: "شوقي مش نصيحة طبية. استشير طبيبك أول إذا عمرك أقل من 18، أو حامل، أو عندك سكري أو حالة طبية تانية، أو كان عندك اضطراب بالأكل.", deleteAll: "امحي كل شي", wipeConfirm: "هيدا بيمحي وجباتك وأوزانك وصورك وخططك على هالتلفون. ما فيك ترجّعها. رح تحتاج الرمز لتبلّش من جديد.", buildPlate: "ركّب صحنك: اختار وحدة من كل مجموعة", cat_protein: "بروتين", cat_carbs: "نشويات", cat_vegetables: "خضرا", cat_fat: "دهون", cat_dressing: "صلصة", cat_carb_or_fat: "نشويات أو دهون", estMeal: "تقدير: هالسعرات مش من خطة أخصائية التغذية.", estimate: "تقدير", planOption: "خيار من الخطة", adjustedNote: "تعدّلت لـ5 وجبات باليوم. في وجبات وسعرات تقديرية، مش من أخصائية التغذية.", scaledNote: "الحصص تغيّرت لتناسب {t} سعرة. هيدا تقدير، مش من أخصائية التغذية.", fruitPortions: "شو يعني حصة فواكه وحدة", heightWhy: "منحتاجه مرة وحدة لنتأكد إنو وزنك المطلوب صحي.", goalNeedsHeight: "زيد طولك ليتأكد شوقي إنو وزنك المطلوب صحي.", goalTooLow: "هالوزن أقل من الوزن الصحي لطولك. اختار {k} كغ أو أكتر.", fastTitle: "عم تخسر وزن بسرعة", fastBody: "هيدا أكتر من حوالي كيلو بالأسبوع لـ3 أسابيع. شوي شوي أأمن. حاكي أخصائية التغذية، وتأكد إنك عم تاكل كل وجباتك.", okThanks: "تمام، شكرا",
@@ -1279,7 +1283,7 @@ const UI = {
     welcomeHi: 'أهلا! أنا شوقي، مدرّب الأكل تبعك.', welcomeSub: 'رح ساعدك بوجباتك كل يوم، وحضّرلك لائحة التسوق، وشجّعك.',
     welcomeName: 'شو بدك سمّيك؟', setStart: 'إيمتى بتبلش خطتك؟', welcomeUse: 'بلّش بخطتي 1,400 سعرة', welcomeUpload: 'حمّل خطتي',
     storageOff: 'هالمتصفح ما عم يحفظ المعلومات، فرح تروح العلامات لما تسكّر.',
-    askشوقي: 'اطلب نصيحة من شوقي', dayWeek: 'اليوم {d} · الأسبوع {w}', previewDay: 'معاينة اليوم 1', kcalLeft: 'سعرة باقية', kcalOver: 'سعرة زيادة',
+    askShawki: 'اطلب نصيحة من شوقي', dayWeek: 'اليوم {d} · الأسبوع {w}', previewDay: 'معاينة اليوم 1', kcalLeft: 'سعرة باقية', kcalOver: 'سعرة زيادة',
     mealsOf: '{a} من {b} وجبات', startsTomorrow: 'خطتك بتبلش بكرا.', startsIn: 'خطتك بتبلش بعد {n} أيام.', changeDay: 'غيّر اليوم',
     upNext: 'الجاية', afterLeft: 'بعدها: باقي {n} سعرة', afterOver: 'بعدها: زيادة {n} سعرة', iAteIt: 'أكلتها', notEaten: 'ما أكلتها', mixMatch: 'بدّل الوجبة', eaten: 'مأكولة',
     allDone: 'خلصت كل وجبات اليوم', allDoneSub: 'برافو. بكرا بداية جديدة.', contains: 'فيها {f}',
@@ -1329,7 +1333,7 @@ const UI = {
     zesty: 'برافو!', mealDown: '{a} خلصوا، باقي {b}', leftShort: 'باقي {n} سعرة', dayDoneTitle: 'خلصت كل الوجبات!', dayDoneBody: 'كل الفريق فخور فيك اليوم.', forkYeah: 'يلا!',
     kgDownTitle: 'نزلت {n} كغ من أول يوم!', kgDownBody: 'شوقي وليمون وزيتون عم يشجعوك.', sipTitle: 'صحتين!', waterDone: 'خلصت هدف المي لليوم.', waterHalf: 'وصلت للنص. باقي {n} كبايات.',
     prevWeek: "الأسبوع الماضي", nextWeek: "الأسبوع الجاي", kcalOnDate: "{k} سعرة يوم {d}", planDayN: "يوم الخطة {d}", shopNow: "عم اتسوّق هلق", groDates: "من {a} لـ{b}: نفس الوجبات يلي بخطتك.", groAuto2: "مبنية من وجباتك. كبس × على أي شي ما بدك تشتريه.", dontNeed: "ما بدي {f}", removedN: "شلتهن ({n})", putBack: "رجّعه", unpriced2: "+ {n} أغراض بلا سعر بعد", searchOnline: "فتّش أونلاين عن “{q}”", needsNetShort: "بحاجة للإنترنت", per100: "{k} سعرة بكل 100 غ", perPortion: "{k} سعرة بالحصة", howManyGrams: "كم غرام؟", howMany: "كم حصة؟", searching: "عم فتّش…", offSource: "من Open Food Facts. السعرات بكل 100 غ.", offNone: "ما لقينا شي أونلاين. جرّب كلمة تانية أو زيده بسعراتك.", offFail: "ما قدرنا نفتّش أونلاين. تأكد من الإنترنت وجرّب مرة تانية.", locked: "بعد", nextAt: "المستوى الجاي عند {n}", remWeighTitle: "وزنة الصبح", remWeighBody: "اطلع عالميزان قبل الترويقة وسجّل وزنك.", remPhotoTitle: "صورة الأسبوع", remPhotoBody: "اليوم الإثنين: وقت صورة هالأسبوع.", mondaySix: "كل إثنين الساعة 6:00 ص", addToCalendar: "زيد التذكيرات على روزنامة تلفوني", calendarHint: "بينزّل ملف روزنامة فيه أوقات وجباتك ووزنة الصبح وصورة الإثنين. افتحه لتزيدهن. هالتذكيرات بتشتغل حتى لو شوقي مسكّر.", swapToday: "بدّل لهاليوم بس", notifTurnOn: "شغّل التذكير جوّا التطبيق", notifHint: "التذكير جوّا التطبيق بيبين بس وشوقي مفتوح. استعمل زر الروزنامة للتذكير وهو مسكّر.", deleteAll: "امحي كل شي", sameDay1: "متل أول يوم", reviewFound1: "لقينا يوم واحد، {m} وجبات، {r} وصفات، {f} وجبات حرة و{s} بدائل.", mainMenu: "القائمة الرئيسية", backBody: "كل الناس عندها أيام صعبة. يوم واحد ما بيمحي أسبوع. اليوم بداية جديدة.", photoAltFirst: "صورتك بأول يوم", photoAltLatest: "آخر صورة إلك", heightRange: "الطول لازم يكون بين 120 و230 سم.", ownPh: "اكتب غرض وكبوس +", chartLabel: "رسم الوزن. استعمل Tab لتتنقل بين الوزنات.", chartSum: "من {a} {u} بـ{d} لـ{b} {u} هلق، بـ{n} وزنات.", scanBarcode: "امسح الباركود", scanHint: "وجّه الكاميرا عالباركود يلي عالعلبة. بحاجة للإنترنت لنلاقي السعرات.", typeBarcode: "أو اكتب رقم الباركود", scanLoading: "عم نجهّز الماسح…", scanNoCam: "ما قدرنا نفتح الكاميرا. اسمح للكاميرا، أو اكتب رقم الباركود تحت.", scanNotFound: "ما لقينا المنتج", scanNotFoundBody: "اكتب الاسم والسعرات من العلبة مرة وحدة. شوقي بيتذكّر هالباركود المرة الجاي.", favOn: "☆ احفظه بالمفضّلة", favOff: "★ شيله من المفضّلة", ciTitle: "أسبوعك مع شوقي", ciMeals: "{n} وجبة مسجّلة", ciWater: "{n} أيام وصلت لهدف المي", ciSteps: "معدّل {n} خطوة باليوم", ciWeight: "تغيّر {n} كغ هالأسبوع", ciWeighIn: "اوزن حالك هالأسبوع لتشوف التقدّم", ciGreat: "أسبوع رائع. كفّي هيك.", ciKeep: "كل أسبوع بداية جديدة. اختار شغلة صغيرة تحسّنها هالأسبوع.", a2hsTitle: "زيد شوقي عالشاشة الرئيسية", a2hsIos: "بـSafari، كبوس مشاركة وبعدين “إضافة إلى الشاشة الرئيسية”. بيفتح شوقي متل تطبيق.", a2hsAndroid: "بـChrome، كبوس ⋮ وبعدين “تثبيت التطبيق” أو “إضافة إلى الشاشة الرئيسية”. بيفتح شوقي متل تطبيق.", a2hsBtn: "ثبّت شوقي", photoAltWeek: "صورتك من {d}",
-    balTitle: 'نخلّي النهار على {t} سعرة؟', overTitle: 'هيك بيطلع النهار فوق الـ{t} سعرة', underTitle: 'هيك بيطلع النهار تحت الـ{t} سعرة', balMore: '{m} الجديد فيه {n} سعرة زيادة.', balLess: '{m} الجديد فيه {n} سعرة أقل.', balSuggest: 'شوقي بيقترح تغيّر الوجبات اللي بعد ما أكلتها:', balPartial: 'شوقي فيه يعوّض جزء منها إذا غيّرت:', balAfter: 'النهار رح يطلع {k} سعرة.', overNote: 'النهار رح يطلع حوالي {k} سعرة: {n} فوق الـ{t}.', underNote: 'النهار رح يطلع حوالي {k} سعرة: {n} تحت الـ{t}.', balYes: 'بدّل واستعمل هيدول', balYesPart: 'بدّل وغيّر هيدول', balJust: 'بدّل الـ{m} بس', balAnyway: 'بدّل على كل حال', balDone: 'تبدّل، والنهار بعدو مزبوط.', insteadOf: 'بدل {a}', estShare: '{n} من هالسعرات تقديرية', levelName: '{k} سعرة بالنهار', topUp: '(منزيدها لنوصل لـ{t})', meals1: 'بوجبة وحدة', nPieces1: 'حبة وحدة'
+    balTitle: 'نخلّي النهار على {t} سعرة؟', overTitle: 'هيك بيطلع النهار فوق الـ{t} سعرة', underTitle: 'هيك بيطلع النهار تحت الـ{t} سعرة', balMore: '{m} الجديد فيه {n} سعرة زيادة.', balLess: '{m} الجديد فيه {n} سعرة أقل.', balSuggest: 'شوقي بيقترح تغيّر الوجبات اللي بعد ما أكلتها:', balPartial: 'شوقي فيه يعوّض جزء منها إذا غيّرت:', balAfter: 'النهار رح يطلع {k} سعرة.', overNote: 'النهار رح يطلع حوالي {k} سعرة: {n} فوق الـ{t}.', underNote: 'النهار رح يطلع حوالي {k} سعرة: {n} تحت الـ{t}.', balYes: 'بدّل واستعمل هيدول', balYesPart: 'بدّل وغيّر هيدول', balJust: 'بدّل الـ{m} بس', balAnyway: 'بدّل على كل حال', balDone: 'تبدّل، والنهار بعدو مزبوط.', insteadOf: 'بدل {a}', estShare: '{n} من هالسعرات تقديرية', levelName: '{k} سعرة بالنهار', topUp: '(منزيدها لنوصل لـ{t})', meals1: 'بوجبة وحدة', nPieces1: 'حبة وحدة', oops: 'صار في مشكلة', oopsBody: 'شوقي علق وهو عم يفرجيك هالشاشة. وجباتك ووزنك وصورك محفوظين.', oopsBtn: 'صلّحها وروح عاليوم', calPendDiet: 'عند أخصائي التغذية خطة {k} سعرة. كبوس تأكيد لتنتقل عليها.', calPendEst: 'ما في خطة {k} سعرة من أخصائي التغذية، فشوقي رح يكبّر أو يصغّر أقرب خطة. هالحصص تقديرية.', calConfirm: 'تأكيد {k}', calSaved: 'السعرات اليومية صارت {k}', kcalExplain: 'على العلب بتلاقي kcal. يعني نفس السعرات.', startedOn: 'بلّشت بـ{d}', dayOfPlan: 'اليوم {n} من خطتك', notStarted: 'بتبلّش قريباً', restartPlan: 'ابدأ من جديد اليوم', restartBody: 'خطتك بترجع لليوم 1 من اليوم. وجباتك ووزنك وصورك وشاراتك بيضلّوا متل ما هني.', restartYes: 'ابدأ من جديد', restarted: 'خطتك بلّشت من جديد اليوم', hideNums: 'خبّي أرقام وزني', hideNumsHint: 'صفحة التقدّم بتفرجيك العادات بدل الكيلوات. فيك تضلّ تسجّل وزنك.', hiddenTitle: 'عدد الوزنات: {n}', hiddenBody: 'آخر وحدة بـ{d}. الأرقام مخبّاية من الإعدادات.', remindersHint: 'هالتذكيرات بتطلع وشوقي مفتوح. لتوصلك وهو مسكّر، زيدها عروزنامة تلفونك تحت.', remLogTitle: 'سجّل وجباتك', remLogBody: 'صباح الخير! علّم على كل وجبة بشوقي لما تاكلها.', openToday: 'افتح اليوم', noneOfThese: 'ما باكل ولا شي من هيدول', eatAllAgain: 'رجعت باكل هيدول', yourPlanSec: 'خطة أكلك', planFromCal: 'بتتحدّد من سعراتك اليومية فوق: منيو 7 أيام فيك تبدّل فيه.', planOwn: 'خطتك الخاصة · {n} أيام', backToLevel: 'رجّعني لخطة سعراتي', ownPlanQ: 'عندك خطة خاصة من أخصائي تغذية؟', ownPlanHint: 'حمّلها كجدول. بتضلّ عهالتلفون بس.', pricesLine2: 'أسعار تقريبية من {s}، منراجعها كل أحد. آخر تحديث: {d}.', pricesHint: 'تحديث الأسعار بدّو إنترنت. هي تقريبية: سعر المحل ممكن يختلف.', soFar: 'لهلّق', unpriced1: 'غرض واحد بعد بلا سعر', unpriced2: '{n} أغراض بعد بلا سعر', rerollDay: 'غيّر الوجبات', rerollHint: 'اختار وجبات جديدة لكل شي مش مقفول', rerollNone: 'كل الوجبات مقفولة أو مأكولة', rerolled: 'اخترنا وجبات جديدة. النهار بعدو مزبوط.', lockMeal: 'قفّل', lockedMeal: 'مقفولة', lookAroundHint: 'شوف كيف بيشتغل شوقي. بدّك الكود لتاخد خطط الأكل.', noPlanBody2: 'اكتب الكود اللي عطوك ياه لتاخد خطط الأكل، أو حمّل خطة من أخصائي التغذية (.xlsx أو .csv).', enterCode: 'دخّل الكود', notNow: 'مش هلّق', matchesPlan: 'انت على خطة الـ{t} سعرة.', reminders: 'تذكيرات جوّا التطبيق', groFromToday: 'بلّش من اليوم بدالها', codeTitle: 'الكود تبعك', codeSub: 'اكتب الكود اللي عطوك ياه لتفتح خطط الأكل.'
   }
 };
 </script>
@@ -1411,6 +1415,7 @@ const pISO = s => { const [y, m, d] = String(s).split('-').map(Number); return n
 const today = () => iso(new Date());
 const addDays = (s, n) => { const d = pISO(s); d.setDate(d.getDate() + n); return iso(d); };
 const diffDays = (a, b) => Math.round((pISO(b) - pISO(a)) / 864e5);
+const longDate = s => pISO(s).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const prettyDate = s => pISO(s).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { day: 'numeric', month: 'short' });
 function fmtTime(hm) {
   const [h, m] = String(hm || '00:00').split(':').map(Number);
@@ -1420,7 +1425,7 @@ function fmtTime(hm) {
 const toMin = hm => { const [h, m] = String(hm || '0:0').split(':').map(Number); return h * 60 + m; };
 
 /* ---------- plan maths ---------- */
-const plan = () => { const a = planById(S.settings.activePlan); if (a && a.days && a.days.length) return a; return tierPlanFor(target()) || S.plans.find(p => p.days && p.days.length) || EMPTY_PLAN; };
+const plan = () => { const a = planById(S.settings.activePlan); if (a && a.days && a.days.length) return a; return tierPlanFor(Math.min(MAX_KCAL, Math.max(MIN_KCAL, Number(S.settings.target) || 1400))) || S.plans.find(p => p.days && p.days.length) || EMPTY_PLAN; };
 const noPlan = () => !plan().days.length;
 const planBase = () => plan().target || 1400;
 const target = () => Math.min(MAX_KCAL, Math.max(MIN_KCAL, Number(S.settings.target) || planBase()));
@@ -1635,7 +1640,7 @@ function pop(charName, title, body, color) {
   const el = document.createElement('div');
   el.className = 'pop'; el.setAttribute('role', 'status');
   el.style.background = color || '#F2A93B';
-  el.innerHTML = charSvg(charName, 64) + '<div><b>' + esc(title) + '</b><div>' + esc(body) + '</div></div>';
+  el.innerHTML = charFig(charName, 64) + '<div><b>' + esc(title) + '</b><div>' + esc(body) + '</div></div>';
   el.addEventListener('click', () => el.remove());
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2800);
@@ -1775,9 +1780,10 @@ function kgLost() {
 function groRange() {
   const n = Math.min(7, Math.max(1, S.settings.groDays || 7));
   const info = dayInfo(today());
-  const startDate = info.preview ? S.settings.start : today();
+  const base = info.preview ? S.settings.start : today();
+  const startDate = ui.planDate && ui.planDate > base ? ui.planDate : base;
   const dates = []; for (let i = 0; i < n; i++) dates.push(addDays(startDate, i));
-  return { dates, n };
+  return { dates, n, fromPlan: startDate !== base };
 }
 function buildGrocery(dates) {
   const ex = excluded(), out = {}, f = scaleF();
@@ -1866,7 +1872,7 @@ function renderWelcome() {
     '<div class="row">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div>' +
     '<div class="seg" style="align-self:flex-start"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></div>' +
     '<div class="center">' + charSvg('shawki', 140, 'Shawki') + '</div>' +
-    '<div class="bubble big"><b>' + esc(again ? t('unlockTitle') : t('welcomeHi')) + '</b><p>' + esc(again ? t('unlockSub') : t('signupSub')) + '</p></div>' +
+    '<div class="bubble big"><b>' + esc(again ? t(ui.fromBrowse ? 'codeTitle' : 'unlockTitle') : t('welcomeHi')) + '</b><p>' + esc(again ? t(ui.fromBrowse ? 'codeSub' : 'unlockSub') : t('signupSub')) + '</p></div>' +
     '<form data-form="signup" class="stack" style="gap:2px">' +
     (again ? '' : '<label class="field"><span>' + esc(t('welcomeName')) + '</span><input class="inp" id="wName" autocomplete="given-name" placeholder="' + esc(t('namePh')) + '" value="' + esc(st.name) + '" required maxlength="40"></label>' +
       '<label class="field"><span>' + esc(t('calLabel')) + '</span><select class="inp" id="wCal">' + opts + '</select></label><p class="tiny muted b" style="margin:4px 0 0">' + esc(t('calHelp')) + '</p>') +
@@ -1875,6 +1881,7 @@ function renderWelcome() {
     (again ? '' : '<p class="note info">' + esc(t('healthNote')) + '</p>') +
     '<button class="btn pri block" type="submit" id="wGo" style="margin-top:10px">' + esc(again ? t('unlockBtn') : t('startBtn')) + '</button></form>' +
     '<p class="tiny muted b center">' + esc(t('needsNet')) + '</p>' +
+    (again ? (S.settings.onboarded && !unlocked() ? '<button class="btn ghost block" data-act="lookAround">' + esc(t('notNow')) + '</button>' : '') : '<button class="btn ghost block" data-act="lookAround">' + esc(t('welcomeLater')) + '</button><p class="tiny muted b center" style="margin-top:0">' + esc(t('lookAroundHint')) + '</p>') +
     (!storageOK ? '<p class="note bad">' + esc(t('storageOff')) + '</p>' : '') + '</main>';
 }
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -1900,8 +1907,8 @@ async function submitSignup() {
     if (!st.onboarded) {
       st.name = ($('#wName').value || '').trim().slice(0, 40);
       st.target = Number($('#wCal').value) || 1500;
-      st.start = today(); st.onboarded = true; st.activePlan = null;
-    } else { st.activePlan = null; if (!st.target) st.target = 1400; }
+      st.start = today(); st.onboarded = true; st.activePlan = null; st.browse = false;
+    } else { st.browse = false; st.activePlan = null; if (!st.target) st.target = 1400; }
     save('settings');
     location.reload();
   } catch (e) { if (go) go.textContent = st.onboarded ? t('unlockBtn') : t('startBtn'); showErr(t(e.message === 'net' ? 'codeNet' : 'codeBad')); }
@@ -1986,8 +1993,8 @@ function foodResults() {
 
 function renderNoPlan() {
   return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
-    '<div class="bubble big"><b>' + esc(t('noPlanTitle')) + '</b><p>' + esc(t('noPlanBody')) + '</p></div>' +
-    '<div class="stack" style="margin-top:16px"><label class="btn pri block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
+    '<div class="bubble big"><b>' + esc(t('noPlanTitle')) + '</b><p>' + esc(t('noPlanBody2')) + '</p></div>' +
+    '<div class="stack" style="margin-top:16px">' + (unlocked() ? '' : '<button class="btn pri block" data-act="enterCode">' + esc(t('enterCode')) + '</button>') + '<label class="btn ' + (unlocked() ? 'pri' : 'sec') + ' block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
 }
 
 /* ---------- render: plan ---------- */
@@ -2004,10 +2011,10 @@ function renderPlan() {
   h += '<div class="days">' + days7.map(x => '<button data-act="planDate" data-v="' + x + '" aria-pressed="' + (x === date) + '"' + (x === today() ? ' class="is-today"' : '') + ' aria-label="' + esc(pISO(x).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + esc(wd(x)) + '</span><b>' + pISO(x).getDate() + '</b></button>').join('') + '</div>';
   const near = Math.abs(total - target()) <= 70;
   h += '<div class="card row" style="margin-top:14px">' + (near ? '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7A9A3A"/><path d="M7 12.5l3.5 3.5L17 9" stroke="#FFF" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
-    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div></div>';
+    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div><button class="btn sec sm" data-act="reroll" data-date="' + date + '" aria-label="' + esc(t('rerollHint')) + '">' + esc(t('rerollDay')) + '</button></div>';
   h += '<div class="stack" style="margin-top:14px">';
   ms.forEach(x => {
-    const o = x.r.opt, key = 'p:' + date + ':' + x.slot, open = ui.open.has(key);
+    const o = x.r.opt, key = 'p:' + date + ':' + x.slot, open = ui.open.has(key), locked = !!(((S.logs[date] || {}).locks || {})[x.slot]);
     const alt = x.meal.options.length > 1 ? x.meal.options.filter(op => op !== o).map(op => ttl(op))[0] : '';
     h += '<div class="card mcard"><button class="mhead" data-act="expand" data-k="' + key + '" aria-expanded="' + open + '">' +
       '<span class="tilewrap">' + foodTile(mealIcon(o), 38, 58) + '</span>' +
@@ -2015,7 +2022,7 @@ function renderPlan() {
       '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(L() === 'ar' ? '، ' : ', ') : '') + '</span></span></button>';
     if (open) h += mealDetail(x, d, date);
     h += '<div class="row" style="margin-top:10px">' + (o.recipe && p.recipes.some(r => r.id === o.recipe) ? '<button class="btn sec sm flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
-      (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>';
+      (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '<button class="btn ghost sm" data-act="lock" data-slot="' + x.slot + '" data-date="' + date + '" aria-pressed="' + locked + '">' + esc(locked ? t('lockedMeal') : t('lockMeal')) + '</button></div></div>';
   });
   h += '</div>';
   if (BUNDLE && BUNDLE.fruit && !p.recipes.length) h += '<details class="card fold"><summary class="h3">' + esc(t('fruitPortions')) + UI.chev + '</summary><ul class="items">' + BUNDLE.fruit.map(x => '<li><span>' + esc(tr(x.fruit)) + '</span><span class="muted">' + esc(tr(x.serving)) + '</span></li>').join('') + '</ul></details>';
@@ -2065,7 +2072,7 @@ function renderGroceries() {
     '<button class="btn pri block" style="margin-top:12px" data-act="shopNow">' + UI.navCart + esc(t('shopNow')) + '</button>' +
     '<div class="b" style="margin-top:14px">' + esc(t('howManyDays')) + '</div><div class="dpick">';
   for (let i = 1; i <= 7; i++) h += '<button data-act="groDays" data-v="' + i + '" aria-pressed="' + (rg.n === i) + '">' + (i === 7 ? esc(t('week')) : i) + '</button>';
-  h += '</div><div class="small muted b" style="margin-top:8px">' + esc(t('groDates', { a: wd(rg.dates[0]), b: wd(rg.dates[rg.dates.length - 1]) })) + '</div>';
+  h += '</div><div class="small muted b" style="margin-top:8px">' + esc(t('groDates', { a: wd(rg.dates[0]), b: wd(rg.dates[rg.dates.length - 1]) })) + (rg.fromPlan ? ' <button class="link" data-act="groToday">' + esc(t('groFromToday')) + '</button>' : '') + '</div>';
   h += '<p class="small muted b">' + esc(t('groAuto2')) + (altN ? ' ' + t('altNote') : '') + '</p>';
   GCATS.forEach(([cid, en, ar]) => {
     const list = shown.filter(e => e.cat === cid).sort((a, b) => nm(a).localeCompare(nm(b)));
@@ -2075,7 +2082,7 @@ function renderGroceries() {
   h += '<div class="h3 sec-title">' + esc(t('ownItems')) + '</div><div class="card list dashed">' + g.extra.map(e => '<div class="grow"><span class="flex1 gname">' + esc(e.name) + '</span><button class="iconbtn" data-act="delGro" data-id="' + esc(e.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') +
     '<form class="row" data-form="addGro" style="padding:10px 0"><label class="flex1"><span class="sr">' + esc(t('ownItems')) + '</span><input class="inp" id="groNew" placeholder="' + esc(t('ownPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
   if (hidden.length) h += '<details class="card fold"><summary class="h3">' + esc(t('removedN', { n: hidden.length })) + UI.chev + '</summary>' + hidden.map(e => '<div class="grow"><span class="flex1 muted">' + esc(nm(e)) + '</span><button class="btn sec sm" data-act="groShow" data-id="' + esc(e.id) + '">' + esc(t('putBack')) + '</button></div>').join('') + '</details>';
-  h += '</div><div class="totalbar"><div class="flex1"><div class="tiny muted b">' + esc(t('avgFor', { n: rg.n })) + '</div><div class="big">' + money(total) + '</div>' + (unpriced ? '<div class="tiny muted b">' + esc(t('unpriced2', { n: unpriced })) + '</div>' : '') + '</div><button class="btn sec sm" data-act="copyList">' + esc(t('copyList')) + '</button></div>';
+  h += '</div><div class="totalbar"><div class="flex1"><div class="tiny muted b">' + esc(t('avgFor', { n: rg.n })) + '</div><div class="big">' + money(total) + (unpriced ? ' <small class="muted">' + esc(t('soFar')) + '</small>' : '') + '</div>' + (unpriced ? '<div class="tiny muted b">' + esc(unpriced === 1 ? t('unpriced1') : t('unpriced2', { n: unpriced })) + '</div>' : '') + '</div><button class="btn sec sm" data-act="copyList">' + esc(t('copyList')) + '</button></div>';
   return h;
 }
 function openShop() {
@@ -2092,7 +2099,9 @@ function renderProgress() {
   const u = S.settings.unit || 'kg';
   const ws = S.weights.slice().sort((a, b) => a.d < b.d ? -1 : 1);
   let h = '<div class="page"><h1>' + esc(t('tabProgress')) + '</h1>';
-  if (ws.length) {
+  if (ws.length && S.settings.hideNums) {
+    h += '<div class="card" style="margin-top:12px"><div class="lost">' + charSvg('zaytoun', 60) + '<div><div class="lostbig">' + esc(t('hiddenTitle', { n: ws.length })) + '</div><div class="small b">' + esc(t('hiddenBody', { d: prettyDate(ws[ws.length - 1].d) })) + '</div></div></div></div>';
+  } else if (ws.length) {
     const a = ws[0], b = ws[ws.length - 1], lost = Math.round((a.kg - b.kg) * 10) / 10;
     const goal = Number(S.goal) || null;
     const pct = goal && a.kg > goal ? Math.max(0, Math.min(100, Math.round((a.kg - b.kg) / (a.kg - goal) * 100))) : null;
@@ -2101,7 +2110,7 @@ function renderProgress() {
       '<div><div class="small b muted">' + esc(t('todayW')) + ' · ' + esc(prettyDate(b.d)) + '</div><div class="wbig terra">' + b.kg + '</div><div class="small b muted">' + u + '</div></div></div>' +
       '<div class="lost">' + charSvg('zaytoun', 60) + '<div><div class="lostbig">' + esc(lost > 0 ? t('lighter', { n: lost, u }) : lost < 0 ? t('heavier', { n: -lost, u }) : t('sameDay1')) + '</div><div class="small b">' + esc(lost > 0 ? t('sinceDay1', { e: equiv(lost) }) : t('trendNote')) + '</div></div></div>' +
       (pct != null ? '<div class="row" style="margin-top:12px"><div class="bar saff"><i style="width:' + pct + '%"></i></div><span class="small b muted">' + esc(t('toGoal', { p: pct, g: goal, u })) + '</span></div>' : '') + '</div>';
-    h += '<div class="card" style="margin-top:12px"><div class="row">' + [[21, t('r3w')], [90, t('r3m')], [0, t('rAll')]].map(r => '<button class="chip" data-act="wRange" data-v="' + r[0] + '" aria-pressed="' + (ui.wRange === r[0]) + '">' + esc(r[1]) + '</button>').join('') + '</div><div class="fig" id="wfig"><svg></svg></div></div>';
+    h += '<div class="card" style="margin-top:12px"><div class="row">' + [[21, t('r3w')], [90, t('r3m')], [0, t('rAll')]].map(r => '<button class="chip" data-act="wRange" data-v="' + r[0] + '" aria-pressed="' + (ui.wRange === r[0]) + '">' + esc(r[1]) + '</button>').join('') + '</div><p class="small b" style="margin:10px 0 0">' + esc(t('chartSum', { a: a.kg, u, d: prettyDate(a.d), b: b.kg, n: ws.length })) + '</p><div class="fig" id="wfig"><svg role="img" aria-label="' + esc(t('chartLabel')) + '"></svg></div></div>';
   } else {
     h += '<div class="card" style="margin-top:12px"><div class="lost">' + charSvg('zaytoun', 60) + '<div class="small b">' + esc(t('firstWeigh')) + '</div></div></div>';
   }
@@ -2120,7 +2129,8 @@ function renderProgress() {
   const cnt = badgeCounts();
   h += '<div class="h3 sec-title">' + esc(t('badges')) + '</div><div class="badges">' + BADGES.map(b => {
     const n = cnt[b[0]], lv = badgeLevel(b, n), next = b[7][lv], A = L() === 'ar';
-    return '<div class="badge">' + badgeSvg(b[5], b[6], lv > 0, 70) + '<b' + (lv ? '' : ' class="muted"') + '>' + esc(A ? b[2] : b[1]) + '</b><span class="tiny b">' + (lv ? esc(TIER_NAMES[lv - 1][A ? 1 : 0]) + ' ' + '★'.repeat(lv) : esc(t('locked'))) + '</span><span class="tiny muted">' + esc(fmt(n) + ' ' + (A ? b[4] : b[3])) + '</span>' + (next != null ? '<span class="bbar" title="' + esc(t('nextAt', { n: next })) + '"><i style="width:' + Math.min(100, Math.round(n / next * 100)) + '%;background:' + b[5] + '"></i></span><span class="tiny muted">' + esc(t('nextAt', { n: next })) + '</span>' : '') + '</div>';
+    if (b[0] === 'kg' && S.settings.hideNums) return '';
+    return '<div class="badge">' + badgeSvg(b[5], b[6], lv > 0, 70) + '<b' + (lv ? '' : ' class="muted"') + '>' + esc(A ? b[2] : b[1]) + '</b><span class="tiny b">' + (lv ? esc(TIER_NAMES[lv - 1][A ? 1 : 0]) + ' ' + '★'.repeat(lv) : esc(t('locked'))) + '</span><span class="tiny muted">' + esc(fmt(n) + ' ' + (A ? b[4] : n === 1 ? b[3].replace(/\b(meals|days|weigh-ins|photos|lists)\b/, w => w.slice(0, -1)) : b[3])) + '</span>' + (next != null ? '<span class="bbar" title="' + esc(t('nextAt', { n: next })) + '"><i style="width:' + Math.min(100, Math.round(n / next * 100)) + '%;background:' + b[5] + '"></i></span><span class="tiny muted">' + esc(t('nextAt', { n: next })) + '</span>' : '') + '</div>';
   }).join('') + '</div>';
   return h + '</div>';
 }
@@ -2147,7 +2157,7 @@ function drawWeight() {
     const X = d => pl + (ws.length === 1 ? 0.5 : (pISO(d).getTime() - t0) / (t1 - t0)) * (W - pl - pr);
     const Y = v => pt + (hi - v) / (hi - lo) * (H - pt - pb);
     let g = '';
-    [hi, (hi + lo) / 2, lo].forEach(v => { g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#F3E7D8" stroke-width="1.5"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" font-weight="800" fill="#B39A88">' + Math.round(v * 10) / 10 + '</text>'; });
+    [hi, (hi + lo) / 2, lo].forEach(v => { g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#F3E7D8" stroke-width="1.5"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" font-weight="800" fill="#7A604F">' + Math.round(v * 10) / 10 + '</text>'; });
     if (S.goal) g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(Number(S.goal)) + '" y2="' + Y(Number(S.goal)) + '" stroke="#F2A93B" stroke-width="2" stroke-dasharray="5 5"/>';
     if (ws.length > 1) {
       const line = ws.map((w, i) => (i ? 'L' : 'M') + X(w.d).toFixed(1) + ' ' + Y(w.kg).toFixed(1)).join(' ');
@@ -2167,35 +2177,42 @@ function drawWeight() {
 function renderSettings() {
   const st = S.settings, p = plan(), tg = target(), f = scaleF();
   let h = '<div class="page"><h1>' + esc(t('tabSettings')) + '</h1>';
-  h += '<div class="card saff-border" style="margin-top:14px"><div class="h3">' + esc(t('dailyCal')) + '</div><div class="stepper"><button class="btn sec sq" data-act="cal" data-v="-100" aria-label="' + esc(t('less')) + '">' + UI.minus + '</button><div class="center"><div class="calbig">' + fmt(tg) + '</div><div class="small b muted">' + esc(t('kcalDay')) + '</div></div><button class="btn sec sq" data-act="cal" data-v="100" aria-label="' + esc(t('more')) + '">' + UI.plus + '</button></div>' +
-    (Math.abs(f - 1) < 0.01 ? (p.estimated ? '<p class="note warn">' + esc(t('adjustedNote')) + '</p>' : '<p class="note good">' + esc(t('matchesPlan', { t: fmt(planBase()) })) + '</p>') : '<p class="note warn">' + esc(t('scaledNote', { t: fmt(tg) })) + '</p><button class="link" data-act="calReset">' + esc(t('backToPlan', { t: fmt(planBase()) })) + '</button>') +
-    '<p class="small muted b">' + esc(t('calHint')) + '</p></div>';
+  const pend = ui.calPend != null && ui.calPend !== tg ? ui.calPend : null, shown = pend != null ? pend : tg;
+  h += '<div class="card saff-border" style="margin-top:14px"><div class="h3">' + esc(t('dailyCal')) + '</div><div class="stepper"><button class="btn sec sq" data-act="cal" data-v="-100" aria-label="' + esc(t('less')) + '">' + UI.minus + '</button><div class="center"><div class="calbig" aria-live="polite">' + fmt(shown) + '</div><div class="small b muted">' + esc(t('kcalDay')) + '</div></div><button class="btn sec sq" data-act="cal" data-v="100" aria-label="' + esc(t('more')) + '">' + UI.plus + '</button></div>';
+  if (pend != null) {
+    const diet = DIET_TIERS.includes(pend);
+    h += '<p class="note ' + (diet ? 'good' : 'warn') + '">' + esc(t(diet ? 'calPendDiet' : 'calPendEst', { k: fmt(pend) })) + '</p><div class="row" style="margin-top:10px"><button class="btn sec flex1" data-act="calCancel">' + esc(t('cancel')) + '</button><button class="btn pri flex1" data-act="calOk">' + esc(t('calConfirm', { k: fmt(pend) })) + '</button></div>';
+  } else h += Math.abs(f - 1) < 0.01 ? '<p class="note good">' + esc(t('matchesPlan', { t: fmt(planBase()) })) + '</p>' : '<p class="note warn">' + esc(t('scaledNote', { t: fmt(tg) })) + '</p><button class="link" data-act="calReset">' + esc(t('backToPlan', { t: fmt(planBase()) })) + '</button>';
+  h += '<p class="small muted b">' + esc(t('calHint')) + '</p><p class="tiny muted b" style="margin:0">' + esc(t('kcalExplain')) + '</p></div>';
   h += '<div class="h3 sec-title">' + esc(t('you')) + '</div><div class="card list">' +
     '<label class="srow2"><span class="b">' + esc(t('name')) + '</span><input class="inp sm" data-set="name" value="' + esc(st.name) + '" autocomplete="given-name"></label>' +
     '<div class="srow2"><span class="b">' + esc(t('language')) + '</span><span class="seg sm"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></span></div>' +
-    '<label class="srow2"><span><span class="b block">' + esc(t('height')) + '</span><span class="tiny muted b">' + esc(t('heightHint')) + '</span></span><input class="inp sm" type="number" inputmode="numeric" min="120" max="230" placeholder="cm" data-set="height" value="' + esc(st.height || '') + '"></label>' +
-    '<label class="srow2"><span class="b">' + esc(t('planStarted')) + '</span><input class="inp sm" type="date" data-set="start" value="' + esc(st.start) + '"></label></div>';
+    '<label class="srow2"><span class="b">' + esc(t('height')) + '</span><input class="inp sm" type="number" inputmode="numeric" min="120" max="230" placeholder="cm" data-set="height" value="' + esc(st.height || '') + '"></label>' +
+    '<div class="srow2"><span><span class="b block">' + esc(t('startedOn', { d: longDate(st.start) })) + '</span><span class="tiny muted b">' + esc(diffDays(st.start, today()) >= 0 ? t('dayOfPlan', { n: diffDays(st.start, today()) + 1 }) : t('notStarted')) + '</span></span><button class="link" data-act="restart">' + esc(t('restartPlan')) + '</button></div>' +
+    '<label class="srow2"><span><span class="b block">' + esc(t('hideNums')) + '</span><span class="tiny muted b">' + esc(t('hideNumsHint')) + '</span></span><input type="checkbox" class="swc" data-set="hideNums"' + (st.hideNums ? ' checked' : '') + '></label></div>';
   h += '<div class="h3 sec-title">' + esc(t('waterSteps')) + '</div><div class="card">' +
     '<div class="row between"><span class="b">' + esc(t('waterDay')) + '</span><span class="b blue-ink">' + st.waterL + ' L</span></div><input type="range" min="1" max="4" step="0.25" value="' + st.waterL + '" data-set="waterL" class="range blue" aria-label="' + esc(t('waterDay')) + '"><div class="tiny muted b">' + esc(t('glassesLine', { g: glassesGoal() })) + '</div>' +
     '<div class="hr"></div><div class="row between"><span class="b">' + esc(t('stepsGoal')) + '</span><span class="b green-ink">' + fmt(st.stepsGoal) + '</span></div><input type="range" min="2000" max="20000" step="500" value="' + st.stepsGoal + '" data-set="stepsGoal" class="range green" aria-label="' + esc(t('stepsGoal')) + '">' +
     '<p class="note good">' + esc(t('stepsHow')) + '</p></div>';
   const slots = SLOT_ORDER.filter(s => p.days.some(d => d.meals.some(m => m.slot === s)));
-  h += '<div class="h3 sec-title">' + esc(t('reminders')) + '</div><div class="card list">' + slots.map(s => '<label class="srow2"><span class="b">' + esc(slotName(s)) + '</span><input class="inp sm time" type="time" data-time="' + s + '" value="' + esc(st.times[s] || DEFAULT_TIMES[s]) + '"></label>').join('') +
+  h += '<div class="h3 sec-title">' + esc(t('reminders')) + '</div><p class="small muted b" style="margin:0 0 8px">' + esc(t('remindersHint')) + '</p><div class="card list">' + slots.map(s => '<label class="srow2"><span class="b">' + esc(slotName(s)) + '</span><input class="inp sm time" type="time" data-time="' + s + '" value="' + esc(st.times[s] || DEFAULT_TIMES[s]) + '"></label>').join('') +
     '<label class="srow2"><span class="b">' + esc(t('remWeighTitle')) + '</span><input class="inp sm time" type="time" data-set="weighTime" value="' + esc(st.weighTime || '07:30') + '"></label>' +
+    '<label class="srow2"><span class="b">' + esc(t('remLogTitle')) + '</span><input class="inp sm time" type="time" data-set="logTime" value="' + esc(st.logTime || '09:00') + '"></label>' +
     '<div class="srow2"><span class="b">' + esc(t('remPhotoTitle')) + '</span><span class="small b muted">' + esc(t('mondaySix')) + '</span></div>' +
     '<div style="padding:12px 0"><button class="btn pri block" data-act="calendar">' + esc(t('addToCalendar')) + '</button><p class="tiny muted b">' + esc(t('calendarHint')) + '</p><button class="btn ' + (notifState() === 'granted' ? 'sec' : 'saffb') + ' block" data-act="notify">' + esc(notifState() === 'granted' ? t('notifOn') : t('notifTurnOn')) + '</button>' + (notifState() === 'blocked' ? '<p class="tiny muted b">' + esc(t('notifBlocked')) + '</p>' : '<p class="tiny muted b">' + esc(t('notifHint')) + '</p>') + '</div></div>';
   h += '<div class="h3 sec-title">' + esc(t('foodsNo')) + '</div><p class="small muted b" style="margin:0 0 8px">' + esc(t('foodsHint')) + '</p><div class="card">';
   FOOD_CATS.forEach(c => {
     const n = c.foods.filter(fd => st.excl[fd[0]]).length;
-    h += '<details class="cat"' + (ui.open.has('cat:' + c.id) || n ? ' open' : '') + ' data-cat="' + c.id + '"><summary><span class="b">' + esc(nm(c)) + '</span><span class="tiny muted b">' + esc(n ? t('nHidden', { n }) : t('allEaten')) + ' ' + UI.chev + '</span></summary><div class="chips">' +
+    h += '<details class="cat"' + (ui.open.has('cat:' + c.id) || n ? ' open' : '') + ' data-cat="' + c.id + '"><summary><span class="b">' + esc(nm(c)) + '</span><span class="tiny muted b">' + esc(n ? t('nHidden', { n }) : t('allEaten')) + ' ' + UI.chev + '</span></summary><div class="chips"><button class="chip grp" data-act="foodAll" data-cat="' + c.id + '" aria-pressed="' + (n === c.foods.length) + '">' + esc(n === c.foods.length ? t('eatAllAgain') : t('noneOfThese')) + '</button>' +
       c.foods.map(fd => foodChip(fd[0], L() === 'ar' ? fd[2] : fd[1], st.excl[fd[0]], 'food')).join('') + '</div></details>';
   });
   h += '<div class="chips" style="margin-top:12px">' + (st.custom || []).map(c => foodChip(c.id, c.label, c.mode, 'cfood') + '<button class="chip" data-act="cdel" data-id="' + esc(c.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button>').join('') + '</div>' +
     '<form class="row" data-form="addFood" style="margin-top:10px"><label class="flex1"><span class="sr">' + esc(t('otherFood')) + '</span><input class="inp" id="foodNew" placeholder="' + esc(t('otherFoodPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
-  h += '<div class="h3 sec-title">' + esc(t('planPrices')) + '</div><div class="card list">' +
-    S.plans.filter(x => !x.empty && (!x.builtin || x.main)).map(x => '<div class="srow2"><span><span class="b block">' + esc(x.name) + '</span><span class="tiny muted b">' + esc(t('nDays', { n: x.days.length })) + '</span></span>' + (x.id === p.id ? '<span class="chip on">' + esc(t('inUse')) + '</span>' : '<span class="row"><button class="btn sec sm" data-act="usePlan" data-id="' + esc(x.id) + '">' + esc(t('use')) + '</button>' + (!x.builtin ? '<button class="iconbtn" data-act="delPlan" data-id="' + esc(x.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button>' : '') + '</span>') + '</div>').join('') +
-    '<div style="padding:12px 0"><label class="btn sec block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="link" data-act="template">' + esc(t('template')) + '</button></div>' +
-    '<div class="srow2"><span><span class="b block">' + esc(t('groPrices')) + '</span><span class="tiny muted b">' + esc(t('pricesLine', { s: PRICE_SOURCE.store, d: prettyDate(PRICE_SOURCE.date) })) + '</span></span></div></div>';
+  const own = S.plans.filter(x => !x.builtin && !x.empty && x.days && x.days.length);
+  h += '<div class="h3 sec-title">' + esc(t('yourPlanSec')) + '</div><div class="card"><div class="h3">' + esc(p.builtin ? planName(p) : p.name) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(p.builtin ? t('planFromCal') : t('planOwn', { n: p.days.length })) + '</p>' +
+    (own.length ? '<div class="list" style="margin-top:10px">' + own.map(x => '<div class="srow2"><span class="b">' + esc(x.name) + '</span>' + (x.id === p.id ? '<button class="btn sec sm" data-act="useLevel">' + esc(t('backToLevel')) + '</button>' : '<span class="row"><button class="btn sec sm" data-act="usePlan" data-id="' + esc(x.id) + '">' + esc(t('use')) + '</button><button class="iconbtn" data-act="delPlan" data-id="' + esc(x.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></span>') + '</div>').join('') + '</div>' : '') +
+    '<details class="fold2" style="margin-top:12px"><summary class="small b">' + esc(t('ownPlanQ')) + '</summary><p class="tiny muted b">' + esc(t('ownPlanHint')) + '</p><label class="btn sec block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="link" data-act="template">' + esc(t('template')) + '</button></details></div>';
+  h += '<div class="h3 sec-title">' + esc(t('groPrices')) + '</div><div class="card"><p class="small b" style="margin:0">' + esc(t('pricesLine2', { s: PRICE_SOURCE.store, d: prettyDate(PRICE_SOURCE.date) })) + '</p><p class="tiny muted b" style="margin:6px 0 0">' + esc(t('pricesHint')) + '</p></div>';
   h += '<p class="note info" style="margin-top:18px">' + esc(t('healthNote')) + '</p>';
   h += '<div class="h3 sec-title">' + esc(t('yourData')) + '</div><div class="card"><p class="small muted b" style="margin:0 0 12px">' + esc(t('dataHint')) + '</p><div class="stack"><button class="btn sec block" data-act="backup">' + esc(t('backup')) + '</button><label class="btn sec block">' + esc(t('restore')) + '<input type="file" class="sr" id="restoreIn" accept=".json,application/json"></label><button class="btn ghost block coral" data-act="wipe">' + esc(t('startOver')) + '</button></div></div>';
   h += '<p class="tiny muted b center" style="margin:24px 0 8px">shawki. · ' + esc(p.source ? t('planBy', { s: p.source }) : '') + '</p>';
@@ -2208,9 +2225,15 @@ function foodChip(id, label, mode, act) {
 /* ---------- main render ---------- */
 const TABS = [['today', 'tabToday', 'navToday'], ['plan', 'tabPlan', 'navPlan'], ['groceries', 'tabGroceries', 'navCart'], ['progress', 'tabProgress', 'navProg'], ['setup', 'tabSettings', 'navSet']];
 function render() {
+  try { renderInner(); } catch (err) {
+    try { console.error(err); } catch (e2) { }
+    $('#root').innerHTML = '<main class="page"><div class="card" style="margin-top:24px"><div class="h3">' + esc(t('oops')) + '</div><p class="small b">' + esc(t('oopsBody')) + '</p><button class="btn pri block" data-act="oopsFix">' + esc(t('oopsBtn')) + '</button></div></main>';
+  }
+}
+function renderInner() {
   document.documentElement.lang = L();
   document.documentElement.dir = L() === 'ar' ? 'rtl' : 'ltr';
-  if (!S.settings.onboarded || !unlocked()) { renderWelcome(); return; }
+  if (!S.settings.onboarded || (!unlocked() && !S.settings.browse)) { renderWelcome(); return; }
   const y = window.scrollY;
   const body = noPlan() && ['today', 'plan', 'groceries'].includes(ui.tab) ? renderNoPlan() : ui.tab === 'today' ? renderToday() : ui.tab === 'plan' ? renderPlan() : ui.tab === 'groceries' ? renderGroceries() : ui.tab === 'progress' ? renderProgress() : renderSettings();
   $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="' + esc(t('mainMenu')) + '"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
@@ -2224,18 +2247,21 @@ function go(tab) {
 }
 
 /* ---------- characters ---------- */
+const CHAR_NAMES = { shawki: ['Shawki', 'شوقي'], zaytoun: ['Zaytoun', 'زيتون'], limoun: ['Limoun', 'ليمون'], mayya: ['Mayya', 'ميّة'], batata: ['Batata', 'بطاطا'] };
+const charName = n => (CHAR_NAMES[n] ? CHAR_NAMES[n][L() === 'ar' ? 1 : 0] : n);
+const charFig = (n, size) => '<figure class="cfig">' + charSvg(n, size, charName(n)) + '<figcaption>' + esc(charName(n)) + '</figcaption></figure>';
 function greet(force) {
   if (!S.settings.onboarded || !unlocked() || noPlan()) return;
   const m = dayModel(today());
   const back = missedYesterday();
   const name = S.settings.name || t('friend');
   if (back && !force) {
-    scene('<div class="sc-body">' + charSvg('batata', 210, 'Batata') + '<div class="sc-name">' + esc(t('batataName')) + '</div><div class="bubble big"><b>' + esc(t('backTitle')) + '</b><p>' + esc(t('backBody')) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('startToday')) + '</button></div>', 'cream');
+    scene('<div class="sc-body">' + charFig('batata', 210) + '<div class="sc-name">' + esc(t('batataName')) + '</div><div class="bubble big"><b>' + esc(t('backTitle')) + '</b><p>' + esc(t('backBody')) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('startToday')) + '</button></div>', 'cream');
     return;
   }
   if (!force && weeklyCheckin()) return;
   const hr = new Date().getHours();
-  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t(hr < 12 ? 'gMorning' : hr < 18 ? 'gAfternoon' : 'gEvening', { n: name })) + '</b><p>' + esc(pickTip(m)) + '</p></div><div class="halo">' + charSvg('shawki', 200, 'Shawki') + '</div><div class="sc-name terra">' + esc(t('shawkiName')) + '</div></div>' +
+  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t(hr < 12 ? 'gMorning' : hr < 18 ? 'gAfternoon' : 'gEvening', { n: name })) + '</b><p>' + esc(pickTip(m)) + '</p></div><div class="halo">' + charFig('shawki', 200) + '</div><div class="sc-name terra">' + esc(t('shawkiName')) + '</div></div>' +
     '<div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button></div>', 'cream');
 }
 function weeklyCheckin() {
@@ -2250,7 +2276,7 @@ function weeklyCheckin() {
   const ws = S.weights.filter(w => w.d >= days[6]).sort((a, b) => a.d < b.d ? -1 : 1);
   const wtxt = ws.length >= 2 ? t('ciWeight', { n: Math.round((ws[0].kg - ws[ws.length - 1].kg) * 10) / 10 }) : t('ciWeighIn');
   st.lastCheckin = today(); save('settings');
-  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t('ciTitle')) + '</b><ul class="tips">' + [t('ciMeals', { n: meals }), t('ciWater', { n: water }), t('ciSteps', { n: fmt(steps) }), wtxt].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p>' + esc(meals >= 25 ? t('ciGreat') : t('ciKeep')) + '</p></div><div class="halo">' + charSvg('shawki', 170, 'Shawki') + '</div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button></div>', 'cream');
+  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t('ciTitle')) + '</b><ul class="tips">' + [t('ciMeals', { n: meals }), t('ciWater', { n: water }), t('ciSteps', { n: fmt(steps) }), wtxt].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p>' + esc(meals >= 25 ? t('ciGreat') : t('ciKeep')) + '</p></div><div class="halo">' + charFig('shawki', 170) + '</div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button></div>', 'cream');
   return true;
 }
 function celebrateMeal(m) {
@@ -2258,10 +2284,11 @@ function celebrateMeal(m) {
   pop('limoun', t('zesty'), t('mealDown', { a: m.meals.length - left, b: left }) + ' · ' + t('leftShort', { n: fmt(Math.max(0, m.left)) }), '#F2A93B');
 }
 function celebrateDay() {
-  scene('<div class="sc-body"><div class="crew">' + charSvg('limoun', 110) + charSvg('zaytoun', 140, 'Zaytoun') + charSvg('mayya', 110) + '</div><div class="sc-big">' + esc(t('dayDoneTitle')) + '</div><p class="sc-p">' + esc(t('dayDoneBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra', 6000);
+  scene('<div class="sc-body"><div class="crew">' + charFig('limoun', 120) + charFig('zaytoun', 120) + charFig('mayya', 120) + '</div><div class="sc-big">' + esc(t('dayDoneTitle')) + '</div><p class="sc-p">' + esc(t('dayDoneBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra', 6000);
 }
 function celebrateKg(kg) {
-  scene('<div class="sc-body"><div class="crew">' + charSvg('shawki', 110) + charSvg('zaytoun', 140, 'Zaytoun') + charSvg('limoun', 110) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
+  if (S.settings.hideNums) return;
+  scene('<div class="sc-body"><div class="crew">' + charFig('shawki', 120) + charFig('zaytoun', 120) + charFig('limoun', 120) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
 }
 
 /* ---------- actions ---------- */
@@ -2414,6 +2441,26 @@ function commitSwap(mx, c, always, changes) {
   (changes || []).forEach(ch => setChoice(mx, ch.slot, ch.y.src, always));
   Object.keys(dblCache).forEach(k => delete dblCache[k]);
   save('choices', 'logs'); closeSheet(); toast(t(changes && changes.length ? 'balDone' : 'swapped')); render();
+}
+// Lock meals you like and shuffle the rest of the day. Swaps keep about the same calories, then the day is evened out.
+function rerollDay(date) {
+  const d = dayInfo(date).d, l = lg(date); l.locks = l.locks || {};
+  const free = mealsFor(date, d).filter(x => !l.locks[x.slot] && !x.done && !(x.r.opt && x.r.opt.flex));
+  if (!free.length) { toast(t('rerollNone')); return; }
+  free.forEach(x => {
+    const r = candsFor(x.slot, date, d); if (!r) return;
+    let pool = r.list.filter(c => !c.cur && Math.abs(c.diff) <= 10 && !c.src.p);
+    if (!pool.length) pool = r.list.filter(c => !c.cur && Math.abs(c.diff) <= 10);
+    if (pool.length) l.swaps[x.slot] = pool[Math.floor(Math.random() * pool.length)].src;
+  });
+  const ms = mealsFor(date, d), delta = ms.reduce((a, x) => a + x.k, 0) - target();
+  if (Math.abs(delta) > 15) {
+    let best = null;
+    free.forEach(x => { const cur = ms.find(z => z.slot === x.slot); const r = candsFor(x.slot, date, d); if (!r || !cur) return; r.list.forEach(c => { const res = Math.abs(delta + c.k - cur.k); if (!best || res < best.res) best = { res, slot: x.slot, src: c.src }; }); });
+    if (best && best.res < Math.abs(delta)) l.swaps[best.slot] = best.src;
+  }
+  Object.keys(dblCache).forEach(k => delete dblCache[k]);
+  save('logs'); toast(t('rerolled')); render();
 }
 // Keep the day on target: after a swap, look for other options for the meals not eaten yet (fewest changes first).
 const BAL_OK = 25;
@@ -2585,14 +2632,18 @@ function checkReminders() {
   };
   const wt = toMin(S.settings.weighTime || '07:30');
   if (nowMin >= wt && nowMin < wt + 180 && !S.weights.some(w => w.d === date) && banner('weigh', t('remWeighTitle'), t('remWeighBody'), 'remWeigh', t('logWeight'))) return;
+  const lt = toMin(S.settings.logTime || '09:00');
+  if (nowMin >= lt && nowMin < lt + 180 && !Object.values(l.done || {}).some(Boolean) && banner('logm', t('remLogTitle'), t('remLogBody'), 'remToday', t('openToday'))) return;
   const monday = addDays(date, -((now.getDay() + 6) % 7));
   if (now.getDay() === 1 && nowMin >= 360 && !S.photos.some(p => p.date >= monday)) banner('photo', t('remPhotoTitle'), t('remPhotoBody'), 'remPhoto', t('takePhoto'));
 }
 function remindersICS() {
   const d0 = today().replace(/-/g, ''), stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-  const ev = (uid, hm, title, rule) => ['BEGIN:VEVENT', 'UID:shawki-' + uid + '@shawki', 'DTSTAMP:' + stamp, 'DTSTART:' + d0 + 'T' + hm.replace(':', '') + '00', 'DURATION:PT10M', 'RRULE:' + rule, 'SUMMARY:' + title, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n');
+  const dow = new Date().getDay(), mon = addDays(today(), (8 - dow) % 7 === 0 ? 0 : (8 - dow) % 7).replace(/-/g, '');
+  const ev = (uid, hm, title, rule) => ['BEGIN:VEVENT', 'UID:shawki-' + uid + '@shawki', 'DTSTAMP:' + stamp, 'DTSTART:' + (/BYDAY=MO/.test(rule) ? mon : d0) + 'T' + hm.replace(':', '') + '00', 'DURATION:PT10M', 'RRULE:' + rule, 'SUMMARY:' + title, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n');
   const evs = SLOT_ORDER.filter(s2 => plan().days.some(d => d.meals.some(m => m.slot === s2))).map(s2 => ev(s2, S.settings.times[s2] || DEFAULT_TIMES[s2], 'Shawki: ' + slotName(s2), 'FREQ=DAILY'));
   evs.push(ev('weigh', S.settings.weighTime || '07:30', 'Shawki: ' + t('remWeighTitle'), 'FREQ=DAILY'));
+  evs.push(ev('log', S.settings.logTime || '09:00', 'Shawki: ' + t('remLogTitle'), 'FREQ=DAILY'));
   evs.push(ev('photo', '06:00', 'Shawki: ' + t('remPhotoTitle'), 'FREQ=WEEKLY;BYDAY=MO'));
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Shawki//Reminders//EN', 'CALSCALE:GREGORIAN'].concat(evs, ['END:VCALENDAR']).join('\r\n') + '\r\n';
 }
@@ -2690,7 +2741,20 @@ document.addEventListener('click', async e => {
       break;
     case 'delW': S.weights = S.weights.filter(w => w.d !== b.dataset.d); save('weights'); closeSheet(); render(); break;
     case 'delPhoto': try { await PDB.del(b.dataset.w); } catch (err) { } S.photos = S.photos.filter(p => p.week !== b.dataset.w); render(); break;
-    case 'cal': { const v = Math.min(MAX_KCAL, Math.max(MIN_KCAL, target() + Number(b.dataset.v))); st.target = v; if (!planById(st.activePlan) || planById(st.activePlan).builtin) st.activePlan = null; ui.planDate = null; ui.planWeek = 0; save('settings'); render(); break; }
+    case 'cal': { const base = ui.calPend != null ? ui.calPend : target(); ui.calPend = Math.min(MAX_KCAL, Math.max(MIN_KCAL, base + Number(b.dataset.v))); render(); break; }
+    case 'calCancel': ui.calPend = null; render(); break;
+    case 'calOk': { if (ui.calPend == null) break; st.target = ui.calPend; ui.calPend = null; if (!planById(st.activePlan) || planById(st.activePlan).builtin) st.activePlan = null; ui.planDate = null; ui.planWeek = 0; save('settings'); toast(t('calSaved', { k: fmt(st.target) })); render(); break; }
+    case 'useLevel': st.activePlan = null; if (!Number(st.target)) st.target = 1400; save('settings'); render(); break;
+    case 'restart': sheet('<div class="h2">' + esc(t('restartPlan')) + '</div><p>' + esc(t('restartBody')) + '</p><div class="row" style="margin-top:14px"><button class="btn sec flex1" data-act="closeSheet">' + esc(t('cancel')) + '</button><button class="btn pri flex1" data-act="restartYes">' + esc(t('restartYes')) + '</button></div>'); break;
+    case 'restartYes': st.start = today(); save('settings'); closeSheet(); toast(t('restarted')); render(); break;
+    case 'foodAll': { const c = FOOD_CATS.find(x => x.id === b.dataset.cat); if (!c) break; const all = c.foods.every(fd => st.excl[fd[0]]); c.foods.forEach(fd => { if (all) delete st.excl[fd[0]]; else if (!st.excl[fd[0]]) st.excl[fd[0]] = 'dislike'; }); ui.open.add('cat:' + c.id); Object.keys(dblCache).forEach(k => delete dblCache[k]); save('settings'); render(); break; }
+    case 'lookAround': { const nmv = ($('#wName') && $('#wName').value || '').trim().slice(0, 40); if (nmv) st.name = nmv; const cv = $('#wCal') && Number($('#wCal').value); if (cv) st.target = cv; st.onboarded = true; st.browse = true; st.start = today(); save('settings'); render(); break; }
+    case 'enterCode': st.browse = false; ui.fromBrowse = true; save('settings'); render(); break;
+    case 'remToday': b.closest('.remind').remove(); go('today'); break;
+    case 'oopsFix': { const a2 = planById(st.activePlan); if (!a2) st.activePlan = null; if (!(Number(st.target) >= MIN_KCAL)) st.target = 1400; ui.calPend = null; ui.planDate = null; save('settings'); go('today'); break; }
+    case 'lock': { const l = lg(b.dataset.date); l.locks = l.locks || {}; l.locks[b.dataset.slot] = !l.locks[b.dataset.slot]; save('logs'); render(); break; }
+    case 'reroll': rerollDay(b.dataset.date); break;
+    case 'groToday': ui.planDate = null; render(); break;
     case 'calReset': st.target = plan().tier || planBase(); save('settings'); render(); break;
     case 'notify': askNotify(); break;
     case 'food': { const id = b.dataset.id, cur = st.excl[id]; const nx = !cur ? 'dislike' : cur === 'dislike' ? 'allergy' : null; if (nx) st.excl[id] = nx; else delete st.excl[id]; save('settings'); render(); break; }
@@ -2740,7 +2804,7 @@ document.addEventListener('submit', async e => {
     S.weights = S.weights.filter(w => w.d !== d); S.weights.push({ d, kg: Math.round(v * 10) / 10 });
     save('weights', 'goal'); closeSheet(); checkBadges(); render();
     const lostNow = kgLost();
-    if (tooFast()) scene('<div class="sc-body">' + charSvg('batata', 180, 'Batata') + '<div class="bubble big"><b>' + esc(t('fastTitle')) + '</b><p>' + esc(t('fastBody')) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('okThanks')) + '</button></div>', 'cream');
+    if (tooFast()) scene('<div class="sc-body">' + charFig('batata', 180) + '<div class="bubble big"><b>' + esc(t('fastTitle')) + '</b><p>' + esc(t('fastBody')) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('okThanks')) + '</button></div>', 'cream');
     else if (Math.floor(lostNow) >= 1 && Math.floor(lostNow) > Math.floor(lostBefore)) celebrateKg(Math.round(lostNow * 10) / 10);
     else toast(t('weightSaved'));
   }
@@ -2755,6 +2819,7 @@ document.addEventListener('change', async e => {
     if (key === 'waterL') v = Math.round(Number(v) * 4) / 4;
     if (key === 'stepsGoal') v = Math.round(Number(v));
     if (key === 'start' && !v) return;
+    if (el.type === 'checkbox') v = el.checked;
     st[key] = v; save('settings'); render();
   } else if (el.dataset && el.dataset.time) {
     st.times[el.dataset.time] = el.value || DEFAULT_TIMES[el.dataset.time];
@@ -2787,7 +2852,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.cat')) { const k = 'cat:' + d.dataset.cat; d.open ? ui.open.add(k) : ui.open.delete(k); } }, true);
 window.addEventListener('popstate', () => {
   if (ignorePop) { ignorePop = false; return; }
-  if ($('.sheet-bg')) { removeSheet(); return; }
+  if ($('.sheet-bg')) { removeSheet(); if (lastFocus && lastFocus.isConnected) try { lastFocus.focus({ preventScroll: true }); } catch (e) { } return; }
   const sc = $('.scene'); if (sc) sc.remove();
   const h = location.hash.slice(1) || 'today'; if (TABS.some(x => x[0] === h) && h !== ui.tab) { ui.tab = h; render(); window.scrollTo(0, 0); }
 });

@@ -75,6 +75,7 @@ const pISO = s => { const [y, m, d] = String(s).split('-').map(Number); return n
 const today = () => iso(new Date());
 const addDays = (s, n) => { const d = pISO(s); d.setDate(d.getDate() + n); return iso(d); };
 const diffDays = (a, b) => Math.round((pISO(b) - pISO(a)) / 864e5);
+const longDate = s => pISO(s).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const prettyDate = s => pISO(s).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { day: 'numeric', month: 'short' });
 function fmtTime(hm) {
   const [h, m] = String(hm || '00:00').split(':').map(Number);
@@ -84,7 +85,7 @@ function fmtTime(hm) {
 const toMin = hm => { const [h, m] = String(hm || '0:0').split(':').map(Number); return h * 60 + m; };
 
 /* ---------- plan maths ---------- */
-const plan = () => { const a = planById(S.settings.activePlan); if (a && a.days && a.days.length) return a; return tierPlanFor(target()) || S.plans.find(p => p.days && p.days.length) || EMPTY_PLAN; };
+const plan = () => { const a = planById(S.settings.activePlan); if (a && a.days && a.days.length) return a; return tierPlanFor(Math.min(MAX_KCAL, Math.max(MIN_KCAL, Number(S.settings.target) || 1400))) || S.plans.find(p => p.days && p.days.length) || EMPTY_PLAN; };
 const noPlan = () => !plan().days.length;
 const planBase = () => plan().target || 1400;
 const target = () => Math.min(MAX_KCAL, Math.max(MIN_KCAL, Number(S.settings.target) || planBase()));
@@ -299,7 +300,7 @@ function pop(charName, title, body, color) {
   const el = document.createElement('div');
   el.className = 'pop'; el.setAttribute('role', 'status');
   el.style.background = color || '#F2A93B';
-  el.innerHTML = charSvg(charName, 64) + '<div><b>' + esc(title) + '</b><div>' + esc(body) + '</div></div>';
+  el.innerHTML = charFig(charName, 64) + '<div><b>' + esc(title) + '</b><div>' + esc(body) + '</div></div>';
   el.addEventListener('click', () => el.remove());
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2800);
@@ -439,9 +440,10 @@ function kgLost() {
 function groRange() {
   const n = Math.min(7, Math.max(1, S.settings.groDays || 7));
   const info = dayInfo(today());
-  const startDate = info.preview ? S.settings.start : today();
+  const base = info.preview ? S.settings.start : today();
+  const startDate = ui.planDate && ui.planDate > base ? ui.planDate : base;
   const dates = []; for (let i = 0; i < n; i++) dates.push(addDays(startDate, i));
-  return { dates, n };
+  return { dates, n, fromPlan: startDate !== base };
 }
 function buildGrocery(dates) {
   const ex = excluded(), out = {}, f = scaleF();
@@ -530,7 +532,7 @@ function renderWelcome() {
     '<div class="row">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div>' +
     '<div class="seg" style="align-self:flex-start"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></div>' +
     '<div class="center">' + charSvg('shawki', 140, 'Shawki') + '</div>' +
-    '<div class="bubble big"><b>' + esc(again ? t('unlockTitle') : t('welcomeHi')) + '</b><p>' + esc(again ? t('unlockSub') : t('signupSub')) + '</p></div>' +
+    '<div class="bubble big"><b>' + esc(again ? t(ui.fromBrowse ? 'codeTitle' : 'unlockTitle') : t('welcomeHi')) + '</b><p>' + esc(again ? t(ui.fromBrowse ? 'codeSub' : 'unlockSub') : t('signupSub')) + '</p></div>' +
     '<form data-form="signup" class="stack" style="gap:2px">' +
     (again ? '' : '<label class="field"><span>' + esc(t('welcomeName')) + '</span><input class="inp" id="wName" autocomplete="given-name" placeholder="' + esc(t('namePh')) + '" value="' + esc(st.name) + '" required maxlength="40"></label>' +
       '<label class="field"><span>' + esc(t('calLabel')) + '</span><select class="inp" id="wCal">' + opts + '</select></label><p class="tiny muted b" style="margin:4px 0 0">' + esc(t('calHelp')) + '</p>') +
@@ -539,6 +541,7 @@ function renderWelcome() {
     (again ? '' : '<p class="note info">' + esc(t('healthNote')) + '</p>') +
     '<button class="btn pri block" type="submit" id="wGo" style="margin-top:10px">' + esc(again ? t('unlockBtn') : t('startBtn')) + '</button></form>' +
     '<p class="tiny muted b center">' + esc(t('needsNet')) + '</p>' +
+    (again ? (S.settings.onboarded && !unlocked() ? '<button class="btn ghost block" data-act="lookAround">' + esc(t('notNow')) + '</button>' : '') : '<button class="btn ghost block" data-act="lookAround">' + esc(t('welcomeLater')) + '</button><p class="tiny muted b center" style="margin-top:0">' + esc(t('lookAroundHint')) + '</p>') +
     (!storageOK ? '<p class="note bad">' + esc(t('storageOff')) + '</p>' : '') + '</main>';
 }
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -564,8 +567,8 @@ async function submitSignup() {
     if (!st.onboarded) {
       st.name = ($('#wName').value || '').trim().slice(0, 40);
       st.target = Number($('#wCal').value) || 1500;
-      st.start = today(); st.onboarded = true; st.activePlan = null;
-    } else { st.activePlan = null; if (!st.target) st.target = 1400; }
+      st.start = today(); st.onboarded = true; st.activePlan = null; st.browse = false;
+    } else { st.browse = false; st.activePlan = null; if (!st.target) st.target = 1400; }
     save('settings');
     location.reload();
   } catch (e) { if (go) go.textContent = st.onboarded ? t('unlockBtn') : t('startBtn'); showErr(t(e.message === 'net' ? 'codeNet' : 'codeBad')); }
@@ -650,8 +653,8 @@ function foodResults() {
 
 function renderNoPlan() {
   return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
-    '<div class="bubble big"><b>' + esc(t('noPlanTitle')) + '</b><p>' + esc(t('noPlanBody')) + '</p></div>' +
-    '<div class="stack" style="margin-top:16px"><label class="btn pri block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
+    '<div class="bubble big"><b>' + esc(t('noPlanTitle')) + '</b><p>' + esc(t('noPlanBody2')) + '</p></div>' +
+    '<div class="stack" style="margin-top:16px">' + (unlocked() ? '' : '<button class="btn pri block" data-act="enterCode">' + esc(t('enterCode')) + '</button>') + '<label class="btn ' + (unlocked() ? 'pri' : 'sec') + ' block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
 }
 
 /* ---------- render: plan ---------- */
@@ -668,10 +671,10 @@ function renderPlan() {
   h += '<div class="days">' + days7.map(x => '<button data-act="planDate" data-v="' + x + '" aria-pressed="' + (x === date) + '"' + (x === today() ? ' class="is-today"' : '') + ' aria-label="' + esc(pISO(x).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + esc(wd(x)) + '</span><b>' + pISO(x).getDate() + '</b></button>').join('') + '</div>';
   const near = Math.abs(total - target()) <= 70;
   h += '<div class="card row" style="margin-top:14px">' + (near ? '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7A9A3A"/><path d="M7 12.5l3.5 3.5L17 9" stroke="#FFF" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
-    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div></div>';
+    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div><button class="btn sec sm" data-act="reroll" data-date="' + date + '" aria-label="' + esc(t('rerollHint')) + '">' + esc(t('rerollDay')) + '</button></div>';
   h += '<div class="stack" style="margin-top:14px">';
   ms.forEach(x => {
-    const o = x.r.opt, key = 'p:' + date + ':' + x.slot, open = ui.open.has(key);
+    const o = x.r.opt, key = 'p:' + date + ':' + x.slot, open = ui.open.has(key), locked = !!(((S.logs[date] || {}).locks || {})[x.slot]);
     const alt = x.meal.options.length > 1 ? x.meal.options.filter(op => op !== o).map(op => ttl(op))[0] : '';
     h += '<div class="card mcard"><button class="mhead" data-act="expand" data-k="' + key + '" aria-expanded="' + open + '">' +
       '<span class="tilewrap">' + foodTile(mealIcon(o), 38, 58) + '</span>' +
@@ -679,7 +682,7 @@ function renderPlan() {
       '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(L() === 'ar' ? '، ' : ', ') : '') + '</span></span></button>';
     if (open) h += mealDetail(x, d, date);
     h += '<div class="row" style="margin-top:10px">' + (o.recipe && p.recipes.some(r => r.id === o.recipe) ? '<button class="btn sec sm flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
-      (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>';
+      (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '<button class="btn ghost sm" data-act="lock" data-slot="' + x.slot + '" data-date="' + date + '" aria-pressed="' + locked + '">' + esc(locked ? t('lockedMeal') : t('lockMeal')) + '</button></div></div>';
   });
   h += '</div>';
   if (BUNDLE && BUNDLE.fruit && !p.recipes.length) h += '<details class="card fold"><summary class="h3">' + esc(t('fruitPortions')) + UI.chev + '</summary><ul class="items">' + BUNDLE.fruit.map(x => '<li><span>' + esc(tr(x.fruit)) + '</span><span class="muted">' + esc(tr(x.serving)) + '</span></li>').join('') + '</ul></details>';
@@ -729,7 +732,7 @@ function renderGroceries() {
     '<button class="btn pri block" style="margin-top:12px" data-act="shopNow">' + UI.navCart + esc(t('shopNow')) + '</button>' +
     '<div class="b" style="margin-top:14px">' + esc(t('howManyDays')) + '</div><div class="dpick">';
   for (let i = 1; i <= 7; i++) h += '<button data-act="groDays" data-v="' + i + '" aria-pressed="' + (rg.n === i) + '">' + (i === 7 ? esc(t('week')) : i) + '</button>';
-  h += '</div><div class="small muted b" style="margin-top:8px">' + esc(t('groDates', { a: wd(rg.dates[0]), b: wd(rg.dates[rg.dates.length - 1]) })) + '</div>';
+  h += '</div><div class="small muted b" style="margin-top:8px">' + esc(t('groDates', { a: wd(rg.dates[0]), b: wd(rg.dates[rg.dates.length - 1]) })) + (rg.fromPlan ? ' <button class="link" data-act="groToday">' + esc(t('groFromToday')) + '</button>' : '') + '</div>';
   h += '<p class="small muted b">' + esc(t('groAuto2')) + (altN ? ' ' + t('altNote') : '') + '</p>';
   GCATS.forEach(([cid, en, ar]) => {
     const list = shown.filter(e => e.cat === cid).sort((a, b) => nm(a).localeCompare(nm(b)));
@@ -739,7 +742,7 @@ function renderGroceries() {
   h += '<div class="h3 sec-title">' + esc(t('ownItems')) + '</div><div class="card list dashed">' + g.extra.map(e => '<div class="grow"><span class="flex1 gname">' + esc(e.name) + '</span><button class="iconbtn" data-act="delGro" data-id="' + esc(e.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') +
     '<form class="row" data-form="addGro" style="padding:10px 0"><label class="flex1"><span class="sr">' + esc(t('ownItems')) + '</span><input class="inp" id="groNew" placeholder="' + esc(t('ownPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
   if (hidden.length) h += '<details class="card fold"><summary class="h3">' + esc(t('removedN', { n: hidden.length })) + UI.chev + '</summary>' + hidden.map(e => '<div class="grow"><span class="flex1 muted">' + esc(nm(e)) + '</span><button class="btn sec sm" data-act="groShow" data-id="' + esc(e.id) + '">' + esc(t('putBack')) + '</button></div>').join('') + '</details>';
-  h += '</div><div class="totalbar"><div class="flex1"><div class="tiny muted b">' + esc(t('avgFor', { n: rg.n })) + '</div><div class="big">' + money(total) + '</div>' + (unpriced ? '<div class="tiny muted b">' + esc(t('unpriced2', { n: unpriced })) + '</div>' : '') + '</div><button class="btn sec sm" data-act="copyList">' + esc(t('copyList')) + '</button></div>';
+  h += '</div><div class="totalbar"><div class="flex1"><div class="tiny muted b">' + esc(t('avgFor', { n: rg.n })) + '</div><div class="big">' + money(total) + (unpriced ? ' <small class="muted">' + esc(t('soFar')) + '</small>' : '') + '</div>' + (unpriced ? '<div class="tiny muted b">' + esc(unpriced === 1 ? t('unpriced1') : t('unpriced2', { n: unpriced })) + '</div>' : '') + '</div><button class="btn sec sm" data-act="copyList">' + esc(t('copyList')) + '</button></div>';
   return h;
 }
 function openShop() {
@@ -756,7 +759,9 @@ function renderProgress() {
   const u = S.settings.unit || 'kg';
   const ws = S.weights.slice().sort((a, b) => a.d < b.d ? -1 : 1);
   let h = '<div class="page"><h1>' + esc(t('tabProgress')) + '</h1>';
-  if (ws.length) {
+  if (ws.length && S.settings.hideNums) {
+    h += '<div class="card" style="margin-top:12px"><div class="lost">' + charSvg('zaytoun', 60) + '<div><div class="lostbig">' + esc(t('hiddenTitle', { n: ws.length })) + '</div><div class="small b">' + esc(t('hiddenBody', { d: prettyDate(ws[ws.length - 1].d) })) + '</div></div></div></div>';
+  } else if (ws.length) {
     const a = ws[0], b = ws[ws.length - 1], lost = Math.round((a.kg - b.kg) * 10) / 10;
     const goal = Number(S.goal) || null;
     const pct = goal && a.kg > goal ? Math.max(0, Math.min(100, Math.round((a.kg - b.kg) / (a.kg - goal) * 100))) : null;
@@ -765,7 +770,7 @@ function renderProgress() {
       '<div><div class="small b muted">' + esc(t('todayW')) + ' · ' + esc(prettyDate(b.d)) + '</div><div class="wbig terra">' + b.kg + '</div><div class="small b muted">' + u + '</div></div></div>' +
       '<div class="lost">' + charSvg('zaytoun', 60) + '<div><div class="lostbig">' + esc(lost > 0 ? t('lighter', { n: lost, u }) : lost < 0 ? t('heavier', { n: -lost, u }) : t('sameDay1')) + '</div><div class="small b">' + esc(lost > 0 ? t('sinceDay1', { e: equiv(lost) }) : t('trendNote')) + '</div></div></div>' +
       (pct != null ? '<div class="row" style="margin-top:12px"><div class="bar saff"><i style="width:' + pct + '%"></i></div><span class="small b muted">' + esc(t('toGoal', { p: pct, g: goal, u })) + '</span></div>' : '') + '</div>';
-    h += '<div class="card" style="margin-top:12px"><div class="row">' + [[21, t('r3w')], [90, t('r3m')], [0, t('rAll')]].map(r => '<button class="chip" data-act="wRange" data-v="' + r[0] + '" aria-pressed="' + (ui.wRange === r[0]) + '">' + esc(r[1]) + '</button>').join('') + '</div><div class="fig" id="wfig"><svg></svg></div></div>';
+    h += '<div class="card" style="margin-top:12px"><div class="row">' + [[21, t('r3w')], [90, t('r3m')], [0, t('rAll')]].map(r => '<button class="chip" data-act="wRange" data-v="' + r[0] + '" aria-pressed="' + (ui.wRange === r[0]) + '">' + esc(r[1]) + '</button>').join('') + '</div><p class="small b" style="margin:10px 0 0">' + esc(t('chartSum', { a: a.kg, u, d: prettyDate(a.d), b: b.kg, n: ws.length })) + '</p><div class="fig" id="wfig"><svg role="img" aria-label="' + esc(t('chartLabel')) + '"></svg></div></div>';
   } else {
     h += '<div class="card" style="margin-top:12px"><div class="lost">' + charSvg('zaytoun', 60) + '<div class="small b">' + esc(t('firstWeigh')) + '</div></div></div>';
   }
@@ -784,7 +789,8 @@ function renderProgress() {
   const cnt = badgeCounts();
   h += '<div class="h3 sec-title">' + esc(t('badges')) + '</div><div class="badges">' + BADGES.map(b => {
     const n = cnt[b[0]], lv = badgeLevel(b, n), next = b[7][lv], A = L() === 'ar';
-    return '<div class="badge">' + badgeSvg(b[5], b[6], lv > 0, 70) + '<b' + (lv ? '' : ' class="muted"') + '>' + esc(A ? b[2] : b[1]) + '</b><span class="tiny b">' + (lv ? esc(TIER_NAMES[lv - 1][A ? 1 : 0]) + ' ' + '★'.repeat(lv) : esc(t('locked'))) + '</span><span class="tiny muted">' + esc(fmt(n) + ' ' + (A ? b[4] : b[3])) + '</span>' + (next != null ? '<span class="bbar" title="' + esc(t('nextAt', { n: next })) + '"><i style="width:' + Math.min(100, Math.round(n / next * 100)) + '%;background:' + b[5] + '"></i></span><span class="tiny muted">' + esc(t('nextAt', { n: next })) + '</span>' : '') + '</div>';
+    if (b[0] === 'kg' && S.settings.hideNums) return '';
+    return '<div class="badge">' + badgeSvg(b[5], b[6], lv > 0, 70) + '<b' + (lv ? '' : ' class="muted"') + '>' + esc(A ? b[2] : b[1]) + '</b><span class="tiny b">' + (lv ? esc(TIER_NAMES[lv - 1][A ? 1 : 0]) + ' ' + '★'.repeat(lv) : esc(t('locked'))) + '</span><span class="tiny muted">' + esc(fmt(n) + ' ' + (A ? b[4] : n === 1 ? b[3].replace(/\b(meals|days|weigh-ins|photos|lists)\b/, w => w.slice(0, -1)) : b[3])) + '</span>' + (next != null ? '<span class="bbar" title="' + esc(t('nextAt', { n: next })) + '"><i style="width:' + Math.min(100, Math.round(n / next * 100)) + '%;background:' + b[5] + '"></i></span><span class="tiny muted">' + esc(t('nextAt', { n: next })) + '</span>' : '') + '</div>';
   }).join('') + '</div>';
   return h + '</div>';
 }
@@ -811,7 +817,7 @@ function drawWeight() {
     const X = d => pl + (ws.length === 1 ? 0.5 : (pISO(d).getTime() - t0) / (t1 - t0)) * (W - pl - pr);
     const Y = v => pt + (hi - v) / (hi - lo) * (H - pt - pb);
     let g = '';
-    [hi, (hi + lo) / 2, lo].forEach(v => { g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#F3E7D8" stroke-width="1.5"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" font-weight="800" fill="#B39A88">' + Math.round(v * 10) / 10 + '</text>'; });
+    [hi, (hi + lo) / 2, lo].forEach(v => { g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#F3E7D8" stroke-width="1.5"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" font-weight="800" fill="#7A604F">' + Math.round(v * 10) / 10 + '</text>'; });
     if (S.goal) g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(Number(S.goal)) + '" y2="' + Y(Number(S.goal)) + '" stroke="#F2A93B" stroke-width="2" stroke-dasharray="5 5"/>';
     if (ws.length > 1) {
       const line = ws.map((w, i) => (i ? 'L' : 'M') + X(w.d).toFixed(1) + ' ' + Y(w.kg).toFixed(1)).join(' ');
@@ -831,35 +837,42 @@ function drawWeight() {
 function renderSettings() {
   const st = S.settings, p = plan(), tg = target(), f = scaleF();
   let h = '<div class="page"><h1>' + esc(t('tabSettings')) + '</h1>';
-  h += '<div class="card saff-border" style="margin-top:14px"><div class="h3">' + esc(t('dailyCal')) + '</div><div class="stepper"><button class="btn sec sq" data-act="cal" data-v="-100" aria-label="' + esc(t('less')) + '">' + UI.minus + '</button><div class="center"><div class="calbig">' + fmt(tg) + '</div><div class="small b muted">' + esc(t('kcalDay')) + '</div></div><button class="btn sec sq" data-act="cal" data-v="100" aria-label="' + esc(t('more')) + '">' + UI.plus + '</button></div>' +
-    (Math.abs(f - 1) < 0.01 ? (p.estimated ? '<p class="note warn">' + esc(t('adjustedNote')) + '</p>' : '<p class="note good">' + esc(t('matchesPlan', { t: fmt(planBase()) })) + '</p>') : '<p class="note warn">' + esc(t('scaledNote', { t: fmt(tg) })) + '</p><button class="link" data-act="calReset">' + esc(t('backToPlan', { t: fmt(planBase()) })) + '</button>') +
-    '<p class="small muted b">' + esc(t('calHint')) + '</p></div>';
+  const pend = ui.calPend != null && ui.calPend !== tg ? ui.calPend : null, shown = pend != null ? pend : tg;
+  h += '<div class="card saff-border" style="margin-top:14px"><div class="h3">' + esc(t('dailyCal')) + '</div><div class="stepper"><button class="btn sec sq" data-act="cal" data-v="-100" aria-label="' + esc(t('less')) + '">' + UI.minus + '</button><div class="center"><div class="calbig" aria-live="polite">' + fmt(shown) + '</div><div class="small b muted">' + esc(t('kcalDay')) + '</div></div><button class="btn sec sq" data-act="cal" data-v="100" aria-label="' + esc(t('more')) + '">' + UI.plus + '</button></div>';
+  if (pend != null) {
+    const diet = DIET_TIERS.includes(pend);
+    h += '<p class="note ' + (diet ? 'good' : 'warn') + '">' + esc(t(diet ? 'calPendDiet' : 'calPendEst', { k: fmt(pend) })) + '</p><div class="row" style="margin-top:10px"><button class="btn sec flex1" data-act="calCancel">' + esc(t('cancel')) + '</button><button class="btn pri flex1" data-act="calOk">' + esc(t('calConfirm', { k: fmt(pend) })) + '</button></div>';
+  } else h += Math.abs(f - 1) < 0.01 ? '<p class="note good">' + esc(t('matchesPlan', { t: fmt(planBase()) })) + '</p>' : '<p class="note warn">' + esc(t('scaledNote', { t: fmt(tg) })) + '</p><button class="link" data-act="calReset">' + esc(t('backToPlan', { t: fmt(planBase()) })) + '</button>';
+  h += '<p class="small muted b">' + esc(t('calHint')) + '</p><p class="tiny muted b" style="margin:0">' + esc(t('kcalExplain')) + '</p></div>';
   h += '<div class="h3 sec-title">' + esc(t('you')) + '</div><div class="card list">' +
     '<label class="srow2"><span class="b">' + esc(t('name')) + '</span><input class="inp sm" data-set="name" value="' + esc(st.name) + '" autocomplete="given-name"></label>' +
     '<div class="srow2"><span class="b">' + esc(t('language')) + '</span><span class="seg sm"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></span></div>' +
-    '<label class="srow2"><span><span class="b block">' + esc(t('height')) + '</span><span class="tiny muted b">' + esc(t('heightHint')) + '</span></span><input class="inp sm" type="number" inputmode="numeric" min="120" max="230" placeholder="cm" data-set="height" value="' + esc(st.height || '') + '"></label>' +
-    '<label class="srow2"><span class="b">' + esc(t('planStarted')) + '</span><input class="inp sm" type="date" data-set="start" value="' + esc(st.start) + '"></label></div>';
+    '<label class="srow2"><span class="b">' + esc(t('height')) + '</span><input class="inp sm" type="number" inputmode="numeric" min="120" max="230" placeholder="cm" data-set="height" value="' + esc(st.height || '') + '"></label>' +
+    '<div class="srow2"><span><span class="b block">' + esc(t('startedOn', { d: longDate(st.start) })) + '</span><span class="tiny muted b">' + esc(diffDays(st.start, today()) >= 0 ? t('dayOfPlan', { n: diffDays(st.start, today()) + 1 }) : t('notStarted')) + '</span></span><button class="link" data-act="restart">' + esc(t('restartPlan')) + '</button></div>' +
+    '<label class="srow2"><span><span class="b block">' + esc(t('hideNums')) + '</span><span class="tiny muted b">' + esc(t('hideNumsHint')) + '</span></span><input type="checkbox" class="swc" data-set="hideNums"' + (st.hideNums ? ' checked' : '') + '></label></div>';
   h += '<div class="h3 sec-title">' + esc(t('waterSteps')) + '</div><div class="card">' +
     '<div class="row between"><span class="b">' + esc(t('waterDay')) + '</span><span class="b blue-ink">' + st.waterL + ' L</span></div><input type="range" min="1" max="4" step="0.25" value="' + st.waterL + '" data-set="waterL" class="range blue" aria-label="' + esc(t('waterDay')) + '"><div class="tiny muted b">' + esc(t('glassesLine', { g: glassesGoal() })) + '</div>' +
     '<div class="hr"></div><div class="row between"><span class="b">' + esc(t('stepsGoal')) + '</span><span class="b green-ink">' + fmt(st.stepsGoal) + '</span></div><input type="range" min="2000" max="20000" step="500" value="' + st.stepsGoal + '" data-set="stepsGoal" class="range green" aria-label="' + esc(t('stepsGoal')) + '">' +
     '<p class="note good">' + esc(t('stepsHow')) + '</p></div>';
   const slots = SLOT_ORDER.filter(s => p.days.some(d => d.meals.some(m => m.slot === s)));
-  h += '<div class="h3 sec-title">' + esc(t('reminders')) + '</div><div class="card list">' + slots.map(s => '<label class="srow2"><span class="b">' + esc(slotName(s)) + '</span><input class="inp sm time" type="time" data-time="' + s + '" value="' + esc(st.times[s] || DEFAULT_TIMES[s]) + '"></label>').join('') +
+  h += '<div class="h3 sec-title">' + esc(t('reminders')) + '</div><p class="small muted b" style="margin:0 0 8px">' + esc(t('remindersHint')) + '</p><div class="card list">' + slots.map(s => '<label class="srow2"><span class="b">' + esc(slotName(s)) + '</span><input class="inp sm time" type="time" data-time="' + s + '" value="' + esc(st.times[s] || DEFAULT_TIMES[s]) + '"></label>').join('') +
     '<label class="srow2"><span class="b">' + esc(t('remWeighTitle')) + '</span><input class="inp sm time" type="time" data-set="weighTime" value="' + esc(st.weighTime || '07:30') + '"></label>' +
+    '<label class="srow2"><span class="b">' + esc(t('remLogTitle')) + '</span><input class="inp sm time" type="time" data-set="logTime" value="' + esc(st.logTime || '09:00') + '"></label>' +
     '<div class="srow2"><span class="b">' + esc(t('remPhotoTitle')) + '</span><span class="small b muted">' + esc(t('mondaySix')) + '</span></div>' +
     '<div style="padding:12px 0"><button class="btn pri block" data-act="calendar">' + esc(t('addToCalendar')) + '</button><p class="tiny muted b">' + esc(t('calendarHint')) + '</p><button class="btn ' + (notifState() === 'granted' ? 'sec' : 'saffb') + ' block" data-act="notify">' + esc(notifState() === 'granted' ? t('notifOn') : t('notifTurnOn')) + '</button>' + (notifState() === 'blocked' ? '<p class="tiny muted b">' + esc(t('notifBlocked')) + '</p>' : '<p class="tiny muted b">' + esc(t('notifHint')) + '</p>') + '</div></div>';
   h += '<div class="h3 sec-title">' + esc(t('foodsNo')) + '</div><p class="small muted b" style="margin:0 0 8px">' + esc(t('foodsHint')) + '</p><div class="card">';
   FOOD_CATS.forEach(c => {
     const n = c.foods.filter(fd => st.excl[fd[0]]).length;
-    h += '<details class="cat"' + (ui.open.has('cat:' + c.id) || n ? ' open' : '') + ' data-cat="' + c.id + '"><summary><span class="b">' + esc(nm(c)) + '</span><span class="tiny muted b">' + esc(n ? t('nHidden', { n }) : t('allEaten')) + ' ' + UI.chev + '</span></summary><div class="chips">' +
+    h += '<details class="cat"' + (ui.open.has('cat:' + c.id) || n ? ' open' : '') + ' data-cat="' + c.id + '"><summary><span class="b">' + esc(nm(c)) + '</span><span class="tiny muted b">' + esc(n ? t('nHidden', { n }) : t('allEaten')) + ' ' + UI.chev + '</span></summary><div class="chips"><button class="chip grp" data-act="foodAll" data-cat="' + c.id + '" aria-pressed="' + (n === c.foods.length) + '">' + esc(n === c.foods.length ? t('eatAllAgain') : t('noneOfThese')) + '</button>' +
       c.foods.map(fd => foodChip(fd[0], L() === 'ar' ? fd[2] : fd[1], st.excl[fd[0]], 'food')).join('') + '</div></details>';
   });
   h += '<div class="chips" style="margin-top:12px">' + (st.custom || []).map(c => foodChip(c.id, c.label, c.mode, 'cfood') + '<button class="chip" data-act="cdel" data-id="' + esc(c.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button>').join('') + '</div>' +
     '<form class="row" data-form="addFood" style="margin-top:10px"><label class="flex1"><span class="sr">' + esc(t('otherFood')) + '</span><input class="inp" id="foodNew" placeholder="' + esc(t('otherFoodPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
-  h += '<div class="h3 sec-title">' + esc(t('planPrices')) + '</div><div class="card list">' +
-    S.plans.filter(x => !x.empty && (!x.builtin || x.main)).map(x => '<div class="srow2"><span><span class="b block">' + esc(x.name) + '</span><span class="tiny muted b">' + esc(t('nDays', { n: x.days.length })) + '</span></span>' + (x.id === p.id ? '<span class="chip on">' + esc(t('inUse')) + '</span>' : '<span class="row"><button class="btn sec sm" data-act="usePlan" data-id="' + esc(x.id) + '">' + esc(t('use')) + '</button>' + (!x.builtin ? '<button class="iconbtn" data-act="delPlan" data-id="' + esc(x.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button>' : '') + '</span>') + '</div>').join('') +
-    '<div style="padding:12px 0"><label class="btn sec block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="link" data-act="template">' + esc(t('template')) + '</button></div>' +
-    '<div class="srow2"><span><span class="b block">' + esc(t('groPrices')) + '</span><span class="tiny muted b">' + esc(t('pricesLine', { s: PRICE_SOURCE.store, d: prettyDate(PRICE_SOURCE.date) })) + '</span></span></div></div>';
+  const own = S.plans.filter(x => !x.builtin && !x.empty && x.days && x.days.length);
+  h += '<div class="h3 sec-title">' + esc(t('yourPlanSec')) + '</div><div class="card"><div class="h3">' + esc(p.builtin ? planName(p) : p.name) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(p.builtin ? t('planFromCal') : t('planOwn', { n: p.days.length })) + '</p>' +
+    (own.length ? '<div class="list" style="margin-top:10px">' + own.map(x => '<div class="srow2"><span class="b">' + esc(x.name) + '</span>' + (x.id === p.id ? '<button class="btn sec sm" data-act="useLevel">' + esc(t('backToLevel')) + '</button>' : '<span class="row"><button class="btn sec sm" data-act="usePlan" data-id="' + esc(x.id) + '">' + esc(t('use')) + '</button><button class="iconbtn" data-act="delPlan" data-id="' + esc(x.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></span>') + '</div>').join('') + '</div>' : '') +
+    '<details class="fold2" style="margin-top:12px"><summary class="small b">' + esc(t('ownPlanQ')) + '</summary><p class="tiny muted b">' + esc(t('ownPlanHint')) + '</p><label class="btn sec block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="link" data-act="template">' + esc(t('template')) + '</button></details></div>';
+  h += '<div class="h3 sec-title">' + esc(t('groPrices')) + '</div><div class="card"><p class="small b" style="margin:0">' + esc(t('pricesLine2', { s: PRICE_SOURCE.store, d: prettyDate(PRICE_SOURCE.date) })) + '</p><p class="tiny muted b" style="margin:6px 0 0">' + esc(t('pricesHint')) + '</p></div>';
   h += '<p class="note info" style="margin-top:18px">' + esc(t('healthNote')) + '</p>';
   h += '<div class="h3 sec-title">' + esc(t('yourData')) + '</div><div class="card"><p class="small muted b" style="margin:0 0 12px">' + esc(t('dataHint')) + '</p><div class="stack"><button class="btn sec block" data-act="backup">' + esc(t('backup')) + '</button><label class="btn sec block">' + esc(t('restore')) + '<input type="file" class="sr" id="restoreIn" accept=".json,application/json"></label><button class="btn ghost block coral" data-act="wipe">' + esc(t('startOver')) + '</button></div></div>';
   h += '<p class="tiny muted b center" style="margin:24px 0 8px">shawki. · ' + esc(p.source ? t('planBy', { s: p.source }) : '') + '</p>';
@@ -872,9 +885,15 @@ function foodChip(id, label, mode, act) {
 /* ---------- main render ---------- */
 const TABS = [['today', 'tabToday', 'navToday'], ['plan', 'tabPlan', 'navPlan'], ['groceries', 'tabGroceries', 'navCart'], ['progress', 'tabProgress', 'navProg'], ['setup', 'tabSettings', 'navSet']];
 function render() {
+  try { renderInner(); } catch (err) {
+    try { console.error(err); } catch (e2) { }
+    $('#root').innerHTML = '<main class="page"><div class="card" style="margin-top:24px"><div class="h3">' + esc(t('oops')) + '</div><p class="small b">' + esc(t('oopsBody')) + '</p><button class="btn pri block" data-act="oopsFix">' + esc(t('oopsBtn')) + '</button></div></main>';
+  }
+}
+function renderInner() {
   document.documentElement.lang = L();
   document.documentElement.dir = L() === 'ar' ? 'rtl' : 'ltr';
-  if (!S.settings.onboarded || !unlocked()) { renderWelcome(); return; }
+  if (!S.settings.onboarded || (!unlocked() && !S.settings.browse)) { renderWelcome(); return; }
   const y = window.scrollY;
   const body = noPlan() && ['today', 'plan', 'groceries'].includes(ui.tab) ? renderNoPlan() : ui.tab === 'today' ? renderToday() : ui.tab === 'plan' ? renderPlan() : ui.tab === 'groceries' ? renderGroceries() : ui.tab === 'progress' ? renderProgress() : renderSettings();
   $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="' + esc(t('mainMenu')) + '"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
@@ -888,18 +907,21 @@ function go(tab) {
 }
 
 /* ---------- characters ---------- */
+const CHAR_NAMES = { shawki: ['Shawki', 'شوقي'], zaytoun: ['Zaytoun', 'زيتون'], limoun: ['Limoun', 'ليمون'], mayya: ['Mayya', 'ميّة'], batata: ['Batata', 'بطاطا'] };
+const charName = n => (CHAR_NAMES[n] ? CHAR_NAMES[n][L() === 'ar' ? 1 : 0] : n);
+const charFig = (n, size) => '<figure class="cfig">' + charSvg(n, size, charName(n)) + '<figcaption>' + esc(charName(n)) + '</figcaption></figure>';
 function greet(force) {
   if (!S.settings.onboarded || !unlocked() || noPlan()) return;
   const m = dayModel(today());
   const back = missedYesterday();
   const name = S.settings.name || t('friend');
   if (back && !force) {
-    scene('<div class="sc-body">' + charSvg('batata', 210, 'Batata') + '<div class="sc-name">' + esc(t('batataName')) + '</div><div class="bubble big"><b>' + esc(t('backTitle')) + '</b><p>' + esc(t('backBody')) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('startToday')) + '</button></div>', 'cream');
+    scene('<div class="sc-body">' + charFig('batata', 210) + '<div class="sc-name">' + esc(t('batataName')) + '</div><div class="bubble big"><b>' + esc(t('backTitle')) + '</b><p>' + esc(t('backBody')) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('startToday')) + '</button></div>', 'cream');
     return;
   }
   if (!force && weeklyCheckin()) return;
   const hr = new Date().getHours();
-  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t(hr < 12 ? 'gMorning' : hr < 18 ? 'gAfternoon' : 'gEvening', { n: name })) + '</b><p>' + esc(pickTip(m)) + '</p></div><div class="halo">' + charSvg('shawki', 200, 'Shawki') + '</div><div class="sc-name terra">' + esc(t('shawkiName')) + '</div></div>' +
+  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t(hr < 12 ? 'gMorning' : hr < 18 ? 'gAfternoon' : 'gEvening', { n: name })) + '</b><p>' + esc(pickTip(m)) + '</p></div><div class="halo">' + charFig('shawki', 200) + '</div><div class="sc-name terra">' + esc(t('shawkiName')) + '</div></div>' +
     '<div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button></div>', 'cream');
 }
 function weeklyCheckin() {
@@ -914,7 +936,7 @@ function weeklyCheckin() {
   const ws = S.weights.filter(w => w.d >= days[6]).sort((a, b) => a.d < b.d ? -1 : 1);
   const wtxt = ws.length >= 2 ? t('ciWeight', { n: Math.round((ws[0].kg - ws[ws.length - 1].kg) * 10) / 10 }) : t('ciWeighIn');
   st.lastCheckin = today(); save('settings');
-  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t('ciTitle')) + '</b><ul class="tips">' + [t('ciMeals', { n: meals }), t('ciWater', { n: water }), t('ciSteps', { n: fmt(steps) }), wtxt].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p>' + esc(meals >= 25 ? t('ciGreat') : t('ciKeep')) + '</p></div><div class="halo">' + charSvg('shawki', 170, 'Shawki') + '</div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button></div>', 'cream');
+  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t('ciTitle')) + '</b><ul class="tips">' + [t('ciMeals', { n: meals }), t('ciWater', { n: water }), t('ciSteps', { n: fmt(steps) }), wtxt].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p>' + esc(meals >= 25 ? t('ciGreat') : t('ciKeep')) + '</p></div><div class="halo">' + charFig('shawki', 170) + '</div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button></div>', 'cream');
   return true;
 }
 function celebrateMeal(m) {
@@ -922,10 +944,11 @@ function celebrateMeal(m) {
   pop('limoun', t('zesty'), t('mealDown', { a: m.meals.length - left, b: left }) + ' · ' + t('leftShort', { n: fmt(Math.max(0, m.left)) }), '#F2A93B');
 }
 function celebrateDay() {
-  scene('<div class="sc-body"><div class="crew">' + charSvg('limoun', 110) + charSvg('zaytoun', 140, 'Zaytoun') + charSvg('mayya', 110) + '</div><div class="sc-big">' + esc(t('dayDoneTitle')) + '</div><p class="sc-p">' + esc(t('dayDoneBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra', 6000);
+  scene('<div class="sc-body"><div class="crew">' + charFig('limoun', 120) + charFig('zaytoun', 120) + charFig('mayya', 120) + '</div><div class="sc-big">' + esc(t('dayDoneTitle')) + '</div><p class="sc-p">' + esc(t('dayDoneBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra', 6000);
 }
 function celebrateKg(kg) {
-  scene('<div class="sc-body"><div class="crew">' + charSvg('shawki', 110) + charSvg('zaytoun', 140, 'Zaytoun') + charSvg('limoun', 110) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
+  if (S.settings.hideNums) return;
+  scene('<div class="sc-body"><div class="crew">' + charFig('shawki', 120) + charFig('zaytoun', 120) + charFig('limoun', 120) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
 }
 
 /* ---------- actions ---------- */
@@ -1078,6 +1101,26 @@ function commitSwap(mx, c, always, changes) {
   (changes || []).forEach(ch => setChoice(mx, ch.slot, ch.y.src, always));
   Object.keys(dblCache).forEach(k => delete dblCache[k]);
   save('choices', 'logs'); closeSheet(); toast(t(changes && changes.length ? 'balDone' : 'swapped')); render();
+}
+// Lock meals you like and shuffle the rest of the day. Swaps keep about the same calories, then the day is evened out.
+function rerollDay(date) {
+  const d = dayInfo(date).d, l = lg(date); l.locks = l.locks || {};
+  const free = mealsFor(date, d).filter(x => !l.locks[x.slot] && !x.done && !(x.r.opt && x.r.opt.flex));
+  if (!free.length) { toast(t('rerollNone')); return; }
+  free.forEach(x => {
+    const r = candsFor(x.slot, date, d); if (!r) return;
+    let pool = r.list.filter(c => !c.cur && Math.abs(c.diff) <= 10 && !c.src.p);
+    if (!pool.length) pool = r.list.filter(c => !c.cur && Math.abs(c.diff) <= 10);
+    if (pool.length) l.swaps[x.slot] = pool[Math.floor(Math.random() * pool.length)].src;
+  });
+  const ms = mealsFor(date, d), delta = ms.reduce((a, x) => a + x.k, 0) - target();
+  if (Math.abs(delta) > 15) {
+    let best = null;
+    free.forEach(x => { const cur = ms.find(z => z.slot === x.slot); const r = candsFor(x.slot, date, d); if (!r || !cur) return; r.list.forEach(c => { const res = Math.abs(delta + c.k - cur.k); if (!best || res < best.res) best = { res, slot: x.slot, src: c.src }; }); });
+    if (best && best.res < Math.abs(delta)) l.swaps[best.slot] = best.src;
+  }
+  Object.keys(dblCache).forEach(k => delete dblCache[k]);
+  save('logs'); toast(t('rerolled')); render();
 }
 // Keep the day on target: after a swap, look for other options for the meals not eaten yet (fewest changes first).
 const BAL_OK = 25;
@@ -1249,14 +1292,18 @@ function checkReminders() {
   };
   const wt = toMin(S.settings.weighTime || '07:30');
   if (nowMin >= wt && nowMin < wt + 180 && !S.weights.some(w => w.d === date) && banner('weigh', t('remWeighTitle'), t('remWeighBody'), 'remWeigh', t('logWeight'))) return;
+  const lt = toMin(S.settings.logTime || '09:00');
+  if (nowMin >= lt && nowMin < lt + 180 && !Object.values(l.done || {}).some(Boolean) && banner('logm', t('remLogTitle'), t('remLogBody'), 'remToday', t('openToday'))) return;
   const monday = addDays(date, -((now.getDay() + 6) % 7));
   if (now.getDay() === 1 && nowMin >= 360 && !S.photos.some(p => p.date >= monday)) banner('photo', t('remPhotoTitle'), t('remPhotoBody'), 'remPhoto', t('takePhoto'));
 }
 function remindersICS() {
   const d0 = today().replace(/-/g, ''), stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-  const ev = (uid, hm, title, rule) => ['BEGIN:VEVENT', 'UID:shawki-' + uid + '@shawki', 'DTSTAMP:' + stamp, 'DTSTART:' + d0 + 'T' + hm.replace(':', '') + '00', 'DURATION:PT10M', 'RRULE:' + rule, 'SUMMARY:' + title, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n');
+  const dow = new Date().getDay(), mon = addDays(today(), (8 - dow) % 7 === 0 ? 0 : (8 - dow) % 7).replace(/-/g, '');
+  const ev = (uid, hm, title, rule) => ['BEGIN:VEVENT', 'UID:shawki-' + uid + '@shawki', 'DTSTAMP:' + stamp, 'DTSTART:' + (/BYDAY=MO/.test(rule) ? mon : d0) + 'T' + hm.replace(':', '') + '00', 'DURATION:PT10M', 'RRULE:' + rule, 'SUMMARY:' + title, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n');
   const evs = SLOT_ORDER.filter(s2 => plan().days.some(d => d.meals.some(m => m.slot === s2))).map(s2 => ev(s2, S.settings.times[s2] || DEFAULT_TIMES[s2], 'Shawki: ' + slotName(s2), 'FREQ=DAILY'));
   evs.push(ev('weigh', S.settings.weighTime || '07:30', 'Shawki: ' + t('remWeighTitle'), 'FREQ=DAILY'));
+  evs.push(ev('log', S.settings.logTime || '09:00', 'Shawki: ' + t('remLogTitle'), 'FREQ=DAILY'));
   evs.push(ev('photo', '06:00', 'Shawki: ' + t('remPhotoTitle'), 'FREQ=WEEKLY;BYDAY=MO'));
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Shawki//Reminders//EN', 'CALSCALE:GREGORIAN'].concat(evs, ['END:VCALENDAR']).join('\r\n') + '\r\n';
 }
@@ -1354,7 +1401,20 @@ document.addEventListener('click', async e => {
       break;
     case 'delW': S.weights = S.weights.filter(w => w.d !== b.dataset.d); save('weights'); closeSheet(); render(); break;
     case 'delPhoto': try { await PDB.del(b.dataset.w); } catch (err) { } S.photos = S.photos.filter(p => p.week !== b.dataset.w); render(); break;
-    case 'cal': { const v = Math.min(MAX_KCAL, Math.max(MIN_KCAL, target() + Number(b.dataset.v))); st.target = v; if (!planById(st.activePlan) || planById(st.activePlan).builtin) st.activePlan = null; ui.planDate = null; ui.planWeek = 0; save('settings'); render(); break; }
+    case 'cal': { const base = ui.calPend != null ? ui.calPend : target(); ui.calPend = Math.min(MAX_KCAL, Math.max(MIN_KCAL, base + Number(b.dataset.v))); render(); break; }
+    case 'calCancel': ui.calPend = null; render(); break;
+    case 'calOk': { if (ui.calPend == null) break; st.target = ui.calPend; ui.calPend = null; if (!planById(st.activePlan) || planById(st.activePlan).builtin) st.activePlan = null; ui.planDate = null; ui.planWeek = 0; save('settings'); toast(t('calSaved', { k: fmt(st.target) })); render(); break; }
+    case 'useLevel': st.activePlan = null; if (!Number(st.target)) st.target = 1400; save('settings'); render(); break;
+    case 'restart': sheet('<div class="h2">' + esc(t('restartPlan')) + '</div><p>' + esc(t('restartBody')) + '</p><div class="row" style="margin-top:14px"><button class="btn sec flex1" data-act="closeSheet">' + esc(t('cancel')) + '</button><button class="btn pri flex1" data-act="restartYes">' + esc(t('restartYes')) + '</button></div>'); break;
+    case 'restartYes': st.start = today(); save('settings'); closeSheet(); toast(t('restarted')); render(); break;
+    case 'foodAll': { const c = FOOD_CATS.find(x => x.id === b.dataset.cat); if (!c) break; const all = c.foods.every(fd => st.excl[fd[0]]); c.foods.forEach(fd => { if (all) delete st.excl[fd[0]]; else if (!st.excl[fd[0]]) st.excl[fd[0]] = 'dislike'; }); ui.open.add('cat:' + c.id); Object.keys(dblCache).forEach(k => delete dblCache[k]); save('settings'); render(); break; }
+    case 'lookAround': { const nmv = ($('#wName') && $('#wName').value || '').trim().slice(0, 40); if (nmv) st.name = nmv; const cv = $('#wCal') && Number($('#wCal').value); if (cv) st.target = cv; st.onboarded = true; st.browse = true; st.start = today(); save('settings'); render(); break; }
+    case 'enterCode': st.browse = false; ui.fromBrowse = true; save('settings'); render(); break;
+    case 'remToday': b.closest('.remind').remove(); go('today'); break;
+    case 'oopsFix': { const a2 = planById(st.activePlan); if (!a2) st.activePlan = null; if (!(Number(st.target) >= MIN_KCAL)) st.target = 1400; ui.calPend = null; ui.planDate = null; save('settings'); go('today'); break; }
+    case 'lock': { const l = lg(b.dataset.date); l.locks = l.locks || {}; l.locks[b.dataset.slot] = !l.locks[b.dataset.slot]; save('logs'); render(); break; }
+    case 'reroll': rerollDay(b.dataset.date); break;
+    case 'groToday': ui.planDate = null; render(); break;
     case 'calReset': st.target = plan().tier || planBase(); save('settings'); render(); break;
     case 'notify': askNotify(); break;
     case 'food': { const id = b.dataset.id, cur = st.excl[id]; const nx = !cur ? 'dislike' : cur === 'dislike' ? 'allergy' : null; if (nx) st.excl[id] = nx; else delete st.excl[id]; save('settings'); render(); break; }
@@ -1404,7 +1464,7 @@ document.addEventListener('submit', async e => {
     S.weights = S.weights.filter(w => w.d !== d); S.weights.push({ d, kg: Math.round(v * 10) / 10 });
     save('weights', 'goal'); closeSheet(); checkBadges(); render();
     const lostNow = kgLost();
-    if (tooFast()) scene('<div class="sc-body">' + charSvg('batata', 180, 'Batata') + '<div class="bubble big"><b>' + esc(t('fastTitle')) + '</b><p>' + esc(t('fastBody')) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('okThanks')) + '</button></div>', 'cream');
+    if (tooFast()) scene('<div class="sc-body">' + charFig('batata', 180) + '<div class="bubble big"><b>' + esc(t('fastTitle')) + '</b><p>' + esc(t('fastBody')) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('okThanks')) + '</button></div>', 'cream');
     else if (Math.floor(lostNow) >= 1 && Math.floor(lostNow) > Math.floor(lostBefore)) celebrateKg(Math.round(lostNow * 10) / 10);
     else toast(t('weightSaved'));
   }
@@ -1419,6 +1479,7 @@ document.addEventListener('change', async e => {
     if (key === 'waterL') v = Math.round(Number(v) * 4) / 4;
     if (key === 'stepsGoal') v = Math.round(Number(v));
     if (key === 'start' && !v) return;
+    if (el.type === 'checkbox') v = el.checked;
     st[key] = v; save('settings'); render();
   } else if (el.dataset && el.dataset.time) {
     st.times[el.dataset.time] = el.value || DEFAULT_TIMES[el.dataset.time];
@@ -1451,7 +1512,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.cat')) { const k = 'cat:' + d.dataset.cat; d.open ? ui.open.add(k) : ui.open.delete(k); } }, true);
 window.addEventListener('popstate', () => {
   if (ignorePop) { ignorePop = false; return; }
-  if ($('.sheet-bg')) { removeSheet(); return; }
+  if ($('.sheet-bg')) { removeSheet(); if (lastFocus && lastFocus.isConnected) try { lastFocus.focus({ preventScroll: true }); } catch (e) { } return; }
   const sc = $('.scene'); if (sc) sc.remove();
   const h = location.hash.slice(1) || 'today'; if (TABS.some(x => x[0] === h) && h !== ui.tab) { ui.tab = h; render(); window.scrollTo(0, 0); }
 });
