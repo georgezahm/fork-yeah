@@ -575,7 +575,7 @@ function renderToday() {
   const sk = Math.max(0.3, Math.min(1, (Math.min(window.innerWidth || 390, 520) - 210) / 180));
   const offsets = [34, 104, 150, 104, 34, 104, 150].map(o => Math.round(o * sk));
   let h = '<h1 class="sr">' + esc(t('tabToday')) + '</h1><header class="top"><div class="brand">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div><div class="pills">' +
-    '<span class="pill saff">' + UI.flame + streak() + '</span><span class="pill blue">' + UI.drop + fmtL(water * 0.25) + ' L</span></div></header>';
+    '<span class="pill saff">' + UI.flame + streak() + '</span><span class="pill blue">' + UI.drop + '<bdi dir="ltr">' + fmtL(water * 0.25) + ' L</bdi></span></div></header>';
   const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
   if (!standalone && !inFrame && !S.settings.a2hsDone) { const ios = /iphone|ipad|ipod/i.test(navigator.userAgent); h += '<section class="card a2hs"><div class="row between"><span class="h3">' + esc(t('a2hsTitle')) + '</span><button class="iconbtn" data-act="a2hsHide" aria-label="' + esc(t('close')) + '">' + UI.x + '</button></div><p class="small b" style="margin:6px 0 0">' + esc(ios ? t('a2hsIos') : t('a2hsAndroid')) + '</p>' + (installEvt ? '<button class="btn pri sm" style="margin-top:10px" data-act="a2hsInstall">' + esc(t('a2hsBtn')) + '</button>' : '') + '</section>'; }
   h += '<div class="coach"><button class="coach-btn" data-act="greet" aria-label="' + esc(t('askShawki')) + '">' + charSvg('shawki', 84) + '</button><div class="bubble">' + esc(pickTip(m)) + '</div></div>';
@@ -772,7 +772,7 @@ function renderProgress() {
     const f = S.photos[0], lt = S.photos[S.photos.length - 1];
     h += '<div class="grid2"><div class="ph first"><img alt="' + esc(t('photoAltFirst')) + '" src="' + esc(f.data) + '"><span>' + esc(t('photoStart', { d: prettyDate(f.date) })) + '</span></div>' +
       (S.photos.length > 1 ? '<div class="ph latest"><img alt="' + esc(t('photoAltLatest')) + '" src="' + esc(lt.data) + '"><span>' + esc(t('photoLatest', { d: prettyDate(lt.date) })) + '</span></div>' : '<div class="ph add">' + photoButtons() + '</div>') + '</div>';
-    if (S.photos.length > 2) h += '<div class="thumbs">' + S.photos.slice(1, -1).map(p => '<img alt="" src="' + esc(p.data) + '">').join('') + '</div>';
+    if (S.photos.length > 2) h += '<div class="thumbs">' + S.photos.slice(1, -1).map(p => '<img alt="' + esc(t('photoAltWeek', { d: prettyDate(p.date) })) + '" src="' + esc(p.data) + '">').join('') + '</div>';
     if (S.photos.length > 1) h += '<div class="row wrapr" style="margin-top:10px">' + photoButtons(true) + (mine ? '<button class="btn ghost sm" data-act="delPhoto" data-w="' + esc(wk) + '">' + esc(t('remove')) + '</button>' : '') + '</div>';
   } else h += '<div class="ph add wide"><span class="b">' + esc(t('addFirstPhoto')) + '</span>' + photoButtons() + '</div>';
   // badges
