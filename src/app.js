@@ -89,6 +89,8 @@ const noPlan = () => !plan().days.length;
 const planBase = () => plan().target || 1400;
 const target = () => Math.min(MAX_KCAL, Math.max(MIN_KCAL, Number(S.settings.target) || planBase()));
 const scaleF = () => target() / planBase();
+const estOf = ms => Math.abs(scaleF() - 1) > 0.01 ? ms.reduce((a, x) => a + x.k, 0) : ms.reduce((a, x) => a + (x.r.opt && x.r.opt.est ? x.k : Math.round((x.r.opt && x.r.opt.estK) || 0)), 0);
+const planName = p => (p && p.tier && p.builtin ? t('levelName', { k: fmt(p.tier) }) : (p && p.name) || '');
 const isEstimate = () => Math.abs(scaleF() - 1) > 0.01 || !!plan().estimated;
 const planLen = () => Math.max(1, plan().days.length);
 function dayInfo(date) {
@@ -128,7 +130,9 @@ function optAt(src) {
   return m.options[src.o] || null;
 }
 // "Build your plate" meals: one pick per group (protein, carbs, vegetables...). Picks can be changed for a day or every week.
-const partTitle = parts => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/)[0].replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim(); const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; const out = s1 + (s2 ? ' with ' + s2.toLowerCase() : ''); return out.charAt(0).toUpperCase() + out.slice(1); };
+const tr = x => (L() === 'ar' && BUNDLE && BUNDLE.ar && x && BUNDLE.ar[x]) || x;
+const ttl = o => (!o ? '' : L() === 'ar' ? (o.titleAr || tr(o.title)) : o.title);
+const partTitle = (parts, lang) => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/)[0].replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim(); const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const cap = z => z.charAt(0).toUpperCase() + z.slice(1); const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; if (lang === 'ar') { const A = z => (BUNDLE && BUNDLE.ar && BUNDLE.ar[cap(z)]) || z; return A(s1) + (s2 ? ' مع ' + A(s2) : ''); } return cap(s1 + (s2 ? ' with ' + s2.toLowerCase() : '')); };
 function withParts(o, date, d, slot, ex) {
   if (!o || !o.parts) return { o, auto: null };
   const pid = plan().id;
@@ -143,7 +147,7 @@ function withParts(o, date, d, slot, ex) {
     return Object.assign({}, p, { i });
   });
   const items = parts.map(p => ({ text: p.ch[p.i], name: p.ch[p.i], qty: '', part: p.c }));
-  return { o: Object.assign({}, o, { parts, items, title: partTitle(parts) }), auto };
+  return { o: Object.assign({}, o, { parts, items, title: partTitle(parts), titleAr: partTitle(parts, 'ar') }), auto };
 }
 function resolve(date, d, meal, ex) {
   ex = ex || excluded();
@@ -222,7 +226,7 @@ function swapsFor(f, ex) {
   if (!c.length && f.cat && FALLBACK_SWAPS[f.cat]) c = FALLBACK_SWAPS[f.cat].filter(s => !hitsIn(s.toLowerCase(), ex).length).slice(0, 3);
   return c;
 }
-const dispTitle = x => { const f = (x.dbl ? 2 : 1) * scaleF(); return Math.abs(f - 1) < 0.01 ? x.r.opt.title : scaleText(x.r.opt.title, f); };
+const dispTitle = x => { const f = (x.dbl ? 2 : 1) * scaleF(); return Math.abs(f - 1) < 0.01 ? ttl(x.r.opt) : scaleText(ttl(x.r.opt), f); };
 const mealIcon = o => (o && o.flex ? 'flex' : pickIcon(o ? o.title + ' ' + (o.items[0] ? o.items[0].text : '') : ''));
 
 /* ---------- body numbers ---------- */
@@ -476,10 +480,11 @@ function buildGrocery(dates) {
   Object.keys(out).forEach(id => { if (hitsIn(out[id].en.toLowerCase(), ex).length) delete out[id]; });
   return Object.values(out).map(priceItem);
 }
+const pieces = n => (n === 1 ? t('nPieces1') : t('nPieces', { n }));
 function priceItem(e) {
   const b = e.buy, A = L() === 'ar';
   e.price = null; e.qty = '';
-  if (!b) { e.qty = e.n ? t('nPieces', { n: Math.ceil(e.n) }) : t('meals', { n: e.uses }); return e; }
+  if (!b) { e.qty = e.n ? pieces(Math.ceil(e.n)) : (e.uses === 1 ? t('meals1') : t('meals', { n: e.uses })); return e; }
   if (b.t === 'kg') {
     const need = e.g + e.n * (b.each || 100);
     const buy = Math.max(b.step, Math.ceil(need / b.step) * b.step);
@@ -498,11 +503,11 @@ function priceItem(e) {
   } else if (b.t === 'piece') {
     const n = Math.max(1, Math.ceil(e.uses / (b.uses || 3)));
     e.price = n * b.price;
-    e.qty = t('nPieces', { n });
+    e.qty = pieces(n);
   } else if (b.t === 'each') {
     const n = Math.max(1, Math.ceil(e.n || e.uses));
     e.price = n * b.price;
-    e.qty = t('nPieces', { n });
+    e.qty = pieces(n);
   }
   if (e.alt) e.qty += ' · ' + t('orOption');
   return e;
@@ -658,31 +663,31 @@ function renderPlan() {
   const t0 = pISO(today()), mon = addDays(today(), -((t0.getDay() + 6) % 7) + 7 * ui.planWeek);
   const days7 = []; for (let i = 0; i < 7; i++) days7.push(addDays(mon, i));
   const wd = s2 => pISO(s2).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short' });
-  let h = '<div class="page"><h1>' + esc(t('yourPlan')) + '</h1><p class="small muted b">' + esc(p.name + (p.source ? ' · ' + t('planBy', { s: p.source }) : '')) + '</p>' + (isEstimate() ? '<p class="note warn">' + esc(Math.abs(scaleF() - 1) > 0.01 ? t('scaledNote', { t: fmt(target()) }) : t('adjustedNote')) + '</p>' : '');
+  let h = '<div class="page"><h1>' + esc(t('yourPlan')) + '</h1><p class="small muted b">' + esc(planName(p) + (p.source ? ' · ' + t('planBy', { s: p.source }) : '')) + '</p>' + (isEstimate() ? '<p class="note warn">' + esc(Math.abs(scaleF() - 1) > 0.01 ? t('scaledNote', { t: fmt(target()) }) : t('adjustedNote')) + '</p>' : '');
   h += '<div class="weekbar"><button class="iconbtn" data-act="planWeek" data-v="-1" aria-label="' + esc(t('prevWeek')) + '"><span style="display:inline-flex;transform:scaleX(-1)">' + UI.chev + '</span></button><span class="b">' + esc(prettyDate(days7[0]) + ' – ' + prettyDate(days7[6])) + '</span><button class="iconbtn" data-act="planWeek" data-v="1" aria-label="' + esc(t('nextWeek')) + '">' + UI.chev + '</button></div>';
   h += '<div class="days">' + days7.map(x => '<button data-act="planDate" data-v="' + x + '" aria-pressed="' + (x === date) + '"' + (x === today() ? ' class="is-today"' : '') + ' aria-label="' + esc(pISO(x).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + esc(wd(x)) + '</span><b>' + pISO(x).getDate() + '</b></button>').join('') + '</div>';
   const near = Math.abs(total - target()) <= 70;
   h += '<div class="card row" style="margin-top:14px">' + (near ? '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7A9A3A"/><path d="M7 12.5l3.5 3.5L17 9" stroke="#FFF" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
-    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div><div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div></div>';
+    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div></div>';
   h += '<div class="stack" style="margin-top:14px">';
   ms.forEach(x => {
     const o = x.r.opt, key = 'p:' + date + ':' + x.slot, open = ui.open.has(key);
-    const alt = x.meal.options.length > 1 ? x.meal.options.filter(op => op !== o).map(op => op.title)[0] : '';
+    const alt = x.meal.options.length > 1 ? x.meal.options.filter(op => op !== o).map(op => ttl(op))[0] : '';
     h += '<div class="card mcard"><button class="mhead" data-act="expand" data-k="' + key + '" aria-expanded="' + open + '">' +
       '<span class="tilewrap">' + foodTile(mealIcon(o), 38, 58) + '</span>' +
       '<span class="flex1"><span class="small muted b block">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</span><span class="h3 block">' + esc(dispTitle(x)) + '</span>' +
-      '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => i.name).join(', ') : '') + '</span></span></button>';
+      '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(L() === 'ar' ? '، ' : ', ') : '') + '</span></span></button>';
     if (open) h += mealDetail(x, d, date);
     h += '<div class="row" style="margin-top:10px">' + (o.recipe && p.recipes.some(r => r.id === o.recipe) ? '<button class="btn sec sm flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
       (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>';
   });
   h += '</div>';
-  if (BUNDLE && BUNDLE.fruit && !p.recipes.length) h += '<details class="card fold"><summary class="h3">' + esc(t('fruitPortions')) + UI.chev + '</summary><ul class="items">' + BUNDLE.fruit.map(x => '<li><span>' + esc(x.fruit) + '</span><span class="muted">' + esc(x.serving) + '</span></li>').join('') + '</ul></details>';
-  if ((p.tips || []).length) h += '<details class="card fold"><summary class="h3">' + esc(t('guidelines')) + UI.chev + '</summary><ul class="tips">' + p.tips.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></details>';
+  if (BUNDLE && BUNDLE.fruit && !p.recipes.length) h += '<details class="card fold"><summary class="h3">' + esc(t('fruitPortions')) + UI.chev + '</summary><ul class="items">' + BUNDLE.fruit.map(x => '<li><span>' + esc(tr(x.fruit)) + '</span><span class="muted">' + esc(tr(x.serving)) + '</span></li>').join('') + '</ul></details>';
+  if ((p.tips || []).length) h += '<details class="card fold"><summary class="h3">' + esc(t('guidelines')) + UI.chev + '</summary><ul class="tips">' + p.tips.map(x => '<li>' + esc(tr(x)) + '</li>').join('') + '</ul></details>';
   if ((p.swaps || []).length) {
     const ex = excluded(), groups = [];
     p.swaps.forEach(s => { let g = groups.find(x => x.name === s.group); if (!g) groups.push(g = { name: s.group, rows: [] }); g.rows.push(s); });
-    h += '<details class="card fold"><summary class="h3">' + esc(t('foodSwaps')) + UI.chev + '</summary><p class="small muted b">' + esc(t('swapsIntro')) + '</p>' + groups.map(g => '<div class="b" style="margin-top:12px">' + esc(g.name) + '</div>' + g.rows.map(r => '<div class="srow' + (hitsIn(r.option.toLowerCase(), ex).length ? ' x' : '') + '"><span class="flex1">' + esc(r.option) + '<span class="small muted block">' + esc(r.portion) + '</span></span><span class="small muted b">' + (r.kcal != null ? fmt(r.kcal) : '') + '</span></div>').join('')).join('') + '</details>';
+    h += '<details class="card fold"><summary class="h3">' + esc(t('foodSwaps')) + UI.chev + '</summary><p class="small muted b">' + esc(t('swapsIntro')) + '</p>' + groups.map(g => '<div class="b" style="margin-top:12px">' + esc(tr(g.name)) + '</div>' + g.rows.map(r => '<div class="srow' + (hitsIn(r.option.toLowerCase(), ex).length ? ' x' : '') + '"><span class="flex1">' + esc(tr(r.option)) + '<span class="small muted block">' + esc(tr(r.portion)) + '</span></span><span class="small muted b">' + (r.kcal != null ? fmt(r.kcal) : '') + '</span></div>').join('')).join('') + '</details>';
   }
   return h + '</div>';
 }
@@ -698,12 +703,12 @@ function mealDetail(x, d, date) {
   });
   if (o.flex) {
     const l = (date && S.logs[date]) || {};
-    h += '<p class="small b" style="margin:8px 0 0">' + esc(t('flexPick')) + '</p><div class="chips">' + plan().flex.map((fl, i) => '<button class="chip" ' + (date ? 'data-act="flexpick" data-date="' + date + '" data-i="' + i + '"' : 'data-act="flex"') + ' aria-pressed="' + (l.flex === i) + '">' + esc(fl.name) + (fl.kcal ? ' · ' + fl.kcal : '') + '</button>').join('') + '</div>';
+    h += '<p class="small b" style="margin:8px 0 0">' + esc(t('flexPick')) + '</p><div class="chips">' + plan().flex.map((fl, i) => '<button class="chip" ' + (date ? 'data-act="flexpick" data-date="' + date + '" data-i="' + i + '"' : 'data-act="flex"') + ' aria-pressed="' + (l.flex === i) + '">' + esc(tr(fl.name)) + (fl.kcal ? ' · ' + fl.kcal : '') + '</button>').join('') + '</div>';
   } else if (o.parts) {
-    h += '<p class="small b" style="margin:10px 0 0">' + esc(t('buildPlate')) + '</p>' + o.parts.map(p => '<div class="part"><div class="tiny muted b">' + esc(t('cat_' + p.label.toLowerCase().replace(/\W+/g, '_')) || p.label) + '</div><div class="chips">' + p.ch.map((c, i) => { const hit = hitsIn(c.toLowerCase(), ex).length; return '<button class="chip' + (hit ? ' x' : '') + '" data-act="part" data-slot="' + x.slot + '" data-c="' + esc(p.c) + '" data-i="' + i + '" data-d="' + d + '"' + (date ? ' data-date="' + date + '"' : '') + ' aria-pressed="' + (i === p.i) + '"' + (hit ? ' disabled' : '') + '>' + esc(scaleText(c, f)) + '</button>'; }).join('') + '</div></div>').join('') +
+    h += '<p class="small b" style="margin:10px 0 0">' + esc(t('buildPlate')) + '</p>' + o.parts.map(p => '<div class="part"><div class="tiny muted b">' + esc(t('cat_' + p.label.toLowerCase().replace(/\W+/g, '_')) || p.label) + '</div><div class="chips">' + p.ch.map((c, i) => { const hit = hitsIn(c.toLowerCase(), ex).length; return '<button class="chip' + (hit ? ' x' : '') + '" data-act="part" data-slot="' + x.slot + '" data-c="' + esc(p.c) + '" data-i="' + i + '" data-d="' + d + '"' + (date ? ' data-date="' + date + '"' : '') + ' aria-pressed="' + (i === p.i) + '"' + (hit ? ' disabled' : '') + '>' + esc(scaleText(tr(c), f)) + '</button>'; }).join('') + '</div></div>').join('') +
       (date ? '<label class="checkrow"><input type="checkbox" id="partAlways"> ' + esc(t('useEvery', { d: d + 1 })) + '</label>' : '');
   } else {
-    h += '<ul class="items">' + o.items.map(it => { const hit = hitsIn(it.text.toLowerCase(), ex).length; return '<li class="' + (hit ? 'x' : '') + '"><span>' + esc(it.qty ? it.name : scaleText(it.text, f)) + '</span>' + (it.qty ? '<span class="muted">' + esc(scaleText(it.qty, f)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+    h += '<ul class="items">' + o.items.map(it => { const hit = hitsIn(it.text.toLowerCase(), ex).length; return '<li class="' + (hit ? 'x' : '') + '"><span>' + esc(it.qty ? tr(it.name) : scaleText(tr(it.text), f)) + (it.extra ? ' <small class="saff-ink2">' + esc(t('topUp', { t: fmt(planBase()) })) + '</small>' : '') + '</span>' + (it.qty ? '<span class="muted">' + esc(scaleText(tr(it.qty), f)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
   }
   h += '<button class="link" data-act="kcalEdit" data-d="' + x.r.src.d + '" data-s="' + x.r.src.s + '" data-o="' + x.r.src.o + '">' + esc(t('editKcal')) + '</button>';
   return h + '</div>';
@@ -742,7 +747,7 @@ function openShop() {
   const rows = shown.slice().sort((a, b) => GCATS.findIndex(c => c[0] === a.cat) - GCATS.findIndex(c => c[0] === b.cat) || nm(a).localeCompare(nm(b))).map(e => ({ id: e.id, name: nm(e), qty: e.qty })).concat(g.extra.map(e => ({ id: e.id, name: e.name, qty: '' })));
   const done = rows.filter(r => g.checked[r.id]).length;
   sheet('<div class="h2" id="sheetH">' + esc(t('shopNow')) + '</div><div class="row" style="margin:6px 0 10px"><div class="bar saff flex1"><i style="width:' + (rows.length ? Math.round(done / rows.length * 100) : 0) + '%"></i></div><span class="small b muted">' + esc(t('inCart', { a: done, b: rows.length })) + '</span></div>' +
-    '<div class="list">' + rows.map(r => '<button class="grow" data-act="gro" data-id="' + esc(r.id) + '" aria-pressed="' + !!g.checked[r.id] + '"><span class="box">' + UI.check + '</span><span class="flex1"><span class="gname block">' + esc(r.name) + '</span>' + (r.qty ? '<span class="small muted b">' + esc(r.qty) + '</span>' : '') + '</span></button>').join('') + '</div>' +
+    '<div class="list">' + rows.map(r => '<button class="grow" data-act="gro" data-id="' + esc(r.id) + '" aria-pressed="' + !!g.checked[r.id] + '"><span class="box">' + UI.check + '</span><span class="flex1"><span class="gname block">' + esc(tr(r.name)) + '</span>' + (r.qty ? '<span class="small muted b">' + esc(r.qty) + '</span>' : '') + '</span></button>').join('') + '</div>' +
     '<button class="btn sec block" style="margin-top:14px" data-act="closeSheet">' + esc(t('close')) + '</button>');
 }
 
@@ -1010,11 +1015,9 @@ function openMealSheet(slot, date) {
     (o.recipe && plan().recipes.some(r => r.id === o.recipe) ? '<button class="btn sec flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
     (o.flex ? '' : '<button class="btn sec flex1" data-act="mix" data-slot="' + slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>');
 }
-function openMix(slot, date, d) {
-  const info = date ? dayInfo(date) : { d };
-  const dd = date ? info.d : d;
+function candsFor(slot, date, dd) {
   const cur = mealsFor(date, dd).find(z => z.slot === slot);
-  if (!cur) return;
+  if (!cur) return null;
   const f = scaleF(), ex = excluded(), grp = slotGroup(slot), me = plan();
   const cands = [];
   const isCur = src => !src.p && !src.alt && cur.r.src.d === src.d && cur.r.src.s === src.s && cur.r.src.o === src.o && !cur.r.src.p;
@@ -1036,7 +1039,12 @@ function openMix(slot, date, d) {
   const seen = new Set();
   const favs = store.get('favs', []) || [];
   const list = cands.filter(c => { const key = (c.o.title || '').toLowerCase() + '|' + c.k; if (seen.has(key)) return false; seen.add(key); return true; }).sort((a, b) => (favs.includes((b.o.title || '').toLowerCase()) - favs.includes((a.o.title || '').toLowerCase())) || Math.abs(a.diff) - Math.abs(b.diff));
-  ui.mix = { slot, date, d: dd, list, sel: list.findIndex(c => c.cur), all: false, always: !date };
+  return { cur, list };
+}
+function openMix(slot, date, d) {
+  const dd = date ? dayInfo(date).d : d;
+  const r = candsFor(slot, date, dd); if (!r) return;
+  ui.mix = { slot, date, d: dd, list: r.list, sel: r.list.findIndex(c => c.cur), all: false, always: !date };
   drawMix();
 }
 function drawMix() {
@@ -1044,32 +1052,79 @@ function drawMix() {
   sheet('<div class="h2">' + esc(t('mixTitle', { m: slotName(mx.slot).toLowerCase() })) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(t('mixSub', { k: fmt(mx.list.find(c => c.cur) ? mx.list.find(c => c.cur).k : 0) })) + '</p>' +
     '<div class="coach small-coach">' + charSvg('shawki', 60) + '<div class="bubble">' + esc(t('mixTip')) + '</div></div>' +
     '<div class="row"><button class="chip" data-act="mixAll" data-v="0" aria-pressed="' + !mx.all + '">' + esc(t('within50')) + '</button><button class="chip" data-act="mixAll" data-v="1" aria-pressed="' + mx.all + '">' + esc(t('allMeals', { m: slotName(slotGroup(mx.slot) === 'snack' ? 'snack1' : mx.slot).toLowerCase() })) + '</button></div>' +
-    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(c.o.title) + '</span><span class="small muted b">' + esc(c.from + (c.o.est ? ' · ' + t('estimate') : '') + (c.cur ? ' · ' + t('current') : '')) + '</span></span><span class="end"><b class="block">' + fmt(c.k) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff)) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
+    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(ttl(c.o)) + '</span><span class="small muted b">' + esc(c.from + (c.o.est ? ' · ' + t('estimate') : '') + (c.cur ? ' · ' + t('current') : '')) + '</span></span><span class="end"><b class="block">' + fmt(c.k) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff)) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
     (mx.list[mx.sel] ? '<button class="btn ghost sm" style="margin-top:10px" data-act="mixFav">' + esc((store.get('favs', []) || []).includes((mx.list[mx.sel].o.title || '').toLowerCase()) ? t('favOff') : t('favOn')) + '</button>' : '') +
     (mx.date ? '<label class="checkrow"><input type="checkbox" id="mixAlways"' + (mx.always ? ' checked' : '') + '> ' + esc(t('useEvery', { d: mx.d + 1 })) + '</label>' : '') +
     '<button class="btn pri block" style="margin-top:14px" data-act="mixApply">' + esc(mx.date ? t('swapToday') : t('useOnDay', { d: mx.d + 1 })) + '</button>');
 }
 function applyMix() {
-  const mx = ui.mix, c = mx.list[mx.sel]; if (!c) { closeSheet(); return; }
-  const pid = plan().id, always = mx.date ? !!($('#mixAlways') && $('#mixAlways').checked) : true;
-  const sameMeal = !c.src.p && !c.src.alt && c.src.d === mx.d && c.src.s === mx.slot;
+  const mx = ui.mix, c = mx.list[mx.sel]; if (!c || c.cur) { closeSheet(); return; }
+  const always = mx.date ? !!($('#mixAlways') && $('#mixAlways').checked) : true;
+  askBalance(mx, c, always);
+}
+function setChoice(mx, slot, src, always) {
+  const pid = plan().id;
+  const sameMeal = !src.p && !src.alt && src.d === mx.d && src.s === slot;
   if (always) {
     S.choices[pid] = S.choices[pid] || {}; S.choices[pid][mx.d] = S.choices[pid][mx.d] || {};
-    S.choices[pid][mx.d][mx.slot] = sameMeal ? c.src.o : c.src;
-    if (mx.date) { const l = lg(mx.date); delete l.swaps[mx.slot]; }
+    S.choices[pid][mx.d][slot] = sameMeal ? src.o : src;
+    if (mx.date) { const l = lg(mx.date); delete l.swaps[slot]; }
   } else {
-    const l = lg(mx.date); l.swaps[mx.slot] = c.src;
+    const l = lg(mx.date); l.swaps[slot] = src;
   }
-  save('choices', 'logs'); closeSheet(); toast(t('swapped')); render();
+}
+function commitSwap(mx, c, always, changes) {
+  setChoice(mx, mx.slot, c.src, always);
+  (changes || []).forEach(ch => setChoice(mx, ch.slot, ch.y.src, always));
+  Object.keys(dblCache).forEach(k => delete dblCache[k]);
+  save('choices', 'logs'); closeSheet(); toast(t(changes && changes.length ? 'balDone' : 'swapped')); render();
+}
+// Keep the day on target: after a swap, look for other options for the meals not eaten yet (fewest changes first).
+const BAL_OK = 25;
+function balanceFor(mx, c) {
+  const ms = mealsFor(mx.date, mx.d), tgt = target();
+  const curK = (ms.find(x => x.slot === mx.slot) || { k: 0 }).k;
+  const total = ms.reduce((a, x) => a + x.k, 0) - curK + c.k, delta = total - tgt;
+  const out = { delta, total, changes: [], resid: delta };
+  if (Math.abs(delta) <= 15) return out;
+  const want = delta > 0 ? -1 : 1;
+  const rows = ms.filter(x => x.slot !== mx.slot && !x.done && !(x.r.opt && x.r.opt.flex)).map(x => {
+    const r = candsFor(x.slot, mx.date, mx.d);
+    const L = r ? r.list.filter(y => !y.cur && Math.sign(y.k - x.k) === want).sort((a, b) => Math.abs(delta + (a.k - x.k)) - Math.abs(delta + (b.k - x.k))).slice(0, 30) : [];
+    return { x, L };
+  }).filter(r => r.L.length);
+  let best = null;
+  const score = (resid, picks) => Math.abs(resid) + 6 * picks.length + picks.filter(p => p.y.src.p).length * 3;
+  const consider = picks => { const resid = delta + picks.reduce((a, p) => a + p.y.k - p.x.k, 0); const sc = score(resid, picks); if (!best || sc < best.sc) best = { sc, resid, picks }; };
+  const n = rows.length;
+  for (let i = 0; i < n; i++) for (const a of rows[i].L) consider([{ x: rows[i].x, y: a }]);
+  if (!best || Math.abs(best.resid) > BAL_OK) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (const a of rows[i].L) for (const b of rows[j].L) consider([{ x: rows[i].x, y: a }, { x: rows[j].x, y: b }]);
+  if (!best || Math.abs(best.resid) > BAL_OK) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) for (const a of rows[i].L.slice(0, 15)) for (const b of rows[j].L.slice(0, 15)) for (const e of rows[k].L.slice(0, 15)) consider([{ x: rows[i].x, y: a }, { x: rows[j].x, y: b }, { x: rows[k].x, y: e }]);
+  if (best && Math.abs(best.resid) < Math.abs(delta)) { out.changes = best.picks.map(p => ({ slot: p.x.slot, x: p.x, y: p.y })); out.resid = best.resid; }
+  return out;
+}
+function askBalance(mx, c, always) {
+  const b = balanceFor(mx, c);
+  if (Math.abs(b.delta) <= 15) { commitSwap(mx, c, always, []); return; }
+  ui.bal = { mx, c, always, b };
+  const tgt = target(), m = L() === 'en' ? slotName(mx.slot).toLowerCase() : slotName(mx.slot), ok = Math.abs(b.resid) <= BAL_OK;
+  let h = '<div class="h2">' + esc(t(ok ? 'balTitle' : (b.delta > 0 ? 'overTitle' : 'underTitle'), { t: fmt(tgt) })) + '</div>' +
+    '<p class="small b" style="margin:6px 0 0">' + esc(t(b.delta > 0 ? 'balMore' : 'balLess', { m, n: fmt(Math.abs(b.delta)) })) + '</p>';
+  if (b.changes.length) h += '<p class="b" style="margin:12px 0 6px">' + esc(t(ok ? 'balSuggest' : 'balPartial')) + '</p><div class="stack" style="gap:8px">' + b.changes.map(ch => '<div class="opt">' + foodTile(mealIcon(ch.y.o), 32, 50) + '<span class="flex1"><span class="small muted b block">' + esc(slotName(ch.slot)) + '</span><span class="b block">' + esc(ttl(ch.y.o)) + '</span><span class="small muted">' + esc(t('insteadOf', { a: dispTitle(ch.x) })) + '</span></span><span class="end"><b class="block">' + fmt(ch.y.k) + '</b><span class="tiny b saff-ink2">' + (ch.y.k - ch.x.k > 0 ? '+' : '') + fmt(ch.y.k - ch.x.k) + '</span></span></div>').join('') + '</div>';
+  h += ok ? '<p class="note good">' + esc(t('balAfter', { k: fmt(tgt + b.resid) })) + '</p>' : '<p class="note warn">' + esc(t(b.resid > 0 ? 'overNote' : 'underNote', { k: fmt(tgt + b.resid), n: fmt(Math.abs(b.resid)), t: fmt(tgt) })) + '</p>';
+  h += '<div class="stack" style="margin-top:14px">' + (b.changes.length ? '<button class="btn pri block" data-act="balYes">' + esc(t(ok ? 'balYes' : 'balYesPart')) + '</button>' : '') +
+    '<button class="btn ' + (b.changes.length ? 'sec' : 'pri') + ' block" data-act="balJust">' + esc(ok || b.changes.length ? t('balJust', { m }) : t('balAnyway')) + '</button>' +
+    '<button class="btn ghost block" data-act="balCancel">' + esc(t('cancel')) + '</button></div>';
+  sheet(h);
 }
 function openRecipe(id) {
   const r = plan().recipes.find(x => x.id === id);
   if (!r) return;
-  sheet('<div class="row">' + foodTile(pickIcon(r.name), 34, 54) + '<div class="flex1"><div class="h2">' + esc(r.name) + '</div><div class="small muted b">' + esc(r.time) + '</div></div></div>' +
+  sheet('<div class="row">' + foodTile(pickIcon(r.name), 34, 54) + '<div class="flex1"><div class="h2">' + esc(tr(r.name)) + '</div><div class="small muted b">' + esc(r.time) + '</div></div></div>' +
     '<p class="note info">' + esc(t('recipeNote')) + '</p>' +
-    (r.ingredients.length ? '<div class="h3" style="margin-top:14px">' + esc(t('ingredients')) + '</div><ul class="items">' + r.ingredients.map(i => '<li><span>' + esc(i) + '</span></li>').join('') + '</ul>' : '') +
-    (r.method ? '<div class="h3" style="margin-top:14px">' + esc(t('method')) + '</div><p>' + esc(r.method) + '</p>' : '') +
-    (r.tip ? '<p class="note good"><b>' + esc(t('tip')) + ':</b> ' + esc(r.tip) + '</p>' : '') +
+    (r.ingredients.length ? '<div class="h3" style="margin-top:14px">' + esc(t('ingredients')) + '</div><ul class="items">' + r.ingredients.map(i => '<li><span>' + esc(tr(i)) + '</span></li>').join('') + '</ul>' : '') +
+    (r.method ? '<div class="h3" style="margin-top:14px">' + esc(t('method')) + '</div><p>' + esc(tr(r.method)) + '</p>' : '') +
+    (r.tip ? '<p class="note good"><b>' + esc(t('tip')) + ':</b> ' + esc(tr(r.tip)) + '</p>' : '') +
     '<button class="btn sec block" style="margin-top:12px" data-act="closeSheet">' + esc(t('close')) + '</button>');
 }
 function openFlex() {
@@ -1173,7 +1228,7 @@ function checkReminders() {
     const tm = toMin(x.time);
     if (!x.done && !l.notified[x.slot] && nowMin >= tm && nowMin < tm + 120) {
       l.notified[x.slot] = true; save('logs');
-      const title = t('remindTitle', { m: slotName(x.slot) }), body = x.r.opt.title + ' · ' + fmt(x.k) + ' ' + t('kcal');
+      const title = t('remindTitle', { m: slotName(x.slot) }), body = ttl(x.r.opt) + ' · ' + fmt(x.k) + ' ' + t('kcal');
       try { if (notifState() === 'granted') new Notification(title, { body, tag: 'fy-' + x.slot }); } catch (e) { }
       const old = $('.remind'); if (old) old.remove();
       const el = document.createElement('div');
@@ -1226,6 +1281,9 @@ document.addEventListener('click', async e => {
     case 'mixAll': ui.mix.all = b.dataset.v === '1'; drawMix(); break;
     case 'mixPick': { const al = $('#mixAlways'); if (al) ui.mix.always = al.checked; ui.mix.sel = Number(b.dataset.i); drawMix(); break; }
     case 'mixApply': applyMix(); break;
+    case 'balYes': if (ui.bal) commitSwap(ui.bal.mx, ui.bal.c, ui.bal.always, ui.bal.b.changes); break;
+    case 'balJust': if (ui.bal) commitSwap(ui.bal.mx, ui.bal.c, ui.bal.always, []); break;
+    case 'balCancel': if (ui.bal) { ui.mix = ui.bal.mx; drawMix(); } break;
     case 'mixFav': { const c = ui.mix.list[ui.mix.sel]; if (!c) break; const k = (c.o.title || '').toLowerCase(); let fv = store.get('favs', []) || []; fv = fv.includes(k) ? fv.filter(x => x !== k) : fv.concat([k]); store.set('favs', fv); const al = $('#mixAlways'); if (al) ui.mix.always = al.checked; drawMix(); break; }
     case 'part': {
       const slot = b.dataset.slot, c = b.dataset.c, i = Number(b.dataset.i), d = Number(b.dataset.d), date = b.dataset.date || null, pid = plan().id;
@@ -1277,7 +1335,7 @@ document.addEventListener('click', async e => {
     case 'kcalEdit': {
       const src = { d: Number(b.dataset.d), s: b.dataset.s, o: Number(b.dataset.o) }, o = optAt(src);
       ui.kedit = src;
-      sheet('<div class="h2">' + esc(t('editKcal')) + '</div><p class="small muted b">' + esc(o ? o.title : '') + '</p><p class="tiny muted b">' + esc(t('editKcalHint')) + '</p><form data-form="kcal"><label class="field"><span>' + esc(t('kcal')) + '</span><input class="inp" id="kIn" type="number" inputmode="numeric" min="0" max="3000" value="' + baseK(src) + '" data-autofocus></label><div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="kcalReset">' + esc(t('reset')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('save')) + '</button></div></form>');
+      sheet('<div class="h2">' + esc(t('editKcal')) + '</div><p class="small muted b">' + esc(o ? ttl(o) : '') + '</p><p class="tiny muted b">' + esc(t('editKcalHint')) + '</p><form data-form="kcal"><label class="field"><span>' + esc(t('kcal')) + '</span><input class="inp" id="kIn" type="number" inputmode="numeric" min="0" max="3000" value="' + baseK(src) + '" data-autofocus></label><div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="kcalReset">' + esc(t('reset')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('save')) + '</button></div></form>');
       break;
     }
     case 'kcalReset': { const pid = plan().id, k = ui.kedit; if (S.kover[pid] && k) delete S.kover[pid][k.d + '.' + k.s + '.' + k.o]; save('kover'); closeSheet(); render(); break; }

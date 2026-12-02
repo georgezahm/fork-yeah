@@ -806,7 +806,7 @@ const FOOD_CATS = [
   ] },
   { id: 'meat', en: 'Red meat', ar: 'لحوم حمراء', foods: [
     ['beef', 'Beef and burgers', 'لحم بقر وبرغر', /\bbeef\b|steak|\blahme?h?\b|burger/],
-    ['minced', 'Kafta, kibbe and minced meat', 'كفتة وكبة ولحمة مفرومة', /minced|kafta|kofta|kibbe|kebbe|habra/],
+    ['minced', 'Kafta, kibbe and minced meat', 'كفتة وكبة ولحمة مفرومة', /minced|kafta|kofta|kibbe|kebbe|habra|meat ?balls?|daoud/],
     ['lamb', 'Lamb', 'لحم غنم', /\blamb\b|kharouf/],
     ['pork', 'Pork', 'لحم خنزير', /\bpork\b|bacon|\bham\b|salami/]
   ] },
@@ -910,7 +910,7 @@ const GCATS = [
 const CANON = [
   ['chicken', 'Chicken breast', 'صدر دجاج', 'protein', /chicken|taouk|tawook|tawouk|escalo?pe|fajita|shawarma/, 'chicken', { t: 'kg', perKg: 10.60, step: 250 }, 130],
   ['turkey', 'Turkey breast slices', 'شرائح حبش', 'protein', /\bturkey\b/, 'meat', { t: 'pack', size: 200, price: 8.99 }, 60],
-  ['minced', 'Lean minced meat', 'لحمة مفرومة', 'protein', /minced|kafta|kofta|kibbe|habra/, 'meat', { t: 'kg', perKg: 10.00, step: 250 }, 120],
+  ['minced', 'Lean minced meat', 'لحمة مفرومة', 'protein', /minced|kafta|kofta|kibbe|habra|meat ?balls?/, 'meat', { t: 'kg', perKg: 10.00, step: 250 }, 120],
   ['beef', 'Lean beef', 'لحم بقر', 'protein', /\bbeef\b|\blahme?h?\b|burger patty/, 'meat', { t: 'kg', perKg: 11.00, step: 250 }, 100],
   ['salmon', 'Salmon', 'سلمون', 'protein', /\bsalmon\b/, 'fish', null, 120],
   ['tuna', 'Tuna in water', 'تونة بالماء', 'protein', /\btuna\b/, 'fish', null, 80],
@@ -926,18 +926,19 @@ const CANON = [
   ['mozzarella', 'Light mozzarella', 'موزاريلا لايت', 'dairy', /mozz?arell?a/, 'cheese', { t: 'pack', size: 200, price: 2.52 }, 40],
   ['cottage', 'Low-fat cottage cheese', 'جبنة قريش', 'dairy', /cottage/, 'bowl', null, 100],
   ['cheese', 'Light cheese slices', 'شرائح جبنة لايت', 'dairy', /bihar|\bmoni\b|cheese slices?|\bcheese\b/, 'cheese', null, 20],
-  ['tortilla', 'Tortilla or oat bread', 'تورتيلا أو خبز شوفان', 'grains', /tortilla|oat bread/, 'bread', { t: 'pack', size: 340, price: 1.84 }, 40],
+  ['tortilla', 'Tortilla or oat bread', 'تورتيلا أو خبز شوفان', 'grains', /wraps?\b|tortilla|oat bread/, 'bread', { t: 'pack', size: 340, price: 1.84 }, 40],
   ['bun', 'Burger buns', 'خبز برغر', 'grains', /burger bun|\bbuns?\b/, 'bread', null, 30],
   ['toast', 'Whole-grain toast', 'توست حبوب كاملة', 'grains', /\btoast\b/, 'bread', null, 30],
-  ['bread', 'Whole-wheat bread (abaa, pita)', 'خبز قمح كامل', 'grains', /bread|\babaa\b|\bpita\b|tannour|sourdough/, 'bread', { t: 'pack', size: 450, price: 1.50 }, 40],
+  ['bread', 'Whole-wheat bread (abaa, pita)', 'خبز قمح كامل', 'grains', /bread|\babaa\b|\bpita\b|tannour|sourdough|markouk|choufen|shoufen|rghif|\bkaak\b/, 'bread', { t: 'pack', size: 450, price: 1.50 }, 40],
   ['ricecake', 'Plain rice cakes', 'كعك الرز', 'grains', /rice ?cakes?/, 'ricecake', null, 0],
   ['rice', 'Rice', 'رز', 'grains', /\brice\b|\brez+\b/, 'rice', { t: 'pack', size: 1000, price: 1.47, raw: 0.35 }, 80],
   ['quinoa', 'Quinoa', 'كينوا', 'grains', /quinoa/, 'rice', { t: 'pack', size: 500, price: 4.63, raw: 0.37 }, 60],
-  ['pasta', 'Whole-wheat pasta', 'معكرونة قمح كامل', 'grains', /pasta/, 'pasta', { t: 'pack', size: 500, price: 2.32, raw: 0.4 }, 100],
+  ['pasta', 'Whole-wheat pasta', 'معكرونة قمح كامل', 'grains', /pasta|spaghetti|penne|macaroni|noodles/, 'pasta', { t: 'pack', size: 500, price: 2.32, raw: 0.4 }, 100],
   ['bulgur', 'Bulgur', 'برغل', 'grains', /bulgh?ur|burghul|tabbouleh/, 'rice', { t: 'pack', size: 900, price: 1.32, raw: 0.4 }, 30],
   ['potato', 'Potatoes', 'بطاطا', 'grains', /potato|batata|wedges/, 'potato', { t: 'kg', perKg: 1.56, step: 500, each: 200 }, 120],
-  ['mjadara', 'Mjadara (lentils and rice or bulgur)', 'مجدرة', 'legumes', /mjadara/, 'lentils', null, 220],
+  ['mjadara', 'Mjadara (lentils and rice or bulgur)', 'مجدرة', 'legumes', /mjadara|mujadara|mudardara/, 'lentils', null, 220],
   ['lentils', 'Lentils', 'عدس', 'legumes', /lentils?/, 'lentils', { t: 'pack', size: 900, price: 1.66, raw: 0.4 }, 100],
+  ['foul', 'Fava beans (foul)', 'فول', 'legumes', /\bfoul\b|\bfool\b|fava/, 'lentils', null, 150],
   ['chickpeas', 'Chickpeas', 'حمص حب', 'legumes', /chickpeas?/, 'lentils', { t: 'pack', size: 900, price: 2.01, raw: 0.45 }, 60],
   ['hummus', 'Hummus', 'حمص بطحينة', 'legumes', /hummus|hommos/, 'hummus', { t: 'pack', size: 400, price: 1.52 }, 30],
   ['whitebeans', 'White beans (fasolia)', 'فاصوليا بيضاء', 'legumes', /white beans|fasolia/, 'lentils', { t: 'pack', size: 1000, price: 2.50, raw: 0.45 }, 130],
@@ -962,17 +963,20 @@ const CANON = [
   ['radish', 'Radishes', 'فجل', 'veg', /radish/, 'tomato', null, 0],
   ['lemon', 'Lemons', 'حامض', 'veg', /lemons?/, 'lemon', { t: 'kg', perKg: 1.42, step: 500, each: 100 }, 30],
   ['avocado', 'Avocado', 'أفوكادو', 'veg', /avocado/, 'avocado', { t: 'kg', perKg: 4.88, step: 500, each: 200 }, 30],
+  ['vegmix', 'Mixed vegetables', 'خضار مشكّلة', 'veg', /\bveg(?:gie|etable)?s?\b|\bstew\b|leafy greens/, 'leaf', null, 150],
   ['cranberries', 'Dried cranberries', 'توت بري مجفف', 'fruit', /cranberr/, 'berries', null, 20],
   ['berries', 'Berries', 'توت', 'fruit', /berr(y|ies)/, 'berries', { t: 'pack', size: 125, price: 5.30 }, 75],
   ['banana', 'Bananas', 'موز', 'fruit', /bananas?/, 'banana', { t: 'kg', perKg: 0.90, step: 500, each: 120 }, 0],
   ['apple', 'Apples', 'تفاح', 'fruit', /\bapples?\b/, 'apple', { t: 'kg', perKg: 2.42, step: 500, each: 150 }, 0],
   ['orange', 'Oranges', 'ليمون حلو', 'fruit', /\boranges?\b/, 'orange', { t: 'kg', perKg: 1.60, step: 500, each: 180 }, 0],
   ['clementine', 'Clementines', 'أفندي', 'fruit', /clementines?/, 'orange', { t: 'kg', perKg: 1.68, step: 500, each: 80 }, 0],
-  ['dates', 'Dates', 'تمر', 'fruit', /\bdates\b/, 'dates', { t: 'kg', perKg: 1.26, step: 500, each: 10 }, 0],
+  ['dates', 'Dates', 'تمر', 'fruit', /\bdates?\b/, 'dates', { t: 'kg', perKg: 1.26, step: 500, each: 10 }, 0],
+  ['fruitany', 'Fruit of your choice', 'فاكهة على ذوقك', 'fruit', /\bfruits?\b(?! salad)/, 'apple', null, 0],
   ['almonds', 'Almonds', 'لوز', 'nuts', /almonds?/, 'nuts', { t: 'pack', size: 100, price: 4.39 }, 12],
   ['walnuts', 'Walnuts', 'جوز', 'nuts', /walnuts?/, 'nuts', { t: 'pack', size: 200, price: 2.69 }, 12],
   ['mixednuts', 'Mixed nuts', 'مكسرات مشكلة', 'nuts', /mixed nuts/, 'nuts', { t: 'pack', size: 35, price: 0.76 }, 20],
   ['pb', 'Peanut butter', 'زبدة فول سوداني', 'nuts', /peanut butter/, 'jar', null, 15],
+  ['seeds', 'Mixed seeds', 'بزورات مشكّلة', 'nuts', /\bseeds\b/, 'nuts', null, 5],
   ['oil', 'Olive oil', 'زيت زيتون', 'nuts', /olive oil|\boil\b/, 'oil', { t: 'pack', size: 500, price: 7.38 }, 5],
   ['olives', 'Olives', 'زيتون', 'nuts', /\bolives?\b/, 'olive', { t: 'pack', size: 500, price: 0.56 }, 20],
   ['pesto', 'Pesto', 'بيستو', 'pantry', /pesto/, 'jar', null, 5],
@@ -1257,7 +1261,8 @@ const UI = {
     batataName: 'Batata · the calm coach', backTitle: 'Missed a day? No stress.', backBody: 'Even couch potatoes bounce back. One day doesn’t undo a week. Today is a fresh start.', startToday: 'Start today',
     zesty: 'Zesty!', mealDown: '{a} done, {b} to go', leftShort: '{n} kcal left', dayDoneTitle: 'All meals done!', dayDoneBody: 'The whole crew is proud of you today.', forkYeah: 'Fork yeah!',
     kgDownTitle: '{n} kg down since Day 1!', kgDownBody: 'Shawki, Limoun and Zaytoun are cheering for you.', sipTitle: 'Sip sip hooray!', waterDone: 'Water goal done for today.', waterHalf: 'Halfway there. {n} glasses to go.',
-    prevWeek: "Previous week", nextWeek: "Next week", kcalOnDate: "{k} kcal on {d}", planDayN: "Plan day {d}", shopNow: "Shopping now", groDates: "{a} to {b}: the same meals as in your Plan.", groAuto2: "Built from your meals. Tap × on anything you don’t need to buy.", dontNeed: "Don’t need {f}", removedN: "Removed ({n})", putBack: "Put back", unpriced2: "+ {n} items have no price yet", searchOnline: "Search online for “{q}”", needsNetShort: "Needs the internet", per100: "{k} kcal per 100 g", perPortion: "{k} kcal per portion", howManyGrams: "How many grams?", howMany: "How many portions?", searching: "Searching…", offSource: "From Open Food Facts. Calories are per 100 g.", offNone: "Nothing found online. Try another word, or add it with your own calories.", offFail: "Couldn’t search online. Check your internet and try again.", locked: "Not yet", nextAt: "Next level at {n}", remWeighTitle: "Morning weigh-in", remWeighBody: "Step on the scale before breakfast and log it.", remPhotoTitle: "Weekly photo", remPhotoBody: "It’s Monday: time for this week’s photo.", mondaySix: "Mondays at 6:00 AM", addToCalendar: "Add reminders to my phone’s calendar", calendarHint: "Downloads a calendar file with your meal times, the morning weigh-in and the Monday photo. Open it to add them. These reminders work even when Shawki is closed.", swapToday: "Swap for this day only", notifTurnOn: "Turn on in-app reminders", notifHint: "In-app reminders only show while Shawki is open. Use the calendar button for reminders when it’s closed.", deleteAll: "Delete everything", sameDay1: "Same as Day 1", reviewFound1: "Found 1 day, {m} meals, {r} recipes, {f} flex meals and {s} swaps.", contains: "Contains {f}", stepsMore: "{n} more steps: about a {m}-minute walk", burntNote: "Calories burnt are for your info. They don’t add to your food for the day.", ownPh: "Type an item, then tap +", firstWeigh: "Log your first weight to see your progress. Weigh in the morning, after using the toilet, before food.", backBody: "Everyone has off days. One day doesn’t undo a week. Today is a fresh start.", forkYeah: "Yalla!", mainMenu: "Main menu", photoAltFirst: "Your Day 1 photo", photoAltLatest: "Your latest photo", heightRange: "Height must be between 120 and 230 cm.", chartLabel: "Weight chart. Use Tab to move between weigh-ins.", chartSum: "From {a} {u} on {d} to {b} {u} now, over {n} weigh-ins.", scanBarcode: "Scan a barcode", scanHint: "Point the camera at the barcode on the pack. Needs the internet to find the calories.", typeBarcode: "Or type the barcode number", scanLoading: "Getting the scanner ready…", scanNoCam: "Couldn’t open the camera. Allow camera access, or type the barcode number below.", scanNotFound: "Product not found", scanNotFoundBody: "Type the name and the calories from the label once. Shawki will remember this barcode next time.", favOn: "☆ Save as a favourite", favOff: "★ Remove from favourites", ciTitle: "Your week with Shawki", ciMeals: "{n} meals ticked", ciWater: "{n} days at your water goal", ciSteps: "{n} steps a day on average", ciWeight: "{n} kg change this week", ciWeighIn: "Weigh in this week to see your trend", ciGreat: "Brilliant week. Keep the rhythm going.", ciKeep: "Every week is a fresh start. Pick one small thing to do better this week.", a2hsTitle: "Add Shawki to your home screen", a2hsIos: "In Safari, tap Share, then “Add to Home Screen”. Shawki then opens like an app, full screen.", a2hsAndroid: "In Chrome, tap ⋮, then “Install app” or “Add to Home screen”. Shawki then opens like an app, full screen.", a2hsBtn: "Install Shawki", photoAltWeek: "Your photo from {d}"
+    prevWeek: "Previous week", nextWeek: "Next week", kcalOnDate: "{k} kcal on {d}", planDayN: "Plan day {d}", shopNow: "Shopping now", groDates: "{a} to {b}: the same meals as in your Plan.", groAuto2: "Built from your meals. Tap × on anything you don’t need to buy.", dontNeed: "Don’t need {f}", removedN: "Removed ({n})", putBack: "Put back", unpriced2: "+ {n} items have no price yet", searchOnline: "Search online for “{q}”", needsNetShort: "Needs the internet", per100: "{k} kcal per 100 g", perPortion: "{k} kcal per portion", howManyGrams: "How many grams?", howMany: "How many portions?", searching: "Searching…", offSource: "From Open Food Facts. Calories are per 100 g.", offNone: "Nothing found online. Try another word, or add it with your own calories.", offFail: "Couldn’t search online. Check your internet and try again.", locked: "Not yet", nextAt: "Next level at {n}", remWeighTitle: "Morning weigh-in", remWeighBody: "Step on the scale before breakfast and log it.", remPhotoTitle: "Weekly photo", remPhotoBody: "It’s Monday: time for this week’s photo.", mondaySix: "Mondays at 6:00 AM", addToCalendar: "Add reminders to my phone’s calendar", calendarHint: "Downloads a calendar file with your meal times, the morning weigh-in and the Monday photo. Open it to add them. These reminders work even when Shawki is closed.", swapToday: "Swap for this day only", notifTurnOn: "Turn on in-app reminders", notifHint: "In-app reminders only show while Shawki is open. Use the calendar button for reminders when it’s closed.", deleteAll: "Delete everything", sameDay1: "Same as Day 1", reviewFound1: "Found 1 day, {m} meals, {r} recipes, {f} flex meals and {s} swaps.", contains: "Contains {f}", stepsMore: "{n} more steps: about a {m}-minute walk", burntNote: "Calories burnt are for your info. They don’t add to your food for the day.", ownPh: "Type an item, then tap +", firstWeigh: "Log your first weight to see your progress. Weigh in the morning, after using the toilet, before food.", backBody: "Everyone has off days. One day doesn’t undo a week. Today is a fresh start.", forkYeah: "Yalla!", mainMenu: "Main menu", photoAltFirst: "Your Day 1 photo", photoAltLatest: "Your latest photo", heightRange: "Height must be between 120 and 230 cm.", chartLabel: "Weight chart. Use Tab to move between weigh-ins.", chartSum: "From {a} {u} on {d} to {b} {u} now, over {n} weigh-ins.", scanBarcode: "Scan a barcode", scanHint: "Point the camera at the barcode on the pack. Needs the internet to find the calories.", typeBarcode: "Or type the barcode number", scanLoading: "Getting the scanner ready…", scanNoCam: "Couldn’t open the camera. Allow camera access, or type the barcode number below.", scanNotFound: "Product not found", scanNotFoundBody: "Type the name and the calories from the label once. Shawki will remember this barcode next time.", favOn: "☆ Save as a favourite", favOff: "★ Remove from favourites", ciTitle: "Your week with Shawki", ciMeals: "{n} meals ticked", ciWater: "{n} days at your water goal", ciSteps: "{n} steps a day on average", ciWeight: "{n} kg change this week", ciWeighIn: "Weigh in this week to see your trend", ciGreat: "Brilliant week. Keep the rhythm going.", ciKeep: "Every week is a fresh start. Pick one small thing to do better this week.", a2hsTitle: "Add Shawki to your home screen", a2hsIos: "In Safari, tap Share, then “Add to Home Screen”. Shawki then opens like an app, full screen.", a2hsAndroid: "In Chrome, tap ⋮, then “Install app” or “Add to Home screen”. Shawki then opens like an app, full screen.", a2hsBtn: "Install Shawki", photoAltWeek: "Your photo from {d}",
+    balTitle: 'Keep the day at {t} calories?', overTitle: 'This takes the day over {t} calories', underTitle: 'This leaves the day under {t} calories', balMore: 'The new {m} has {n} more calories.', balLess: 'The new {m} has {n} fewer calories.', balSuggest: 'Shawki suggests changing meals you haven’t eaten yet:', balPartial: 'Shawki can make up part of it by changing:', balAfter: 'The day will add up to {k} calories.', overNote: 'The day would come to about {k} calories: {n} over your {t}.', underNote: 'The day would come to about {k} calories: {n} under your {t}.', balYes: 'Swap and use these', balYesPart: 'Swap and change these', balJust: 'Only swap the {m}', balAnyway: 'Swap anyway', balDone: 'Swapped. The day still adds up.', insteadOf: 'instead of {a}', estShare: '{n} of these calories are estimates', levelName: '{k} calories a day', topUp: '(added to reach {t})', meals1: 'used in 1 meal', nPieces1: '1 piece'
   },
   ar: {
     signupTitle: "تسجيل", signupSub: "قلّي اسمك وكم سعرة بدك باليوم، وبعدين اكتب الرمز يلي عطوك ياه.", unlockTitle: "أهلا فيك من جديد!", unlockSub: "صار في خطط أكل أكتر بشوقي. اكتب الرمز يلي عطوك ياه لتفتحها. وجباتك ووزنك وصورك بيضلّوا متل ما هني.", namePh: "اسمك الأول", calLabel: "السعرات باليوم", calDiet: "خطة أخصائية", calEst: "تقدير", calHelp: "1,300 و1,400 و1,500 و1,700 و1,900 و2,200 و2,300 من خطط أخصائية التغذية. الأرقام التانية تقدير.", codeLabel: "الرمز", codePh: "مثلا word-word-1234", startBtn: "يلا نبلّش", unlockBtn: "افتح خططي", checking: "عم نتأكد…", codeBad: "هالرمز مش صحيح. تأكد من الكتابة وجرّب مرة تانية.", codeNet: "شوقي بحاجة للإنترنت مرة وحدة ليفتح خططك. اتصل وجرّب مرة تانية.", needsNet: "بحاجة للإنترنت مرة وحدة ليفتح. بعدها بيشتغل بلا إنترنت.", healthNote: "شوقي مش نصيحة طبية. استشير طبيبك أول إذا عمرك أقل من 18، أو حامل، أو عندك سكري أو حالة طبية تانية، أو كان عندك اضطراب بالأكل.", deleteAll: "امحي كل شي", wipeConfirm: "هيدا بيمحي وجباتك وأوزانك وصورك وخططك على هالتلفون. ما فيك ترجّعها. رح تحتاج الرمز لتبلّش من جديد.", buildPlate: "ركّب صحنك: اختار وحدة من كل مجموعة", cat_protein: "بروتين", cat_carbs: "نشويات", cat_vegetables: "خضرا", cat_fat: "دهون", cat_dressing: "صلصة", cat_carb_or_fat: "نشويات أو دهون", estMeal: "تقدير: هالسعرات مش من خطة أخصائية التغذية.", estimate: "تقدير", planOption: "خيار من الخطة", adjustedNote: "تعدّلت لـ5 وجبات باليوم. في وجبات وسعرات تقديرية، مش من أخصائية التغذية.", scaledNote: "الحصص تغيّرت لتناسب {t} سعرة. هيدا تقدير، مش من أخصائية التغذية.", fruitPortions: "شو يعني حصة فواكه وحدة", heightWhy: "منحتاجه مرة وحدة لنتأكد إنو وزنك المطلوب صحي.", goalNeedsHeight: "زيد طولك ليتأكد شوقي إنو وزنك المطلوب صحي.", goalTooLow: "هالوزن أقل من الوزن الصحي لطولك. اختار {k} كغ أو أكتر.", fastTitle: "عم تخسر وزن بسرعة", fastBody: "هيدا أكتر من حوالي كيلو بالأسبوع لـ3 أسابيع. شوي شوي أأمن. حاكي أخصائية التغذية، وتأكد إنك عم تاكل كل وجباتك.", okThanks: "تمام، شكرا",
@@ -1323,7 +1328,8 @@ const UI = {
     batataName: 'بطاطا · المدرّب الرايق', backTitle: 'فوّتت يوم؟ ولا يهمك.', backBody: 'حتى البطاطا عالكنباية بتقوم. يوم واحد ما بيمحي أسبوع. اليوم بداية جديدة.', startToday: 'بلّش اليوم',
     zesty: 'برافو!', mealDown: '{a} خلصوا، باقي {b}', leftShort: 'باقي {n} سعرة', dayDoneTitle: 'خلصت كل الوجبات!', dayDoneBody: 'كل الفريق فخور فيك اليوم.', forkYeah: 'يلا!',
     kgDownTitle: 'نزلت {n} كغ من أول يوم!', kgDownBody: 'شوقي وليمون وزيتون عم يشجعوك.', sipTitle: 'صحتين!', waterDone: 'خلصت هدف المي لليوم.', waterHalf: 'وصلت للنص. باقي {n} كبايات.',
-    prevWeek: "الأسبوع الماضي", nextWeek: "الأسبوع الجاي", kcalOnDate: "{k} سعرة يوم {d}", planDayN: "يوم الخطة {d}", shopNow: "عم اتسوّق هلق", groDates: "من {a} لـ{b}: نفس الوجبات يلي بخطتك.", groAuto2: "مبنية من وجباتك. كبس × على أي شي ما بدك تشتريه.", dontNeed: "ما بدي {f}", removedN: "شلتهن ({n})", putBack: "رجّعه", unpriced2: "+ {n} أغراض بلا سعر بعد", searchOnline: "فتّش أونلاين عن “{q}”", needsNetShort: "بحاجة للإنترنت", per100: "{k} سعرة بكل 100 غ", perPortion: "{k} سعرة بالحصة", howManyGrams: "كم غرام؟", howMany: "كم حصة؟", searching: "عم فتّش…", offSource: "من Open Food Facts. السعرات بكل 100 غ.", offNone: "ما لقينا شي أونلاين. جرّب كلمة تانية أو زيده بسعراتك.", offFail: "ما قدرنا نفتّش أونلاين. تأكد من الإنترنت وجرّب مرة تانية.", locked: "بعد", nextAt: "المستوى الجاي عند {n}", remWeighTitle: "وزنة الصبح", remWeighBody: "اطلع عالميزان قبل الترويقة وسجّل وزنك.", remPhotoTitle: "صورة الأسبوع", remPhotoBody: "اليوم الإثنين: وقت صورة هالأسبوع.", mondaySix: "كل إثنين الساعة 6:00 ص", addToCalendar: "زيد التذكيرات على روزنامة تلفوني", calendarHint: "بينزّل ملف روزنامة فيه أوقات وجباتك ووزنة الصبح وصورة الإثنين. افتحه لتزيدهن. هالتذكيرات بتشتغل حتى لو شوقي مسكّر.", swapToday: "بدّل لهاليوم بس", notifTurnOn: "شغّل التذكير جوّا التطبيق", notifHint: "التذكير جوّا التطبيق بيبين بس وشوقي مفتوح. استعمل زر الروزنامة للتذكير وهو مسكّر.", deleteAll: "امحي كل شي", sameDay1: "متل أول يوم", reviewFound1: "لقينا يوم واحد، {m} وجبات، {r} وصفات، {f} وجبات حرة و{s} بدائل.", mainMenu: "القائمة الرئيسية", backBody: "كل الناس عندها أيام صعبة. يوم واحد ما بيمحي أسبوع. اليوم بداية جديدة.", photoAltFirst: "صورتك بأول يوم", photoAltLatest: "آخر صورة إلك", heightRange: "الطول لازم يكون بين 120 و230 سم.", ownPh: "اكتب غرض وكبوس +", chartLabel: "رسم الوزن. استعمل Tab لتتنقل بين الوزنات.", chartSum: "من {a} {u} بـ{d} لـ{b} {u} هلق، بـ{n} وزنات.", scanBarcode: "امسح الباركود", scanHint: "وجّه الكاميرا عالباركود يلي عالعلبة. بحاجة للإنترنت لنلاقي السعرات.", typeBarcode: "أو اكتب رقم الباركود", scanLoading: "عم نجهّز الماسح…", scanNoCam: "ما قدرنا نفتح الكاميرا. اسمح للكاميرا، أو اكتب رقم الباركود تحت.", scanNotFound: "ما لقينا المنتج", scanNotFoundBody: "اكتب الاسم والسعرات من العلبة مرة وحدة. شوقي بيتذكّر هالباركود المرة الجاي.", favOn: "☆ احفظه بالمفضّلة", favOff: "★ شيله من المفضّلة", ciTitle: "أسبوعك مع شوقي", ciMeals: "{n} وجبة مسجّلة", ciWater: "{n} أيام وصلت لهدف المي", ciSteps: "معدّل {n} خطوة باليوم", ciWeight: "تغيّر {n} كغ هالأسبوع", ciWeighIn: "اوزن حالك هالأسبوع لتشوف التقدّم", ciGreat: "أسبوع رائع. كفّي هيك.", ciKeep: "كل أسبوع بداية جديدة. اختار شغلة صغيرة تحسّنها هالأسبوع.", a2hsTitle: "زيد شوقي عالشاشة الرئيسية", a2hsIos: "بـSafari، كبوس مشاركة وبعدين “إضافة إلى الشاشة الرئيسية”. بيفتح شوقي متل تطبيق.", a2hsAndroid: "بـChrome، كبوس ⋮ وبعدين “تثبيت التطبيق” أو “إضافة إلى الشاشة الرئيسية”. بيفتح شوقي متل تطبيق.", a2hsBtn: "ثبّت شوقي", photoAltWeek: "صورتك من {d}"
+    prevWeek: "الأسبوع الماضي", nextWeek: "الأسبوع الجاي", kcalOnDate: "{k} سعرة يوم {d}", planDayN: "يوم الخطة {d}", shopNow: "عم اتسوّق هلق", groDates: "من {a} لـ{b}: نفس الوجبات يلي بخطتك.", groAuto2: "مبنية من وجباتك. كبس × على أي شي ما بدك تشتريه.", dontNeed: "ما بدي {f}", removedN: "شلتهن ({n})", putBack: "رجّعه", unpriced2: "+ {n} أغراض بلا سعر بعد", searchOnline: "فتّش أونلاين عن “{q}”", needsNetShort: "بحاجة للإنترنت", per100: "{k} سعرة بكل 100 غ", perPortion: "{k} سعرة بالحصة", howManyGrams: "كم غرام؟", howMany: "كم حصة؟", searching: "عم فتّش…", offSource: "من Open Food Facts. السعرات بكل 100 غ.", offNone: "ما لقينا شي أونلاين. جرّب كلمة تانية أو زيده بسعراتك.", offFail: "ما قدرنا نفتّش أونلاين. تأكد من الإنترنت وجرّب مرة تانية.", locked: "بعد", nextAt: "المستوى الجاي عند {n}", remWeighTitle: "وزنة الصبح", remWeighBody: "اطلع عالميزان قبل الترويقة وسجّل وزنك.", remPhotoTitle: "صورة الأسبوع", remPhotoBody: "اليوم الإثنين: وقت صورة هالأسبوع.", mondaySix: "كل إثنين الساعة 6:00 ص", addToCalendar: "زيد التذكيرات على روزنامة تلفوني", calendarHint: "بينزّل ملف روزنامة فيه أوقات وجباتك ووزنة الصبح وصورة الإثنين. افتحه لتزيدهن. هالتذكيرات بتشتغل حتى لو شوقي مسكّر.", swapToday: "بدّل لهاليوم بس", notifTurnOn: "شغّل التذكير جوّا التطبيق", notifHint: "التذكير جوّا التطبيق بيبين بس وشوقي مفتوح. استعمل زر الروزنامة للتذكير وهو مسكّر.", deleteAll: "امحي كل شي", sameDay1: "متل أول يوم", reviewFound1: "لقينا يوم واحد، {m} وجبات، {r} وصفات، {f} وجبات حرة و{s} بدائل.", mainMenu: "القائمة الرئيسية", backBody: "كل الناس عندها أيام صعبة. يوم واحد ما بيمحي أسبوع. اليوم بداية جديدة.", photoAltFirst: "صورتك بأول يوم", photoAltLatest: "آخر صورة إلك", heightRange: "الطول لازم يكون بين 120 و230 سم.", ownPh: "اكتب غرض وكبوس +", chartLabel: "رسم الوزن. استعمل Tab لتتنقل بين الوزنات.", chartSum: "من {a} {u} بـ{d} لـ{b} {u} هلق، بـ{n} وزنات.", scanBarcode: "امسح الباركود", scanHint: "وجّه الكاميرا عالباركود يلي عالعلبة. بحاجة للإنترنت لنلاقي السعرات.", typeBarcode: "أو اكتب رقم الباركود", scanLoading: "عم نجهّز الماسح…", scanNoCam: "ما قدرنا نفتح الكاميرا. اسمح للكاميرا، أو اكتب رقم الباركود تحت.", scanNotFound: "ما لقينا المنتج", scanNotFoundBody: "اكتب الاسم والسعرات من العلبة مرة وحدة. شوقي بيتذكّر هالباركود المرة الجاي.", favOn: "☆ احفظه بالمفضّلة", favOff: "★ شيله من المفضّلة", ciTitle: "أسبوعك مع شوقي", ciMeals: "{n} وجبة مسجّلة", ciWater: "{n} أيام وصلت لهدف المي", ciSteps: "معدّل {n} خطوة باليوم", ciWeight: "تغيّر {n} كغ هالأسبوع", ciWeighIn: "اوزن حالك هالأسبوع لتشوف التقدّم", ciGreat: "أسبوع رائع. كفّي هيك.", ciKeep: "كل أسبوع بداية جديدة. اختار شغلة صغيرة تحسّنها هالأسبوع.", a2hsTitle: "زيد شوقي عالشاشة الرئيسية", a2hsIos: "بـSafari، كبوس مشاركة وبعدين “إضافة إلى الشاشة الرئيسية”. بيفتح شوقي متل تطبيق.", a2hsAndroid: "بـChrome، كبوس ⋮ وبعدين “تثبيت التطبيق” أو “إضافة إلى الشاشة الرئيسية”. بيفتح شوقي متل تطبيق.", a2hsBtn: "ثبّت شوقي", photoAltWeek: "صورتك من {d}",
+    balTitle: 'نخلّي النهار على {t} سعرة؟', overTitle: 'هيك بيطلع النهار فوق الـ{t} سعرة', underTitle: 'هيك بيطلع النهار تحت الـ{t} سعرة', balMore: '{m} الجديد فيه {n} سعرة زيادة.', balLess: '{m} الجديد فيه {n} سعرة أقل.', balSuggest: 'شوقي بيقترح تغيّر الوجبات اللي بعد ما أكلتها:', balPartial: 'شوقي فيه يعوّض جزء منها إذا غيّرت:', balAfter: 'النهار رح يطلع {k} سعرة.', overNote: 'النهار رح يطلع حوالي {k} سعرة: {n} فوق الـ{t}.', underNote: 'النهار رح يطلع حوالي {k} سعرة: {n} تحت الـ{t}.', balYes: 'بدّل واستعمل هيدول', balYesPart: 'بدّل وغيّر هيدول', balJust: 'بدّل الـ{m} بس', balAnyway: 'بدّل على كل حال', balDone: 'تبدّل، والنهار بعدو مزبوط.', insteadOf: 'بدل {a}', estShare: '{n} من هالسعرات تقديرية', levelName: '{k} سعرة بالنهار', topUp: '(منزيدها لنوصل لـ{t})', meals1: 'بوجبة وحدة', nPieces1: 'حبة وحدة'
   }
 };
 </script>
@@ -1419,6 +1425,8 @@ const noPlan = () => !plan().days.length;
 const planBase = () => plan().target || 1400;
 const target = () => Math.min(MAX_KCAL, Math.max(MIN_KCAL, Number(S.settings.target) || planBase()));
 const scaleF = () => target() / planBase();
+const estOf = ms => Math.abs(scaleF() - 1) > 0.01 ? ms.reduce((a, x) => a + x.k, 0) : ms.reduce((a, x) => a + (x.r.opt && x.r.opt.est ? x.k : Math.round((x.r.opt && x.r.opt.estK) || 0)), 0);
+const planName = p => (p && p.tier && p.builtin ? t('levelName', { k: fmt(p.tier) }) : (p && p.name) || '');
 const isEstimate = () => Math.abs(scaleF() - 1) > 0.01 || !!plan().estimated;
 const planLen = () => Math.max(1, plan().days.length);
 function dayInfo(date) {
@@ -1458,7 +1466,9 @@ function optAt(src) {
   return m.options[src.o] || null;
 }
 // "Build your plate" meals: one pick per group (protein, carbs, vegetables...). Picks can be changed for a day or every week.
-const partTitle = parts => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/)[0].replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim(); const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; const out = s1 + (s2 ? ' with ' + s2.toLowerCase() : ''); return out.charAt(0).toUpperCase() + out.slice(1); };
+const tr = x => (L() === 'ar' && BUNDLE && BUNDLE.ar && x && BUNDLE.ar[x]) || x;
+const ttl = o => (!o ? '' : L() === 'ar' ? (o.titleAr || tr(o.title)) : o.title);
+const partTitle = (parts, lang) => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/)[0].replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim(); const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const cap = z => z.charAt(0).toUpperCase() + z.slice(1); const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; if (lang === 'ar') { const A = z => (BUNDLE && BUNDLE.ar && BUNDLE.ar[cap(z)]) || z; return A(s1) + (s2 ? ' مع ' + A(s2) : ''); } return cap(s1 + (s2 ? ' with ' + s2.toLowerCase() : '')); };
 function withParts(o, date, d, slot, ex) {
   if (!o || !o.parts) return { o, auto: null };
   const pid = plan().id;
@@ -1473,7 +1483,7 @@ function withParts(o, date, d, slot, ex) {
     return Object.assign({}, p, { i });
   });
   const items = parts.map(p => ({ text: p.ch[p.i], name: p.ch[p.i], qty: '', part: p.c }));
-  return { o: Object.assign({}, o, { parts, items, title: partTitle(parts) }), auto };
+  return { o: Object.assign({}, o, { parts, items, title: partTitle(parts), titleAr: partTitle(parts, 'ar') }), auto };
 }
 function resolve(date, d, meal, ex) {
   ex = ex || excluded();
@@ -1552,7 +1562,7 @@ function swapsFor(f, ex) {
   if (!c.length && f.cat && FALLBACK_SWAPS[f.cat]) c = FALLBACK_SWAPS[f.cat].filter(s => !hitsIn(s.toLowerCase(), ex).length).slice(0, 3);
   return c;
 }
-const dispTitle = x => { const f = (x.dbl ? 2 : 1) * scaleF(); return Math.abs(f - 1) < 0.01 ? x.r.opt.title : scaleText(x.r.opt.title, f); };
+const dispTitle = x => { const f = (x.dbl ? 2 : 1) * scaleF(); return Math.abs(f - 1) < 0.01 ? ttl(x.r.opt) : scaleText(ttl(x.r.opt), f); };
 const mealIcon = o => (o && o.flex ? 'flex' : pickIcon(o ? o.title + ' ' + (o.items[0] ? o.items[0].text : '') : ''));
 
 /* ---------- body numbers ---------- */
@@ -1806,10 +1816,11 @@ function buildGrocery(dates) {
   Object.keys(out).forEach(id => { if (hitsIn(out[id].en.toLowerCase(), ex).length) delete out[id]; });
   return Object.values(out).map(priceItem);
 }
+const pieces = n => (n === 1 ? t('nPieces1') : t('nPieces', { n }));
 function priceItem(e) {
   const b = e.buy, A = L() === 'ar';
   e.price = null; e.qty = '';
-  if (!b) { e.qty = e.n ? t('nPieces', { n: Math.ceil(e.n) }) : t('meals', { n: e.uses }); return e; }
+  if (!b) { e.qty = e.n ? pieces(Math.ceil(e.n)) : (e.uses === 1 ? t('meals1') : t('meals', { n: e.uses })); return e; }
   if (b.t === 'kg') {
     const need = e.g + e.n * (b.each || 100);
     const buy = Math.max(b.step, Math.ceil(need / b.step) * b.step);
@@ -1828,11 +1839,11 @@ function priceItem(e) {
   } else if (b.t === 'piece') {
     const n = Math.max(1, Math.ceil(e.uses / (b.uses || 3)));
     e.price = n * b.price;
-    e.qty = t('nPieces', { n });
+    e.qty = pieces(n);
   } else if (b.t === 'each') {
     const n = Math.max(1, Math.ceil(e.n || e.uses));
     e.price = n * b.price;
-    e.qty = t('nPieces', { n });
+    e.qty = pieces(n);
   }
   if (e.alt) e.qty += ' · ' + t('orOption');
   return e;
@@ -1988,31 +1999,31 @@ function renderPlan() {
   const t0 = pISO(today()), mon = addDays(today(), -((t0.getDay() + 6) % 7) + 7 * ui.planWeek);
   const days7 = []; for (let i = 0; i < 7; i++) days7.push(addDays(mon, i));
   const wd = s2 => pISO(s2).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short' });
-  let h = '<div class="page"><h1>' + esc(t('yourPlan')) + '</h1><p class="small muted b">' + esc(p.name + (p.source ? ' · ' + t('planBy', { s: p.source }) : '')) + '</p>' + (isEstimate() ? '<p class="note warn">' + esc(Math.abs(scaleF() - 1) > 0.01 ? t('scaledNote', { t: fmt(target()) }) : t('adjustedNote')) + '</p>' : '');
+  let h = '<div class="page"><h1>' + esc(t('yourPlan')) + '</h1><p class="small muted b">' + esc(planName(p) + (p.source ? ' · ' + t('planBy', { s: p.source }) : '')) + '</p>' + (isEstimate() ? '<p class="note warn">' + esc(Math.abs(scaleF() - 1) > 0.01 ? t('scaledNote', { t: fmt(target()) }) : t('adjustedNote')) + '</p>' : '');
   h += '<div class="weekbar"><button class="iconbtn" data-act="planWeek" data-v="-1" aria-label="' + esc(t('prevWeek')) + '"><span style="display:inline-flex;transform:scaleX(-1)">' + UI.chev + '</span></button><span class="b">' + esc(prettyDate(days7[0]) + ' – ' + prettyDate(days7[6])) + '</span><button class="iconbtn" data-act="planWeek" data-v="1" aria-label="' + esc(t('nextWeek')) + '">' + UI.chev + '</button></div>';
   h += '<div class="days">' + days7.map(x => '<button data-act="planDate" data-v="' + x + '" aria-pressed="' + (x === date) + '"' + (x === today() ? ' class="is-today"' : '') + ' aria-label="' + esc(pISO(x).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + esc(wd(x)) + '</span><b>' + pISO(x).getDate() + '</b></button>').join('') + '</div>';
   const near = Math.abs(total - target()) <= 70;
   h += '<div class="card row" style="margin-top:14px">' + (near ? '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7A9A3A"/><path d="M7 12.5l3.5 3.5L17 9" stroke="#FFF" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
-    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div><div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div></div>';
+    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div></div>';
   h += '<div class="stack" style="margin-top:14px">';
   ms.forEach(x => {
     const o = x.r.opt, key = 'p:' + date + ':' + x.slot, open = ui.open.has(key);
-    const alt = x.meal.options.length > 1 ? x.meal.options.filter(op => op !== o).map(op => op.title)[0] : '';
+    const alt = x.meal.options.length > 1 ? x.meal.options.filter(op => op !== o).map(op => ttl(op))[0] : '';
     h += '<div class="card mcard"><button class="mhead" data-act="expand" data-k="' + key + '" aria-expanded="' + open + '">' +
       '<span class="tilewrap">' + foodTile(mealIcon(o), 38, 58) + '</span>' +
       '<span class="flex1"><span class="small muted b block">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</span><span class="h3 block">' + esc(dispTitle(x)) + '</span>' +
-      '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => i.name).join(', ') : '') + '</span></span></button>';
+      '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(L() === 'ar' ? '، ' : ', ') : '') + '</span></span></button>';
     if (open) h += mealDetail(x, d, date);
     h += '<div class="row" style="margin-top:10px">' + (o.recipe && p.recipes.some(r => r.id === o.recipe) ? '<button class="btn sec sm flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
       (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>';
   });
   h += '</div>';
-  if (BUNDLE && BUNDLE.fruit && !p.recipes.length) h += '<details class="card fold"><summary class="h3">' + esc(t('fruitPortions')) + UI.chev + '</summary><ul class="items">' + BUNDLE.fruit.map(x => '<li><span>' + esc(x.fruit) + '</span><span class="muted">' + esc(x.serving) + '</span></li>').join('') + '</ul></details>';
-  if ((p.tips || []).length) h += '<details class="card fold"><summary class="h3">' + esc(t('guidelines')) + UI.chev + '</summary><ul class="tips">' + p.tips.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></details>';
+  if (BUNDLE && BUNDLE.fruit && !p.recipes.length) h += '<details class="card fold"><summary class="h3">' + esc(t('fruitPortions')) + UI.chev + '</summary><ul class="items">' + BUNDLE.fruit.map(x => '<li><span>' + esc(tr(x.fruit)) + '</span><span class="muted">' + esc(tr(x.serving)) + '</span></li>').join('') + '</ul></details>';
+  if ((p.tips || []).length) h += '<details class="card fold"><summary class="h3">' + esc(t('guidelines')) + UI.chev + '</summary><ul class="tips">' + p.tips.map(x => '<li>' + esc(tr(x)) + '</li>').join('') + '</ul></details>';
   if ((p.swaps || []).length) {
     const ex = excluded(), groups = [];
     p.swaps.forEach(s => { let g = groups.find(x => x.name === s.group); if (!g) groups.push(g = { name: s.group, rows: [] }); g.rows.push(s); });
-    h += '<details class="card fold"><summary class="h3">' + esc(t('foodSwaps')) + UI.chev + '</summary><p class="small muted b">' + esc(t('swapsIntro')) + '</p>' + groups.map(g => '<div class="b" style="margin-top:12px">' + esc(g.name) + '</div>' + g.rows.map(r => '<div class="srow' + (hitsIn(r.option.toLowerCase(), ex).length ? ' x' : '') + '"><span class="flex1">' + esc(r.option) + '<span class="small muted block">' + esc(r.portion) + '</span></span><span class="small muted b">' + (r.kcal != null ? fmt(r.kcal) : '') + '</span></div>').join('')).join('') + '</details>';
+    h += '<details class="card fold"><summary class="h3">' + esc(t('foodSwaps')) + UI.chev + '</summary><p class="small muted b">' + esc(t('swapsIntro')) + '</p>' + groups.map(g => '<div class="b" style="margin-top:12px">' + esc(tr(g.name)) + '</div>' + g.rows.map(r => '<div class="srow' + (hitsIn(r.option.toLowerCase(), ex).length ? ' x' : '') + '"><span class="flex1">' + esc(tr(r.option)) + '<span class="small muted block">' + esc(tr(r.portion)) + '</span></span><span class="small muted b">' + (r.kcal != null ? fmt(r.kcal) : '') + '</span></div>').join('')).join('') + '</details>';
   }
   return h + '</div>';
 }
@@ -2028,12 +2039,12 @@ function mealDetail(x, d, date) {
   });
   if (o.flex) {
     const l = (date && S.logs[date]) || {};
-    h += '<p class="small b" style="margin:8px 0 0">' + esc(t('flexPick')) + '</p><div class="chips">' + plan().flex.map((fl, i) => '<button class="chip" ' + (date ? 'data-act="flexpick" data-date="' + date + '" data-i="' + i + '"' : 'data-act="flex"') + ' aria-pressed="' + (l.flex === i) + '">' + esc(fl.name) + (fl.kcal ? ' · ' + fl.kcal : '') + '</button>').join('') + '</div>';
+    h += '<p class="small b" style="margin:8px 0 0">' + esc(t('flexPick')) + '</p><div class="chips">' + plan().flex.map((fl, i) => '<button class="chip" ' + (date ? 'data-act="flexpick" data-date="' + date + '" data-i="' + i + '"' : 'data-act="flex"') + ' aria-pressed="' + (l.flex === i) + '">' + esc(tr(fl.name)) + (fl.kcal ? ' · ' + fl.kcal : '') + '</button>').join('') + '</div>';
   } else if (o.parts) {
-    h += '<p class="small b" style="margin:10px 0 0">' + esc(t('buildPlate')) + '</p>' + o.parts.map(p => '<div class="part"><div class="tiny muted b">' + esc(t('cat_' + p.label.toLowerCase().replace(/\W+/g, '_')) || p.label) + '</div><div class="chips">' + p.ch.map((c, i) => { const hit = hitsIn(c.toLowerCase(), ex).length; return '<button class="chip' + (hit ? ' x' : '') + '" data-act="part" data-slot="' + x.slot + '" data-c="' + esc(p.c) + '" data-i="' + i + '" data-d="' + d + '"' + (date ? ' data-date="' + date + '"' : '') + ' aria-pressed="' + (i === p.i) + '"' + (hit ? ' disabled' : '') + '>' + esc(scaleText(c, f)) + '</button>'; }).join('') + '</div></div>').join('') +
+    h += '<p class="small b" style="margin:10px 0 0">' + esc(t('buildPlate')) + '</p>' + o.parts.map(p => '<div class="part"><div class="tiny muted b">' + esc(t('cat_' + p.label.toLowerCase().replace(/\W+/g, '_')) || p.label) + '</div><div class="chips">' + p.ch.map((c, i) => { const hit = hitsIn(c.toLowerCase(), ex).length; return '<button class="chip' + (hit ? ' x' : '') + '" data-act="part" data-slot="' + x.slot + '" data-c="' + esc(p.c) + '" data-i="' + i + '" data-d="' + d + '"' + (date ? ' data-date="' + date + '"' : '') + ' aria-pressed="' + (i === p.i) + '"' + (hit ? ' disabled' : '') + '>' + esc(scaleText(tr(c), f)) + '</button>'; }).join('') + '</div></div>').join('') +
       (date ? '<label class="checkrow"><input type="checkbox" id="partAlways"> ' + esc(t('useEvery', { d: d + 1 })) + '</label>' : '');
   } else {
-    h += '<ul class="items">' + o.items.map(it => { const hit = hitsIn(it.text.toLowerCase(), ex).length; return '<li class="' + (hit ? 'x' : '') + '"><span>' + esc(it.qty ? it.name : scaleText(it.text, f)) + '</span>' + (it.qty ? '<span class="muted">' + esc(scaleText(it.qty, f)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+    h += '<ul class="items">' + o.items.map(it => { const hit = hitsIn(it.text.toLowerCase(), ex).length; return '<li class="' + (hit ? 'x' : '') + '"><span>' + esc(it.qty ? tr(it.name) : scaleText(tr(it.text), f)) + (it.extra ? ' <small class="saff-ink2">' + esc(t('topUp', { t: fmt(planBase()) })) + '</small>' : '') + '</span>' + (it.qty ? '<span class="muted">' + esc(scaleText(tr(it.qty), f)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
   }
   h += '<button class="link" data-act="kcalEdit" data-d="' + x.r.src.d + '" data-s="' + x.r.src.s + '" data-o="' + x.r.src.o + '">' + esc(t('editKcal')) + '</button>';
   return h + '</div>';
@@ -2072,7 +2083,7 @@ function openShop() {
   const rows = shown.slice().sort((a, b) => GCATS.findIndex(c => c[0] === a.cat) - GCATS.findIndex(c => c[0] === b.cat) || nm(a).localeCompare(nm(b))).map(e => ({ id: e.id, name: nm(e), qty: e.qty })).concat(g.extra.map(e => ({ id: e.id, name: e.name, qty: '' })));
   const done = rows.filter(r => g.checked[r.id]).length;
   sheet('<div class="h2" id="sheetH">' + esc(t('shopNow')) + '</div><div class="row" style="margin:6px 0 10px"><div class="bar saff flex1"><i style="width:' + (rows.length ? Math.round(done / rows.length * 100) : 0) + '%"></i></div><span class="small b muted">' + esc(t('inCart', { a: done, b: rows.length })) + '</span></div>' +
-    '<div class="list">' + rows.map(r => '<button class="grow" data-act="gro" data-id="' + esc(r.id) + '" aria-pressed="' + !!g.checked[r.id] + '"><span class="box">' + UI.check + '</span><span class="flex1"><span class="gname block">' + esc(r.name) + '</span>' + (r.qty ? '<span class="small muted b">' + esc(r.qty) + '</span>' : '') + '</span></button>').join('') + '</div>' +
+    '<div class="list">' + rows.map(r => '<button class="grow" data-act="gro" data-id="' + esc(r.id) + '" aria-pressed="' + !!g.checked[r.id] + '"><span class="box">' + UI.check + '</span><span class="flex1"><span class="gname block">' + esc(tr(r.name)) + '</span>' + (r.qty ? '<span class="small muted b">' + esc(r.qty) + '</span>' : '') + '</span></button>').join('') + '</div>' +
     '<button class="btn sec block" style="margin-top:14px" data-act="closeSheet">' + esc(t('close')) + '</button>');
 }
 
@@ -2340,11 +2351,9 @@ function openMealSheet(slot, date) {
     (o.recipe && plan().recipes.some(r => r.id === o.recipe) ? '<button class="btn sec flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
     (o.flex ? '' : '<button class="btn sec flex1" data-act="mix" data-slot="' + slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>');
 }
-function openMix(slot, date, d) {
-  const info = date ? dayInfo(date) : { d };
-  const dd = date ? info.d : d;
+function candsFor(slot, date, dd) {
   const cur = mealsFor(date, dd).find(z => z.slot === slot);
-  if (!cur) return;
+  if (!cur) return null;
   const f = scaleF(), ex = excluded(), grp = slotGroup(slot), me = plan();
   const cands = [];
   const isCur = src => !src.p && !src.alt && cur.r.src.d === src.d && cur.r.src.s === src.s && cur.r.src.o === src.o && !cur.r.src.p;
@@ -2366,7 +2375,12 @@ function openMix(slot, date, d) {
   const seen = new Set();
   const favs = store.get('favs', []) || [];
   const list = cands.filter(c => { const key = (c.o.title || '').toLowerCase() + '|' + c.k; if (seen.has(key)) return false; seen.add(key); return true; }).sort((a, b) => (favs.includes((b.o.title || '').toLowerCase()) - favs.includes((a.o.title || '').toLowerCase())) || Math.abs(a.diff) - Math.abs(b.diff));
-  ui.mix = { slot, date, d: dd, list, sel: list.findIndex(c => c.cur), all: false, always: !date };
+  return { cur, list };
+}
+function openMix(slot, date, d) {
+  const dd = date ? dayInfo(date).d : d;
+  const r = candsFor(slot, date, dd); if (!r) return;
+  ui.mix = { slot, date, d: dd, list: r.list, sel: r.list.findIndex(c => c.cur), all: false, always: !date };
   drawMix();
 }
 function drawMix() {
@@ -2374,32 +2388,79 @@ function drawMix() {
   sheet('<div class="h2">' + esc(t('mixTitle', { m: slotName(mx.slot).toLowerCase() })) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(t('mixSub', { k: fmt(mx.list.find(c => c.cur) ? mx.list.find(c => c.cur).k : 0) })) + '</p>' +
     '<div class="coach small-coach">' + charSvg('shawki', 60) + '<div class="bubble">' + esc(t('mixTip')) + '</div></div>' +
     '<div class="row"><button class="chip" data-act="mixAll" data-v="0" aria-pressed="' + !mx.all + '">' + esc(t('within50')) + '</button><button class="chip" data-act="mixAll" data-v="1" aria-pressed="' + mx.all + '">' + esc(t('allMeals', { m: slotName(slotGroup(mx.slot) === 'snack' ? 'snack1' : mx.slot).toLowerCase() })) + '</button></div>' +
-    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(c.o.title) + '</span><span class="small muted b">' + esc(c.from + (c.o.est ? ' · ' + t('estimate') : '') + (c.cur ? ' · ' + t('current') : '')) + '</span></span><span class="end"><b class="block">' + fmt(c.k) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff)) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
+    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(ttl(c.o)) + '</span><span class="small muted b">' + esc(c.from + (c.o.est ? ' · ' + t('estimate') : '') + (c.cur ? ' · ' + t('current') : '')) + '</span></span><span class="end"><b class="block">' + fmt(c.k) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff)) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
     (mx.list[mx.sel] ? '<button class="btn ghost sm" style="margin-top:10px" data-act="mixFav">' + esc((store.get('favs', []) || []).includes((mx.list[mx.sel].o.title || '').toLowerCase()) ? t('favOff') : t('favOn')) + '</button>' : '') +
     (mx.date ? '<label class="checkrow"><input type="checkbox" id="mixAlways"' + (mx.always ? ' checked' : '') + '> ' + esc(t('useEvery', { d: mx.d + 1 })) + '</label>' : '') +
     '<button class="btn pri block" style="margin-top:14px" data-act="mixApply">' + esc(mx.date ? t('swapToday') : t('useOnDay', { d: mx.d + 1 })) + '</button>');
 }
 function applyMix() {
-  const mx = ui.mix, c = mx.list[mx.sel]; if (!c) { closeSheet(); return; }
-  const pid = plan().id, always = mx.date ? !!($('#mixAlways') && $('#mixAlways').checked) : true;
-  const sameMeal = !c.src.p && !c.src.alt && c.src.d === mx.d && c.src.s === mx.slot;
+  const mx = ui.mix, c = mx.list[mx.sel]; if (!c || c.cur) { closeSheet(); return; }
+  const always = mx.date ? !!($('#mixAlways') && $('#mixAlways').checked) : true;
+  askBalance(mx, c, always);
+}
+function setChoice(mx, slot, src, always) {
+  const pid = plan().id;
+  const sameMeal = !src.p && !src.alt && src.d === mx.d && src.s === slot;
   if (always) {
     S.choices[pid] = S.choices[pid] || {}; S.choices[pid][mx.d] = S.choices[pid][mx.d] || {};
-    S.choices[pid][mx.d][mx.slot] = sameMeal ? c.src.o : c.src;
-    if (mx.date) { const l = lg(mx.date); delete l.swaps[mx.slot]; }
+    S.choices[pid][mx.d][slot] = sameMeal ? src.o : src;
+    if (mx.date) { const l = lg(mx.date); delete l.swaps[slot]; }
   } else {
-    const l = lg(mx.date); l.swaps[mx.slot] = c.src;
+    const l = lg(mx.date); l.swaps[slot] = src;
   }
-  save('choices', 'logs'); closeSheet(); toast(t('swapped')); render();
+}
+function commitSwap(mx, c, always, changes) {
+  setChoice(mx, mx.slot, c.src, always);
+  (changes || []).forEach(ch => setChoice(mx, ch.slot, ch.y.src, always));
+  Object.keys(dblCache).forEach(k => delete dblCache[k]);
+  save('choices', 'logs'); closeSheet(); toast(t(changes && changes.length ? 'balDone' : 'swapped')); render();
+}
+// Keep the day on target: after a swap, look for other options for the meals not eaten yet (fewest changes first).
+const BAL_OK = 25;
+function balanceFor(mx, c) {
+  const ms = mealsFor(mx.date, mx.d), tgt = target();
+  const curK = (ms.find(x => x.slot === mx.slot) || { k: 0 }).k;
+  const total = ms.reduce((a, x) => a + x.k, 0) - curK + c.k, delta = total - tgt;
+  const out = { delta, total, changes: [], resid: delta };
+  if (Math.abs(delta) <= 15) return out;
+  const want = delta > 0 ? -1 : 1;
+  const rows = ms.filter(x => x.slot !== mx.slot && !x.done && !(x.r.opt && x.r.opt.flex)).map(x => {
+    const r = candsFor(x.slot, mx.date, mx.d);
+    const L = r ? r.list.filter(y => !y.cur && Math.sign(y.k - x.k) === want).sort((a, b) => Math.abs(delta + (a.k - x.k)) - Math.abs(delta + (b.k - x.k))).slice(0, 30) : [];
+    return { x, L };
+  }).filter(r => r.L.length);
+  let best = null;
+  const score = (resid, picks) => Math.abs(resid) + 6 * picks.length + picks.filter(p => p.y.src.p).length * 3;
+  const consider = picks => { const resid = delta + picks.reduce((a, p) => a + p.y.k - p.x.k, 0); const sc = score(resid, picks); if (!best || sc < best.sc) best = { sc, resid, picks }; };
+  const n = rows.length;
+  for (let i = 0; i < n; i++) for (const a of rows[i].L) consider([{ x: rows[i].x, y: a }]);
+  if (!best || Math.abs(best.resid) > BAL_OK) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (const a of rows[i].L) for (const b of rows[j].L) consider([{ x: rows[i].x, y: a }, { x: rows[j].x, y: b }]);
+  if (!best || Math.abs(best.resid) > BAL_OK) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) for (const a of rows[i].L.slice(0, 15)) for (const b of rows[j].L.slice(0, 15)) for (const e of rows[k].L.slice(0, 15)) consider([{ x: rows[i].x, y: a }, { x: rows[j].x, y: b }, { x: rows[k].x, y: e }]);
+  if (best && Math.abs(best.resid) < Math.abs(delta)) { out.changes = best.picks.map(p => ({ slot: p.x.slot, x: p.x, y: p.y })); out.resid = best.resid; }
+  return out;
+}
+function askBalance(mx, c, always) {
+  const b = balanceFor(mx, c);
+  if (Math.abs(b.delta) <= 15) { commitSwap(mx, c, always, []); return; }
+  ui.bal = { mx, c, always, b };
+  const tgt = target(), m = L() === 'en' ? slotName(mx.slot).toLowerCase() : slotName(mx.slot), ok = Math.abs(b.resid) <= BAL_OK;
+  let h = '<div class="h2">' + esc(t(ok ? 'balTitle' : (b.delta > 0 ? 'overTitle' : 'underTitle'), { t: fmt(tgt) })) + '</div>' +
+    '<p class="small b" style="margin:6px 0 0">' + esc(t(b.delta > 0 ? 'balMore' : 'balLess', { m, n: fmt(Math.abs(b.delta)) })) + '</p>';
+  if (b.changes.length) h += '<p class="b" style="margin:12px 0 6px">' + esc(t(ok ? 'balSuggest' : 'balPartial')) + '</p><div class="stack" style="gap:8px">' + b.changes.map(ch => '<div class="opt">' + foodTile(mealIcon(ch.y.o), 32, 50) + '<span class="flex1"><span class="small muted b block">' + esc(slotName(ch.slot)) + '</span><span class="b block">' + esc(ttl(ch.y.o)) + '</span><span class="small muted">' + esc(t('insteadOf', { a: dispTitle(ch.x) })) + '</span></span><span class="end"><b class="block">' + fmt(ch.y.k) + '</b><span class="tiny b saff-ink2">' + (ch.y.k - ch.x.k > 0 ? '+' : '') + fmt(ch.y.k - ch.x.k) + '</span></span></div>').join('') + '</div>';
+  h += ok ? '<p class="note good">' + esc(t('balAfter', { k: fmt(tgt + b.resid) })) + '</p>' : '<p class="note warn">' + esc(t(b.resid > 0 ? 'overNote' : 'underNote', { k: fmt(tgt + b.resid), n: fmt(Math.abs(b.resid)), t: fmt(tgt) })) + '</p>';
+  h += '<div class="stack" style="margin-top:14px">' + (b.changes.length ? '<button class="btn pri block" data-act="balYes">' + esc(t(ok ? 'balYes' : 'balYesPart')) + '</button>' : '') +
+    '<button class="btn ' + (b.changes.length ? 'sec' : 'pri') + ' block" data-act="balJust">' + esc(ok || b.changes.length ? t('balJust', { m }) : t('balAnyway')) + '</button>' +
+    '<button class="btn ghost block" data-act="balCancel">' + esc(t('cancel')) + '</button></div>';
+  sheet(h);
 }
 function openRecipe(id) {
   const r = plan().recipes.find(x => x.id === id);
   if (!r) return;
-  sheet('<div class="row">' + foodTile(pickIcon(r.name), 34, 54) + '<div class="flex1"><div class="h2">' + esc(r.name) + '</div><div class="small muted b">' + esc(r.time) + '</div></div></div>' +
+  sheet('<div class="row">' + foodTile(pickIcon(r.name), 34, 54) + '<div class="flex1"><div class="h2">' + esc(tr(r.name)) + '</div><div class="small muted b">' + esc(r.time) + '</div></div></div>' +
     '<p class="note info">' + esc(t('recipeNote')) + '</p>' +
-    (r.ingredients.length ? '<div class="h3" style="margin-top:14px">' + esc(t('ingredients')) + '</div><ul class="items">' + r.ingredients.map(i => '<li><span>' + esc(i) + '</span></li>').join('') + '</ul>' : '') +
-    (r.method ? '<div class="h3" style="margin-top:14px">' + esc(t('method')) + '</div><p>' + esc(r.method) + '</p>' : '') +
-    (r.tip ? '<p class="note good"><b>' + esc(t('tip')) + ':</b> ' + esc(r.tip) + '</p>' : '') +
+    (r.ingredients.length ? '<div class="h3" style="margin-top:14px">' + esc(t('ingredients')) + '</div><ul class="items">' + r.ingredients.map(i => '<li><span>' + esc(tr(i)) + '</span></li>').join('') + '</ul>' : '') +
+    (r.method ? '<div class="h3" style="margin-top:14px">' + esc(t('method')) + '</div><p>' + esc(tr(r.method)) + '</p>' : '') +
+    (r.tip ? '<p class="note good"><b>' + esc(t('tip')) + ':</b> ' + esc(tr(r.tip)) + '</p>' : '') +
     '<button class="btn sec block" style="margin-top:12px" data-act="closeSheet">' + esc(t('close')) + '</button>');
 }
 function openFlex() {
@@ -2503,7 +2564,7 @@ function checkReminders() {
     const tm = toMin(x.time);
     if (!x.done && !l.notified[x.slot] && nowMin >= tm && nowMin < tm + 120) {
       l.notified[x.slot] = true; save('logs');
-      const title = t('remindTitle', { m: slotName(x.slot) }), body = x.r.opt.title + ' · ' + fmt(x.k) + ' ' + t('kcal');
+      const title = t('remindTitle', { m: slotName(x.slot) }), body = ttl(x.r.opt) + ' · ' + fmt(x.k) + ' ' + t('kcal');
       try { if (notifState() === 'granted') new Notification(title, { body, tag: 'fy-' + x.slot }); } catch (e) { }
       const old = $('.remind'); if (old) old.remove();
       const el = document.createElement('div');
@@ -2556,6 +2617,9 @@ document.addEventListener('click', async e => {
     case 'mixAll': ui.mix.all = b.dataset.v === '1'; drawMix(); break;
     case 'mixPick': { const al = $('#mixAlways'); if (al) ui.mix.always = al.checked; ui.mix.sel = Number(b.dataset.i); drawMix(); break; }
     case 'mixApply': applyMix(); break;
+    case 'balYes': if (ui.bal) commitSwap(ui.bal.mx, ui.bal.c, ui.bal.always, ui.bal.b.changes); break;
+    case 'balJust': if (ui.bal) commitSwap(ui.bal.mx, ui.bal.c, ui.bal.always, []); break;
+    case 'balCancel': if (ui.bal) { ui.mix = ui.bal.mx; drawMix(); } break;
     case 'mixFav': { const c = ui.mix.list[ui.mix.sel]; if (!c) break; const k = (c.o.title || '').toLowerCase(); let fv = store.get('favs', []) || []; fv = fv.includes(k) ? fv.filter(x => x !== k) : fv.concat([k]); store.set('favs', fv); const al = $('#mixAlways'); if (al) ui.mix.always = al.checked; drawMix(); break; }
     case 'part': {
       const slot = b.dataset.slot, c = b.dataset.c, i = Number(b.dataset.i), d = Number(b.dataset.d), date = b.dataset.date || null, pid = plan().id;
@@ -2607,7 +2671,7 @@ document.addEventListener('click', async e => {
     case 'kcalEdit': {
       const src = { d: Number(b.dataset.d), s: b.dataset.s, o: Number(b.dataset.o) }, o = optAt(src);
       ui.kedit = src;
-      sheet('<div class="h2">' + esc(t('editKcal')) + '</div><p class="small muted b">' + esc(o ? o.title : '') + '</p><p class="tiny muted b">' + esc(t('editKcalHint')) + '</p><form data-form="kcal"><label class="field"><span>' + esc(t('kcal')) + '</span><input class="inp" id="kIn" type="number" inputmode="numeric" min="0" max="3000" value="' + baseK(src) + '" data-autofocus></label><div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="kcalReset">' + esc(t('reset')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('save')) + '</button></div></form>');
+      sheet('<div class="h2">' + esc(t('editKcal')) + '</div><p class="small muted b">' + esc(o ? ttl(o) : '') + '</p><p class="tiny muted b">' + esc(t('editKcalHint')) + '</p><form data-form="kcal"><label class="field"><span>' + esc(t('kcal')) + '</span><input class="inp" id="kIn" type="number" inputmode="numeric" min="0" max="3000" value="' + baseK(src) + '" data-autofocus></label><div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="kcalReset">' + esc(t('reset')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('save')) + '</button></div></form>');
       break;
     }
     case 'kcalReset': { const pid = plan().id, k = ui.kedit; if (S.kover[pid] && k) delete S.kover[pid][k.d + '.' + k.s + '.' + k.o]; save('kover'); closeSheet(); render(); break; }
