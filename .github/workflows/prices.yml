@@ -2,7 +2,8 @@ name: Weekly La Valeur prices
 
 on:
   schedule:
-    - cron: '0 16 * * 0'   # Sundays 16:00 UTC = 6 pm in Beirut in winter (7 pm in summer)
+    - cron: '0 15 * * 0'   # Sundays 15:00 UTC = 6 pm in Beirut in summer
+    - cron: '0 16 * * 0'   # Sundays 16:00 UTC = 6 pm in Beirut in winter
   workflow_dispatch: {}     # "Run workflow" button in the Actions tab
 
 permissions:
@@ -12,13 +13,22 @@ jobs:
   prices:
     runs-on: ubuntu-latest
     steps:
+      - name: Run only at 6 pm Beirut time (the other schedule is skipped)
+        id: when
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=Asia/Beirut date +%H)" = "18" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.when.outputs.go == '1'
       - uses: actions/setup-node@v4
+        if: steps.when.outputs.go == '1'
         with:
           node-version: 20
       - run: npm install --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
+        if: steps.when.outputs.go == '1'
       - run: node tools/update_prices.mjs
+        if: steps.when.outputs.go == '1'
       - name: Commit new prices
+        if: steps.when.outputs.go == '1'
         run: |
           if [ -n "$(git status --porcelain data/prices.json)" ]; then
             git config user.name "shawki-prices-bot"
