@@ -47,7 +47,8 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const unlocked = () => !!BUNDLE;
+const BUNDLE_V = 3; // plans built on 2 Dec; phones with older plans are asked for the code again
+const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;
 const planById = id => S.plans.find(p => p.id === id);
 const MIN_KCAL = 1200, MAX_KCAL = 3000;
 function tierPlanFor(kcal) {
@@ -133,7 +134,7 @@ function optAt(src) {
 // "Build your plate" meals: one pick per group (protein, carbs, vegetables...). Picks can be changed for a day or every week.
 const tr = x => (L() === 'ar' && BUNDLE && BUNDLE.ar && x && BUNDLE.ar[x]) || x;
 const ttl = o => (!o ? '' : L() === 'ar' ? (o.titleAr || tr(o.title)) : o.title);
-const partTitle = (parts, lang) => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/)[0].replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim(); const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const cap = z => z.charAt(0).toUpperCase() + z.slice(1); const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; if (lang === 'ar') { const A = z => (BUNDLE && BUNDLE.ar && BUNDLE.ar[cap(z)]) || z; return A(s1) + (s2 ? ' مع ' + A(s2) : ''); } return cap(s1 + (s2 ? ' with ' + s2.toLowerCase() : '')); };
+const partTitle = (parts, lang) => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/).map(z => z.replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim()).find(z => z) || ''; const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const cap = z => z.charAt(0).toUpperCase() + z.slice(1); const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; if (lang === 'ar') { const A = z => (BUNDLE && BUNDLE.ar && BUNDLE.ar[cap(z)]) || z; return A(s1) + (s2 ? ' مع ' + A(s2) : ''); } return cap(s1 + (s2 ? ' with ' + s2.toLowerCase() : '')); };
 function withParts(o, date, d, slot, ex) {
   if (!o || !o.parts) return { o, auto: null };
   const pid = plan().id;
@@ -461,7 +462,7 @@ function buildGrocery(dates) {
         if (!found.length) {
           const name = (it.name || it.text).replace(/[,:].*$/, '').trim();
           if (name.length < 3) return;
-          found.push({ id: 'o_' + name.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, '-'), en: name[0].toUpperCase() + name.slice(1), ar: name, cat: 'other', icon: pickIcon(name), buy: null, use: 0 });
+          found.push({ id: 'o_' + name.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, '-'), en: name[0].toUpperCase() + name.slice(1), ar: (BUNDLE && BUNDLE.ar && (BUNDLE.ar[it.name] || BUNDLE.ar[it.text])) || name, cat: 'other', icon: pickIcon(name), buy: null, use: 0 });
         }
         found.forEach(c => {
           const e = out[c.id] || (out[c.id] = Object.assign({}, c, { uses: 0, g: 0, n: 0, alt: true }));
@@ -711,7 +712,7 @@ function mealDetail(x, d, date) {
     h += '<p class="small b" style="margin:10px 0 0">' + esc(t('buildPlate')) + '</p>' + o.parts.map(p => '<div class="part"><div class="tiny muted b">' + esc(t('cat_' + p.label.toLowerCase().replace(/\W+/g, '_')) || p.label) + '</div><div class="chips">' + p.ch.map((c, i) => { const hit = hitsIn(c.toLowerCase(), ex).length; return '<button class="chip' + (hit ? ' x' : '') + '" data-act="part" data-slot="' + x.slot + '" data-c="' + esc(p.c) + '" data-i="' + i + '" data-d="' + d + '"' + (date ? ' data-date="' + date + '"' : '') + ' aria-pressed="' + (i === p.i) + '"' + (hit ? ' disabled' : '') + '>' + esc(scaleText(tr(c), f)) + '</button>'; }).join('') + '</div></div>').join('') +
       (date ? '<label class="checkrow"><input type="checkbox" id="partAlways"> ' + esc(t('useEvery', { d: d + 1 })) + '</label>' : '');
   } else {
-    h += '<ul class="items">' + o.items.map(it => { const hit = hitsIn(it.text.toLowerCase(), ex).length; return '<li class="' + (hit ? 'x' : '') + '"><span>' + esc(it.qty ? tr(it.name) : scaleText(tr(it.text), f)) + (it.extra ? ' <small class="saff-ink2">' + esc(t('topUp', { t: fmt(planBase()) })) + '</small>' : '') + '</span>' + (it.qty ? '<span class="muted">' + esc(scaleText(tr(it.qty), f)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+    h += '<ul class="items">' + o.items.map(it => { const hit = hitsIn(it.text.toLowerCase(), ex).length; return '<li class="' + (hit ? 'x' : '') + '"><span>' + esc(it.qty ? tr(it.name) : scaleText(tr(it.text), f)) + (it.extra ? ' <small class="saff-ink2">' + esc(t('topUp', { t: fmt(typeof it.extra === 'number' ? it.extra : planBase()) })) + '</small>' : '') + '</span>' + (it.qty ? '<span class="muted">' + esc(scaleText(tr(it.qty), f)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
   }
   h += '<button class="link" data-act="kcalEdit" data-d="' + x.r.src.d + '" data-s="' + x.r.src.s + '" data-o="' + x.r.src.o + '">' + esc(t('editKcal')) + '</button>';
   return h + '</div>';
@@ -1123,7 +1124,7 @@ function rerollDay(date) {
   save('logs'); toast(t('rerolled')); render();
 }
 // Keep the day on target: after a swap, look for other options for the meals not eaten yet (fewest changes first).
-const BAL_OK = 25;
+const BAL_OK = 15;
 function balanceFor(mx, c) {
   const ms = mealsFor(mx.date, mx.d), tgt = target();
   const curK = (ms.find(x => x.slot === mx.slot) || { k: 0 }).k;
@@ -1138,7 +1139,10 @@ function balanceFor(mx, c) {
   }).filter(r => r.L.length);
   let best = null;
   const score = (resid, picks) => Math.abs(resid) + 6 * picks.length + picks.filter(p => p.y.src.p).length * 3;
-  const consider = picks => { const resid = delta + picks.reduce((a, p) => a + p.y.k - p.x.k, 0); const sc = score(resid, picks); if (!best || sc < best.sc) best = { sc, resid, picks }; };
+  const keep = new Set(ms.filter(x => x.slot !== mx.slot).map(x => (x.r.opt.title || '').toLowerCase()).concat([(c.o.title || '').toLowerCase()]));
+  const consider = picks => {
+    const tl = picks.map(p => (p.y.o.title || '').toLowerCase()); if (new Set(tl).size < tl.length) return;
+    const others = new Set([...keep].filter(x => !picks.some(p => (p.x.r.opt.title || '').toLowerCase() === x))); if (tl.some(x => others.has(x))) return; const resid = delta + picks.reduce((a, p) => a + p.y.k - p.x.k, 0); const sc = score(resid, picks); if (!best || sc < best.sc) best = { sc, resid, picks }; };
   const n = rows.length;
   for (let i = 0; i < n; i++) for (const a of rows[i].L) consider([{ x: rows[i].x, y: a }]);
   if (!best || Math.abs(best.resid) > BAL_OK) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (const a of rows[i].L) for (const b of rows[j].L) consider([{ x: rows[i].x, y: a }, { x: rows[j].x, y: b }]);
@@ -1172,8 +1176,8 @@ function openRecipe(id) {
 }
 function openFlex() {
   const p = plan();
-  sheet('<div class="h2">' + esc(t('flexMeals')) + '</div><p class="small muted b">' + esc(t('flexIntro')) + '</p><div class="stack" style="gap:10px;margin-top:10px">' + p.flex.map(f => '<div class="card"><div class="row between"><span class="h3">' + esc(f.name) + '</span>' + (f.kcal ? '<b>' + fmt(f.kcal) + ' ' + esc(t('kcal')) + '</b>' : '') + '</div>' + (f.what ? '<div class="small">' + esc(f.what) + '</div>' : '') + (f.portion ? '<div class="small muted b">' + esc(f.portion) + '</div>' : '') + '</div>').join('') + '</div>' +
-    ((p.flexRules || []).length ? '<ul class="tips">' + p.flexRules.map(r => '<li>' + esc(r.replace(/^[•\s]+/, '')) + '</li>').join('') + '</ul>' : '') + '<button class="btn sec block" style="margin-top:12px" data-act="closeSheet">' + esc(t('close')) + '</button>');
+  sheet('<div class="h2">' + esc(t('flexMeals')) + '</div><p class="small muted b">' + esc(t('flexIntro')) + '</p><div class="stack" style="gap:10px;margin-top:10px">' + p.flex.map(f => '<div class="card"><div class="row between"><span class="h3">' + esc(tr(f.name)) + '</span>' + (f.kcal ? '<b>' + fmt(f.kcal) + ' ' + esc(t('kcal')) + '</b>' : '') + '</div>' + (f.what ? '<div class="small">' + esc(tr(f.what)) + '</div>' : '') + (f.portion ? '<div class="small muted b">' + esc(tr(f.portion)) + '</div>' : '') + '</div>').join('') + '</div>' +
+    ((p.flexRules || []).length ? '<ul class="tips">' + p.flexRules.map(r => '<li>' + esc(tr(r).replace(/^[•\s]+/, '')) + '</li>').join('') + '</ul>' : '') + '<button class="btn sec block" style="margin-top:12px" data-act="closeSheet">' + esc(t('close')) + '</button>');
 }
 function notifState() {
   if (!('Notification' in window)) return 'blocked';
