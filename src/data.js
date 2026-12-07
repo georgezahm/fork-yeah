@@ -41,7 +41,7 @@ const FOOD_CATS = [
     ['ricecake', 'Rice cakes', '', /rice ?cakes?/],
     ['pasta', 'Pasta', '', /pasta|spaghetti|penne|macaroni/],
     ['quinoa', 'Quinoa', '', /quinoa/],
-    ['bulgur', 'Bulgur and freekeh', '', /bulgh?ur|burghul|freekeh|tabbouleh/],
+    ['bulgur', 'Burghul and freekeh', '', /bulgh?ur|burghul|freekeh|tabbouleh/],
     ['potato', 'Potatoes', '', /potato|batata|wedges|\bfries\b/]
   ] },
   { id: 'legumes', en: 'Beans and lentils', ar: '', foods: [
@@ -78,7 +78,9 @@ const FOOD_CATS = [
   { id: 'sweets', en: 'Sweets and snacks', ar: '', foods: [
     ['chocolate', 'Chocolate (Choco Prince, Tarbouch)', '', /chocolate|choco|cadbury|tarbouch|mignonette/],
     ['pudding', 'Pudding and cake', '', /pudding|(?<!rice )\bcakes?\b/],
-    ['popcorn', 'Popcorn', '', /popcorn/],
+    ['lightpops', 'Light ice pops', '', 'treats', /light pops?|ice pops?/, 'pudding', null, 0],
+  ['grapeful', 'Grapeful protein bar', '', 'treats', /grapeful|protein bar/, 'choco', null, 0],
+  ['popcorn', 'Popcorn', '', /popcorn/],
     ['puffs', 'Protein puffs', '', /protein puffs?/]
   ] }
 ];
@@ -112,6 +114,7 @@ const GCATS = [
   ['legumes', 'Beans and lentils', ''], ['veg', 'Vegetables and herbs', ''], ['fruit', 'Fruit', ''],
   ['nuts', 'Nuts and oils', ''], ['pantry', 'Pantry and sauces', ''], ['treats', 'Treats', ''], ['other', 'Other', '']
 ];
+const UNIT_WORD = { popcorn: ['cup', 'cups'], lightpops: ['pop', 'pops'], grapeful: ['bar', 'bars'], puffs: ['bag', 'bags'], pudding: ['pot', 'pots'], tarbouch: ['bar', 'bars'] };
 const CANON = [
   ['chicken', 'Chicken breast', '', 'protein', /chicken|taouk|tawook|tawouk|escalo?pe|fajita|shawarma/, 'chicken', { t: 'kg', perKg: 10.60, step: 250 }, 130],
   ['turkey', 'Turkey breast slices', '', 'protein', /\bturkey\b/, 'meat', { t: 'pack', size: 200, price: 8.99 }, 60],
@@ -139,9 +142,9 @@ const CANON = [
   ['rice', 'Rice', '', 'grains', /\brice\b|\brez+\b/, 'rice', { t: 'pack', size: 1000, price: 1.47, raw: 0.35 }, 80],
   ['quinoa', 'Quinoa', '', 'grains', /quinoa/, 'rice', { t: 'pack', size: 500, price: 4.63, raw: 0.37 }, 60],
   ['pasta', 'Whole-wheat pasta', '', 'grains', /pasta|spaghetti|penne|macaroni|noodles/, 'pasta', { t: 'pack', size: 500, price: 2.32, raw: 0.4 }, 100],
-  ['bulgur', 'Bulgur', '', 'grains', /bulgh?ur|burghul|burghoul|tabbouleh/, 'rice', { t: 'pack', size: 900, price: 1.32, raw: 0.4 }, 30],
+  ['bulgur', 'Burghul', '', 'grains', /bulgh?ur|burghou?l|tabbouleh/, 'rice', { t: 'pack', size: 900, price: 1.32, raw: 0.4 }, 30],
   ['potato', 'Potatoes', '', 'grains', /potato|batata|wedges/, 'potato', { t: 'kg', perKg: 1.56, step: 500, each: 200 }, 120],
-  ['mjadara', 'Mjadara (lentils and rice or bulgur)', '', 'legumes', /mjadara|mujadara|mudardara/, 'lentils', null, 220],
+  ['mjadara', 'Mujadara (lentils and rice or burghul)', '', 'legumes', /mjadara|mujadara|mudardara/, 'lentils', null, 220],
   ['lentils', 'Lentils', '', 'legumes', /lentils?/, 'lentils', { t: 'pack', size: 900, price: 1.66, raw: 0.4 }, 100],
   ['foul', 'Fava beans (foul)', '', 'legumes', /\bfoul\b|\bfool\b|fava/, 'lentils', null, 150],
   ['chickpeas', 'Chickpeas', '', 'legumes', /chickpeas?/, 'lentils', { t: 'pack', size: 900, price: 2.01, raw: 0.45 }, 60],

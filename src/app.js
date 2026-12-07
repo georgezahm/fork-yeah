@@ -166,6 +166,15 @@ function resolve(date, d, meal, ex) {
   if (h.length && n > 1) {
     for (let j = 0; j < n; j++) if (j !== i && !hitsIn(optText(withParts(meal.options[j], date, d, meal.slot, ex).o), ex).length) return Object.assign(fin(meal.options[j], { d, s: meal.slot, o: j }), { auto: true, autoFood: h[0] });
   }
+  if (h.length && !(typeof ch === 'object')) {
+    // Single-option meal (or every option has the food): borrow the closest clean meal of the same kind from elsewhere in the plan.
+    const p = plan(), grp = slotGroup(meal.slot), here = (meal.options[i] || {}).kcal || 0;
+    let best = null;
+    const tryO = (o, src) => { if (!o || o.flex || !src) return; if (hitsIn(optText(withParts(o, date, d, meal.slot, ex).o), ex).length) return; const diff = Math.abs((o.kcal || 0) - here); if (!best || diff < best.diff) best = { src, diff }; };
+    p.days.forEach((day, di) => day.meals.forEach(m => { if (slotGroup(m.slot) === grp) m.options.forEach((o, oi) => tryO(o, { d: di, s: m.slot, o: oi })); }));
+    Object.keys(p.alts || {}).forEach(s2 => { if (slotGroup(s2) === grp) p.alts[s2].forEach((o, oi) => tryO(o, { alt: s2, o: oi })); });
+    if (best) return Object.assign(fin(optAt(best.src), best.src), { auto: true, autoFood: h[0] });
+  }
   return fin(meal.options[i], { d, s: meal.slot, o: i });
 }
 const baseK = src => { if (!src.p) { const o = (S.kover[plan().id] || {})[src.d + '.' + src.s + '.' + src.o]; if (o != null) return o; } const op = optAt(src); return (op && op.kcal) || 0; };
@@ -183,6 +192,21 @@ function doubleSlot(d) {
   rows.filter(r => /^snack/.test(r.s)).forEach(r => { const diff = Math.abs(base + r.k - planBase()); if (diff < bd) { bd = diff; best = r.s; } });
   return (dblCache[key] = best);
 }
+// Main protein family of a meal, used so lunch and dinner on the same day never share one.
+const PROT_FAMS = [['fish', /salmon|tuna|\bfish\b|shrimp|prawn|sayadieh/], ['red', /beef|lamb|\blahme?h?\b|kafta|kofta|kibbe|minced|meat ?balls?|burger|stroganoff|daoud|sausage/], ['chicken', /chicken|taouk|tawook|tawouk|escalope|fajita|shawarma/], ['turkey', /\bturkey\b/], ['egg', /\beggs?\b|omelet/], ['legume', /lentil|mujadara|mjadara|chickpea|\bfoul\b|\bfool\b|fattet|beans?\b|termous|lupin/]];
+function protFam(o) {
+  if (!o || o.flex) return null;
+  const tx = ((o.title || '') + ' ' + (o.items || []).map(i => i.text).join(' ')).toLowerCase();
+  for (const [n, re] of PROT_FAMS) if (re.test(tx)) return n;
+  return null;
+}
+function lunchDinnerClash(ms) {
+  const L = ms.find(x => x.slot === 'lunch'), D = ms.find(x => x.slot === 'dinner');
+  if (!L || !D) return false;
+  const a = protFam(L.opt || L.r.opt), b = protFam(D.opt || D.r.opt);
+  return !!a && a === b;
+}
+window.__fy = { S, get dbl() { return dblCache; } }; // handle for the test harness
 function mealsFor(date, d) {
   const day = plan().days[d] || { meals: [] };
   const ex = excluded(), f = scaleF(), dbl = doubleSlot(d);
@@ -491,7 +515,7 @@ const pieces = n => (n === 1 ? t('nPieces1') : t('nPieces', { n }));
 function priceItem(e) {
   const b = e.buy;
   e.price = null; e.qty = '';
-  if (!b) { e.qty = e.n ? pieces(Math.ceil(e.n)) : (e.uses === 1 ? t('meals1') : t('meals', { n: e.uses })); return e; }
+  if (!b) { const uw = UNIT_WORD[e.id]; e.qty = e.n ? (uw ? (Math.ceil(e.n) + ' ' + uw[Math.ceil(e.n) === 1 ? 0 : 1]) : pieces(Math.ceil(e.n))) : (e.uses === 1 ? t('meals1') : t('meals', { n: e.uses })); return e; }
   if (b.t === 'kg') {
     const need = e.g + e.n * (b.each || 100);
     const buy = Math.max(b.step, Math.ceil(need / b.step) * b.step);
@@ -1131,11 +1155,14 @@ function candsFor(slot, date, dd) {
   if (!cur) return null;
   const f = scaleF(), ex = excluded(), grp = slotGroup(slot), me = plan();
   const cands = [];
+  const otherSlot = slot === 'lunch' ? 'dinner' : slot === 'dinner' ? 'lunch' : null;
+  const otherM = otherSlot && mealsFor(date, dd).find(z => z.slot === otherSlot), otherFam = otherM ? protFam(otherM.r.opt) : null;
   const isCur = src => !src.p && !src.alt && cur.r.src.d === src.d && cur.r.src.s === src.s && cur.r.src.o === src.o && !cur.r.src.p;
   const push = (o, src, k, from) => {
     if (!o || o.flex) return;
     const w = withParts(o, null, src.d || 0, src.s || slot, ex).o;
     if (hitsIn(optText(w), ex).length && !isCur(src)) return;
+    if (otherFam && protFam(w) === otherFam && !isCur(src)) return;
     cands.push({ o: w, src, k, diff: k - cur.k, cur: isCur(src), from });
   };
   const scan = (p, own) => {
@@ -1245,7 +1272,7 @@ function balanceFor(mx, c) {
   const keep = new Set(ms.filter(x => x.slot !== mx.slot).map(x => (x.r.opt.title || '').toLowerCase()).concat([(c.o.title || '').toLowerCase()]));
   const consider = picks => {
     const tl = picks.map(p => (p.y.o.title || '').toLowerCase()); if (new Set(tl).size < tl.length) return;
-    const others = new Set([...keep].filter(x => !picks.some(p => (p.x.r.opt.title || '').toLowerCase() === x))); if (tl.some(x => others.has(x))) return; const resid = delta + picks.reduce((a, p) => a + p.y.k - p.x.k, 0); const sc = score(resid, picks); if (!best || sc < best.sc) best = { sc, resid, picks }; };
+    const others = new Set([...keep].filter(x => !picks.some(p => (p.x.r.opt.title || '').toLowerCase() === x))); if (tl.some(x => others.has(x))) return; { const fin = ms.map(x => { const pk = picks.find(p => p.x.slot === x.slot); return { slot: x.slot, opt: x.slot === mx.slot ? c.o : pk ? pk.y.o : x.r.opt, r: x.r }; }); if (lunchDinnerClash(fin)) return; } const resid = delta + picks.reduce((a, p) => a + p.y.k - p.x.k, 0); const sc = score(resid, picks); if (!best || sc < best.sc) best = { sc, resid, picks }; };
   const n = rows.length;
   for (let i = 0; i < n; i++) for (const a of rows[i].L) consider([{ x: rows[i].x, y: a }]);
   if (!best || Math.abs(best.resid) > BAL_OK) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (const a of rows[i].L) for (const b of rows[j].L) consider([{ x: rows[i].x, y: a }, { x: rows[j].x, y: b }]);
