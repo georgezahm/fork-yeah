@@ -1,5 +1,5 @@
 /* Shawki offline cache. Bump VERSION when you publish a new build. */
-const VERSION = 'fy-2026-12-04-v2b';
+const VERSION = 'fy-2026-12-07-v2c';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

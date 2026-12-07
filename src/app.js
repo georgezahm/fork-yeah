@@ -722,7 +722,7 @@ function renderGroceries() {
     '<div class="b" style="margin-top:14px">' + esc(t('howManyDays')) + '</div><div class="dpick">';
   for (let i = 1; i <= 7; i++) h += '<button data-act="groDays" data-v="' + i + '" aria-pressed="' + (rg.n === i) + '">' + (i === 7 ? esc(t('week')) : i) + '</button>';
   h += '</div><div class="small muted b" style="margin-top:8px">' + esc(t('groDates', { a: wd(rg.dates[0]), b: wd(rg.dates[rg.dates.length - 1]) })) + (rg.fromPlan ? ' <button class="link" data-act="groToday">' + esc(t('groFromToday')) + '</button>' : '') + '</div>';
-  h += '<p class="small muted b">' + esc(t('groAuto2')) + (altN ? ' ' + t('altNote') : '') + '</p>';
+  if (altN) h += '<p class="small muted b">' + esc(t('altNote')) + '</p>';
   GCATS.forEach(([cid, en]) => {
     const list = shown.filter(e => e.cat === cid).sort((a, b) => nm(a).localeCompare(nm(b)));
     if (!list.length) return;
@@ -957,11 +957,11 @@ function celebrateMeal(m) {
   pop('limoun', t('zesty'), t('mealDown', { a: m.meals.length - left, b: left }) + ' · ' + t('leftShort', { n: fmt(Math.max(0, m.left)) }), '#F2A93B');
 }
 function celebrateDay() {
-  scene('<div class="sc-body"><div class="crew">' + charFig('limoun', 120) + charFig('zaytoun', 120) + charFig('mayya', 120) + '</div><div class="sc-big">' + esc(t('dayDoneTitle')) + '</div><p class="sc-p">' + esc(t('dayDoneBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra', 6000);
+  scene('<div class="sc-body"><div class="crew">' + charFig('limoun', 88) + charFig('zaytoun', 88) + charFig('mayya', 88) + '</div><div class="sc-big">' + esc(t('dayDoneTitle')) + '</div><p class="sc-p">' + esc(t('dayDoneBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra', 6000);
 }
 function celebrateKg(kg) {
   if (S.settings.hideNums) return;
-  scene('<div class="sc-body"><div class="crew">' + charFig('shawki', 120) + charFig('zaytoun', 120) + charFig('limoun', 120) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
+  scene('<div class="sc-body"><div class="crew">' + charFig('shawki', 88) + charFig('zaytoun', 88) + charFig('limoun', 88) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
 }
 
 /* ---------- actions ---------- */
