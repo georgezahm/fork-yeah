@@ -12,7 +12,7 @@
 /*PWA_HEAD*/
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a friendly coach that cheers small wins, in plain words.
    IDEA: a day of meals is a path you walk, like lessons in a learning game.
@@ -23,7 +23,6 @@
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-html[lang=ar] body{font-family:'IBM Plex Sans Arabic',Nunito,system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--saff);outline-offset:2px;border-radius:12px}
@@ -95,7 +94,6 @@ div.grow{cursor:default}
 .coach-btn{flex:none;border-radius:20px}
 .bubble{position:relative;flex:1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:16px;font-weight:800;font-size:15px;line-height:1.35}
 .coach .bubble::before{content:'';position:absolute;inset-inline-start:-9px;bottom:16px;width:14px;height:14px;background:#fff;border-inline-start:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
-html[dir=rtl] .coach .bubble::before{transform:rotate(-45deg)}
 .bubble.big{margin:0;border-bottom-width:5px;border-radius:22px;padding:16px 18px}
 .bubble.big b{display:block;font-size:22px;font-weight:900;line-height:1.2}
 .bubble.big p{margin:6px 0 0;font-size:16px}
@@ -184,7 +182,6 @@ html[dir=rtl] .coach .bubble::before{transform:rotate(-45deg)}
 /* progress */
 .wvs{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;text-align:center}
 .wbig{font-weight:900;font-size:40px;line-height:1.05}
-html[dir=rtl] .flipx{transform:scaleX(-1)}
 .lost{display:flex;align-items:center;gap:10px;background:var(--saff-bg);border-radius:16px;padding:12px;margin-top:14px}
 .lostbig{font-weight:900;font-size:24px;color:var(--saff-ink);line-height:1.1}
 .fig{position:relative;height:190px;margin-top:8px}.fig svg{position:absolute;inset:0;width:100%;height:100%}

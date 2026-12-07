@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a friendly coach that cheers small wins, in plain words.
    IDEA: a day of meals is a path you walk, like lessons in a learning game.
@@ -23,7 +23,6 @@
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-html[lang=ar] body{font-family:'IBM Plex Sans Arabic',Nunito,system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--saff);outline-offset:2px;border-radius:12px}
@@ -95,7 +94,6 @@ div.grow{cursor:default}
 .coach-btn{flex:none;border-radius:20px}
 .bubble{position:relative;flex:1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:16px;font-weight:800;font-size:15px;line-height:1.35}
 .coach .bubble::before{content:'';position:absolute;inset-inline-start:-9px;bottom:16px;width:14px;height:14px;background:#fff;border-inline-start:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
-html[dir=rtl] .coach .bubble::before{transform:rotate(-45deg)}
 .bubble.big{margin:0;border-bottom-width:5px;border-radius:22px;padding:16px 18px}
 .bubble.big b{display:block;font-size:22px;font-weight:900;line-height:1.2}
 .bubble.big p{margin:6px 0 0;font-size:16px}
@@ -184,7 +182,6 @@ html[dir=rtl] .coach .bubble::before{transform:rotate(-45deg)}
 /* progress */
 .wvs{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;text-align:center}
 .wbig{font-weight:900;font-size:40px;line-height:1.05}
-html[dir=rtl] .flipx{transform:scaleX(-1)}
 .lost{display:flex;align-items:center;gap:10px;background:var(--saff-bg);border-radius:16px;padding:12px;margin-top:14px}
 .lostbig{font-weight:900;font-size:24px;color:var(--saff-ink);line-height:1.1}
 .fig{position:relative;height:190px;margin-top:8px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
@@ -801,84 +798,84 @@ details.cat .chips{padding-bottom:14px;margin-top:0}
 const PRICE_SOURCE = { store: 'La Valeur Mazraat Yachouh', date: '2026-11-29', currency: 'USD' };
 
 const FOOD_CATS = [
-  { id: 'seafood', en: 'Seafood', ar: 'ثمار البحر', foods: [
-    ['salmon', 'Salmon', 'سلمون', /\bsalmon\b/],
-    ['tuna', 'Tuna', 'تونة', /\btuna\b/],
-    ['fish', 'Fish and sushi', 'سمك وسوشي', /\bfish\b|hammour|sea ?bass|sultan ibrahim|sushi|\bmaki\b|nigiri/],
-    ['shrimp', 'Shrimp', 'قريدس', /shrimps?|prawns?/],
-    ['shellfish', 'Shellfish and squid', 'محار وحبّار', /\bcrabs?\b|calamari|squid|lobster|mussels?|oysters?|clams?/]
+  { id: 'seafood', en: 'Seafood', ar: '', foods: [
+    ['salmon', 'Salmon', '', /\bsalmon\b/],
+    ['tuna', 'Tuna', '', /\btuna\b/],
+    ['fish', 'Fish and sushi', '', /\bfish\b|hammour|sea ?bass|sultan ibrahim|sushi|\bmaki\b|nigiri/],
+    ['shrimp', 'Shrimp', '', /shrimps?|prawns?/],
+    ['shellfish', 'Shellfish and squid', '', /\bcrabs?\b|calamari|squid|lobster|mussels?|oysters?|clams?/]
   ] },
-  { id: 'meat', en: 'Red meat', ar: 'لحوم حمراء', foods: [
-    ['beef', 'Beef and burgers', 'لحم بقر وبرغر', /\bbeef\b|steak|\blahme?h?\b|burger/],
-    ['minced', 'Kafta, kibbe and minced meat', 'كفتة وكبة ولحمة مفرومة', /minced|kafta|kofta|kibbe|kebbe|habra|meat ?balls?|daoud/],
-    ['lamb', 'Lamb', 'لحم غنم', /\blamb\b|kharouf/],
-    ['pork', 'Pork', 'لحم خنزير', /\bpork\b|bacon|\bham\b|salami/]
+  { id: 'meat', en: 'Red meat', ar: '', foods: [
+    ['beef', 'Beef and burgers', '', /\bbeef\b|steak|\blahme?h?\b|burger/],
+    ['minced', 'Kafta, kibbe and minced meat', '', /minced|kafta|kofta|kibbe|kebbe|habra|meat ?balls?|daoud/],
+    ['lamb', 'Lamb', '', /\blamb\b|kharouf/],
+    ['pork', 'Pork', '', /\bpork\b|bacon|\bham\b|salami/]
   ] },
-  { id: 'poultry', en: 'Chicken and turkey', ar: 'دجاج وحبش', foods: [
-    ['chicken', 'Chicken (taouk, shawarma)', 'دجاج (طاووق، شاورما)', /chicken|taouk|tawook|tawouk|escalo?pe|fajita|shawarma/],
-    ['turkey', 'Turkey', 'حبش', /\bturkey\b/]
+  { id: 'poultry', en: 'Chicken and turkey', ar: '', foods: [
+    ['chicken', 'Chicken (taouk, shawarma)', '', /chicken|taouk|tawook|tawouk|escalo?pe|fajita|shawarma/],
+    ['turkey', 'Turkey', '', /\bturkey\b/]
   ] },
-  { id: 'eggs', en: 'Eggs', ar: 'بيض', foods: [
-    ['eggs', 'Eggs and omelets', 'بيض وعجة', /\beggs?\b|omelet/]
+  { id: 'eggs', en: 'Eggs', ar: '', foods: [
+    ['eggs', 'Eggs and omelets', '', /\beggs?\b|omelet/]
   ] },
-  { id: 'dairy', en: 'Milk and yogurt', ar: 'حليب ولبن', foods: [
-    ['milk', 'Milk and laban', 'حليب ولبن', /\bmilk\b|\blaban\b/],
-    ['yogurt', 'Yogurt', 'لبن زبادي', /yogh?o?u?rt?\b/],
-    ['labneh', 'Labneh', 'لبنة', /labne/]
+  { id: 'dairy', en: 'Milk and yogurt', ar: '', foods: [
+    ['milk', 'Milk and laban', '', /\bmilk\b|\blaban\b/],
+    ['yogurt', 'Yogurt', '', /yogh?o?u?rt?\b/],
+    ['labneh', 'Labneh', '', /labne/]
   ] },
-  { id: 'cheese', en: 'Cheese', ar: 'أجبان', foods: [
-    ['halloumi', 'Halloumi', 'حلوم', /hall?oum/],
-    ['akkawi', 'Akkawi', 'عكاوي', /akk?awi/],
-    ['feta', 'Feta', 'فيتا', /\bfeta\b/],
-    ['mozzarella', 'Mozzarella', 'موزاريلا', /mozz?arell?a/],
-    ['cottage', 'Cottage cheese', 'جبنة قريش', /cottage/],
-    ['cheese', 'Other cheese (slices, parmesan)', 'أجبان أخرى', /\bcheese\b|bihar|\bmoni\b|parmesan/]
+  { id: 'cheese', en: 'Cheese', ar: '', foods: [
+    ['halloumi', 'Halloumi', '', /hall?oum/],
+    ['akkawi', 'Akkawi', '', /akk?awi/],
+    ['feta', 'Feta', '', /\bfeta\b/],
+    ['mozzarella', 'Mozzarella', '', /mozz?arell?a/],
+    ['cottage', 'Cottage cheese', '', /cottage/],
+    ['cheese', 'Other cheese (slices, parmesan)', '', /\bcheese\b|bihar|\bmoni\b|parmesan/]
   ] },
-  { id: 'grains', en: 'Bread, grains and potato', ar: 'خبز وحبوب وبطاطا', foods: [
-    ['bread', 'Bread, pita and toast', 'خبز وتوست', /bread|\babaa\b|\bpita\b|toast|tannour|sourdough|tortilla|\bbuns?\b/],
-    ['rice', 'Rice', 'رز', /\brice\b(?! ?cakes?)|\brez+\b/],
-    ['ricecake', 'Rice cakes', 'كعك الرز', /rice ?cakes?/],
-    ['pasta', 'Pasta', 'معكرونة', /pasta|spaghetti|penne|macaroni/],
-    ['quinoa', 'Quinoa', 'كينوا', /quinoa/],
-    ['bulgur', 'Bulgur and freekeh', 'برغل وفريكة', /bulgh?ur|burghul|freekeh|tabbouleh/],
-    ['potato', 'Potatoes', 'بطاطا', /potato|batata|wedges|\bfries\b/]
+  { id: 'grains', en: 'Bread, grains and potato', ar: '', foods: [
+    ['bread', 'Bread, pita and toast', '', /bread|\babaa\b|\bpita\b|toast|tannour|sourdough|tortilla|\bbuns?\b/],
+    ['rice', 'Rice', '', /\brice\b(?! ?cakes?)|\brez+\b/],
+    ['ricecake', 'Rice cakes', '', /rice ?cakes?/],
+    ['pasta', 'Pasta', '', /pasta|spaghetti|penne|macaroni/],
+    ['quinoa', 'Quinoa', '', /quinoa/],
+    ['bulgur', 'Bulgur and freekeh', '', /bulgh?ur|burghul|freekeh|tabbouleh/],
+    ['potato', 'Potatoes', '', /potato|batata|wedges|\bfries\b/]
   ] },
-  { id: 'legumes', en: 'Beans and lentils', ar: 'بقوليات', foods: [
-    ['lentils', 'Lentils and mjadara', 'عدس ومجدرة', /lentils?|mjadara/],
-    ['chickpeas', 'Chickpeas and hummus', 'حمص', /chickpeas?|hummus|hommos|falafel/],
-    ['beans', 'Beans, peas and edamame', 'فاصوليا وبازيلا', /\bbeans?\b|fasolia|edamame|termous|lupin|bazella|\bpeas\b/]
+  { id: 'legumes', en: 'Beans and lentils', ar: '', foods: [
+    ['lentils', 'Lentils and mjadara', '', /lentils?|mjadara/],
+    ['chickpeas', 'Chickpeas and hummus', '', /chickpeas?|hummus|hommos|falafel/],
+    ['beans', 'Beans, peas and edamame', '', /\bbeans?\b|fasolia|edamame|termous|lupin|bazella|\bpeas\b/]
   ] },
-  { id: 'nuts', en: 'Nuts', ar: 'مكسرات', foods: [
-    ['almonds', 'Almonds', 'لوز', /almonds?/],
-    ['walnuts', 'Walnuts', 'جوز', /walnuts?/],
-    ['peanuts', 'Peanuts and peanut butter', 'فول سوداني', /peanuts?/],
-    ['nuts', 'Other nuts and pesto', 'مكسرات أخرى وبيستو', /mixed nuts|cashews?|pistachios?|pesto|hazelnuts?/]
+  { id: 'nuts', en: 'Nuts', ar: '', foods: [
+    ['almonds', 'Almonds', '', /almonds?/],
+    ['walnuts', 'Walnuts', '', /walnuts?/],
+    ['peanuts', 'Peanuts and peanut butter', '', /peanuts?/],
+    ['nuts', 'Other nuts and pesto', '', /mixed nuts|cashews?|pistachios?|pesto|hazelnuts?/]
   ] },
-  { id: 'fruit', en: 'Fruit', ar: 'فواكه', foods: [
-    ['banana', 'Banana', 'موز', /bananas?/],
-    ['apple', 'Apple', 'تفاح', /\bapples?\b/],
-    ['citrus', 'Oranges and clementines', 'ليمون حلو وأفندي', /\boranges?\b|clementines?|mandarins?|grapefruit/],
-    ['dates', 'Dates', 'تمر', /\bdates?\b/],
-    ['berries', 'Berries', 'توت', /berr(y|ies)/]
+  { id: 'fruit', en: 'Fruit', ar: '', foods: [
+    ['banana', 'Banana', '', /bananas?/],
+    ['apple', 'Apple', '', /\bapples?\b/],
+    ['citrus', 'Oranges and clementines', '', /\boranges?\b|clementines?|mandarins?|grapefruit/],
+    ['dates', 'Dates', '', /\bdates?\b/],
+    ['berries', 'Berries', '', /berr(y|ies)/]
   ] },
-  { id: 'veg', en: 'Vegetables', ar: 'خضار', foods: [
-    ['mushrooms', 'Mushrooms', 'فطر', /mushrooms?/],
-    ['kale', 'Kale', 'كرنب', /\bkale\b/],
-    ['spinach', 'Spinach', 'سبانخ', /spinach/],
-    ['broccoli', 'Broccoli', 'بروكولي', /broccoli/],
-    ['pepper', 'Bell peppers', 'فليفلة', /bell peppers?|capsicum/],
-    ['zucchini', 'Zucchini', 'كوسا', /zucchini|courgette|kousa/],
-    ['onion', 'Onion and garlic', 'بصل وثوم', /onions?|garlic|\btoum\b/],
-    ['tomato', 'Tomatoes', 'بندورة', /tomato/],
-    ['avocado', 'Avocado', 'أفوكادو', /avocado/],
-    ['olives', 'Olives', 'زيتون', /\bolives?\b/],
-    ['mloukhieh', 'Mloukhieh', 'ملوخية', /mloukh|molokh/]
+  { id: 'veg', en: 'Vegetables', ar: '', foods: [
+    ['mushrooms', 'Mushrooms', '', /mushrooms?/],
+    ['kale', 'Kale', '', /\bkale\b/],
+    ['spinach', 'Spinach', '', /spinach/],
+    ['broccoli', 'Broccoli', '', /broccoli/],
+    ['pepper', 'Bell peppers', '', /bell peppers?|capsicum/],
+    ['zucchini', 'Zucchini', '', /zucchini|courgette|kousa/],
+    ['onion', 'Onion and garlic', '', /onions?|garlic|\btoum\b/],
+    ['tomato', 'Tomatoes', '', /tomato/],
+    ['avocado', 'Avocado', '', /avocado/],
+    ['olives', 'Olives', '', /\bolives?\b/],
+    ['mloukhieh', 'Mloukhieh', '', /mloukh|molokh/]
   ] },
-  { id: 'sweets', en: 'Sweets and snacks', ar: 'حلويات وسناكات', foods: [
-    ['chocolate', 'Chocolate (Choco Prince, Tarbouch)', 'شوكولا', /chocolate|choco|cadbury|tarbouch|mignonette/],
-    ['pudding', 'Pudding and cake', 'بودينغ وكيك', /pudding|(?<!rice )\bcakes?\b/],
-    ['popcorn', 'Popcorn', 'بوشار', /popcorn/],
-    ['puffs', 'Protein puffs', 'بروتين بافس', /protein puffs?/]
+  { id: 'sweets', en: 'Sweets and snacks', ar: '', foods: [
+    ['chocolate', 'Chocolate (Choco Prince, Tarbouch)', '', /chocolate|choco|cadbury|tarbouch|mignonette/],
+    ['pudding', 'Pudding and cake', '', /pudding|(?<!rice )\bcakes?\b/],
+    ['popcorn', 'Popcorn', '', /popcorn/],
+    ['puffs', 'Protein puffs', '', /protein puffs?/]
   ] }
 ];
 const FOODS = [];
@@ -907,99 +904,99 @@ const FALLBACK_SWAPS = {
         each = single packaged item (price)
    use: grams for one use when the menu gives no amount */
 const GCATS = [
-  ['protein', 'Protein', 'بروتين'], ['dairy', 'Dairy and cheese', 'ألبان وأجبان'], ['grains', 'Bread and grains', 'خبز وحبوب'],
-  ['legumes', 'Beans and lentils', 'بقوليات'], ['veg', 'Vegetables and herbs', 'خضار وأعشاب'], ['fruit', 'Fruit', 'فواكه'],
-  ['nuts', 'Nuts and oils', 'مكسرات وزيوت'], ['pantry', 'Pantry and sauces', 'مونة وصلصات'], ['treats', 'Treats', 'حلو'], ['other', 'Other', 'غير ذلك']
+  ['protein', 'Protein', ''], ['dairy', 'Dairy and cheese', ''], ['grains', 'Bread and grains', ''],
+  ['legumes', 'Beans and lentils', ''], ['veg', 'Vegetables and herbs', ''], ['fruit', 'Fruit', ''],
+  ['nuts', 'Nuts and oils', ''], ['pantry', 'Pantry and sauces', ''], ['treats', 'Treats', ''], ['other', 'Other', '']
 ];
 const CANON = [
-  ['chicken', 'Chicken breast', 'صدر دجاج', 'protein', /chicken|taouk|tawook|tawouk|escalo?pe|fajita|shawarma/, 'chicken', { t: 'kg', perKg: 10.60, step: 250 }, 130],
-  ['turkey', 'Turkey breast slices', 'شرائح حبش', 'protein', /\bturkey\b/, 'meat', { t: 'pack', size: 200, price: 8.99 }, 60],
-  ['minced', 'Lean minced meat', 'لحمة مفرومة', 'protein', /minced|kafta|kofta|kibbe|habra|meat ?balls?/, 'meat', { t: 'kg', perKg: 10.00, step: 250 }, 120],
-  ['beef', 'Lean beef', 'لحم بقر', 'protein', /\bbeef\b|\blahme?h?\b|burger patty/, 'meat', { t: 'kg', perKg: 11.00, step: 250 }, 100],
-  ['salmon', 'Salmon', 'سلمون', 'protein', /\bsalmon\b/, 'fish', null, 120],
-  ['tuna', 'Tuna in water', 'تونة بالماء', 'protein', /\btuna\b/, 'fish', null, 80],
-  ['fish', 'White fish', 'سمك أبيض', 'protein', /\bfish\b/, 'fish', null, 150],
-  ['shrimp', 'Shrimp', 'قريدس', 'protein', /shrimps?|prawns?/, 'fish', null, 150],
-  ['eggs', 'Eggs', 'بيض', 'protein', /\beggs?\b|omelet/, 'egg', { t: 'count', size: 6, price: 1.44 }, 0],
-  ['greek', 'Plain Greek yogurt', 'لبن يوناني', 'dairy', /greek yogh?o?u?rt?/, 'yogurt', { t: 'pack', size: 170, price: 1.41 }, 170],
-  ['yogurt', 'Plain low-fat yogurt (laban)', 'لبن قليل الدسم', 'dairy', /yogh?o?u?rt?\b|\blaban\b/, 'yogurt', { t: 'pack', size: 1000, price: 2.57 }, 170],
-  ['labneh', 'Labneh', 'لبنة', 'dairy', /labne/, 'bowl', { t: 'pack', size: 450, price: 3.16 }, 50],
-  ['halloumi', 'Light halloumi', 'حلوم لايت', 'dairy', /hall?oum/, 'cheese', { t: 'pack', size: 200, price: 3.41 }, 50],
-  ['akkawi', 'Light akkawi', 'عكاوي لايت', 'dairy', /akk?awi/, 'cheese', { t: 'pack', size: 200, price: 3.07 }, 50],
-  ['feta', 'Feta cheese', 'جبنة فيتا', 'dairy', /\bfeta\b/, 'cheese', { t: 'pack', size: 400, price: 2.70 }, 40],
-  ['mozzarella', 'Light mozzarella', 'موزاريلا لايت', 'dairy', /mozz?arell?a/, 'cheese', { t: 'pack', size: 200, price: 2.52 }, 40],
-  ['cottage', 'Low-fat cottage cheese', 'جبنة قريش', 'dairy', /cottage/, 'bowl', null, 100],
-  ['cheese', 'Light cheese slices', 'شرائح جبنة لايت', 'dairy', /bihar|\bmoni\b|cheese slices?|\bcheese\b/, 'cheese', null, 20],
-  ['tortilla', 'Tortilla or oat bread', 'تورتيلا أو خبز شوفان', 'grains', /wraps?\b|tortilla|oat bread/, 'bread', { t: 'pack', size: 340, price: 1.84 }, 40],
-  ['bun', 'Burger buns', 'خبز برغر', 'grains', /burger bun|\bbuns?\b/, 'bread', null, 30],
-  ['toast', 'Whole-grain toast', 'توست حبوب كاملة', 'grains', /\btoasts?\b/, 'bread', null, 30],
-  ['bread', 'Whole-wheat bread (abaa, pita)', 'خبز قمح كامل', 'grains', /bread|\babaa\b|\bpita\b|tannour|sourdough|markouk|choufen|shoufen|rghif|\bkaak\b/, 'bread', { t: 'pack', size: 450, price: 1.50 }, 40],
-  ['ricecake', 'Plain rice cakes', 'كعك الرز', 'grains', /rice ?cakes?/, 'ricecake', null, 0],
-  ['rice', 'Rice', 'رز', 'grains', /\brice\b|\brez+\b/, 'rice', { t: 'pack', size: 1000, price: 1.47, raw: 0.35 }, 80],
-  ['quinoa', 'Quinoa', 'كينوا', 'grains', /quinoa/, 'rice', { t: 'pack', size: 500, price: 4.63, raw: 0.37 }, 60],
-  ['pasta', 'Whole-wheat pasta', 'معكرونة قمح كامل', 'grains', /pasta|spaghetti|penne|macaroni|noodles/, 'pasta', { t: 'pack', size: 500, price: 2.32, raw: 0.4 }, 100],
-  ['bulgur', 'Bulgur', 'برغل', 'grains', /bulgh?ur|burghul|burghoul|tabbouleh/, 'rice', { t: 'pack', size: 900, price: 1.32, raw: 0.4 }, 30],
-  ['potato', 'Potatoes', 'بطاطا', 'grains', /potato|batata|wedges/, 'potato', { t: 'kg', perKg: 1.56, step: 500, each: 200 }, 120],
-  ['mjadara', 'Mjadara (lentils and rice or bulgur)', 'مجدرة', 'legumes', /mjadara|mujadara|mudardara/, 'lentils', null, 220],
-  ['lentils', 'Lentils', 'عدس', 'legumes', /lentils?/, 'lentils', { t: 'pack', size: 900, price: 1.66, raw: 0.4 }, 100],
-  ['foul', 'Fava beans (foul)', 'فول', 'legumes', /\bfoul\b|\bfool\b|fava/, 'lentils', null, 150],
-  ['chickpeas', 'Chickpeas', 'حمص حب', 'legumes', /chickpeas?/, 'lentils', { t: 'pack', size: 900, price: 2.01, raw: 0.45 }, 60],
-  ['hummus', 'Hummus', 'حمص بطحينة', 'legumes', /hummus|hommos/, 'hummus', { t: 'pack', size: 400, price: 1.52 }, 30],
-  ['whitebeans', 'White beans (fasolia)', 'فاصوليا بيضاء', 'legumes', /white beans|fasolia/, 'lentils', { t: 'pack', size: 1000, price: 2.50, raw: 0.45 }, 130],
-  ['peas', 'Peas (bazella)', 'بازيلا', 'legumes', /bazella|\bpeas\b/, 'leaf', { t: 'kg', perKg: 3.34, step: 500 }, 80],
-  ['edamame', 'Edamame', 'إدامامي', 'legumes', /edamame/, 'leaf', null, 130],
-  ['termous', 'Termous', 'ترمس', 'legumes', /termous|lupin/, 'lentils', null, 150],
-  ['tomsauce', 'Tomato sauce', 'صلصة بندورة', 'pantry', /tomato sauce/, 'jar', null, 100],
-  ['salad', 'Lettuce and salad greens', 'خس وخضار سلطة', 'veg', /lettuce|salad|fattoush/, 'leaf', { t: 'piece', price: 1.28, uses: 3 }, 0],
-  ['cucumber', 'Cucumbers', 'خيار', 'veg', /cucumbe?r?s?\b|cucumbe/, 'cucumber', { t: 'kg', perKg: 1.96, step: 500, each: 120 }, 80],
-  ['tomato', 'Tomatoes', 'بندورة', 'veg', /tomato/, 'tomato', { t: 'kg', perKg: 2.38, step: 500, each: 150 }, 80],
-  ['carrot', 'Carrots', 'جزر', 'veg', /carrots?/, 'carrot', { t: 'kg', perKg: 1.12, step: 500, each: 100 }, 100],
-  ['onion', 'Onions', 'بصل', 'veg', /onions?/, 'onion', { t: 'kg', perKg: 1.22, step: 500, each: 150 }, 50],
-  ['garlic', 'Garlic', 'ثوم', 'veg', /garlic|\btoum\b/, 'onion', { t: 'piece', price: 2.23, uses: 10 }, 0],
-  ['zucchini', 'Zucchini', 'كوسا', 'veg', /zucchini/, 'cucumber', { t: 'kg', perKg: 2.28, step: 500, each: 150 }, 80],
-  ['pepper', 'Bell peppers', 'فليفلة', 'veg', /bell peppers?/, 'pepper', { t: 'kg', perKg: 3.48, step: 500, each: 170 }, 80],
-  ['broccoli', 'Broccoli', 'بروكولي', 'veg', /broccoli/, 'broccoli', { t: 'kg', perKg: 3.34, step: 500 }, 90],
-  ['spinach', 'Spinach', 'سبانخ', 'veg', /spinach/, 'leaf', { t: 'kg', perKg: 2.22, step: 500 }, 50],
-  ['mushrooms', 'Mushrooms', 'فطر', 'veg', /mushrooms?/, 'mushroom', { t: 'pack', size: 200, price: 1.90 }, 50],
-  ['kale', 'Kale', 'كرنب', 'veg', /\bkale\b/, 'leaf', { t: 'piece', price: 1.11, uses: 2 }, 0],
-  ['mloukhieh', 'Mloukhieh', 'ملوخية', 'veg', /mloukh/, 'leaf', null, 200],
-  ['herbs', 'Parsley and mint', 'بقدونس ونعنع', 'veg', /parsley|\bmint\b|herbs/, 'leaf', null, 0],
-  ['radish', 'Radishes', 'فجل', 'veg', /radish/, 'tomato', null, 0],
-  ['lemon', 'Lemons', 'حامض', 'veg', /lemons?/, 'lemon', { t: 'kg', perKg: 1.42, step: 500, each: 100 }, 30],
-  ['avocado', 'Avocado', 'أفوكادو', 'veg', /avocado|guacamole/, 'avocado', { t: 'kg', perKg: 4.88, step: 500, each: 200 }, 30],
-  ['warak', 'Vine leaves (warak inab)', 'ورق عنب', 'veg', /warak|vine leaves|grape leaves/, 'leaf', null, 0],
-  ['vegmix', 'Mixed vegetables', 'خضار مشكّلة', 'veg', /\bveg(?:gie|etable)?s?\b|\bstew\b|leafy greens/, 'leaf', null, 150],
-  ['cranberries', 'Dried cranberries', 'توت بري مجفف', 'fruit', /cranberr/, 'berries', null, 20],
-  ['berries', 'Berries', 'توت', 'fruit', /berr(y|ies)/, 'berries', { t: 'pack', size: 125, price: 5.30 }, 75],
-  ['banana', 'Bananas', 'موز', 'fruit', /bananas?/, 'banana', { t: 'kg', perKg: 0.90, step: 500, each: 120 }, 0],
-  ['apple', 'Apples', 'تفاح', 'fruit', /\bapples?\b/, 'apple', { t: 'kg', perKg: 2.42, step: 500, each: 150 }, 0],
-  ['orange', 'Oranges', 'ليمون حلو', 'fruit', /\boranges?\b/, 'orange', { t: 'kg', perKg: 1.60, step: 500, each: 180 }, 0],
-  ['clementine', 'Clementines', 'أفندي', 'fruit', /clementines?/, 'orange', { t: 'kg', perKg: 1.68, step: 500, each: 80 }, 0],
-  ['dates', 'Dates', 'تمر', 'fruit', /\bdates?\b/, 'dates', { t: 'kg', perKg: 1.26, step: 500, each: 10 }, 0],
-  ['fruitany', 'Fruit of your choice', 'فاكهة على ذوقك', 'fruit', /\bfruits?\b(?! salad)/, 'apple', null, 0],
-  ['almonds', 'Almonds', 'لوز', 'nuts', /almonds?/, 'nuts', { t: 'pack', size: 100, price: 4.39 }, 12],
-  ['walnuts', 'Walnuts', 'جوز', 'nuts', /walnuts?/, 'nuts', { t: 'pack', size: 200, price: 2.69 }, 12],
-  ['mixednuts', 'Mixed nuts', 'مكسرات مشكلة', 'nuts', /mixed nuts/, 'nuts', { t: 'pack', size: 35, price: 0.76 }, 20],
-  ['pb', 'Peanut butter', 'زبدة فول سوداني', 'nuts', /peanut butter/, 'jar', null, 15],
-  ['seeds', 'Mixed seeds', 'بزورات مشكّلة', 'nuts', /\bseeds\b/, 'nuts', null, 5],
-  ['oil', 'Olive oil', 'زيت زيتون', 'nuts', /olive oil|\boil\b/, 'oil', { t: 'pack', size: 500, price: 7.38 }, 5],
-  ['olives', 'Olives', 'زيتون', 'nuts', /\bolives?\b/, 'olive', { t: 'pack', size: 500, price: 0.56 }, 20],
-  ['pesto', 'Pesto', 'بيستو', 'pantry', /pesto/, 'jar', null, 5],
-  ['zaatar', 'Za’atar', 'زعتر', 'pantry', /za.?atar/, 'jar', null, 3],
-  ['sumac', 'Sumac', 'سماق', 'pantry', /sumac/, 'jar', { t: 'pack', size: 50, price: 1.84 }, 2],
-  ['mustard', 'Mustard', 'خردل', 'pantry', /mustard/, 'jar', null, 5],
-  ['ketchup', 'Ketchup', 'كاتشب', 'pantry', /ketchup/, 'jar', null, 5],
-  ['salsa', 'Salsa', 'صلصة سالسا', 'pantry', /salsa/, 'jar', null, 30],
-  ['pickles', 'Pickles', 'كبيس', 'pantry', /pickles?/, 'jar', null, 30],
-  ['balsamic', 'Balsamic vinegar', 'خل بلسميك', 'pantry', /balsamic/, 'jar', null, 5],
-  ['darkchoc', 'Dark chocolate', 'شوكولا داكنة', 'treats', /dark chocolate|mignonette/, 'choco', { t: 'each', price: 1.71 }, 0],
-  ['chocoprince', 'Choco Prince', 'شوكو برنس', 'treats', /choco ?prince/, 'choco', { t: 'count', size: 6, price: 2.47 }, 0],
-  ['cadbury', 'Cadbury snack', 'كادبوري', 'treats', /cadbury/, 'choco', { t: 'each', price: 0.81 }, 0],
-  ['tarbouch', 'Tarbouch', 'طربوش', 'treats', /tarbouch/, 'choco', null, 0],
-  ['popcorn', 'Popcorn', 'بوشار', 'treats', /popcorn/, 'popcorn', null, 0],
-  ['pudding', 'Pudding (Ehrmann)', 'بودينغ', 'treats', /pudding/, 'pudding', { t: 'each', price: 2.99 }, 0],
-  ['puffs', 'Protein puffs', 'بروتين بافس', 'treats', /protein puffs?/, 'popcorn', null, 0],
-  ['cake', 'Homemade plain cake', 'كيك بيتي', 'treats', /plain cake/, 'pudding', null, 0]
+  ['chicken', 'Chicken breast', '', 'protein', /chicken|taouk|tawook|tawouk|escalo?pe|fajita|shawarma/, 'chicken', { t: 'kg', perKg: 10.60, step: 250 }, 130],
+  ['turkey', 'Turkey breast slices', '', 'protein', /\bturkey\b/, 'meat', { t: 'pack', size: 200, price: 8.99 }, 60],
+  ['minced', 'Lean minced meat', '', 'protein', /minced|kafta|kofta|kibbe|habra|meat ?balls?/, 'meat', { t: 'kg', perKg: 10.00, step: 250 }, 120],
+  ['beef', 'Lean beef', '', 'protein', /\bbeef\b|\blahme?h?\b|burger patty/, 'meat', { t: 'kg', perKg: 11.00, step: 250 }, 100],
+  ['salmon', 'Salmon', '', 'protein', /\bsalmon\b/, 'fish', null, 120],
+  ['tuna', 'Tuna in water', '', 'protein', /\btuna\b/, 'fish', null, 80],
+  ['fish', 'White fish', '', 'protein', /\bfish\b/, 'fish', null, 150],
+  ['shrimp', 'Shrimp', '', 'protein', /shrimps?|prawns?/, 'fish', null, 150],
+  ['eggs', 'Eggs', '', 'protein', /\beggs?\b|omelet/, 'egg', { t: 'count', size: 6, price: 1.44 }, 0],
+  ['greek', 'Plain Greek yogurt', '', 'dairy', /greek yogh?o?u?rt?/, 'yogurt', { t: 'pack', size: 170, price: 1.41 }, 170],
+  ['yogurt', 'Plain low-fat yogurt (laban)', '', 'dairy', /yogh?o?u?rt?\b|\blaban\b/, 'yogurt', { t: 'pack', size: 1000, price: 2.57 }, 170],
+  ['labneh', 'Labneh', '', 'dairy', /labne/, 'bowl', { t: 'pack', size: 450, price: 3.16 }, 50],
+  ['halloumi', 'Light halloumi', '', 'dairy', /hall?oum/, 'cheese', { t: 'pack', size: 200, price: 3.41 }, 50],
+  ['akkawi', 'Light akkawi', '', 'dairy', /akk?awi/, 'cheese', { t: 'pack', size: 200, price: 3.07 }, 50],
+  ['feta', 'Feta cheese', '', 'dairy', /\bfeta\b/, 'cheese', { t: 'pack', size: 400, price: 2.70 }, 40],
+  ['mozzarella', 'Light mozzarella', '', 'dairy', /mozz?arell?a/, 'cheese', { t: 'pack', size: 200, price: 2.52 }, 40],
+  ['cottage', 'Low-fat cottage cheese', '', 'dairy', /cottage/, 'bowl', null, 100],
+  ['cheese', 'Light cheese slices', '', 'dairy', /bihar|\bmoni\b|cheese slices?|\bcheese\b/, 'cheese', null, 20],
+  ['tortilla', 'Tortilla or oat bread', '', 'grains', /wraps?\b|tortilla|oat bread/, 'bread', { t: 'pack', size: 340, price: 1.84 }, 40],
+  ['bun', 'Burger buns', '', 'grains', /burger bun|\bbuns?\b/, 'bread', null, 30],
+  ['toast', 'Whole-grain toast', '', 'grains', /\btoasts?\b/, 'bread', null, 30],
+  ['bread', 'Whole-wheat bread (abaa, pita)', '', 'grains', /bread|\babaa\b|\bpita\b|tannour|sourdough|markouk|choufen|shoufen|rghif|\bkaak\b/, 'bread', { t: 'pack', size: 450, price: 1.50 }, 40],
+  ['ricecake', 'Plain rice cakes', '', 'grains', /rice ?cakes?/, 'ricecake', null, 0],
+  ['rice', 'Rice', '', 'grains', /\brice\b|\brez+\b/, 'rice', { t: 'pack', size: 1000, price: 1.47, raw: 0.35 }, 80],
+  ['quinoa', 'Quinoa', '', 'grains', /quinoa/, 'rice', { t: 'pack', size: 500, price: 4.63, raw: 0.37 }, 60],
+  ['pasta', 'Whole-wheat pasta', '', 'grains', /pasta|spaghetti|penne|macaroni|noodles/, 'pasta', { t: 'pack', size: 500, price: 2.32, raw: 0.4 }, 100],
+  ['bulgur', 'Bulgur', '', 'grains', /bulgh?ur|burghul|burghoul|tabbouleh/, 'rice', { t: 'pack', size: 900, price: 1.32, raw: 0.4 }, 30],
+  ['potato', 'Potatoes', '', 'grains', /potato|batata|wedges/, 'potato', { t: 'kg', perKg: 1.56, step: 500, each: 200 }, 120],
+  ['mjadara', 'Mjadara (lentils and rice or bulgur)', '', 'legumes', /mjadara|mujadara|mudardara/, 'lentils', null, 220],
+  ['lentils', 'Lentils', '', 'legumes', /lentils?/, 'lentils', { t: 'pack', size: 900, price: 1.66, raw: 0.4 }, 100],
+  ['foul', 'Fava beans (foul)', '', 'legumes', /\bfoul\b|\bfool\b|fava/, 'lentils', null, 150],
+  ['chickpeas', 'Chickpeas', '', 'legumes', /chickpeas?/, 'lentils', { t: 'pack', size: 900, price: 2.01, raw: 0.45 }, 60],
+  ['hummus', 'Hummus', '', 'legumes', /hummus|hommos/, 'hummus', { t: 'pack', size: 400, price: 1.52 }, 30],
+  ['whitebeans', 'White beans (fasolia)', '', 'legumes', /white beans|fasolia/, 'lentils', { t: 'pack', size: 1000, price: 2.50, raw: 0.45 }, 130],
+  ['peas', 'Peas (bazella)', '', 'legumes', /bazella|\bpeas\b/, 'leaf', { t: 'kg', perKg: 3.34, step: 500 }, 80],
+  ['edamame', 'Edamame', '', 'legumes', /edamame/, 'leaf', null, 130],
+  ['termous', 'Termous', '', 'legumes', /termous|lupin/, 'lentils', null, 150],
+  ['tomsauce', 'Tomato sauce', '', 'pantry', /tomato sauce/, 'jar', null, 100],
+  ['salad', 'Lettuce and salad greens', '', 'veg', /lettuce|salad|fattoush/, 'leaf', { t: 'piece', price: 1.28, uses: 3 }, 0],
+  ['cucumber', 'Cucumbers', '', 'veg', /cucumbe?r?s?\b|cucumbe/, 'cucumber', { t: 'kg', perKg: 1.96, step: 500, each: 120 }, 80],
+  ['tomato', 'Tomatoes', '', 'veg', /tomato/, 'tomato', { t: 'kg', perKg: 2.38, step: 500, each: 150 }, 80],
+  ['carrot', 'Carrots', '', 'veg', /carrots?/, 'carrot', { t: 'kg', perKg: 1.12, step: 500, each: 100 }, 100],
+  ['onion', 'Onions', '', 'veg', /onions?/, 'onion', { t: 'kg', perKg: 1.22, step: 500, each: 150 }, 50],
+  ['garlic', 'Garlic', '', 'veg', /garlic|\btoum\b/, 'onion', { t: 'piece', price: 2.23, uses: 10 }, 0],
+  ['zucchini', 'Zucchini', '', 'veg', /zucchini/, 'cucumber', { t: 'kg', perKg: 2.28, step: 500, each: 150 }, 80],
+  ['pepper', 'Bell peppers', '', 'veg', /bell peppers?/, 'pepper', { t: 'kg', perKg: 3.48, step: 500, each: 170 }, 80],
+  ['broccoli', 'Broccoli', '', 'veg', /broccoli/, 'broccoli', { t: 'kg', perKg: 3.34, step: 500 }, 90],
+  ['spinach', 'Spinach', '', 'veg', /spinach/, 'leaf', { t: 'kg', perKg: 2.22, step: 500 }, 50],
+  ['mushrooms', 'Mushrooms', '', 'veg', /mushrooms?/, 'mushroom', { t: 'pack', size: 200, price: 1.90 }, 50],
+  ['kale', 'Kale', '', 'veg', /\bkale\b/, 'leaf', { t: 'piece', price: 1.11, uses: 2 }, 0],
+  ['mloukhieh', 'Mloukhieh', '', 'veg', /mloukh/, 'leaf', null, 200],
+  ['herbs', 'Parsley and mint', '', 'veg', /parsley|\bmint\b|herbs/, 'leaf', null, 0],
+  ['radish', 'Radishes', '', 'veg', /radish/, 'tomato', null, 0],
+  ['lemon', 'Lemons', '', 'veg', /lemons?/, 'lemon', { t: 'kg', perKg: 1.42, step: 500, each: 100 }, 30],
+  ['avocado', 'Avocado', '', 'veg', /avocado|guacamole/, 'avocado', { t: 'kg', perKg: 4.88, step: 500, each: 200 }, 30],
+  ['warak', 'Vine leaves (warak inab)', '', 'veg', /warak|vine leaves|grape leaves/, 'leaf', null, 0],
+  ['vegmix', 'Mixed vegetables', '', 'veg', /\bveg(?:gie|etable)?s?\b|\bstew\b|leafy greens/, 'leaf', null, 150],
+  ['cranberries', 'Dried cranberries', '', 'fruit', /cranberr/, 'berries', null, 20],
+  ['berries', 'Berries', '', 'fruit', /berr(y|ies)/, 'berries', { t: 'pack', size: 125, price: 5.30 }, 75],
+  ['banana', 'Bananas', '', 'fruit', /bananas?/, 'banana', { t: 'kg', perKg: 0.90, step: 500, each: 120 }, 0],
+  ['apple', 'Apples', '', 'fruit', /\bapples?\b/, 'apple', { t: 'kg', perKg: 2.42, step: 500, each: 150 }, 0],
+  ['orange', 'Oranges', '', 'fruit', /\boranges?\b/, 'orange', { t: 'kg', perKg: 1.60, step: 500, each: 180 }, 0],
+  ['clementine', 'Clementines', '', 'fruit', /clementines?/, 'orange', { t: 'kg', perKg: 1.68, step: 500, each: 80 }, 0],
+  ['dates', 'Dates', '', 'fruit', /\bdates?\b/, 'dates', { t: 'kg', perKg: 1.26, step: 500, each: 10 }, 0],
+  ['fruitany', 'Fruit of your choice', '', 'fruit', /\bfruits?\b(?! salad)/, 'apple', null, 0],
+  ['almonds', 'Almonds', '', 'nuts', /almonds?/, 'nuts', { t: 'pack', size: 100, price: 4.39 }, 12],
+  ['walnuts', 'Walnuts', '', 'nuts', /walnuts?/, 'nuts', { t: 'pack', size: 200, price: 2.69 }, 12],
+  ['mixednuts', 'Mixed nuts', '', 'nuts', /mixed nuts/, 'nuts', { t: 'pack', size: 35, price: 0.76 }, 20],
+  ['pb', 'Peanut butter', '', 'nuts', /peanut butter/, 'jar', null, 15],
+  ['seeds', 'Mixed seeds', '', 'nuts', /\bseeds\b/, 'nuts', null, 5],
+  ['oil', 'Olive oil', '', 'nuts', /olive oil|\boil\b/, 'oil', { t: 'pack', size: 500, price: 7.38 }, 5],
+  ['olives', 'Olives', '', 'nuts', /\bolives?\b/, 'olive', { t: 'pack', size: 500, price: 0.56 }, 20],
+  ['pesto', 'Pesto', '', 'pantry', /pesto/, 'jar', null, 5],
+  ['zaatar', 'Za’atar', '', 'pantry', /za.?atar/, 'jar', null, 3],
+  ['sumac', 'Sumac', '', 'pantry', /sumac/, 'jar', { t: 'pack', size: 50, price: 1.84 }, 2],
+  ['mustard', 'Mustard', '', 'pantry', /mustard/, 'jar', null, 5],
+  ['ketchup', 'Ketchup', '', 'pantry', /ketchup/, 'jar', null, 5],
+  ['salsa', 'Salsa', '', 'pantry', /salsa/, 'jar', null, 30],
+  ['pickles', 'Pickles', '', 'pantry', /pickles?/, 'jar', null, 30],
+  ['balsamic', 'Balsamic vinegar', '', 'pantry', /balsamic/, 'jar', null, 5],
+  ['darkchoc', 'Dark chocolate', '', 'treats', /dark chocolate|mignonette/, 'choco', { t: 'each', price: 1.71 }, 0],
+  ['chocoprince', 'Choco Prince', '', 'treats', /choco ?prince/, 'choco', { t: 'count', size: 6, price: 2.47 }, 0],
+  ['cadbury', 'Cadbury snack', '', 'treats', /cadbury/, 'choco', { t: 'each', price: 0.81 }, 0],
+  ['tarbouch', 'Tarbouch', '', 'treats', /tarbouch/, 'choco', null, 0],
+  ['popcorn', 'Popcorn', '', 'treats', /popcorn/, 'popcorn', null, 0],
+  ['pudding', 'Pudding (Ehrmann)', '', 'treats', /pudding/, 'pudding', { t: 'each', price: 2.99 }, 0],
+  ['puffs', 'Protein puffs', '', 'treats', /protein puffs?/, 'popcorn', null, 0],
+  ['cake', 'Homemade plain cake', '', 'treats', /plain cake/, 'pudding', null, 0]
 ].map(a => ({ id: a[0], en: a[1], ar: a[2], cat: a[3], kw: a[4], icon: a[5], buy: a[6], use: a[7] }));
 
 /* Extra foods: about 1,000 typical portions, approximate calories */
@@ -1008,193 +1005,193 @@ const FOOD_DB = ([["Manoushe zaatar (whole)",550,"bread"],["Manoushe zaatar (hal
 /* Shawki's tips. Picked by context, never by AI. */
 const TIPS = {
   morning: [
-    ['Morning! A glass of water before breakfast wakes up your body.', 'صباح الخير! كبّاية مي قبل الفطور بتفيّق جسمك.'],
-    ['Breakfast first, phone second. Your day starts better that way.', 'الفطور أول، والتلفون بعدين. نهارك بيبلش أحسن.'],
-    ['Eat slowly this morning. It takes 20 minutes to feel full.', 'كول على مهلك. الشبع بياخد 20 دقيقة.'],
-    ['Today is a new plate. Yesterday is done.', 'اليوم صحن جديد. مبارح خلص.'],
-    ['Take the stairs once today. Small wins count.', 'طلاع الدرج مرة اليوم. الإنجازات الصغيرة بتحسب.'],
-    ['Pack your snack now so you are ready at 11.', 'حضّر السناك هلق لتكون جاهز عالـ11.']
+    ['Morning! A glass of water before breakfast wakes up your body.', ''],
+    ['Breakfast first, phone second. Your day starts better that way.', ''],
+    ['Eat slowly this morning. It takes 20 minutes to feel full.', ''],
+    ['Today is a new plate. Yesterday is done.', ''],
+    ['Take the stairs once today. Small wins count.', ''],
+    ['Pack your snack now so you are ready at 11.', '']
   ],
   midday: [
-    ['Lunch time is coming. Fill half your plate with salad.', 'قرب الغدا. عبّي نص صحنك سلطة.'],
-    ['Feeling tired? Try a 10-minute walk after lunch.', 'تعبان؟ جرّب مشوار 10 دقايق بعد الغدا.'],
-    ['Thirsty often feels like hungry. Drink water first.', 'العطش أوقات بيشبه الجوع. اشرب مي أول.'],
-    ['You are doing great. Keep the rhythm going.', 'ماشي تمام. كفّي على هالإيقاع.'],
-    ['Lemon and spices add taste with no extra calories.', 'الحامض والبهارات بيزيدوا طعمة بلا سعرات.']
+    ['Lunch time is coming. Fill half your plate with salad.', ''],
+    ['Feeling tired? Try a 10-minute walk after lunch.', ''],
+    ['Thirsty often feels like hungry. Drink water first.', ''],
+    ['You are doing great. Keep the rhythm going.', ''],
+    ['Lemon and spices add taste with no extra calories.', '']
   ],
   evening: [
-    ['Evening! Dinner is light today. Enjoy every bite.', 'مسا الخير! العشا خفيف اليوم. استمتع بكل لقمة.'],
-    ['Try to finish eating 2 to 3 hours before bed.', 'حاول تخلص أكل قبل النوم بساعتين لتلاتة.'],
-    ['Good sleep helps you lose weight. Aim for 7 hours.', 'النوم المنيح بيساعد بالتنحيف. حاول 7 ساعات.'],
-    ['Craving something sweet? A cup of tea with cinnamon helps.', 'بدك شي حلو؟ كبّاية شاي مع قرفة بتساعد.'],
-    ['Look at what you did today. That is progress.', 'شوف شو عملت اليوم. هيدا تقدّم.']
+    ['Evening! Dinner is light today. Enjoy every bite.', ''],
+    ['Try to finish eating 2 to 3 hours before bed.', ''],
+    ['Good sleep helps you lose weight. Aim for 7 hours.', ''],
+    ['Craving something sweet? A cup of tea with cinnamon helps.', ''],
+    ['Look at what you did today. That is progress.', '']
   ],
   water: [
-    ['Your water is behind. Grab a glass now.', 'المي ناقصة. خود كبّاية هلق.'],
-    ['Keep a bottle on your desk. You will drink more without trying.', 'خلّي قنينة مي عالمكتب. رح تشرب أكتر بلا ما تنتبه.'],
-    ['Halfway on water. Keep sipping.', 'وصلت لنص المي. كفّي.']
+    ['Your water is behind. Grab a glass now.', ''],
+    ['Keep a bottle on your desk. You will drink more without trying.', ''],
+    ['Halfway on water. Keep sipping.', '']
   ],
   steps: [
-    ['A short walk now gets you closer to your steps goal.', 'مشوار قصير هلق بيقرّبك من هدف الخطوات.'],
-    ['Walk while you talk on the phone. Easy steps.', 'امشي وإنت عم تحكي عالتلفون. خطوات سهلة.'],
-    ['Park a bit further today. Extra steps for free.', 'صفّ السيارة أبعد شوي اليوم. خطوات زيادة ببلاش.']
+    ['A short walk now gets you closer to your steps goal.', ''],
+    ['Walk while you talk on the phone. Easy steps.', ''],
+    ['Park a bit further today. Extra steps for free.', '']
   ],
   streak: [
-    ['{n} days in a row. That is a real habit forming.', '{n} أيام ورا بعض. هيدي عادة عم تتكوّن.'],
-    ['Your streak is {n} days. Let us make it {m}.', 'سلسلتك {n} أيام. يلا نخليها {m}.']
+    ['{n} days in a row. That is a real habit forming.', ''],
+    ['Your streak is {n} days. Let us make it {m}.', '']
   ],
   back: [
-    ['Welcome back! One missed day changes nothing. Start with breakfast.', 'أهلا فيك! يوم واحد ما بيغيّر شي. بلّش بالفطور.'],
-    ['Good to see you again. Today counts more than yesterday.', 'منيح إنك رجعت. اليوم أهم من مبارح.']
+    ['Welcome back! One missed day changes nothing. Start with breakfast.', ''],
+    ['Good to see you again. Today counts more than yesterday.', '']
   ],
   done: [
-    ['All plates done today. Proud of you!', 'خلصت كل الصحون اليوم. فخورين فيك!'],
-    ['Full day done. Rest well, tomorrow is another good one.', 'خلص النهار كامل. ارتاح، بكرا نهار حلو كمان.']
+    ['All plates done today. Proud of you!', ''],
+    ['Full day done. Rest well, tomorrow is another good one.', '']
   ],
   general: [
-    ['Cook once, eat twice. Make extra chicken for tomorrow.', 'اطبخ مرة وكول مرتين. زيد دجاج لبكرا.'],
-    ['Measure your oil with a spoon. Oil adds up fast.', 'قيس الزيت بالمعلقة. الزيت بيزيد بسرعة.'],
-    ['Weigh yourself once a week, same day, same time.', 'اوزن حالك مرة بالأسبوع، نفس اليوم ونفس الوقت.'],
-    ['Plan your flex meal for your biggest social night.', 'خطط وجبتك الحرة لأكبر سهرة عندك.'],
-    ['Shopping today? Stick to your list and skip the snack aisle.', 'رايح تتسوق؟ التزم باللائحة وما تمرق بقسم السناكات.'],
-    ['Grilled, baked or boiled beats fried every time.', 'المشوي والمخبوز والمسلوق أحسن من المقلي دايما.'],
-    ['Use a smaller plate. Same food, feels like more.', 'استعمل صحن أصغر. نفس الأكل، بيبين أكتر.'],
-    ['Protein at every meal keeps you full longer.', 'البروتين بكل وجبة بيخليك شبعان أكتر.']
+    ['Cook once, eat twice. Make extra chicken for tomorrow.', ''],
+    ['Measure your oil with a spoon. Oil adds up fast.', ''],
+    ['Weigh yourself once a week, same day, same time.', ''],
+    ['Plan your flex meal for your biggest social night.', ''],
+    ['Shopping today? Stick to your list and skip the snack aisle.', ''],
+    ['Grilled, baked or boiled beats fried every time.', ''],
+    ['Use a smaller plate. Same food, feels like more.', ''],
+    ['Protein at every meal keeps you full longer.', '']
   ]
 };
 // More tips (written ahead of time, no AI in the app). [English, Lebanese Arabic]
 const TIPS_MORE = {
   morning: [
-    ['Put tomorrow’s breakfast in the fridge tonight. Mornings get easier.', 'حضّر فطور بكرا بالبراد من الليلة. الصبحيات بتصير أسهل.'],
-    ['Sit down for breakfast, even for five minutes.', 'اقعد وانت عم تفطر، ولو خمس دقايق.'],
-    ['Add cucumber and tomato to breakfast. More crunch, same calories.', 'زيد خيار وبندورة عالفطور. قرمشة أكتر بنفس السعرات.'],
-    ['Weigh in before breakfast, then forget the number for the day.', 'اوزن حالك قبل الفطور، وبعدين انسى الرقم طول النهار.'],
-    ['Coffee is fine. Keep the sugar on the side, or skip it.', 'القهوة ما فيها شي. خلّي السكر عالجنب أو بلاه.'],
-    ['A protein breakfast keeps you full until your snack.', 'فطور فيه بروتين بيشبّعك لوقت السناك.'],
-    ['Pack your morning snack before you leave the house.', 'حطّ سناك الصبح بالشنطة قبل ما تفلّ من البيت.'],
-    ['Start small today: one good meal, then the next.', 'ابدأ صغير اليوم: وجبة منيحة، وبعدها اللي بعدها.'],
-    ['Boiled eggs keep for 4 days in the fridge. Make a batch.', 'البيض المسلوق بيضلّ 4 أيام بالبراد. اسلق كمية.'],
-    ['Labneh with za’atar is a classic. Measure the oil with a spoon.', 'لبنة وزعتر كلاسيك. قيس الزيت بالملعقة.'],
-    ['Open the curtains and drink a glass of water. Good start.', 'افتح البرادي واشرب كبّاية مي. بداية حلوة.'],
-    ['Late night yesterday? Breakfast still comes first.', 'سهرت مبارح؟ الفطور بعدو أول شي.'],
-    ['Plan where you’ll eat lunch today. It helps you stick to it.', 'خطّط وين رح تتغدّى اليوم. بتساعدك تلتزم.'],
-    ['Whole grain bread keeps you full longer than white.', 'الخبز الأسمر بيشبّع أكتر من الأبيض.'],
-    ['Stretch for two minutes while the kettle boils.', 'تمطّى دقيقتين وانت ناطر الغلاية.'],
-    ['Check today’s meals in Plan so nothing surprises you.', 'شوف وجبات اليوم بالخطة لحتى ما يفاجئك شي.'],
+    ['Put tomorrow’s breakfast in the fridge tonight. Mornings get easier.', ''],
+    ['Sit down for breakfast, even for five minutes.', ''],
+    ['Add cucumber and tomato to breakfast. More crunch, same calories.', ''],
+    ['Weigh in before breakfast, then forget the number for the day.', ''],
+    ['Coffee is fine. Keep the sugar on the side, or skip it.', ''],
+    ['A protein breakfast keeps you full until your snack.', ''],
+    ['Pack your morning snack before you leave the house.', ''],
+    ['Start small today: one good meal, then the next.', ''],
+    ['Boiled eggs keep for 4 days in the fridge. Make a batch.', ''],
+    ['Labneh with za’atar is a classic. Measure the oil with a spoon.', ''],
+    ['Open the curtains and drink a glass of water. Good start.', ''],
+    ['Late night yesterday? Breakfast still comes first.', ''],
+    ['Plan where you’ll eat lunch today. It helps you stick to it.', ''],
+    ['Whole grain bread keeps you full longer than white.', ''],
+    ['Stretch for two minutes while the kettle boils.', ''],
+    ['Check today’s meals in Plan so nothing surprises you.', ''],
   ],
   midday: [
-    ['Eat lunch away from your screen. You’ll notice when you’re full.', 'تغدّى بعيد عن الشاشة. بتحسّ إيمتى شبعت.'],
-    ['Start lunch with the salad, then the rest.', 'بلّش الغدا بالسلطة، وبعدين الباقي.'],
-    ['Ordering out? Grilled beats fried. Ask for sauce on the side.', 'عم تطلب أكل؟ المشوي أحسن من المقلي. اطلب الصلصة عالجنب.'],
-    ['Hungry before lunch? Drink water first, then decide.', 'جوعان قبل الغدا؟ اشرب مي أول، وبعدين قرّر.'],
-    ['Half your plate vegetables, a quarter protein, a quarter carbs.', 'نص الصحن خضار، ربع بروتين، ربع نشويات.'],
-    ['A ten-minute walk after lunch helps you feel lighter.', 'مشوار عشر دقايق بعد الغدا بيخلّيك تحسّ أخفّ.'],
-    ['Stew days are great days. Go easy on the rice.', 'أيام اليخنة حلوة. خفّف الرز.'],
-    ['Put your fork down between bites. Lunch tastes better slowly.', 'حطّ الشوكة بين اللقمات. الغدا أطيب على مهل.'],
-    ['Pickles and lemon add flavour for almost no calories.', 'الكبيس والحامض بيزيدوا طعمة بلا سعرات تقريباً.'],
-    ['Working late? Take your afternoon snack with you.', 'شغلك طويل؟ خود سناك العصر معك.'],
-    ['If a meal didn’t go to plan, the next one is a fresh start.', 'إذا وجبة ما مشيت متل الخطة، اللي بعدها بداية جديدة.'],
-    ['Leftovers count. Tick the meal if it matches your plan.', 'البقايا بتنحسب. علّم الوجبة إذا متل خطتك.'],
-    ['Fresh herbs make any salad better: mint, parsley, coriander.', 'الأعشاب الطازة بتحلّي أي سلطة: نعنع، بقدونس، كزبرة.'],
-    ['Tired after lunch? A glass of water and a short walk help.', 'تعبان بعد الغدا؟ كبّاية مي ومشوار صغير بيساعدوا.'],
+    ['Eat lunch away from your screen. You’ll notice when you’re full.', ''],
+    ['Start lunch with the salad, then the rest.', ''],
+    ['Ordering out? Grilled beats fried. Ask for sauce on the side.', ''],
+    ['Hungry before lunch? Drink water first, then decide.', ''],
+    ['Half your plate vegetables, a quarter protein, a quarter carbs.', ''],
+    ['A ten-minute walk after lunch helps you feel lighter.', ''],
+    ['Stew days are great days. Go easy on the rice.', ''],
+    ['Put your fork down between bites. Lunch tastes better slowly.', ''],
+    ['Pickles and lemon add flavour for almost no calories.', ''],
+    ['Working late? Take your afternoon snack with you.', ''],
+    ['If a meal didn’t go to plan, the next one is a fresh start.', ''],
+    ['Leftovers count. Tick the meal if it matches your plan.', ''],
+    ['Fresh herbs make any salad better: mint, parsley, coriander.', ''],
+    ['Tired after lunch? A glass of water and a short walk help.', ''],
   ],
   evening: [
-    ['Dinner done? Brush your teeth. It tells your brain the kitchen is closed.', 'خلصت العشا؟ فرشي سنانك. بتقول لراسك إنو المطبخ سكّر.'],
-    ['Tomorrow’s lunch: pack it tonight while you clean up.', 'غدا بكرا: حضّره الليلة وانت عم توضّب.'],
-    ['Craving something sweet? Herbal tea first, then see.', 'بدّك شي حلو؟ شاي أعشاب أول، وبعدين شوف.'],
-    ['Eat dinner at the table, not on the sofa.', 'تعشّى عالطاولة، مش عالكنباي.'],
-    ['Try to finish dinner 3 hours before you sleep.', 'حاول تخلّص العشا قبل النوم بـ3 ساعات.'],
-    ['Going out tonight? Look at the menu before you go.', 'طالع الليلة؟ شوف المنيو قبل ما تروح.'],
-    ['Good sleep helps weight loss. Phone down 30 minutes before bed.', 'النوم المنيح بيساعد بالتنحيف. حطّ التلفون قبل النوم بنص ساعة.'],
-    ['Check tomorrow’s menu and take out what you need from the freezer.', 'شوف منيو بكرا وطلّع اللي بدك ياه من الفريزر.'],
-    ['Light dinner, good sleep, easier morning.', 'عشا خفيف، نوم منيح، صبحية أسهل.'],
-    ['Watching TV? Keep snacks in the kitchen, not next to you.', 'عم تحضر تلفزيون؟ خلّي السناكات بالمطبخ، مش حدّك.'],
-    ['Write down one thing that went well today.', 'اكتب شغلة وحدة مشيت منيح اليوم.'],
-    ['Family dinner? Serve yourself first, with your portion.', 'عشا مع العيلة؟ حطّ لحالك أول، حصتك بس.'],
-    ['Still hungry after dinner? Cucumber or carrot sticks are free.', 'بعدك جوعان بعد العشا؟ الخيار أو الجزر ببلاش.'],
-    ['Tomorrow is a new day on your plan. Rest well.', 'بكرا نهار جديد بخطتك. ارتاح منيح.'],
+    ['Dinner done? Brush your teeth. It tells your brain the kitchen is closed.', ''],
+    ['Tomorrow’s lunch: pack it tonight while you clean up.', ''],
+    ['Craving something sweet? Herbal tea first, then see.', ''],
+    ['Eat dinner at the table, not on the sofa.', ''],
+    ['Try to finish dinner 3 hours before you sleep.', ''],
+    ['Going out tonight? Look at the menu before you go.', ''],
+    ['Good sleep helps weight loss. Phone down 30 minutes before bed.', ''],
+    ['Check tomorrow’s menu and take out what you need from the freezer.', ''],
+    ['Light dinner, good sleep, easier morning.', ''],
+    ['Watching TV? Keep snacks in the kitchen, not next to you.', ''],
+    ['Write down one thing that went well today.', ''],
+    ['Family dinner? Serve yourself first, with your portion.', ''],
+    ['Still hungry after dinner? Cucumber or carrot sticks are free.', ''],
+    ['Tomorrow is a new day on your plan. Rest well.', ''],
   ],
   water: [
-    ['Keep a bottle on your desk. You’ll drink without thinking.', 'خلّي قنينة مي عالمكتب. بتشرب بلا ما تفكّر.'],
-    ['A glass of water with every meal adds up fast.', 'كبّاية مي مع كل وجبة بتتجمّع بسرعة.'],
-    ['Add lemon, mint or cucumber to your water for taste.', 'زيد حامض أو نعنع أو خيار عالمي للطعمة.'],
-    ['Thirsty often feels like hungry. Drink first.', 'العطش كتير بيشبه الجوع. اشرب أول.'],
-    ['Halfway through the day? Aim for half your water too.', 'وصلت لنص النهار؟ خلّي المي كمان عالنص.'],
-    ['Tea without sugar counts towards your water.', 'الشاي بلا سكر بينحسب من المي.'],
-    ['Hot outside? Drink a little more today.', 'شوب برّا؟ اشرب شوي أكتر اليوم.'],
-    ['Set a glass of water next to your bed for the morning.', 'حطّ كبّاية مي حدّ تختك للصبح.'],
-    ['Tap a glass on Today each time you finish one.', 'كبوس على كبّاية بصفحة اليوم كل ما تخلّص وحدة.'],
-    ['Sparkling water without sugar is fine too.', 'المي الغازية بلا سكر كمان ماشية.'],
+    ['Keep a bottle on your desk. You’ll drink without thinking.', ''],
+    ['A glass of water with every meal adds up fast.', ''],
+    ['Add lemon, mint or cucumber to your water for taste.', ''],
+    ['Thirsty often feels like hungry. Drink first.', ''],
+    ['Halfway through the day? Aim for half your water too.', ''],
+    ['Tea without sugar counts towards your water.', ''],
+    ['Hot outside? Drink a little more today.', ''],
+    ['Set a glass of water next to your bed for the morning.', ''],
+    ['Tap a glass on Today each time you finish one.', ''],
+    ['Sparkling water without sugar is fine too.', ''],
   ],
   steps: [
-    ['Take the stairs today, even one floor.', 'طلاع عالدرج اليوم، ولو طابق واحد.'],
-    ['Walk while you talk on the phone. Easy steps.', 'امشي وانت عم تحكي عالتلفون. خطوات سهلة.'],
-    ['Park a little further away. Every step counts.', 'صفّ السيارة أبعد شوي. كل خطوة بتنحسب.'],
-    ['A 15-minute walk is about 1,500 to 2,000 steps.', 'مشوار ربع ساعة حوالي 1,500 لـ2,000 خطوة.'],
-    ['Invite a friend for a walk instead of a coffee.', 'عزوم صاحبك على مشوار بدل قهوة.'],
-    ['Walk to the shop for the small things on your list.', 'امشي عالدكان للغراض الزغار عاللائحة.'],
-    ['Stand up and move for two minutes every hour.', 'وقّف وتحرّك دقيقتين كل ساعة.'],
-    ['Evening walks help you sleep better too.', 'مشاوير المسا بتساعدك تنام أحسن كمان.'],
-    ['Put on music and walk until two songs end.', 'شغّل موسيقى وامشي لتخلص غنّيتين.'],
-    ['Short on steps? A walk around the block after dinner helps.', 'ناقصك خطوات؟ لفّة حول البناية بعد العشا بتساعد.'],
+    ['Take the stairs today, even one floor.', ''],
+    ['Walk while you talk on the phone. Easy steps.', ''],
+    ['Park a little further away. Every step counts.', ''],
+    ['A 15-minute walk is about 1,500 to 2,000 steps.', ''],
+    ['Invite a friend for a walk instead of a coffee.', ''],
+    ['Walk to the shop for the small things on your list.', ''],
+    ['Stand up and move for two minutes every hour.', ''],
+    ['Evening walks help you sleep better too.', ''],
+    ['Put on music and walk until two songs end.', ''],
+    ['Short on steps? A walk around the block after dinner helps.', ''],
   ],
   streak: [
-    ['{n} days in a row. Small steps, every day.', '{n} أيام ورا بعض. خطوات صغيرة، كل يوم.'],
-    ['{n} days and going. You make it look easy.', '{n} أيام وكمّل. عم تخلّيها تبيّن سهلة.'],
-    ['{n} days in a row. Your future self says thanks.', '{n} أيام ورا بعض. انت بالمستقبل عم تقلّك شكراً.'],
-    ['{n} days strong. Keep the chain going today.', '{n} أيام قوية. كمّل السلسلة اليوم.'],
-    ['{n} days! Habits are built exactly like this.', '{n} أيام! العادات بتنبنى هيك بالزبط.'],
-    ['{n} days in a row. Celebrate with something that isn’t food.', '{n} أيام ورا بعض. احتفل بشي مش أكل.'],
+    ['{n} days in a row. Small steps, every day.', ''],
+    ['{n} days and going. You make it look easy.', ''],
+    ['{n} days in a row. Your future self says thanks.', ''],
+    ['{n} days strong. Keep the chain going today.', ''],
+    ['{n} days! Habits are built exactly like this.', ''],
+    ['{n} days in a row. Celebrate with something that isn’t food.', ''],
   ],
   back: [
-    ['Good to see you. Just tick your next meal.', 'منيح إنك رجعت. علّم الوجبة الجاي بس.'],
-    ['Nobody is perfect. Today is what counts.', 'ما في حدا كامل. اليوم هو اللي بيحسب.'],
-    ['Back again. Your plan is right where you left it.', 'رجعت. خطتك محلّ ما تركتها.'],
-    ['A break happens. Let’s pick up with the next meal.', 'بيصير في وقفة. يلّا نكمّل بالوجبة الجاي.'],
-    ['Welcome back! Drink a glass of water and look at today’s plan.', 'أهلا بعودتك! اشرب كبّاية مي وشوف خطة اليوم.'],
-    ['Off days don’t undo good weeks. Keep going.', 'الأيام الصعبة ما بتمحي أسابيع منيحة. كمّل.'],
+    ['Good to see you. Just tick your next meal.', ''],
+    ['Nobody is perfect. Today is what counts.', ''],
+    ['Back again. Your plan is right where you left it.', ''],
+    ['A break happens. Let’s pick up with the next meal.', ''],
+    ['Welcome back! Drink a glass of water and look at today’s plan.', ''],
+    ['Off days don’t undo good weeks. Keep going.', ''],
   ],
   done: [
-    ['Every meal ticked. That’s a great day.', 'كل الوجبات معلّمة. نهار رائع.'],
-    ['Day done, just as planned. Rest well tonight.', 'خلص النهار متل الخطة. ارتاح منيح الليلة.'],
-    ['Full day logged. Tomorrow, same again?', 'نهار كامل مسجّل. بكرا متلو؟'],
-    ['That’s how it’s done. See you tomorrow.', 'هيك بيكون. منشوفك بكرا.'],
-    ['All five meals today. Your plan is working with you.', 'الخمس وجبات اليوم. خطتك عم تشتغل معك.'],
-    ['You finished the day on plan. Be proud of that.', 'خلّصت النهار عالخطة. افتخر بحالك.'],
+    ['Every meal ticked. That’s a great day.', ''],
+    ['Day done, just as planned. Rest well tonight.', ''],
+    ['Full day logged. Tomorrow, same again?', ''],
+    ['That’s how it’s done. See you tomorrow.', ''],
+    ['All five meals today. Your plan is working with you.', ''],
+    ['You finished the day on plan. Be proud of that.', ''],
   ],
   general: [
-    ['Shop with your list. It saves money and calories.', 'تسوّق مع اللائحة. بتوفّر مصاري وسعرات.'],
-    ['Don’t shop hungry. Have your snack first.', 'ما تتسوّق وانت جوعان. كول سناكك أول.'],
-    ['Keep fruit where you can see it, and sweets out of sight.', 'خلّي الفاكهة قدّام عيونك، والحلو مخبّى.'],
-    ['Use a smaller plate. The same food looks like more.', 'استعمل صحن أصغر. نفس الأكل بيبيّن أكتر.'],
-    ['Measure oil with a spoon. That’s where calories hide.', 'قيس الزيت بالملعقة. هون بتتخبّى السعرات.'],
-    ['Grill, bake or steam. Frying adds a lot of calories.', 'اشوي، اخبز أو اطبخ عالبخار. القلي بيزيد سعرات كتير.'],
-    ['Weigh yourself once a week, same day, same time.', 'اوزن حالك مرة بالأسبوع، نفس اليوم ونفس الوقت.'],
-    ['Weight goes up and down day to day. Watch the trend.', 'الوزن بيطلع وبينزل من يوم ليوم. راقب الاتجاه.'],
-    ['Take your weekly photo in the same spot and light.', 'صوّر صورتك الأسبوعية بنفس المحل ونفس الضو.'],
-    ['Don’t like a meal? Use Mix and match to swap it.', 'ما حبّيت وجبة؟ استعمل بدّل الوجبة لتغيّرها.'],
-    ['Mark foods you don’t eat in Settings. Meals change to match.', 'علّم الأكل اللي ما بتاكله بالإعدادات. الوجبات بتتغيّر لتناسب.'],
-    ['Lock a meal you love, then shuffle the rest of the day.', 'قفّل وجبة بتحبّها، وغيّر باقي النهار.'],
-    ['Cook rice or quinoa for 3 days at once.', 'اطبخ رز أو كينوا لـ3 أيام مرة وحدة.'],
-    ['Marinate chicken on Sunday for the week.', 'تبّل الدجاج يوم الأحد للأسبوع.'],
-    ['Chop salad vegetables ahead. Salads happen when they’re ready.', 'قطّع خضار السلطة سلف. السلطة بتصير لما تكون جاهزة.'],
-    ['Sauces and dips add up. Use a spoon, not a pour.', 'الصلصات والغموس بتتجمّع. استعمل ملعقة، مش صبّ.'],
-    ['Eating out? Share a dessert or skip it.', 'عم تاكل برّا؟ قاسم الحلو أو بلاه.'],
-    ['At gatherings, fill your plate once with salad first.', 'بالعزايم، عبّي صحنك مرة وحدة وبلّش بالسلطة.'],
-    ['Juice is sugar without the fibre. Eat the fruit instead.', 'العصير سكر بلا ألياف. كول الفاكهة بدالو.'],
-    ['Nuts are healthy but small portions count. Count them out.', 'المكسرات صحية بس الحصة الصغيرة بتفرق. عدّها.'],
-    ['Plain yogurt plus fruit beats flavoured yogurt.', 'لبن سادة مع فاكهة أحسن من لبن بطعمات.'],
-    ['Read labels: calories per portion, not per pack.', 'اقرا العلبة: السعرات بالحصة، مش بالعلبة كلّها.'],
-    ['Hungry between meals? Raw vegetables are free.', 'جوعان بين الوجبات؟ الخضار النيّة ببلاش.'],
-    ['Sleep 7 to 8 hours. Tired days are hungry days.', 'نام 7 لـ8 ساعات. الأيام التعبانة أيام جوعانة.'],
-    ['Stress eating? Walk, call someone, or drink tea first.', 'عم تاكل من التوتر؟ امشي، اتصل بحدا، أو اشرب شاي أول.'],
-    ['Progress is more than kilos: clothes, energy and sleep count too.', 'التقدّم أكتر من الكيلوات: التياب والطاقة والنوم كمان.'],
-    ['Plan your flex meal for the day you’ll go out.', 'خطّط الوجبة الحرّة لنهار طلعتك.'],
-    ['Your grocery list follows your plan. Shop once a week.', 'لائحة التسوّق بتمشي مع خطتك. تسوّق مرة بالأسبوع.'],
-    ['Tap × on grocery items you already have at home.', 'كبوس × عالأغراض اللي عندك بالبيت.'],
-    ['Taking a medication or have a condition? Check your plan with your doctor.', 'عم تاخد دوا أو عندك حالة صحية؟ راجع خطتك مع الدكتور.'],
-    ['One slow week isn’t failure. Keep showing up.', 'أسبوع بطيء مش فشل. كمّل.'],
-    ['Back up your data in Settings once in a while.', 'اعمل نسخة من معلوماتك بالإعدادات كل فترة.'],
+    ['Shop with your list. It saves money and calories.', ''],
+    ['Don’t shop hungry. Have your snack first.', ''],
+    ['Keep fruit where you can see it, and sweets out of sight.', ''],
+    ['Use a smaller plate. The same food looks like more.', ''],
+    ['Measure oil with a spoon. That’s where calories hide.', ''],
+    ['Grill, bake or steam. Frying adds a lot of calories.', ''],
+    ['Weigh yourself once a week, same day, same time.', ''],
+    ['Weight goes up and down day to day. Watch the trend.', ''],
+    ['Take your weekly photo in the same spot and light.', ''],
+    ['Don’t like a meal? Use Mix and match to swap it.', ''],
+    ['Mark foods you don’t eat in Settings. Meals change to match.', ''],
+    ['Lock a meal you love, then shuffle the rest of the day.', ''],
+    ['Cook rice or quinoa for 3 days at once.', ''],
+    ['Marinate chicken on Sunday for the week.', ''],
+    ['Chop salad vegetables ahead. Salads happen when they’re ready.', ''],
+    ['Sauces and dips add up. Use a spoon, not a pour.', ''],
+    ['Eating out? Share a dessert or skip it.', ''],
+    ['At gatherings, fill your plate once with salad first.', ''],
+    ['Juice is sugar without the fibre. Eat the fruit instead.', ''],
+    ['Nuts are healthy but small portions count. Count them out.', ''],
+    ['Plain yogurt plus fruit beats flavoured yogurt.', ''],
+    ['Read labels: calories per portion, not per pack.', ''],
+    ['Hungry between meals? Raw vegetables are free.', ''],
+    ['Sleep 7 to 8 hours. Tired days are hungry days.', ''],
+    ['Stress eating? Walk, call someone, or drink tea first.', ''],
+    ['Progress is more than kilos: clothes, energy and sleep count too.', ''],
+    ['Plan your flex meal for the day you’ll go out.', ''],
+    ['Your grocery list follows your plan. Shop once a week.', ''],
+    ['Tap × on grocery items you already have at home.', ''],
+    ['Taking a medication or have a condition? Check your plan with your doctor.', ''],
+    ['One slow week isn’t failure. Keep showing up.', ''],
+    ['Back up your data in Settings once in a while.', ''],
   ],
 };
 Object.keys(TIPS_MORE).forEach(k => { TIPS[k] = (TIPS[k] || []).concat(TIPS_MORE[k]); });
@@ -1202,17 +1199,17 @@ Object.keys(TIPS_MORE).forEach(k => { TIPS[k] = (TIPS[k] || []).concat(TIPS_MORE
 
 const BADGES = [
   // id, name EN, name AR, unit EN, unit AR, colour, glyph, levels
-  ['first', 'Meal ticker', 'مسجّل الوجبات', 'meals ticked', 'وجبة مسجّلة', '#D2572B', 'plate', [1, 25, 100, 300]],
-  ['fullday', 'Clean sweep', 'نهار كامل', 'full days', 'نهار كامل', '#D2572B', 'check', [1, 7, 30, 90]],
-  ['streak', 'Streak', 'ورا بعض', 'days in a row', 'يوم ورا بعض', '#F2A93B', 'flame', [3, 7, 21, 60]],
-  ['water', 'Well watered', 'مرتوي', 'days at your water goal', 'يوم بهدف المي', '#5AB4E5', 'drop', [1, 7, 30, 90]],
-  ['steps', 'Step it up', 'خطوة لقدام', 'days at your steps goal', 'يوم بهدف الخطوات', '#7A9A3A', 'steps', [1, 7, 30, 90]],
-  ['weigh', 'On the scale', 'عالميزان', 'weigh-ins', 'وزنة', '#7A9A3A', 'scale', [1, 10, 30, 60]],
-  ['kg', 'Lighter', 'أخف', 'kg since Day 1', 'كغ من أول يوم', '#7A9A3A', 'scale', [1, 3, 5, 10]],
-  ['photo', 'Snapshot', 'صورة', 'weekly photos', 'صورة أسبوعية', '#8A6BBE', 'camera', [1, 4, 12, 26]],
-  ['cart', 'Cart champion', 'بطل التسوق', 'full shopping lists', 'لائحة تسوق كاملة', '#8A6BBE', 'cart', [1, 4, 12, 26]]
+  ['first', 'Meal ticker', '', 'meals ticked', '', '#D2572B', 'plate', [1, 25, 100, 300]],
+  ['fullday', 'Clean sweep', '', 'full days', '', '#D2572B', 'check', [1, 7, 30, 90]],
+  ['streak', 'Streak', '', 'days in a row', '', '#F2A93B', 'flame', [3, 7, 21, 60]],
+  ['water', 'Well watered', '', 'days at your water goal', '', '#5AB4E5', 'drop', [1, 7, 30, 90]],
+  ['steps', 'Step it up', '', 'days at your steps goal', '', '#7A9A3A', 'steps', [1, 7, 30, 90]],
+  ['weigh', 'On the scale', '', 'weigh-ins', '', '#7A9A3A', 'scale', [1, 10, 30, 60]],
+  ['kg', 'Lighter', '', 'kg since Day 1', '', '#7A9A3A', 'scale', [1, 3, 5, 10]],
+  ['photo', 'Snapshot', '', 'weekly photos', '', '#8A6BBE', 'camera', [1, 4, 12, 26]],
+  ['cart', 'Cart champion', '', 'full shopping lists', '', '#8A6BBE', 'cart', [1, 4, 12, 26]]
 ];
-const TIER_NAMES = [['Bronze', 'برونزي'], ['Silver', 'فضي'], ['Gold', 'ذهبي'], ['Platinum', 'بلاتيني']];
+const TIER_NAMES = [['Bronze', ''], ['Silver', ''], ['Gold', ''], ['Platinum', '']];
 </script>
 <script>/* Drawn icons and characters (original artwork) */
 const FICON = {
@@ -1340,8 +1337,8 @@ const UI = {
 </script>
 <script>const I18N = {
   en: {
-    signupTitle: "Sign up", signupSub: "Tell me your name and your daily calories, then type the code you were given.", unlockTitle: "Welcome back!", unlockSub: "Shawki now has more meal plans. Type the code you were given to unlock them. Your meals, weight and photos stay as they are.", namePh: "Your first name", calLabel: "Daily calories", calDiet: "dietitian plan", calEst: "estimate", calHelp: "1,300, 1,400, 1,500, 1,700, 1,900, 2,200 and 2,300 come from your dietitian’s plans. Other numbers are estimates.", codeLabel: "Your code", codePh: "e.g. word-word-1234", startBtn: "Start", unlockBtn: "Unlock my plans", checking: "Checking…", codeBad: "That code doesn’t work. Check the spelling and try again.", codeNet: "Shawki needs the internet once to unlock your plans. Connect and try again.", needsNet: "Needs the internet once to unlock. After that it works offline.", healthNote: "Shawki is not medical advice. Check with your doctor first if you are under 18, pregnant, have diabetes or another medical condition, or have had an eating disorder.", deleteAll: "Delete everything", wipeConfirm: "This deletes your meals, weights, photos and plans on this phone. It can’t be undone. You’ll need your code to start again.", buildPlate: "Build your plate: pick one from each group", cat_protein: "Protein", cat_carbs: "Carbs", cat_vegetables: "Vegetables", cat_fat: "Fat", cat_dressing: "Dressing", cat_carb_or_fat: "Carb or fat", estMeal: "Estimate: these calories are not from your dietitian’s plan.", estimate: "estimate", planOption: "Plan option", adjustedNote: "Adjusted to 5 meals a day. Some meals and calories are estimates, not from your dietitian.", scaledNote: "Portions changed to fit {t} calories. This is an estimate, not from your dietitian.", fruitPortions: "What counts as 1 fruit", heightWhy: "Needed once to check your goal weight is healthy.", goalNeedsHeight: "Add your height so Shawki can check your goal weight is healthy.", goalTooLow: "That goal is below a healthy weight for your height. Pick {k} kg or more.", fastTitle: "You’re losing weight fast", fastBody: "That’s more than about 1 kg a week for 3 weeks. Slow and steady is safer. Check in with your dietitian, and make sure you’re eating every meal.", okThanks: "OK, thanks",
-    welcomeLater: 'Look around first', noPlanTitle: 'Let\u2019s add your meal plan', noPlanBody: 'Upload the spreadsheet from your dietitian (.xlsx or .csv). It stays on this phone only.',
+    retryPlans: 'Try again', signupTitle: "Sign up", signupSub: "Tell me your name and how many calories you eat a day, and I\u2019ll set up your plan.", namePh: "Your first name", calLabel: "Daily calories", calDiet: "dietitian plan", calEst: "estimate", calHelp: "1,300, 1,400, 1,500, 1,700, 1,900, 2,200 and 2,300 come from your dietitian’s plans. Other numbers are estimates.", startBtn: "Start", checking: "Checking…", codeNet: "Couldn\u2019t load your plans. Connect to the internet and try again.", healthNote: "Shawki is not medical advice. Check with your doctor first if you are under 18, pregnant, have diabetes or another medical condition, or have had an eating disorder.", deleteAll: "Delete everything", wipeConfirm: "This deletes your meals, weights, photos and plans on this phone. It can’t be undone. You’ll need your code to start again.", buildPlate: "Build your plate: pick one from each group", cat_protein: "Protein", cat_carbs: "Carbs", cat_vegetables: "Vegetables", cat_fat: "Fat", cat_dressing: "Dressing", cat_carb_or_fat: "Carb or fat", estMeal: "Estimate: these calories are not from your dietitian’s plan.", estimate: "estimate", planOption: "Plan option", adjustedNote: "Adjusted to 5 meals a day. Some meals and calories are estimates, not from your dietitian.", scaledNote: "Portions changed to fit {t} calories. This is an estimate, not from your dietitian.", fruitPortions: "What counts as 1 fruit", heightWhy: "Needed once to check your goal weight is healthy.", goalNeedsHeight: "Add your height so Shawki can check your goal weight is healthy.", goalTooLow: "That goal is below a healthy weight for your height. Pick {k} kg or more.", fastTitle: "You’re losing weight fast", fastBody: "That’s more than about 1 kg a week for 3 weeks. Slow and steady is safer. Check in with your dietitian, and make sure you’re eating every meal.", okThanks: "OK, thanks",
+    noPlanTitle: 'Let\u2019s add your meal plan', noPlanBody: 'Upload the spreadsheet from your dietitian (.xlsx or .csv). It stays on this phone only.',
     takePhoto: 'Take a photo', fromGallery: 'Choose from gallery', connectPhone: 'Connect phone', copyManual: 'Select the link and copy it.', stepsSynced: '{n} steps added from your phone',
     connectTitle: 'Connect your phone\u2019s steps', connectIntro: 'Your phone already counts your steps. Here\u2019s how to send them to Shawki.',
     iphoneTitle: 'iPhone (Apple Health)', iphoneSteps: 'Open the Shortcuts app and tap + to make a new shortcut.|Add \u201cFind Health Samples\u201d. Set Type to Steps and Start Date to Today.|Add \u201cCalculate Statistics\u201d and pick Sum.|Add \u201cURL\u201d. Paste your link below, then add the Sum result right after it.|Add \u201cOpen URLs\u201d. Name the shortcut \u201cShawki steps\u201d.|Run it once and allow Health access. Shawki opens with today\u2019s steps filled in.',
@@ -1388,7 +1385,7 @@ const UI = {
     badges: 'Badges', badgeNew: 'New badge: {b}',
     dailyCal: 'Your daily calories', kcalDay: 'calories a day', matchesPlan: 'This matches your {t} calories plan. Your meals are exactly as written.', backToPlan: 'Go back to {t}',
     lowWarn: 'This is very low. Please check with a doctor or dietitian before going under 1,200 calories a day.', calHint: 'Pick another number and portions grow or shrink to match.',
-    you: 'You', name: 'Name', language: 'Language', height: 'Height (cm)', heightHint: 'Used to work out km and calories burnt', planStarted: 'Plan started',
+    you: 'You', name: 'Name', height: 'Height (cm)', heightHint: 'Used to work out km and calories burnt', planStarted: 'Plan started',
     waterSteps: 'Water and steps', waterDay: 'Water a day', glassesLine: 'That’s {g} glasses of 250 ml', stepsGoal: 'Steps goal', stepsHow: 'On the Today screen, tap Connect phone to send steps from your iPhone\u2019s Health app, or type them yourself.',
     reminders: 'Meal reminders', notifTurnOn: 'Turn on reminders', notifOn: 'Reminders are on', notifBlocked: 'Pop-up reminders aren’t allowed here, so reminders show inside the app.', notifHint: 'Reminders show when Shawki is open.',
     foodsNo: 'Foods you don’t eat', foodsHint: 'Tap once for “don’t like”, twice for “allergy”, three times to undo. Meals and groceries change to match.',
@@ -1404,75 +1401,7 @@ const UI = {
     zesty: 'Zesty!', mealDown: '{a} done, {b} to go', leftShort: '{n} calories left', dayDoneTitle: 'All meals done!', dayDoneBody: 'The whole crew is proud of you today.', forkYeah: 'Fork yeah!',
     kgDownTitle: '{n} kg down since Day 1!', kgDownBody: 'Shawki, Limoun and Zaytoun are cheering for you.', sipTitle: 'Sip sip hooray!', waterDone: 'Water goal done for today.', waterHalf: 'Halfway there. {n} glasses to go.',
     prevWeek: "Previous week", nextWeek: "Next week", kcalOnDate: "{k} calories on {d}", planDayN: "Plan day {d}", shopNow: "Shopping now", groDates: "{a} to {b}: the same meals as in your Plan.", groAuto2: "Built from your meals. Tap × on anything you don’t need to buy.", dontNeed: "Don’t need {f}", removedN: "Removed ({n})", putBack: "Put back", unpriced2: "+ {n} items have no price yet", searchOnline: "Search online for “{q}”", needsNetShort: "Needs the internet", per100: "{k} calories per 100 g", perPortion: "{k} calories per portion", howManyGrams: "How many grams?", howMany: "How many portions?", searching: "Searching…", offSource: "From Open Food Facts. Calories are per 100 g.", offNone: "Nothing found online. Try another word, or add it with your own calories.", offFail: "Couldn’t search online. Check your internet and try again.", locked: "Not yet", nextAt: "Next level at {n}", remWeighTitle: "Morning weigh-in", remWeighBody: "Step on the scale before breakfast and log it.", remPhotoTitle: "Weekly photo", remPhotoBody: "It’s Monday: time for this week’s photo.", mondaySix: "Mondays at 6:00 AM", addToCalendar: "Add reminders to my phone’s calendar", calendarHint: "Downloads a calendar file with your meal times, the morning weigh-in and the Monday photo. Open it to add them. These reminders work even when Shawki is closed.", swapToday: "Swap for this day only", notifTurnOn: "Turn on in-app reminders", notifHint: "In-app reminders only show while Shawki is open. Use the calendar button for reminders when it’s closed.", deleteAll: "Delete everything", sameDay1: "Same as Day 1", reviewFound1: "Found 1 day, {m} meals, {r} recipes, {f} flex meals and {s} swaps.", contains: "Contains {f}", stepsMore: "{n} more steps: about a {m}-minute walk", burntNote: "Calories burnt are for your info. They don’t add to your food for the day.", ownPh: "Type an item, then tap +", firstWeigh: "Log your first weight to see your progress. Weigh in the morning, after using the toilet, before food.", backBody: "Everyone has off days. One day doesn’t undo a week. Today is a fresh start.", forkYeah: "Yalla!", mainMenu: "Main menu", photoAltFirst: "Your Day 1 photo", photoAltLatest: "Your latest photo", heightRange: "Height must be between 120 and 230 cm.", chartLabel: "Weight chart. Use Tab to move between weigh-ins.", chartSum: "From {a} {u} on {d} to {b} {u} now, over {n} weigh-ins.", scanBarcode: "Scan a barcode", scanHint: "Point the camera at the barcode on the pack. Needs the internet to find the calories.", typeBarcode: "Or type the barcode number", scanLoading: "Getting the scanner ready…", scanNoCam: "Couldn’t open the camera. Allow camera access, or type the barcode number below.", scanNotFound: "Product not found", scanNotFoundBody: "Type the name and the calories from the label once. Shawki will remember this barcode next time.", favOn: "☆ Save as a favourite", favOff: "★ Remove from favourites", ciTitle: "Your week with Shawki", ciMeals: "{n} meals ticked", ciWater: "{n} days at your water goal", ciSteps: "{n} steps a day on average", ciWeight: "{n} kg change this week", ciWeighIn: "Weigh in this week to see your trend", ciGreat: "Brilliant week. Keep the rhythm going.", ciKeep: "Every week is a fresh start. Pick one small thing to do better this week.", a2hsTitle: "Add Shawki to your home screen", a2hsIos: "In Safari, tap Share, then “Add to Home Screen”. Shawki then opens like an app, full screen.", a2hsAndroid: "In Chrome, tap ⋮, then “Install app” or “Add to Home screen”. Shawki then opens like an app, full screen.", a2hsBtn: "Install Shawki", photoAltWeek: "Your photo from {d}",
-    balTitle: 'Keep the day at {t} calories?', overTitle: 'This takes the day over {t} calories', underTitle: 'This leaves the day under {t} calories', balMore: 'The new {m} has {n} more calories.', balLess: 'The new {m} has {n} fewer calories.', balSuggest: 'Shawki suggests changing meals you haven’t eaten yet:', balPartial: 'Shawki can make up part of it by changing:', balAfter: 'The day will add up to {k} calories.', overNote: 'The day would come to about {k} calories: {n} over your {t}.', underNote: 'The day would come to about {k} calories: {n} under your {t}.', balYes: 'Swap and use these', balYesPart: 'Swap and change these', balJust: 'Only swap the {m}', balAnyway: 'Swap anyway', balDone: 'Swapped. The day still adds up.', insteadOf: 'instead of {a}', estShare: '{n} of these calories are estimates', levelName: '{k} calories a day', topUp: '(added to reach {t})', meals1: 'used in 1 meal', nPieces1: '1 piece', oops: 'Something went wrong', oopsBody: 'Shawki hit a problem showing this screen. Your meals, weight and photos are safe.', oopsBtn: 'Fix it and go to Today', calPendDiet: 'Your dietitian has a {k}-calorie plan. Tap Confirm to switch to it.', calPendEst: 'There’s no {k}-calorie plan from your dietitian, so Shawki will resize the closest plan. Those portions are estimates.', calConfirm: 'Confirm {k}', calSaved: 'Daily calories set to {k}', kcalExplain: 'Food labels often say kcal. It means the same as calories.', startedOn: 'Started on {d}', dayOfPlan: 'Day {n} of your plan', notStarted: 'Starts soon', restartPlan: 'Start again from today', restartBody: 'Your plan goes back to Day 1 today. Your meals, weight, photos and badges stay as they are.', restartYes: 'Start again', restarted: 'Your plan starts again today', hideNums: 'Hide my weight numbers', hideNumsHint: 'Progress shows habits instead of kilos. You can still log your weight.', hiddenTitle: 'Weigh-ins logged: {n}', hiddenBody: 'Last one on {d}. Numbers are hidden in Settings.', remindersHint: 'These show while Shawki is open. To get them when it’s closed, add them to your phone’s calendar below.', remLogTitle: 'Log your meals', remLogBody: 'Good morning! Tick each meal in Shawki when you eat it.', openToday: 'Open Today', noneOfThese: 'I don’t eat any of these', eatAllAgain: 'I eat these again', yourPlanSec: 'Your meal plan', planFromCal: 'Set by your daily calories above: a 7-day menu you can mix and match.', planOwn: 'Your own plan · {n} days', backToLevel: 'Go back to my calories plan', ownPlanQ: 'Have your own plan from a dietitian?', ownPlanHint: 'Upload it as a spreadsheet. It stays on this phone only.', pricesLine2: 'Average prices from {s}, checked every Sunday. Last update: {d}.', pricesHint: 'Updating prices needs the internet. They’re a guide: the shop’s price can differ.', soFar: 'so far', unpriced1: '1 item has no price yet', unpriced2: '{n} items have no price yet', rerollDay: 'Shuffle meals', rerollHint: 'Pick new meals for everything you haven’t locked', rerollNone: 'All meals are locked or eaten', rerolled: 'New meals picked. The day still adds up.', lockMeal: 'Lock', lockedMeal: 'Locked', lookAroundHint: 'See how Shawki works. You’ll need the code to get your meal plans.', noPlanBody2: 'Type the code you were given to get your meal plans, or upload a plan from your dietitian (.xlsx or .csv).', enterCode: 'Enter my code', notNow: 'Not now', matchesPlan: 'You’re on the {t}-calorie plan.', reminders: 'In-app reminders', groFromToday: 'Shop from today instead', codeTitle: 'Your code', codeSub: 'Type the code you were given to unlock your meal plans.'
-  },
-  ar: {
-    signupTitle: "تسجيل", signupSub: "قلّي اسمك وكم سعرة بدك باليوم، وبعدين اكتب الرمز يلي عطوك ياه.", unlockTitle: "أهلا فيك من جديد!", unlockSub: "صار في خطط أكل أكتر بشوقي. اكتب الرمز يلي عطوك ياه لتفتحها. وجباتك ووزنك وصورك بيضلّوا متل ما هني.", namePh: "اسمك الأول", calLabel: "السعرات باليوم", calDiet: "خطة أخصائية", calEst: "تقدير", calHelp: "1,300 و1,400 و1,500 و1,700 و1,900 و2,200 و2,300 من خطط أخصائية التغذية. الأرقام التانية تقدير.", codeLabel: "الرمز", codePh: "مثلا word-word-1234", startBtn: "يلا نبلّش", unlockBtn: "افتح خططي", checking: "عم نتأكد…", codeBad: "هالرمز مش صحيح. تأكد من الكتابة وجرّب مرة تانية.", codeNet: "شوقي بحاجة للإنترنت مرة وحدة ليفتح خططك. اتصل وجرّب مرة تانية.", needsNet: "بحاجة للإنترنت مرة وحدة ليفتح. بعدها بيشتغل بلا إنترنت.", healthNote: "شوقي مش نصيحة طبية. استشير طبيبك أول إذا عمرك أقل من 18، أو حامل، أو عندك سكري أو حالة طبية تانية، أو كان عندك اضطراب بالأكل.", deleteAll: "امحي كل شي", wipeConfirm: "هيدا بيمحي وجباتك وأوزانك وصورك وخططك على هالتلفون. ما فيك ترجّعها. رح تحتاج الرمز لتبلّش من جديد.", buildPlate: "ركّب صحنك: اختار وحدة من كل مجموعة", cat_protein: "بروتين", cat_carbs: "نشويات", cat_vegetables: "خضرا", cat_fat: "دهون", cat_dressing: "صلصة", cat_carb_or_fat: "نشويات أو دهون", estMeal: "تقدير: هالسعرات مش من خطة أخصائية التغذية.", estimate: "تقدير", planOption: "خيار من الخطة", adjustedNote: "تعدّلت لـ5 وجبات باليوم. في وجبات وسعرات تقديرية، مش من أخصائية التغذية.", scaledNote: "الحصص تغيّرت لتناسب {t} سعرة. هيدا تقدير، مش من أخصائية التغذية.", fruitPortions: "شو يعني حصة فواكه وحدة", heightWhy: "منحتاجه مرة وحدة لنتأكد إنو وزنك المطلوب صحي.", goalNeedsHeight: "زيد طولك ليتأكد شوقي إنو وزنك المطلوب صحي.", goalTooLow: "هالوزن أقل من الوزن الصحي لطولك. اختار {k} كغ أو أكتر.", fastTitle: "عم تخسر وزن بسرعة", fastBody: "هيدا أكتر من حوالي كيلو بالأسبوع لـ3 أسابيع. شوي شوي أأمن. حاكي أخصائية التغذية، وتأكد إنك عم تاكل كل وجباتك.", okThanks: "تمام، شكرا",
-    welcomeLater: 'اتفرّج أول', noPlanTitle: 'يلا نزيد خطة أكلك', noPlanBody: 'حمّل الجدول من أخصائي التغذية (.xlsx أو .csv). بيضل على هالتلفون بس.',
-    takePhoto: 'صوّر', fromGallery: 'اختار من الصور', connectPhone: 'اربط التلفون', copyManual: 'نقّي الرابط وانسخو.', stepsSynced: 'انزادت {n} خطوة من تلفونك',
-    connectTitle: 'اربط خطوات تلفونك', connectIntro: 'تلفونك أصلا عم يعدّ خطواتك. هيك بتبعتها لشوقي.',
-    iphoneTitle: 'آيفون (Apple Health)', iphoneSteps: 'افتح تطبيق Shortcuts واكبس + لتعمل اختصار جديد.|زيد \u201cFind Health Samples\u201d. اختار Type: Steps و Start Date: Today.|زيد \u201cCalculate Statistics\u201d واختار Sum.|زيد \u201cURL\u201d. الصق الرابط تحت، وبعدو زيد نتيجة Sum.|زيد \u201cOpen URLs\u201d. سمّي الاختصار \u201cشوقي steps\u201d.|شغّلو مرة وسمحلو يوصل للصحة. شوقي بيفتح وخطوات اليوم معبّاية.',
-    yourLink: 'رابطك', copyLink: 'انسخ الرابط', iphoneAuto: 'نصيحة: بـShortcuts > Automation خليه يشتغل كل مسا لتوصل خطواتك لحالها.',
-    androidTitle: 'أندرويد (Health Connect)', androidBody: 'أندرويد بيسمح بس للتطبيقات المنزّلة تقرا الخطوات. هيدا بيجي لما يصير شوقي تطبيق خاص. هلق، اكبس زيد خطوات واكتب الرقم من تطبيق الصحة.',
-    tabToday: 'اليوم', tabPlan: 'الخطة', tabGroceries: 'التسوق', tabProgress: 'التقدم', tabSettings: 'الإعدادات',
-    slot_breakfast: 'الفطور', slot_snack1: 'سناك الصبح', slot_lunch: 'الغدا', slot_snack2: 'سناك بعد الضهر', slot_dinner: 'العشا', slot_snack3: 'سناك المسا', slot_snack4: 'سناك متأخر',
-    kcal: 'سعرة', kg: 'كغ', friend: 'صديقي', day: 'يوم', dayN: 'اليوم {d}', week: 'أسبوع', date: 'التاريخ', same: 'نفسها', current: 'خطة اليوم',
-    add: 'زيد', remove: 'شيل', save: 'احفظ', saved: 'انحفظ', cancel: 'إلغاء', close: 'سكّر', reset: 'رجّع', delete: 'امحي', use: 'استعمل', later: 'بعدين', less: 'أقل', more: 'أكتر',
-    welcomeHi: 'أهلا! أنا شوقي، مدرّب الأكل تبعك.', welcomeSub: 'رح ساعدك بوجباتك كل يوم، وحضّرلك لائحة التسوق، وشجّعك.',
-    welcomeName: 'شو بدك سمّيك؟', setStart: 'إيمتى بتبلش خطتك؟', welcomeUse: 'بلّش بخطتي 1,400 سعرة', welcomeUpload: 'حمّل خطتي',
-    storageOff: 'هالمتصفح ما عم يحفظ المعلومات، فرح تروح العلامات لما تسكّر.',
-    askShawki: 'اطلب نصيحة من شوقي', dayWeek: 'اليوم {d} · الأسبوع {w}', previewDay: 'معاينة اليوم 1', kcalLeft: 'سعرة باقية', kcalOver: 'سعرة زيادة',
-    mealsOf: '{a} من {b} وجبات', startsTomorrow: 'خطتك بتبلش بكرا.', startsIn: 'خطتك بتبلش بعد {n} أيام.', changeDay: 'غيّر اليوم',
-    upNext: 'الجاية', afterLeft: 'بعدها: باقي {n} سعرة', afterOver: 'بعدها: زيادة {n} سعرة', iAteIt: 'أكلتها', notEaten: 'ما أكلتها', mixMatch: 'بدّل الوجبة', eaten: 'مأكولة',
-    allDone: 'خلصت كل وجبات اليوم', allDoneSub: 'برافو. بكرا بداية جديدة.', contains: 'فيها {f}',
-    water: 'المي', litresOf: '{a} من {b} ل', glassN: 'كبّاية {n}', waterGoalLine: 'هدفك {l} ل = {g} كبايات 250 مل', changeGoal: 'غيّر الهدف',
-    steps: 'الخطوات', stepsOf: '{a} من {b}', walkedToday: 'مشيت اليوم', burntWalking: 'حرقت بالمشي', stepsDone: 'وصلت لهدف الخطوات!', stepsMore: 'باقي {n} خطوة، يعني مشوار {m} دقيقة', stepsNone: 'قديش مشيت اليوم؟',
-    addSteps: 'زيد خطوات', updateSteps: 'حدّث', burntNote: 'السعرات المحروقة للمعلومات بس. ما بتنزاد على أكلك.',
-    stepsTitle: 'خطوات اليوم', stepsSheetHint: 'شوف تطبيق الصحة بتلفونك واكتب مجموع اليوم.', stepsGoalTitle: 'وصلت لهدف الخطوات!', stepsGoalBody: 'إجريك عم يشكروك.',
-    extras: 'إضافات صغيرة', extrasSub: 'أكلت شي زيادة؟ سجلو. بلا حكم.', whatAte: 'شو أكلت؟', whatAtePh: 'شو أكلت؟ مثلا منقوشة', addOwn: 'زيد “{q}” بسعراتي',
-    quickPicks: 'اختيارات سريعة', qCoffee: 'قهوة', qFruit: 'فواكه', qNuts: 'مكسرات', qSweet: 'حلو', qOther: 'غير شي',
-    customTitle: 'زيد شي أكلتو', whatWasIt: 'شو كان؟', howManyKcal: 'قديش سعرة؟', kcalHelp: 'مش متأكد؟ شوف عالعلبة أو اختار أقرب أكل من اللائحة.',
-    yourPlan: 'خطتك', planBy: 'قائمة 7 أيام من {s} · بتتكرر كل أسبوع', kcalOnDay: '{k} سعرة باليوم {d}', yourTarget: 'هدفك {t}.', extraSnackIn: 'حصة السناك الزيادة محسوبة.',
-    doubled: 'مضاعفة لتوصل لـ{t}', swappedIn: 'إنت بدّلتها', orAlt: 'أو {a}',
-    recipe: 'الوصفة', flexMeals: 'الوجبات الحرة', guidelines: 'إرشادات الخطة', foodSwaps: 'بدائل الأكل', swapsIntro: 'بدّل الأكل ضمن نفس المجموعة وبنفس الحصة. السعرات بتضل تقريبا نفسها.',
-    autoSwitched: 'بدّلنا للخيار التاني لأن هيدا فيه {f}.', allergyWarn: 'هيدي فيها {f}، وإنت معلّمها حساسية. ما تاكلها هيك.', swapFor: 'بدّل {f} بـ:',
-    flexPick: 'وجبة حرة: اختار وحدة', editKcal: 'غيّر السعرات', editKcalHint: 'استعملها إذا أخصائي التغذية عطاك رقم تاني.',
-    mixTitle: 'بدّل {m}', mixSub: 'وجبات من كل أسبوعك، قريبة من {k} سعرة', mixTip: 'نفس السعرات، طعمة تانية. لائحة التسوق بتتغيّر لحالها.',
-    within50: 'ضمن 50 سعرة', allMeals: 'كل خيارات {m}', optionN: 'خيار {n}', useEvery: 'استعملها كل يوم {d}', swapToday: 'بدّل لليوم', useOnDay: 'استعملها باليوم {d}', swapped: 'تبدّلت',
-    recipeNote: 'استعمل الكميات يلي بقائمتك. الوصفة بتورجيك كيف تطبخها.', ingredients: 'المكونات', method: 'طريقة التحضير', tip: 'نصيحة',
-    flexIntro: 'مرة بالأسبوع، كول وجبة بتحبها. اختار وحدة وخليك بصحن واحد.',
-    switchTitle: 'أي يوم من القائمة عم تتبع اليوم؟', switchHint: 'مفيد إذا بدّلت الأيام. بيغيّر اليوم بس.',
-    howManyDays: 'لكم يوم عم تتسوق؟', groRange: 'من {a} لـ{b} · أسعار {s}، {d}', altNote: 'الأغراض المعلّمة “واحد من خياراتك” مش محسوبة بالمجموع.', inCart: '{a} من {b} بالسلة', avgTotal: 'المجموع التقريبي',
-    groAuto: 'مبنية من وجباتك وتبديلاتك. بتبلش من جديد كل أسبوع.', noPrice: 'ما في سعر بعد', ownItems: 'أغراضك', ownPh: 'اكتب غرض واكبس إدخال',
-    avgFor: 'السعر التقريبي لـ{n} أيام', unpriced: '+ {n} بلا سعر', copyList: 'انسخ اللائحة', copied: 'تم النسخ',
-    meals: 'بـ{n} وجبات', nPieces: '{n} حبات', aboutPieces: 'تقريبا {n} حبات', onePack: 'علبة', nPacks: '{n} علب', onePackOf: 'علبة من {s}', nPacksOf: '{n} علب من {s}', orOption: 'واحد من خياراتك',
-    day1: 'اليوم 1', todayW: 'اليوم', lighter: 'أخف بـ{n} {u}', heavier: 'زيادة {n} {u}', sinceDay1: 'من أول يوم. {e}', trendNote: 'الوزن بيطلع وبينزل كل يوم. المهم الاتجاه الأسبوعي.',
-    eqWater: 'كأنك ما عدت حامل {n} قناني مي كبار.', eqRice: 'كأنك ما عدت حامل كيس رز وكيس سكر.', eqBig: 'هيدا شنطة سفر كاملة من التقدم.',
-    toGoal: '{p}% لـ{g} {u}', r3w: '3 أسابيع', r3m: '3 أشهر', rAll: 'الكل', firstWeigh: 'سجّل أول وزن لتشوف تقدمك. اوزن الصبح، بعد الحمام، قبل الأكل.',
-    logWeight: 'سجّل وزن اليوم', weighHint: 'نفس الميزان، نفس الوقت، تياب متشابهة.', goalW: 'الوزن الهدف (اختياري)', history: 'آخر الأوزان', weightSaved: 'انحفظ الوزن',
-    photos: 'صور أسبوعية', photosHint: 'صورة وحدة بالأسبوع، محفوظة بس على هالتلفون. نفس المكان ونفس الضو بيساعدوك تشوف الفرق.',
-    photoStart: 'اليوم 1 · {d}', photoLatest: 'الأخيرة · {d}', addPhoto: 'زيد صورة هالأسبوع', addFirstPhoto: 'زيد أول صورة', replacePhoto: 'بدّل صورة هالأسبوع', photoSaved: 'انحفظت الصورة',
-    badges: 'الأوسمة', badgeNew: 'وسام جديد: {b}',
-    dailyCal: 'سعراتك اليومية', kcalDay: 'سعرة باليوم', matchesPlan: 'هيدا مطابق لخطتك {t} سعرة. وجباتك متل ما هي مكتوبة بالضبط.', backToPlan: 'رجاع لـ{t}',
-    lowWarn: 'هيدا كتير قليل. استشير طبيب أو أخصائي تغذية قبل ما تنزل تحت 1,200 سعرة باليوم.', calHint: 'اختار رقم تاني والحصص بتكبر أو بتصغر لتناسب.',
-    you: 'إنت', name: 'الاسم', language: 'اللغة', height: 'الطول (سم)', heightHint: 'منستعملو لنحسب الكيلومترات والسعرات المحروقة', planStarted: 'بلشت الخطة',
-    waterSteps: 'المي والخطوات', waterDay: 'المي باليوم', glassesLine: 'يعني {g} كبايات 250 مل', stepsGoal: 'هدف الخطوات', stepsHow: 'بشاشة اليوم، اكبس اربط التلفون لتبعت الخطوات من تطبيق الصحة بالآيفون، أو اكتبها إنت.',
-    reminders: 'تذكير الوجبات', notifTurnOn: 'شغّل التذكير', notifOn: 'التذكير شغال', notifBlocked: 'الإشعارات مش مسموحة هون، فالتذكير بيبين جوا التطبيق.', notifHint: 'التذكير بيبين وقت شوقي مفتوح.',
-    foodsNo: 'أكل ما بتاكلو', foodsHint: 'كبسة وحدة “ما بحبو”، كبستين “حساسية”، تلاتة لترجع. الوجبات والتسوق بيتغيروا معها.',
-    nHidden: '{n} مخفي', allEaten: 'كلو مأكول', dislike: 'ما بحبو', allergy: 'حساسية', otherFood: 'أكل تاني', otherFoodPh: 'أكل تاني، مثلا كزبرة',
-    planPrices: 'الخطة والأسعار', nDays: '{n} أيام', inUse: 'مستعملة', uploadPlan: 'حمّل خطة جديدة', template: 'نزّل نموذج خطة فاضي', groPrices: 'أسعار التسوق', pricesLine: '{s} · {d}',
-    yourData: 'معلوماتك', dataHint: 'كل شي محفوظ على هالتلفون. اعمل نسخة احتياطية كل فترة لتقدر تنقلها لتلفون جديد. الصور بتضل على هالتلفون بس.',
-    backup: 'احفظ نسخة احتياطية', restore: 'رجّع نسخة احتياطية', startOver: 'بلّش من جديد',     restoreOk: 'رجعت النسخة', restoreBad: 'هيدي مش نسخة من شوقي.', downloadFail: 'ما قدرنا نحفظ الملف هون.', fileErr: 'ما قدرنا نقرا هالملف. جرّب .xlsx أو .csv.',
-    reviewTitle: 'تأكد من خطتك', reviewName: 'اسم الخطة', reviewTarget: 'السعرات اليومية', reviewFound: 'لقينا {d} أيام، {m} وجبات، {r} وصفات، {f} وجبات حرة و{s} بدائل.', reviewSave: 'مظبوط، استعملها',
-    reviewNone: 'ما لقينا خطة أكل بهالملف. تأكد إنو فيه وجبات اسمها Breakfast أو Lunch أو Dinner أو Snack، وأيام متل Day 1 أو Monday. النموذج الفاضي بيورجيك ترتيب بيمشي.',
-    remindTitle: 'وقت {m}',
-    gMorning: 'صباح الخير يا {n}!', gAfternoon: 'نهارك سعيد يا {n}!', gEvening: 'مسا الخير يا {n}!', shawkiName: 'شوقي · مدرّب الأكل', showToday: 'ورجيني اليوم', anotherTip: 'نصيحة تانية',
-    batataName: 'بطاطا · المدرّب الرايق', backTitle: 'فوّتت يوم؟ ولا يهمك.', backBody: 'حتى البطاطا عالكنباية بتقوم. يوم واحد ما بيمحي أسبوع. اليوم بداية جديدة.', startToday: 'بلّش اليوم',
-    zesty: 'برافو!', mealDown: '{a} خلصوا، باقي {b}', leftShort: 'باقي {n} سعرة', dayDoneTitle: 'خلصت كل الوجبات!', dayDoneBody: 'كل الفريق فخور فيك اليوم.', forkYeah: 'يلا!',
-    kgDownTitle: 'نزلت {n} كغ من أول يوم!', kgDownBody: 'شوقي وليمون وزيتون عم يشجعوك.', sipTitle: 'صحتين!', waterDone: 'خلصت هدف المي لليوم.', waterHalf: 'وصلت للنص. باقي {n} كبايات.',
-    prevWeek: "الأسبوع الماضي", nextWeek: "الأسبوع الجاي", kcalOnDate: "{k} سعرة يوم {d}", planDayN: "يوم الخطة {d}", shopNow: "عم اتسوّق هلق", groDates: "من {a} لـ{b}: نفس الوجبات يلي بخطتك.", groAuto2: "مبنية من وجباتك. كبس × على أي شي ما بدك تشتريه.", dontNeed: "ما بدي {f}", removedN: "شلتهن ({n})", putBack: "رجّعه", unpriced2: "+ {n} أغراض بلا سعر بعد", searchOnline: "فتّش أونلاين عن “{q}”", needsNetShort: "بحاجة للإنترنت", per100: "{k} سعرة بكل 100 غ", perPortion: "{k} سعرة بالحصة", howManyGrams: "كم غرام؟", howMany: "كم حصة؟", searching: "عم فتّش…", offSource: "من Open Food Facts. السعرات بكل 100 غ.", offNone: "ما لقينا شي أونلاين. جرّب كلمة تانية أو زيده بسعراتك.", offFail: "ما قدرنا نفتّش أونلاين. تأكد من الإنترنت وجرّب مرة تانية.", locked: "بعد", nextAt: "المستوى الجاي عند {n}", remWeighTitle: "وزنة الصبح", remWeighBody: "اطلع عالميزان قبل الترويقة وسجّل وزنك.", remPhotoTitle: "صورة الأسبوع", remPhotoBody: "اليوم الإثنين: وقت صورة هالأسبوع.", mondaySix: "كل إثنين الساعة 6:00 ص", addToCalendar: "زيد التذكيرات على روزنامة تلفوني", calendarHint: "بينزّل ملف روزنامة فيه أوقات وجباتك ووزنة الصبح وصورة الإثنين. افتحه لتزيدهن. هالتذكيرات بتشتغل حتى لو شوقي مسكّر.", swapToday: "بدّل لهاليوم بس", notifTurnOn: "شغّل التذكير جوّا التطبيق", notifHint: "التذكير جوّا التطبيق بيبين بس وشوقي مفتوح. استعمل زر الروزنامة للتذكير وهو مسكّر.", deleteAll: "امحي كل شي", sameDay1: "متل أول يوم", reviewFound1: "لقينا يوم واحد، {m} وجبات، {r} وصفات، {f} وجبات حرة و{s} بدائل.", mainMenu: "القائمة الرئيسية", backBody: "كل الناس عندها أيام صعبة. يوم واحد ما بيمحي أسبوع. اليوم بداية جديدة.", photoAltFirst: "صورتك بأول يوم", photoAltLatest: "آخر صورة إلك", heightRange: "الطول لازم يكون بين 120 و230 سم.", ownPh: "اكتب غرض وكبوس +", chartLabel: "رسم الوزن. استعمل Tab لتتنقل بين الوزنات.", chartSum: "من {a} {u} بـ{d} لـ{b} {u} هلق، بـ{n} وزنات.", scanBarcode: "امسح الباركود", scanHint: "وجّه الكاميرا عالباركود يلي عالعلبة. بحاجة للإنترنت لنلاقي السعرات.", typeBarcode: "أو اكتب رقم الباركود", scanLoading: "عم نجهّز الماسح…", scanNoCam: "ما قدرنا نفتح الكاميرا. اسمح للكاميرا، أو اكتب رقم الباركود تحت.", scanNotFound: "ما لقينا المنتج", scanNotFoundBody: "اكتب الاسم والسعرات من العلبة مرة وحدة. شوقي بيتذكّر هالباركود المرة الجاي.", favOn: "☆ احفظه بالمفضّلة", favOff: "★ شيله من المفضّلة", ciTitle: "أسبوعك مع شوقي", ciMeals: "{n} وجبة مسجّلة", ciWater: "{n} أيام وصلت لهدف المي", ciSteps: "معدّل {n} خطوة باليوم", ciWeight: "تغيّر {n} كغ هالأسبوع", ciWeighIn: "اوزن حالك هالأسبوع لتشوف التقدّم", ciGreat: "أسبوع رائع. كفّي هيك.", ciKeep: "كل أسبوع بداية جديدة. اختار شغلة صغيرة تحسّنها هالأسبوع.", a2hsTitle: "زيد شوقي عالشاشة الرئيسية", a2hsIos: "بـSafari، كبوس مشاركة وبعدين “إضافة إلى الشاشة الرئيسية”. بيفتح شوقي متل تطبيق.", a2hsAndroid: "بـChrome، كبوس ⋮ وبعدين “تثبيت التطبيق” أو “إضافة إلى الشاشة الرئيسية”. بيفتح شوقي متل تطبيق.", a2hsBtn: "ثبّت شوقي", photoAltWeek: "صورتك من {d}",
-    balTitle: 'نخلّي النهار على {t} سعرة؟', overTitle: 'هيك بيطلع النهار فوق الـ{t} سعرة', underTitle: 'هيك بيطلع النهار تحت الـ{t} سعرة', balMore: '{m} الجديد فيه {n} سعرة زيادة.', balLess: '{m} الجديد فيه {n} سعرة أقل.', balSuggest: 'شوقي بيقترح تغيّر الوجبات اللي بعد ما أكلتها:', balPartial: 'شوقي فيه يعوّض جزء منها إذا غيّرت:', balAfter: 'النهار رح يطلع {k} سعرة.', overNote: 'النهار رح يطلع حوالي {k} سعرة: {n} فوق الـ{t}.', underNote: 'النهار رح يطلع حوالي {k} سعرة: {n} تحت الـ{t}.', balYes: 'بدّل واستعمل هيدول', balYesPart: 'بدّل وغيّر هيدول', balJust: 'بدّل {m} بس', balAnyway: 'بدّل على كل حال', balDone: 'تبدّل، والنهار بعدو مزبوط.', insteadOf: 'بدل {a}', estShare: '{n} من هالسعرات تقديرية', levelName: '{k} سعرة بالنهار', topUp: '(منزيدها لنوصل لـ{t})', meals1: 'بوجبة وحدة', nPieces1: 'حبة وحدة', oops: 'صار في مشكلة', oopsBody: 'شوقي علق وهو عم يفرجيك هالشاشة. وجباتك ووزنك وصورك محفوظين.', oopsBtn: 'صلّحها وروح عاليوم', calPendDiet: 'عند أخصائي التغذية خطة {k} سعرة. كبوس تأكيد لتنتقل عليها.', calPendEst: 'ما في خطة {k} سعرة من أخصائي التغذية، فشوقي رح يكبّر أو يصغّر أقرب خطة. هالحصص تقديرية.', calConfirm: 'تأكيد {k}', calSaved: 'السعرات اليومية صارت {k}', kcalExplain: 'على العلب بتلاقي kcal. يعني نفس السعرات.', startedOn: 'بلّشت بـ{d}', dayOfPlan: 'اليوم {n} من خطتك', notStarted: 'بتبلّش قريباً', restartPlan: 'ابدأ من جديد اليوم', restartBody: 'خطتك بترجع لليوم 1 من اليوم. وجباتك ووزنك وصورك وشاراتك بيضلّوا متل ما هني.', restartYes: 'ابدأ من جديد', restarted: 'خطتك بلّشت من جديد اليوم', hideNums: 'خبّي أرقام وزني', hideNumsHint: 'صفحة التقدّم بتفرجيك العادات بدل الكيلوات. فيك تضلّ تسجّل وزنك.', hiddenTitle: 'عدد الوزنات: {n}', hiddenBody: 'آخر وحدة بـ{d}. الأرقام مخبّاية من الإعدادات.', remindersHint: 'هالتذكيرات بتطلع وشوقي مفتوح. لتوصلك وهو مسكّر، زيدها عروزنامة تلفونك تحت.', remLogTitle: 'سجّل وجباتك', remLogBody: 'صباح الخير! علّم على كل وجبة بشوقي لما تاكلها.', openToday: 'افتح اليوم', noneOfThese: 'ما باكل ولا شي من هيدول', eatAllAgain: 'رجعت باكل هيدول', yourPlanSec: 'خطة أكلك', planFromCal: 'بتتحدّد من سعراتك اليومية فوق: منيو 7 أيام فيك تبدّل فيه.', planOwn: 'خطتك الخاصة · {n} أيام', backToLevel: 'رجّعني لخطة سعراتي', ownPlanQ: 'عندك خطة خاصة من أخصائي تغذية؟', ownPlanHint: 'حمّلها كجدول. بتضلّ عهالتلفون بس.', pricesLine2: 'أسعار تقريبية من {s}، منراجعها كل أحد. آخر تحديث: {d}.', pricesHint: 'تحديث الأسعار بدّو إنترنت. هي تقريبية: سعر المحل ممكن يختلف.', soFar: 'لهلّق', unpriced1: 'غرض واحد بعد بلا سعر', unpriced2: '{n} أغراض بعد بلا سعر', rerollDay: 'غيّر الوجبات', rerollHint: 'اختار وجبات جديدة لكل شي مش مقفول', rerollNone: 'كل الوجبات مقفولة أو مأكولة', rerolled: 'اخترنا وجبات جديدة. النهار بعدو مزبوط.', lockMeal: 'قفّل', lockedMeal: 'مقفولة', lookAroundHint: 'شوف كيف بيشتغل شوقي. بدّك الكود لتاخد خطط الأكل.', noPlanBody2: 'اكتب الكود اللي عطوك ياه لتاخد خطط الأكل، أو حمّل خطة من أخصائي التغذية (.xlsx أو .csv).', enterCode: 'دخّل الكود', notNow: 'مش هلّق', matchesPlan: 'انت على خطة الـ{t} سعرة.', reminders: 'تذكيرات جوّا التطبيق', groFromToday: 'بلّش من اليوم بدالها', codeTitle: 'الكود تبعك', codeSub: 'اكتب الكود اللي عطوك ياه لتفتح خطط الأكل.'
-  }
+    balTitle: 'Keep the day at {t} calories?', overTitle: 'This takes the day over {t} calories', underTitle: 'This leaves the day under {t} calories', balMore: 'The new {m} has {n} more calories.', balLess: 'The new {m} has {n} fewer calories.', balSuggest: 'Shawki suggests changing meals you haven’t eaten yet:', balPartial: 'Shawki can make up part of it by changing:', balAfter: 'The day will add up to {k} calories.', overNote: 'The day would come to about {k} calories: {n} over your {t}.', underNote: 'The day would come to about {k} calories: {n} under your {t}.', balYes: 'Swap and use these', balYesPart: 'Swap and change these', balJust: 'Only swap the {m}', balAnyway: 'Swap anyway', balDone: 'Swapped. The day still adds up.', insteadOf: 'instead of {a}', estShare: '{n} of these calories are estimates', levelName: '{k} calories a day', topUp: '(added to reach {t})', meals1: 'used in 1 meal', nPieces1: '1 piece', oops: 'Something went wrong', oopsBody: 'Shawki hit a problem showing this screen. Your meals, weight and photos are safe.', oopsBtn: 'Fix it and go to Today', calPendDiet: 'Your dietitian has a {k}-calorie plan. Tap Confirm to switch to it.', calPendEst: 'There’s no {k}-calorie plan from your dietitian, so Shawki will resize the closest plan. Those portions are estimates.', calConfirm: 'Confirm {k}', calSaved: 'Daily calories set to {k}', kcalExplain: 'Food labels often say kcal. It means the same as calories.', startedOn: 'Started on {d}', dayOfPlan: 'Day {n} of your plan', notStarted: 'Starts soon', restartPlan: 'Start again from today', restartBody: 'Your plan goes back to Day 1 today. Your meals, weight, photos and badges stay as they are.', restartYes: 'Start again', restarted: 'Your plan starts again today', hideNums: 'Hide my weight numbers', hideNumsHint: 'Progress shows habits instead of kilos. You can still log your weight.', hiddenTitle: 'Weigh-ins logged: {n}', hiddenBody: 'Last one on {d}. Numbers are hidden in Settings.', remindersHint: 'These show while Shawki is open. To get them when it’s closed, add them to your phone’s calendar below.', remLogTitle: 'Log your meals', remLogBody: 'Good morning! Tick each meal in Shawki when you eat it.', openToday: 'Open Today', noneOfThese: 'I don’t eat any of these', eatAllAgain: 'I eat these again', yourPlanSec: 'Your meal plan', planFromCal: 'Set by your daily calories above: a 7-day menu you can mix and match.', planOwn: 'Your own plan · {n} days', backToLevel: 'Go back to my calories plan', ownPlanQ: 'Have your own plan from a dietitian?', ownPlanHint: 'Upload it as a spreadsheet. It stays on this phone only.', pricesLine2: 'Average prices from {s}, checked every Sunday. Last update: {d}.', pricesHint: 'Updating prices needs the internet. They’re a guide: the shop’s price can differ.', soFar: 'so far', unpriced1: '1 item has no price yet', unpriced2: '{n} items have no price yet', rerollDay: 'Shuffle meals', rerollHint: 'Pick new meals for everything you haven’t locked', rerollNone: 'All meals are locked or eaten', rerolled: 'New meals picked. The day still adds up.', lockMeal: 'Lock', lockedMeal: 'Locked', noPlanBody2: 'Type the code you were given to get your meal plans, or upload a plan from your dietitian (.xlsx or .csv).', matchesPlan: 'You’re on the {t}-calorie plan.', reminders: 'In-app reminders', groFromToday: 'Shop from today instead', }
 };
 </script>
 <script>const DEFAULT_PLAN = null;</script>
@@ -1502,12 +1431,12 @@ const store = {
 try { localStorage.setItem('fy2:probe', '1'); localStorage.removeItem('fy2:probe'); } catch (e) { storageOK = false; }
 
 /* ---------- state ---------- */
-// Plans come from the code-locked bundle (data/plans.enc.json), decrypted once on this phone.
-const BUNDLE = store.get('bundle', null);
-const BPLANS = (BUNDLE && BUNDLE.plans) || [];
-const TIERS = (BUNDLE && BUNDLE.tiers) || {};
+// Plans come from data/plans.json and are kept on this phone after the first load.
+let BUNDLE = store.get('bundle', null);
+let BPLANS = (BUNDLE && BUNDLE.plans) || [];
+let TIERS = (BUNDLE && BUNDLE.tiers) || {};
 const EMPTY_PLAN = { id: 'none', name: '', builtin: true, empty: true, days: [], recipes: [], flex: [], swaps: [], tips: [], notes: [], target: 1400 };
-const DEF = { name: '', lang: 'en', start: today0(), target: 1400, height: null, waterL: 2.5, stepsGoal: 8000, times: Object.assign({}, DEFAULT_TIMES), excl: {}, custom: [], onboarded: false, activePlan: null, groDays: 7, weighTime: '07:30' };
+const DEF = { name: '', start: today0(), target: 1400, height: null, waterL: 2.5, stepsGoal: 8000, times: Object.assign({}, DEFAULT_TIMES), excl: {}, custom: [], onboarded: false, activePlan: null, groDays: 7, weighTime: '07:30' };
 function today0() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 const S = {
   settings: Object.assign({}, DEF, store.get('settings', {})),
@@ -1525,8 +1454,8 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const BUNDLE_V = 3; // plans built on 2 Dec; phones with older plans are asked for the code again
-const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;
+const BUNDLE_V = 3; // plans built on 2 Dec; phones with older plans download the new ones
+const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;  // true once the plans are loaded
 const planById = id => S.plans.find(p => p.id === id);
 const MIN_KCAL = 1200, MAX_KCAL = 3000;
 function tierPlanFor(kcal) {
@@ -1538,13 +1467,12 @@ function tierPlanFor(kcal) {
 }
 
 /* ---------- i18n ---------- */
-const L = () => (S.settings.lang === 'ar' ? 'ar' : 'en');
 function t(k, v) {
-  let s = (I18N[L()] && I18N[L()][k]) || I18N.en[k] || k;
+  let s = I18N.en[k] || k;
   if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
   return s;
 }
-const nm = o => (L() === 'ar' && o.ar ? o.ar : o.en);
+const nm = o => o.en;
 const slotName = s => t('slot_' + s);
 
 /* ---------- dates ---------- */
@@ -1554,12 +1482,12 @@ const pISO = s => { const [y, m, d] = String(s).split('-').map(Number); return n
 const today = () => iso(new Date());
 const addDays = (s, n) => { const d = pISO(s); d.setDate(d.getDate() + n); return iso(d); };
 const diffDays = (a, b) => Math.round((pISO(b) - pISO(a)) / 864e5);
-const longDate = s => pISO(s).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const prettyDate = s => pISO(s).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { day: 'numeric', month: 'short' });
+const longDate = s => pISO(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const prettyDate = s => pISO(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 function fmtTime(hm) {
   const [h, m] = String(hm || '00:00').split(':').map(Number);
   const pm = h >= 12, h12 = ((h + 11) % 12) + 1;
-  return h12 + ':' + pad(m) + ' ' + (L() === 'ar' ? (pm ? 'م' : 'ص') : (pm ? 'PM' : 'AM'));
+  return h12 + ':' + pad(m) + ' ' + (pm ? 'PM' : 'AM');
 }
 const toMin = hm => { const [h, m] = String(hm || '0:0').split(':').map(Number); return h * 60 + m; };
 
@@ -1597,7 +1525,7 @@ function excluded() {
     const f = FOODS.find(x => x.id === id);
     if (f && S.settings.excl[id]) out.push(Object.assign({}, f, { mode: S.settings.excl[id] }));
   }
-  (S.settings.custom || []).forEach(c => { if (c.mode) out.push({ id: c.id, en: c.label, ar: c.label, kw: new RegExp(reEsc(c.label.toLowerCase())), cat: null, mode: c.mode }); });
+  (S.settings.custom || []).forEach(c => { if (c.mode) out.push({ id: c.id, en: c.label, kw: new RegExp(reEsc(c.label.toLowerCase())), cat: null, mode: c.mode }); });
   return out;
 }
 const optText = o => ((o.title || '') + ' ' + (o.items || []).map(i => i.text).join(' ')).toLowerCase();
@@ -1610,9 +1538,9 @@ function optAt(src) {
   return m.options[src.o] || null;
 }
 // "Build your plate" meals: one pick per group (protein, carbs, vegetables...). Picks can be changed for a day or every week.
-const tr = x => (L() === 'ar' && BUNDLE && BUNDLE.ar && x && BUNDLE.ar[x]) || x;
-const ttl = o => (!o ? '' : L() === 'ar' ? (o.titleAr || tr(o.title)) : o.title);
-const partTitle = (parts, lang) => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/).map(z => z.replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim()).find(z => z) || ''; const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const cap = z => z.charAt(0).toUpperCase() + z.slice(1); const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; if (lang === 'ar') { const A = z => (BUNDLE && BUNDLE.ar && BUNDLE.ar[cap(z)]) || z; return A(s1) + (s2 ? ' مع ' + A(s2) : ''); } return cap(s1 + (s2 ? ' with ' + s2.toLowerCase() : '')); };
+const tr = x => x;
+const ttl = o => (!o ? '' : o.title);
+const partTitle = parts => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/).map(z => z.replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim()).find(z => z) || ''; const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const cap = z => z.charAt(0).toUpperCase() + z.slice(1); const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; return cap(s1 + (s2 ? ' with ' + s2.toLowerCase() : '')); };
 function withParts(o, date, d, slot, ex) {
   if (!o || !o.parts) return { o, auto: null };
   const pid = plan().id;
@@ -1627,7 +1555,7 @@ function withParts(o, date, d, slot, ex) {
     return Object.assign({}, p, { i });
   });
   const items = parts.map(p => ({ text: p.ch[p.i], name: p.ch[p.i], qty: '', part: p.c }));
-  return { o: Object.assign({}, o, { parts, items, title: partTitle(parts), titleAr: partTitle(parts, 'ar') }), auto };
+  return { o: Object.assign({}, o, { parts, items, title: partTitle(parts) }), auto };
 }
 function resolve(date, d, meal, ex) {
   ex = ex || excluded();
@@ -1858,7 +1786,7 @@ const daysShowed = () => Object.keys(S.logs).filter(active).length;
 const missedYesterday = () => Object.keys(S.logs).some(active) && !active(today()) && !active(addDays(today(), -1));
 let tipSeed = 0;
 function pickTip(m) {
-  const hr = new Date().getHours(), L2 = L() === 'ar' ? 1 : 0;
+  const hr = new Date().getHours(), L2 = 0;
   const done = m.meals.filter(x => x.done).length, n = m.meals.length;
   const pool = [];
   const add = (k, w) => { for (let i = 0; i < (w || 1); i++) pool.push(k); };
@@ -1899,7 +1827,7 @@ const badgeLevel = (b, n) => b[7].filter(x => n >= x).length;
 function checkBadges() {
   const c = badgeCounts(); let fresh = null;
   BADGES.forEach(b => { const lv = badgeLevel(b, c[b[0]]); const was = typeof S.badges[b[0]] === 'number' ? S.badges[b[0]] : 0; if (lv > was) { S.badges[b[0]] = lv; fresh = [b, lv]; } });
-  if (fresh) { save('badges'); const [b, lv] = fresh; setTimeout(() => toast(t('badgeNew', { b: (L() === 'ar' ? b[2] : b[1]) + ' · ' + TIER_NAMES[lv - 1][L() === 'ar' ? 1 : 0] })), 900); }
+  if (fresh) { save('badges'); const [b, lv] = fresh; setTimeout(() => toast(t('badgeNew', { b: b[1] + ' · ' + TIER_NAMES[lv - 1][0] })), 900); }
 }
 // More than about 1 kg a week, sustained over 3+ weeks
 function tooFast() {
@@ -1940,7 +1868,7 @@ function buildGrocery(dates) {
         if (!found.length) {
           const name = (it.name || it.text).replace(/[,:].*$/, '').trim();
           if (name.length < 3) return;
-          found.push({ id: 'o_' + name.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, '-'), en: name[0].toUpperCase() + name.slice(1), ar: (BUNDLE && BUNDLE.ar && (BUNDLE.ar[it.name] || BUNDLE.ar[it.text])) || name, cat: 'other', icon: pickIcon(name), buy: null, use: 0 });
+          found.push({ id: 'o_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), en: name[0].toUpperCase() + name.slice(1), cat: 'other', icon: pickIcon(name), buy: null, use: 0 });
         }
         found.forEach(c => {
           const e = out[c.id] || (out[c.id] = Object.assign({}, c, { uses: 0, g: 0, n: 0, alt: true }));
@@ -1963,7 +1891,7 @@ function buildGrocery(dates) {
 }
 const pieces = n => (n === 1 ? t('nPieces1') : t('nPieces', { n }));
 function priceItem(e) {
-  const b = e.buy, A = L() === 'ar';
+  const b = e.buy;
   e.price = null; e.qty = '';
   if (!b) { e.qty = e.n ? pieces(Math.ceil(e.n)) : (e.uses === 1 ? t('meals1') : t('meals', { n: e.uses })); return e; }
   if (b.t === 'kg') {
@@ -2004,53 +1932,38 @@ function groState() {
 /* ---------- render: welcome ---------- */
 const DIET_TIERS = [1300, 1400, 1500, 1700, 1900, 2200, 2300];
 function renderWelcome() {
-  const st = S.settings, again = st.onboarded && !unlocked();
+  const st = S.settings;
   let opts = '';
   for (let k = MIN_KCAL; k <= MAX_KCAL; k += 100) opts += '<option value="' + k + '"' + (k === (Number(st.target) || 1500) ? ' selected' : '') + '>' + esc(fmt(k) + ' ' + t('kcal') + ' · ' + (DIET_TIERS.includes(k) ? t('calDiet') : t('calEst'))) + '</option>';
   $('#root').innerHTML = '<main class="welcome"><h1 class="sr">' + esc(t('signupTitle')) + '</h1>' +
     '<div class="row">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div>' +
-    '<div class="seg" style="align-self:flex-start"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></div>' +
     '<div class="center">' + charSvg('shawki', 140, 'Shawki') + '</div>' +
-    '<div class="bubble big"><b>' + esc(again ? t(ui.fromBrowse ? 'codeTitle' : 'unlockTitle') : t('welcomeHi')) + '</b><p>' + esc(again ? t(ui.fromBrowse ? 'codeSub' : 'unlockSub') : t('signupSub')) + '</p></div>' +
+    '<div class="bubble big"><b>' + esc(t('welcomeHi')) + '</b><p>' + esc(t('signupSub')) + '</p></div>' +
     '<form data-form="signup" class="stack" style="gap:2px">' +
-    (again ? '' : '<label class="field"><span>' + esc(t('welcomeName')) + '</span><input class="inp" id="wName" autocomplete="given-name" placeholder="' + esc(t('namePh')) + '" value="' + esc(st.name) + '" required maxlength="40"></label>' +
-      '<label class="field"><span>' + esc(t('calLabel')) + '</span><select class="inp" id="wCal">' + opts + '</select></label><p class="tiny muted b" style="margin:4px 0 0">' + esc(t('calHelp')) + '</p>') +
-    '<label class="field"><span>' + esc(t('codeLabel')) + '</span><input class="inp" id="wCode" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="' + esc(t('codePh')) + '" required></label>' +
-    '<p class="note bad" id="wErr" role="alert" hidden></p>' +
-    (again ? '' : '<p class="note info">' + esc(t('healthNote')) + '</p>') +
-    '<button class="btn pri block" type="submit" id="wGo" style="margin-top:10px">' + esc(again ? t('unlockBtn') : t('startBtn')) + '</button></form>' +
-    '<p class="tiny muted b center">' + esc(t('needsNet')) + '</p>' +
-    (again ? (S.settings.onboarded && !unlocked() ? '<button class="btn ghost block" data-act="lookAround">' + esc(t('notNow')) + '</button>' : '') : '<button class="btn ghost block" data-act="lookAround">' + esc(t('welcomeLater')) + '</button><p class="tiny muted b center" style="margin-top:0">' + esc(t('lookAroundHint')) + '</p>') +
+    '<label class="field"><span>' + esc(t('welcomeName')) + '</span><input class="inp" id="wName" autocomplete="given-name" placeholder="' + esc(t('namePh')) + '" value="' + esc(st.name) + '" required maxlength="40"></label>' +
+    '<label class="field"><span>' + esc(t('calLabel')) + '</span><select class="inp" id="wCal">' + opts + '</select></label><p class="tiny muted b" style="margin:4px 0 0">' + esc(t('calHelp')) + '</p>' +
+    '<p class="note info">' + esc(t('healthNote')) + '</p>' +
+    '<button class="btn pri block" type="submit" id="wGo" style="margin-top:10px">' + esc(t('startBtn')) + '</button></form>' +
     (!storageOK ? '<p class="note bad">' + esc(t('storageOff')) + '</p>' : '') + '</main>';
 }
-const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function unlockPlans(code) {
-  const norm = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (!norm) throw new Error('bad');
-  let j;
-  try { const r = await fetch('data/plans.enc.json', { cache: 'no-cache' }); if (!r.ok) throw 0; j = await r.json(); } catch (e) { throw new Error('net'); }
-  try {
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm), 'PBKDF2', false, ['deriveKey']);
-    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(j.salt), iterations: j.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(j.iv) }, key, b64(j.ct));
-    return JSON.parse(new TextDecoder().decode(pt));
-  } catch (e) { throw new Error('bad'); }
+function submitSignup() {
+  const st = S.settings;
+  st.name = ($('#wName').value || '').trim().slice(0, 40);
+  st.target = Number($('#wCal').value) || 1500;
+  st.start = today(); st.onboarded = true; st.activePlan = null;
+  save('settings'); render();
 }
-async function submitSignup() {
-  const st = S.settings, err = $('#wErr'), go = $('#wGo');
-  const showErr = m => { if (err) { err.textContent = m; err.hidden = false; } if (go) go.disabled = false; };
-  if (go) { go.disabled = true; go.textContent = t('checking'); }
+// Plans ship with the app (data/plans.json). Fetched once, then kept on the phone.
+async function loadBundle() {
+  if (BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V) return true;
   try {
-    const bundle = await unlockPlans($('#wCode').value);
-    store.set('bundle', bundle);
-    if (!st.onboarded) {
-      st.name = ($('#wName').value || '').trim().slice(0, 40);
-      st.target = Number($('#wCal').value) || 1500;
-      st.start = today(); st.onboarded = true; st.activePlan = null; st.browse = false;
-    } else { st.browse = false; st.activePlan = null; if (!st.target) st.target = 1400; }
-    save('settings');
-    location.reload();
-  } catch (e) { if (go) go.textContent = st.onboarded ? t('unlockBtn') : t('startBtn'); showErr(t(e.message === 'net' ? 'codeNet' : 'codeBad')); }
+    const r = await fetch('data/plans.json', { cache: 'no-cache' });
+    if (!r.ok) throw 0;
+    const b = await r.json();
+    BUNDLE = b; BPLANS = b.plans || []; TIERS = b.tiers || {}; S.plans = BPLANS.concat(S.plans.filter(x => !x.builtin && x.days));
+    store.set('bundle', b);
+    return true;
+  } catch (e) { return false; }
 }
 
 /* ---------- render: today ---------- */
@@ -2118,7 +2031,7 @@ function foodResults() {
   const q = ui.q.trim().toLowerCase();
   if (!q) return '';
   const words = q.split(/\s+/);
-  const list = FOOD_DB.filter(f => words.every(w => (f.en + ' ' + f.ar).toLowerCase().includes(w)))
+  const list = FOOD_DB.filter(f => words.every(w => f.en.toLowerCase().includes(w)))
     .map(f => ({ f, s: (f.en.toLowerCase().startsWith(q) ? 0 : (' ' + f.en.toLowerCase()).includes(' ' + words[0]) ? 1 : 2) + f.en.length / 1000 }))
     .sort((a, b) => a.s - b.s).slice(0, 8).map(x => x.f);
   if (list.length < 3 && q.length >= 4) {
@@ -2133,7 +2046,7 @@ function foodResults() {
 function renderNoPlan() {
   return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
     '<div class="bubble big"><b>' + esc(t('noPlanTitle')) + '</b><p>' + esc(t('noPlanBody2')) + '</p></div>' +
-    '<div class="stack" style="margin-top:16px">' + (unlocked() ? '' : '<button class="btn pri block" data-act="enterCode">' + esc(t('enterCode')) + '</button>') + '<label class="btn ' + (unlocked() ? 'pri' : 'sec') + ' block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
+    '<div class="stack" style="margin-top:16px">' + (unlocked() ? '' : '<button class="btn pri block" data-act="retryPlans">' + esc(t('retryPlans')) + '</button>') + '<label class="btn ' + (unlocked() ? 'pri' : 'sec') + ' block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
 }
 
 /* ---------- render: plan ---------- */
@@ -2144,13 +2057,13 @@ function renderPlan() {
   // Calendar week strip (Monday to Sunday), scrollable by week
   const t0 = pISO(today()), mon = addDays(today(), -((t0.getDay() + 6) % 7) + 7 * ui.planWeek);
   const days7 = []; for (let i = 0; i < 7; i++) days7.push(addDays(mon, i));
-  const wd = s2 => pISO(s2).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short' });
+  const wd = s2 => pISO(s2).toLocaleDateString('en-GB', { weekday: 'short' });
   let h = '<div class="page"><h1>' + esc(t('yourPlan')) + '</h1><p class="small muted b">' + esc(planName(p) + (p.source ? ' · ' + t('planBy', { s: p.source }) : '')) + '</p>' + (isEstimate() ? '<p class="note warn">' + esc(Math.abs(scaleF() - 1) > 0.01 ? t('scaledNote', { t: fmt(target()) }) : t('adjustedNote')) + '</p>' : '');
   h += '<div class="weekbar"><button class="iconbtn" data-act="planWeek" data-v="-1" aria-label="' + esc(t('prevWeek')) + '"><span style="display:inline-flex;transform:scaleX(-1)">' + UI.chev + '</span></button><span class="b">' + esc(prettyDate(days7[0]) + ' – ' + prettyDate(days7[6])) + '</span><button class="iconbtn" data-act="planWeek" data-v="1" aria-label="' + esc(t('nextWeek')) + '">' + UI.chev + '</button></div>';
-  h += '<div class="days">' + days7.map(x => '<button data-act="planDate" data-v="' + x + '" aria-pressed="' + (x === date) + '"' + (x === today() ? ' class="is-today"' : '') + ' aria-label="' + esc(pISO(x).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + esc(wd(x)) + '</span><b>' + pISO(x).getDate() + '</b></button>').join('') + '</div>';
+  h += '<div class="days">' + days7.map(x => '<button data-act="planDate" data-v="' + x + '" aria-pressed="' + (x === date) + '"' + (x === today() ? ' class="is-today"' : '') + ' aria-label="' + esc(pISO(x).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + esc(wd(x)) + '</span><b>' + pISO(x).getDate() + '</b></button>').join('') + '</div>';
   const near = Math.abs(total - target()) <= 70;
   h += '<div class="card row" style="margin-top:14px">' + (near ? '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7A9A3A"/><path d="M7 12.5l3.5 3.5L17 9" stroke="#FFF" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
-    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div><button class="btn sec sm" data-act="reroll" data-date="' + date + '" aria-label="' + esc(t('rerollHint')) + '">' + esc(t('rerollDay')) + '</button></div>';
+    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div><button class="btn sec sm" data-act="reroll" data-date="' + date + '" aria-label="' + esc(t('rerollHint')) + '">' + esc(t('rerollDay')) + '</button></div>';
   h += '<div class="stack" style="margin-top:14px">';
   ms.forEach(x => {
     const o = x.r.opt, key = 'p:' + date + ':' + x.slot, open = ui.open.has(key), locked = !!(((S.logs[date] || {}).locks || {})[x.slot]);
@@ -2158,7 +2071,7 @@ function renderPlan() {
     h += '<div class="card mcard"><button class="mhead" data-act="expand" data-k="' + key + '" aria-expanded="' + open + '">' +
       '<span class="tilewrap">' + foodTile(mealIcon(o), 38, 58) + '</span>' +
       '<span class="flex1"><span class="small muted b block">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</span><span class="h3 block">' + esc(dispTitle(x)) + '</span>' +
-      '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(L() === 'ar' ? '، ' : ', ') : '') + '</span></span></button>';
+      '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(', ') : '') + '</span></span></button>';
     if (open) h += mealDetail(x, d, date);
     h += '<div class="row" style="margin-top:10px">' + (o.recipe && p.recipes.some(r => r.id === o.recipe) ? '<button class="btn sec sm flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
       (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '<button class="btn ghost sm" data-act="lock" data-slot="' + x.slot + '" data-date="' + date + '" aria-pressed="' + locked + '">' + esc(locked ? t('lockedMeal') : t('lockMeal')) + '</button></div></div>';
@@ -2206,17 +2119,17 @@ function groItems() {
 function renderGroceries() {
   const { g, rg, shown, hidden } = groItems();
   const total = shown.reduce((s, e) => s + (e.alt ? 0 : (e.price || 0)), 0), unpriced = shown.filter(e => e.price == null && !e.alt).length, altN = shown.filter(e => e.alt && e.price != null).length;
-  const wd = x => pISO(x).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const wd = x => pISO(x).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   let h = '<div class="page has-bar"><h1>' + esc(t('tabGroceries')) + '</h1>' +
     '<button class="btn pri block" style="margin-top:12px" data-act="shopNow">' + UI.navCart + esc(t('shopNow')) + '</button>' +
     '<div class="b" style="margin-top:14px">' + esc(t('howManyDays')) + '</div><div class="dpick">';
   for (let i = 1; i <= 7; i++) h += '<button data-act="groDays" data-v="' + i + '" aria-pressed="' + (rg.n === i) + '">' + (i === 7 ? esc(t('week')) : i) + '</button>';
   h += '</div><div class="small muted b" style="margin-top:8px">' + esc(t('groDates', { a: wd(rg.dates[0]), b: wd(rg.dates[rg.dates.length - 1]) })) + (rg.fromPlan ? ' <button class="link" data-act="groToday">' + esc(t('groFromToday')) + '</button>' : '') + '</div>';
   h += '<p class="small muted b">' + esc(t('groAuto2')) + (altN ? ' ' + t('altNote') : '') + '</p>';
-  GCATS.forEach(([cid, en, ar]) => {
+  GCATS.forEach(([cid, en]) => {
     const list = shown.filter(e => e.cat === cid).sort((a, b) => nm(a).localeCompare(nm(b)));
     if (!list.length) return;
-    h += '<div class="h3 sec-title">' + esc(L() === 'ar' ? ar : en) + '</div><div class="card list">' + list.map(e => '<div class="grow">' + foodTile(e.icon, 26, 40) + '<span class="flex1"><span class="gname block">' + esc(nm(e)) + '</span><span class="small muted b">' + esc(e.qty) + '</span></span>' + (e.price != null ? '<span class="b price">' + money(e.price) + '</span>' : '<span class="noprice">' + esc(t('noPrice')) + '</span>') + '<button class="iconbtn" data-act="groHide" data-id="' + esc(e.id) + '" aria-label="' + esc(t('dontNeed', { f: nm(e) })) + '">' + UI.x + '</button></div>').join('') + '</div>';
+    h += '<div class="h3 sec-title">' + esc(en) + '</div><div class="card list">' + list.map(e => '<div class="grow">' + foodTile(e.icon, 26, 40) + '<span class="flex1"><span class="gname block">' + esc(nm(e)) + '</span><span class="small muted b">' + esc(e.qty) + '</span></span>' + (e.price != null ? '<span class="b price">' + money(e.price) + '</span>' : '<span class="noprice">' + esc(t('noPrice')) + '</span>') + '<button class="iconbtn" data-act="groHide" data-id="' + esc(e.id) + '" aria-label="' + esc(t('dontNeed', { f: nm(e) })) + '">' + UI.x + '</button></div>').join('') + '</div>';
   });
   h += '<div class="h3 sec-title">' + esc(t('ownItems')) + '</div><div class="card list dashed">' + g.extra.map(e => '<div class="grow"><span class="flex1 gname">' + esc(e.name) + '</span><button class="iconbtn" data-act="delGro" data-id="' + esc(e.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') +
     '<form class="row" data-form="addGro" style="padding:10px 0"><label class="flex1"><span class="sr">' + esc(t('ownItems')) + '</span><input class="inp" id="groNew" placeholder="' + esc(t('ownPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
@@ -2267,9 +2180,9 @@ function renderProgress() {
   // badges
   const cnt = badgeCounts();
   h += '<div class="h3 sec-title">' + esc(t('badges')) + '</div><div class="badges">' + BADGES.map(b => {
-    const n = cnt[b[0]], lv = badgeLevel(b, n), next = b[7][lv], A = L() === 'ar';
+    const n = cnt[b[0]], lv = badgeLevel(b, n), next = b[7][lv];
     if (b[0] === 'kg' && S.settings.hideNums) return '';
-    return '<div class="badge">' + badgeSvg(b[5], b[6], lv > 0, 70) + '<b' + (lv ? '' : ' class="muted"') + '>' + esc(A ? b[2] : b[1]) + '</b><span class="tiny b">' + (lv ? esc(TIER_NAMES[lv - 1][A ? 1 : 0]) + ' ' + '★'.repeat(lv) : esc(t('locked'))) + '</span><span class="tiny muted">' + esc(fmt(n) + ' ' + (A ? b[4] : n === 1 ? b[3].replace(/\b(meals|days|weigh-ins|photos|lists)\b/, w => w.slice(0, -1)) : b[3])) + '</span>' + (next != null ? '<span class="bbar" title="' + esc(t('nextAt', { n: next })) + '"><i style="width:' + Math.min(100, Math.round(n / next * 100)) + '%;background:' + b[5] + '"></i></span><span class="tiny muted">' + esc(t('nextAt', { n: next })) + '</span>' : '') + '</div>';
+    return '<div class="badge">' + badgeSvg(b[5], b[6], lv > 0, 70) + '<b' + (lv ? '' : ' class="muted"') + '>' + esc(b[1]) + '</b><span class="tiny b">' + (lv ? esc(TIER_NAMES[lv - 1][0]) + ' ' + '★'.repeat(lv) : esc(t('locked'))) + '</span><span class="tiny muted">' + esc(fmt(n) + ' ' + (n === 1 ? b[3].replace(/\b(meals|days|weigh-ins|photos|lists)\b/, w => w.slice(0, -1)) : b[3])) + '</span>' + (next != null ? '<span class="bbar" title="' + esc(t('nextAt', { n: next })) + '"><i style="width:' + Math.min(100, Math.round(n / next * 100)) + '%;background:' + b[5] + '"></i></span><span class="tiny muted">' + esc(t('nextAt', { n: next })) + '</span>' : '') + '</div>';
   }).join('') + '</div>';
   return h + '</div>';
 }
@@ -2325,8 +2238,7 @@ function renderSettings() {
   h += '<p class="small muted b">' + esc(t('calHint')) + '</p><p class="tiny muted b" style="margin:0">' + esc(t('kcalExplain')) + '</p></div>';
   h += '<div class="h3 sec-title">' + esc(t('you')) + '</div><div class="card list">' +
     '<label class="srow2"><span class="b">' + esc(t('name')) + '</span><input class="inp sm" data-set="name" value="' + esc(st.name) + '" autocomplete="given-name"></label>' +
-    '<div class="srow2"><span class="b">' + esc(t('language')) + '</span><span class="seg sm"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></span></div>' +
-    '<label class="srow2"><span class="b">' + esc(t('height')) + '</span><input class="inp sm" type="number" inputmode="numeric" min="120" max="230" placeholder="cm" data-set="height" value="' + esc(st.height || '') + '"></label>' +
+        '<label class="srow2"><span class="b">' + esc(t('height')) + '</span><input class="inp sm" type="number" inputmode="numeric" min="120" max="230" placeholder="cm" data-set="height" value="' + esc(st.height || '') + '"></label>' +
     '<div class="srow2"><span><span class="b block">' + esc(t('startedOn', { d: longDate(st.start) })) + '</span><span class="tiny muted b">' + esc(diffDays(st.start, today()) >= 0 ? t('dayOfPlan', { n: diffDays(st.start, today()) + 1 }) : t('notStarted')) + '</span></span><button class="link" data-act="restart">' + esc(t('restartPlan')) + '</button></div>' +
     '<label class="srow2"><span><span class="b block">' + esc(t('hideNums')) + '</span><span class="tiny muted b">' + esc(t('hideNumsHint')) + '</span></span><input type="checkbox" class="swc" data-set="hideNums"' + (st.hideNums ? ' checked' : '') + '></label></div>';
   h += '<div class="h3 sec-title">' + esc(t('waterSteps')) + '</div><div class="card">' +
@@ -2343,7 +2255,7 @@ function renderSettings() {
   FOOD_CATS.forEach(c => {
     const n = c.foods.filter(fd => st.excl[fd[0]]).length;
     h += '<details class="cat"' + (ui.open.has('cat:' + c.id) || n ? ' open' : '') + ' data-cat="' + c.id + '"><summary><span class="b">' + esc(nm(c)) + '</span><span class="tiny muted b">' + esc(n ? t('nHidden', { n }) : t('allEaten')) + ' ' + UI.chev + '</span></summary><div class="chips"><button class="chip grp" data-act="foodAll" data-cat="' + c.id + '" aria-pressed="' + (n === c.foods.length) + '">' + esc(n === c.foods.length ? t('eatAllAgain') : t('noneOfThese')) + '</button>' +
-      c.foods.map(fd => foodChip(fd[0], L() === 'ar' ? fd[2] : fd[1], st.excl[fd[0]], 'food')).join('') + '</div></details>';
+      c.foods.map(fd => foodChip(fd[0], fd[1], st.excl[fd[0]], 'food')).join('') + '</div></details>';
   });
   h += '<div class="chips" style="margin-top:12px">' + (st.custom || []).map(c => foodChip(c.id, c.label, c.mode, 'cfood') + '<button class="chip" data-act="cdel" data-id="' + esc(c.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button>').join('') + '</div>' +
     '<form class="row" data-form="addFood" style="margin-top:10px"><label class="flex1"><span class="sr">' + esc(t('otherFood')) + '</span><input class="inp" id="foodNew" placeholder="' + esc(t('otherFoodPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
@@ -2370,9 +2282,9 @@ function render() {
   }
 }
 function renderInner() {
-  document.documentElement.lang = L();
-  document.documentElement.dir = L() === 'ar' ? 'rtl' : 'ltr';
-  if (!S.settings.onboarded || (!unlocked() && !S.settings.browse)) { renderWelcome(); return; }
+  document.documentElement.lang = 'en';
+  document.documentElement.dir = 'ltr';
+  if (!S.settings.onboarded) { renderWelcome(); return; }
   const y = window.scrollY;
   const body = noPlan() && ['today', 'plan', 'groceries'].includes(ui.tab) ? renderNoPlan() : ui.tab === 'today' ? renderToday() : ui.tab === 'plan' ? renderPlan() : ui.tab === 'groceries' ? renderGroceries() : ui.tab === 'progress' ? renderProgress() : renderSettings();
   $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="' + esc(t('mainMenu')) + '"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
@@ -2386,8 +2298,8 @@ function go(tab) {
 }
 
 /* ---------- characters ---------- */
-const CHAR_NAMES = { shawki: ['Shawki', 'شوقي'], zaytoun: ['Zaytoun', 'زيتون'], limoun: ['Limoun', 'ليمون'], mayya: ['Mayya', 'ميّة'], batata: ['Batata', 'بطاطا'] };
-const charName = n => (CHAR_NAMES[n] ? CHAR_NAMES[n][L() === 'ar' ? 1 : 0] : n);
+const CHAR_NAMES = { shawki: 'Shawki', zaytoun: 'Zaytoun', limoun: 'Limoun', mayya: 'Mayya', batata: 'Batata' };
+const charName = n => (CHAR_NAMES[n] || n);
 const charFig = (n, size) => '<figure class="cfig">' + charSvg(n, size, charName(n)) + '<figcaption>' + esc(charName(n)) + '</figcaption></figure>';
 function greet(force) {
   if (!S.settings.onboarded || !unlocked() || noPlan()) return;
@@ -2632,7 +2544,7 @@ function askBalance(mx, c, always) {
   const b = balanceFor(mx, c);
   if (Math.abs(b.delta) <= 15) { commitSwap(mx, c, always, []); return; }
   ui.bal = { mx, c, always, b };
-  const tgt = target(), m = L() === 'en' ? slotName(mx.slot).toLowerCase() : slotName(mx.slot), ok = Math.abs(b.resid) <= BAL_OK;
+  const tgt = target(), m = slotName(mx.slot).toLowerCase(), ok = Math.abs(b.resid) <= BAL_OK;
   let h = '<div class="h2">' + esc(t(ok ? 'balTitle' : (b.delta > 0 ? 'overTitle' : 'underTitle'), { t: fmt(tgt) })) + '</div>' +
     '<p class="small b" style="margin:6px 0 0">' + esc(t(b.delta > 0 ? 'balMore' : 'balLess', { m, n: fmt(Math.abs(b.delta)) })) + '</p>';
   if (b.changes.length) h += '<p class="b" style="margin:12px 0 6px">' + esc(t(ok ? 'balSuggest' : 'balPartial')) + '</p><div class="stack" style="gap:8px">' + b.changes.map(ch => '<div class="opt">' + foodTile(mealIcon(ch.y.o), 32, 50) + '<span class="flex1"><span class="small muted b block">' + esc(slotName(ch.slot)) + '</span><span class="b block">' + esc(ttl(ch.y.o)) + '</span><span class="small muted">' + esc(t('insteadOf', { a: dispTitle(ch.x) })) + '</span></span><span class="end"><b class="block">' + fmt(ch.y.k) + '</b><span class="tiny b saff-ink2">' + (ch.y.k - ch.x.k > 0 ? '+' : '') + fmt(ch.y.k - ch.x.k) + '</span></span></div>').join('') + '</div>';
@@ -2695,9 +2607,9 @@ function restoreJSON(txt) {
 function groceryText() {
   const { g, rg, shown: items } = groItems();
   let s = 'Shawki · ' + t('avgFor', { n: rg.n }) + '\n';
-  GCATS.forEach(([cid, en, ar]) => {
+  GCATS.forEach(([cid, en]) => {
     const list = items.filter(e => e.cat === cid && !g.checked[e.id]);
-    if (list.length) s += '\n' + (L() === 'ar' ? ar : en) + '\n' + list.map(e => '- ' + nm(e) + ' (' + e.qty + (e.price != null ? ', ' + money(e.price) : '') + ')').join('\n') + '\n';
+    if (list.length) s += '\n' + en + '\n' + list.map(e => '- ' + nm(e) + ' (' + e.qty + (e.price != null ? ', ' + money(e.price) : '') + ')').join('\n') + '\n';
   });
   const ex = g.extra.filter(e => !g.checked[e.id]);
   if (ex.length) s += '\n' + ex.map(e => '- ' + e.name).join('\n') + '\n';
@@ -2799,8 +2711,7 @@ document.addEventListener('click', async e => {
   const a = b.dataset.act, st = S.settings;
   switch (a) {
     case 'tab': closeSheet(); go(b.dataset.v); break;
-    case 'lang': st.lang = b.dataset.v; save('settings'); render(); break;
-    case 'greet': tipSeed++; greet(true); break;
+        case 'greet': tipSeed++; greet(true); break;
     case 'anotherTip': tipSeed++; greet(true); break;
     case 'closeScene': { const s = b.closest('.scene'); if (s) s.remove(); render(); break; }
     case 'toggle': if (b.dataset.close) closeSheet(); toggleMeal(b.dataset.slot); break;
@@ -2890,8 +2801,7 @@ document.addEventListener('click', async e => {
     case 'restart': sheet('<div class="h2">' + esc(t('restartPlan')) + '</div><p>' + esc(t('restartBody')) + '</p><div class="row" style="margin-top:14px"><button class="btn sec flex1" data-act="closeSheet">' + esc(t('cancel')) + '</button><button class="btn pri flex1" data-act="restartYes">' + esc(t('restartYes')) + '</button></div>'); break;
     case 'restartYes': st.start = today(); save('settings'); closeSheet(); toast(t('restarted')); render(); break;
     case 'foodAll': { const c = FOOD_CATS.find(x => x.id === b.dataset.cat); if (!c) break; const all = c.foods.every(fd => st.excl[fd[0]]); c.foods.forEach(fd => { if (all) delete st.excl[fd[0]]; else if (!st.excl[fd[0]]) st.excl[fd[0]] = 'dislike'; }); ui.open.add('cat:' + c.id); Object.keys(dblCache).forEach(k => delete dblCache[k]); save('settings'); render(); break; }
-    case 'lookAround': { const nmv = ($('#wName') && $('#wName').value || '').trim().slice(0, 40); if (nmv) st.name = nmv; const cv = $('#wCal') && Number($('#wCal').value); if (cv) st.target = cv; st.onboarded = true; st.browse = true; st.start = today(); save('settings'); render(); break; }
-    case 'enterCode': st.browse = false; ui.fromBrowse = true; save('settings'); render(); break;
+    case 'retryPlans': loadBundle().then(ok => { if (!ok) toast(t('codeNet')); render(); }); break;
     case 'remToday': b.closest('.remind').remove(); go('today'); break;
     case 'oopsFix': { const a2 = planById(st.activePlan); if (!a2) st.activePlan = null; if (!(Number(st.target) >= MIN_KCAL)) st.target = 1400; ui.calPend = null; ui.planDate = null; save('settings'); go('today'); break; }
     case 'lock': { const l = lg(b.dataset.date); l.locks = l.locks || {}; l.locks[b.dataset.slot] = !l.locks[b.dataset.slot]; save('logs'); render(); break; }
@@ -3010,6 +2920,7 @@ applyPrices(store.get('prices', null));
 if (!inFrame) fetch('data/prices.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(pj => { if (pj && pj.items) { store.set('prices', pj); applyPrices(pj); if (ui.tab === 'groceries') render(); } }).catch(() => { });
 
 /* ---------- start ---------- */
+loadBundle().then(() => {
 const synced = readStepsHash();
 const h0 = location.hash.slice(1);
 if (TABS.some(x => x[0] === h0)) ui.tab = h0;
@@ -3018,6 +2929,7 @@ if (S.settings.onboarded && ui.tab === 'today' && !synced) greet();
 loadPhotos().then(checkBadges);
 setInterval(checkReminders, 20000);
 setTimeout(checkReminders, 3000);
+});
 let lastDay = today();
 setInterval(() => { if (today() !== lastDay) { lastDay = today(); render(); } }, 60000);
 }

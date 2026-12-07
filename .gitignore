@@ -2,3 +2,6 @@ private/
 build/
 __pycache__/
 .DS_Store
+data/plans.json
+private/
+build/

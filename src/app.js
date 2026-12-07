@@ -24,12 +24,12 @@ const store = {
 try { localStorage.setItem('fy2:probe', '1'); localStorage.removeItem('fy2:probe'); } catch (e) { storageOK = false; }
 
 /* ---------- state ---------- */
-// Plans come from the code-locked bundle (data/plans.enc.json), decrypted once on this phone.
-const BUNDLE = store.get('bundle', null);
-const BPLANS = (BUNDLE && BUNDLE.plans) || [];
-const TIERS = (BUNDLE && BUNDLE.tiers) || {};
+// Plans come from data/plans.json and are kept on this phone after the first load.
+let BUNDLE = store.get('bundle', null);
+let BPLANS = (BUNDLE && BUNDLE.plans) || [];
+let TIERS = (BUNDLE && BUNDLE.tiers) || {};
 const EMPTY_PLAN = { id: 'none', name: '', builtin: true, empty: true, days: [], recipes: [], flex: [], swaps: [], tips: [], notes: [], target: 1400 };
-const DEF = { name: '', lang: 'en', start: today0(), target: 1400, height: null, waterL: 2.5, stepsGoal: 8000, times: Object.assign({}, DEFAULT_TIMES), excl: {}, custom: [], onboarded: false, activePlan: null, groDays: 7, weighTime: '07:30' };
+const DEF = { name: '', start: today0(), target: 1400, height: null, waterL: 2.5, stepsGoal: 8000, times: Object.assign({}, DEFAULT_TIMES), excl: {}, custom: [], onboarded: false, activePlan: null, groDays: 7, weighTime: '07:30' };
 function today0() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 const S = {
   settings: Object.assign({}, DEF, store.get('settings', {})),
@@ -47,8 +47,8 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const BUNDLE_V = 3; // plans built on 2 Dec; phones with older plans are asked for the code again
-const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;
+const BUNDLE_V = 3; // plans built on 2 Dec; phones with older plans download the new ones
+const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;  // true once the plans are loaded
 const planById = id => S.plans.find(p => p.id === id);
 const MIN_KCAL = 1200, MAX_KCAL = 3000;
 function tierPlanFor(kcal) {
@@ -60,13 +60,12 @@ function tierPlanFor(kcal) {
 }
 
 /* ---------- i18n ---------- */
-const L = () => (S.settings.lang === 'ar' ? 'ar' : 'en');
 function t(k, v) {
-  let s = (I18N[L()] && I18N[L()][k]) || I18N.en[k] || k;
+  let s = I18N.en[k] || k;
   if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
   return s;
 }
-const nm = o => (L() === 'ar' && o.ar ? o.ar : o.en);
+const nm = o => o.en;
 const slotName = s => t('slot_' + s);
 
 /* ---------- dates ---------- */
@@ -76,12 +75,12 @@ const pISO = s => { const [y, m, d] = String(s).split('-').map(Number); return n
 const today = () => iso(new Date());
 const addDays = (s, n) => { const d = pISO(s); d.setDate(d.getDate() + n); return iso(d); };
 const diffDays = (a, b) => Math.round((pISO(b) - pISO(a)) / 864e5);
-const longDate = s => pISO(s).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const prettyDate = s => pISO(s).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { day: 'numeric', month: 'short' });
+const longDate = s => pISO(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const prettyDate = s => pISO(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 function fmtTime(hm) {
   const [h, m] = String(hm || '00:00').split(':').map(Number);
   const pm = h >= 12, h12 = ((h + 11) % 12) + 1;
-  return h12 + ':' + pad(m) + ' ' + (L() === 'ar' ? (pm ? 'م' : 'ص') : (pm ? 'PM' : 'AM'));
+  return h12 + ':' + pad(m) + ' ' + (pm ? 'PM' : 'AM');
 }
 const toMin = hm => { const [h, m] = String(hm || '0:0').split(':').map(Number); return h * 60 + m; };
 
@@ -119,7 +118,7 @@ function excluded() {
     const f = FOODS.find(x => x.id === id);
     if (f && S.settings.excl[id]) out.push(Object.assign({}, f, { mode: S.settings.excl[id] }));
   }
-  (S.settings.custom || []).forEach(c => { if (c.mode) out.push({ id: c.id, en: c.label, ar: c.label, kw: new RegExp(reEsc(c.label.toLowerCase())), cat: null, mode: c.mode }); });
+  (S.settings.custom || []).forEach(c => { if (c.mode) out.push({ id: c.id, en: c.label, kw: new RegExp(reEsc(c.label.toLowerCase())), cat: null, mode: c.mode }); });
   return out;
 }
 const optText = o => ((o.title || '') + ' ' + (o.items || []).map(i => i.text).join(' ')).toLowerCase();
@@ -132,9 +131,9 @@ function optAt(src) {
   return m.options[src.o] || null;
 }
 // "Build your plate" meals: one pick per group (protein, carbs, vegetables...). Picks can be changed for a day or every week.
-const tr = x => (L() === 'ar' && BUNDLE && BUNDLE.ar && x && BUNDLE.ar[x]) || x;
-const ttl = o => (!o ? '' : L() === 'ar' ? (o.titleAr || tr(o.title)) : o.title);
-const partTitle = (parts, lang) => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/).map(z => z.replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim()).find(z => z) || ''; const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const cap = z => z.charAt(0).toUpperCase() + z.slice(1); const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; if (lang === 'ar') { const A = z => (BUNDLE && BUNDLE.ar && BUNDLE.ar[cap(z)]) || z; return A(s1) + (s2 ? ' مع ' + A(s2) : ''); } return cap(s1 + (s2 ? ' with ' + s2.toLowerCase() : '')); };
+const tr = x => x;
+const ttl = o => (!o ? '' : o.title);
+const partTitle = parts => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/).map(z => z.replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim()).find(z => z) || ''; const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const cap = z => z.charAt(0).toUpperCase() + z.slice(1); const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; return cap(s1 + (s2 ? ' with ' + s2.toLowerCase() : '')); };
 function withParts(o, date, d, slot, ex) {
   if (!o || !o.parts) return { o, auto: null };
   const pid = plan().id;
@@ -149,7 +148,7 @@ function withParts(o, date, d, slot, ex) {
     return Object.assign({}, p, { i });
   });
   const items = parts.map(p => ({ text: p.ch[p.i], name: p.ch[p.i], qty: '', part: p.c }));
-  return { o: Object.assign({}, o, { parts, items, title: partTitle(parts), titleAr: partTitle(parts, 'ar') }), auto };
+  return { o: Object.assign({}, o, { parts, items, title: partTitle(parts) }), auto };
 }
 function resolve(date, d, meal, ex) {
   ex = ex || excluded();
@@ -380,7 +379,7 @@ const daysShowed = () => Object.keys(S.logs).filter(active).length;
 const missedYesterday = () => Object.keys(S.logs).some(active) && !active(today()) && !active(addDays(today(), -1));
 let tipSeed = 0;
 function pickTip(m) {
-  const hr = new Date().getHours(), L2 = L() === 'ar' ? 1 : 0;
+  const hr = new Date().getHours(), L2 = 0;
   const done = m.meals.filter(x => x.done).length, n = m.meals.length;
   const pool = [];
   const add = (k, w) => { for (let i = 0; i < (w || 1); i++) pool.push(k); };
@@ -421,7 +420,7 @@ const badgeLevel = (b, n) => b[7].filter(x => n >= x).length;
 function checkBadges() {
   const c = badgeCounts(); let fresh = null;
   BADGES.forEach(b => { const lv = badgeLevel(b, c[b[0]]); const was = typeof S.badges[b[0]] === 'number' ? S.badges[b[0]] : 0; if (lv > was) { S.badges[b[0]] = lv; fresh = [b, lv]; } });
-  if (fresh) { save('badges'); const [b, lv] = fresh; setTimeout(() => toast(t('badgeNew', { b: (L() === 'ar' ? b[2] : b[1]) + ' · ' + TIER_NAMES[lv - 1][L() === 'ar' ? 1 : 0] })), 900); }
+  if (fresh) { save('badges'); const [b, lv] = fresh; setTimeout(() => toast(t('badgeNew', { b: b[1] + ' · ' + TIER_NAMES[lv - 1][0] })), 900); }
 }
 // More than about 1 kg a week, sustained over 3+ weeks
 function tooFast() {
@@ -462,7 +461,7 @@ function buildGrocery(dates) {
         if (!found.length) {
           const name = (it.name || it.text).replace(/[,:].*$/, '').trim();
           if (name.length < 3) return;
-          found.push({ id: 'o_' + name.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, '-'), en: name[0].toUpperCase() + name.slice(1), ar: (BUNDLE && BUNDLE.ar && (BUNDLE.ar[it.name] || BUNDLE.ar[it.text])) || name, cat: 'other', icon: pickIcon(name), buy: null, use: 0 });
+          found.push({ id: 'o_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), en: name[0].toUpperCase() + name.slice(1), cat: 'other', icon: pickIcon(name), buy: null, use: 0 });
         }
         found.forEach(c => {
           const e = out[c.id] || (out[c.id] = Object.assign({}, c, { uses: 0, g: 0, n: 0, alt: true }));
@@ -485,7 +484,7 @@ function buildGrocery(dates) {
 }
 const pieces = n => (n === 1 ? t('nPieces1') : t('nPieces', { n }));
 function priceItem(e) {
-  const b = e.buy, A = L() === 'ar';
+  const b = e.buy;
   e.price = null; e.qty = '';
   if (!b) { e.qty = e.n ? pieces(Math.ceil(e.n)) : (e.uses === 1 ? t('meals1') : t('meals', { n: e.uses })); return e; }
   if (b.t === 'kg') {
@@ -526,53 +525,38 @@ function groState() {
 /* ---------- render: welcome ---------- */
 const DIET_TIERS = [1300, 1400, 1500, 1700, 1900, 2200, 2300];
 function renderWelcome() {
-  const st = S.settings, again = st.onboarded && !unlocked();
+  const st = S.settings;
   let opts = '';
   for (let k = MIN_KCAL; k <= MAX_KCAL; k += 100) opts += '<option value="' + k + '"' + (k === (Number(st.target) || 1500) ? ' selected' : '') + '>' + esc(fmt(k) + ' ' + t('kcal') + ' · ' + (DIET_TIERS.includes(k) ? t('calDiet') : t('calEst'))) + '</option>';
   $('#root').innerHTML = '<main class="welcome"><h1 class="sr">' + esc(t('signupTitle')) + '</h1>' +
     '<div class="row">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div>' +
-    '<div class="seg" style="align-self:flex-start"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></div>' +
     '<div class="center">' + charSvg('shawki', 140, 'Shawki') + '</div>' +
-    '<div class="bubble big"><b>' + esc(again ? t(ui.fromBrowse ? 'codeTitle' : 'unlockTitle') : t('welcomeHi')) + '</b><p>' + esc(again ? t(ui.fromBrowse ? 'codeSub' : 'unlockSub') : t('signupSub')) + '</p></div>' +
+    '<div class="bubble big"><b>' + esc(t('welcomeHi')) + '</b><p>' + esc(t('signupSub')) + '</p></div>' +
     '<form data-form="signup" class="stack" style="gap:2px">' +
-    (again ? '' : '<label class="field"><span>' + esc(t('welcomeName')) + '</span><input class="inp" id="wName" autocomplete="given-name" placeholder="' + esc(t('namePh')) + '" value="' + esc(st.name) + '" required maxlength="40"></label>' +
-      '<label class="field"><span>' + esc(t('calLabel')) + '</span><select class="inp" id="wCal">' + opts + '</select></label><p class="tiny muted b" style="margin:4px 0 0">' + esc(t('calHelp')) + '</p>') +
-    '<label class="field"><span>' + esc(t('codeLabel')) + '</span><input class="inp" id="wCode" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="' + esc(t('codePh')) + '" required></label>' +
-    '<p class="note bad" id="wErr" role="alert" hidden></p>' +
-    (again ? '' : '<p class="note info">' + esc(t('healthNote')) + '</p>') +
-    '<button class="btn pri block" type="submit" id="wGo" style="margin-top:10px">' + esc(again ? t('unlockBtn') : t('startBtn')) + '</button></form>' +
-    '<p class="tiny muted b center">' + esc(t('needsNet')) + '</p>' +
-    (again ? (S.settings.onboarded && !unlocked() ? '<button class="btn ghost block" data-act="lookAround">' + esc(t('notNow')) + '</button>' : '') : '<button class="btn ghost block" data-act="lookAround">' + esc(t('welcomeLater')) + '</button><p class="tiny muted b center" style="margin-top:0">' + esc(t('lookAroundHint')) + '</p>') +
+    '<label class="field"><span>' + esc(t('welcomeName')) + '</span><input class="inp" id="wName" autocomplete="given-name" placeholder="' + esc(t('namePh')) + '" value="' + esc(st.name) + '" required maxlength="40"></label>' +
+    '<label class="field"><span>' + esc(t('calLabel')) + '</span><select class="inp" id="wCal">' + opts + '</select></label><p class="tiny muted b" style="margin:4px 0 0">' + esc(t('calHelp')) + '</p>' +
+    '<p class="note info">' + esc(t('healthNote')) + '</p>' +
+    '<button class="btn pri block" type="submit" id="wGo" style="margin-top:10px">' + esc(t('startBtn')) + '</button></form>' +
     (!storageOK ? '<p class="note bad">' + esc(t('storageOff')) + '</p>' : '') + '</main>';
 }
-const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function unlockPlans(code) {
-  const norm = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (!norm) throw new Error('bad');
-  let j;
-  try { const r = await fetch('data/plans.enc.json', { cache: 'no-cache' }); if (!r.ok) throw 0; j = await r.json(); } catch (e) { throw new Error('net'); }
-  try {
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm), 'PBKDF2', false, ['deriveKey']);
-    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(j.salt), iterations: j.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(j.iv) }, key, b64(j.ct));
-    return JSON.parse(new TextDecoder().decode(pt));
-  } catch (e) { throw new Error('bad'); }
+function submitSignup() {
+  const st = S.settings;
+  st.name = ($('#wName').value || '').trim().slice(0, 40);
+  st.target = Number($('#wCal').value) || 1500;
+  st.start = today(); st.onboarded = true; st.activePlan = null;
+  save('settings'); render();
 }
-async function submitSignup() {
-  const st = S.settings, err = $('#wErr'), go = $('#wGo');
-  const showErr = m => { if (err) { err.textContent = m; err.hidden = false; } if (go) go.disabled = false; };
-  if (go) { go.disabled = true; go.textContent = t('checking'); }
+// Plans ship with the app (data/plans.json). Fetched once, then kept on the phone.
+async function loadBundle() {
+  if (BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V) return true;
   try {
-    const bundle = await unlockPlans($('#wCode').value);
-    store.set('bundle', bundle);
-    if (!st.onboarded) {
-      st.name = ($('#wName').value || '').trim().slice(0, 40);
-      st.target = Number($('#wCal').value) || 1500;
-      st.start = today(); st.onboarded = true; st.activePlan = null; st.browse = false;
-    } else { st.browse = false; st.activePlan = null; if (!st.target) st.target = 1400; }
-    save('settings');
-    location.reload();
-  } catch (e) { if (go) go.textContent = st.onboarded ? t('unlockBtn') : t('startBtn'); showErr(t(e.message === 'net' ? 'codeNet' : 'codeBad')); }
+    const r = await fetch('data/plans.json', { cache: 'no-cache' });
+    if (!r.ok) throw 0;
+    const b = await r.json();
+    BUNDLE = b; BPLANS = b.plans || []; TIERS = b.tiers || {}; S.plans = BPLANS.concat(S.plans.filter(x => !x.builtin && x.days));
+    store.set('bundle', b);
+    return true;
+  } catch (e) { return false; }
 }
 
 /* ---------- render: today ---------- */
@@ -640,7 +624,7 @@ function foodResults() {
   const q = ui.q.trim().toLowerCase();
   if (!q) return '';
   const words = q.split(/\s+/);
-  const list = FOOD_DB.filter(f => words.every(w => (f.en + ' ' + f.ar).toLowerCase().includes(w)))
+  const list = FOOD_DB.filter(f => words.every(w => f.en.toLowerCase().includes(w)))
     .map(f => ({ f, s: (f.en.toLowerCase().startsWith(q) ? 0 : (' ' + f.en.toLowerCase()).includes(' ' + words[0]) ? 1 : 2) + f.en.length / 1000 }))
     .sort((a, b) => a.s - b.s).slice(0, 8).map(x => x.f);
   if (list.length < 3 && q.length >= 4) {
@@ -655,7 +639,7 @@ function foodResults() {
 function renderNoPlan() {
   return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
     '<div class="bubble big"><b>' + esc(t('noPlanTitle')) + '</b><p>' + esc(t('noPlanBody2')) + '</p></div>' +
-    '<div class="stack" style="margin-top:16px">' + (unlocked() ? '' : '<button class="btn pri block" data-act="enterCode">' + esc(t('enterCode')) + '</button>') + '<label class="btn ' + (unlocked() ? 'pri' : 'sec') + ' block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
+    '<div class="stack" style="margin-top:16px">' + (unlocked() ? '' : '<button class="btn pri block" data-act="retryPlans">' + esc(t('retryPlans')) + '</button>') + '<label class="btn ' + (unlocked() ? 'pri' : 'sec') + ' block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
 }
 
 /* ---------- render: plan ---------- */
@@ -666,13 +650,13 @@ function renderPlan() {
   // Calendar week strip (Monday to Sunday), scrollable by week
   const t0 = pISO(today()), mon = addDays(today(), -((t0.getDay() + 6) % 7) + 7 * ui.planWeek);
   const days7 = []; for (let i = 0; i < 7; i++) days7.push(addDays(mon, i));
-  const wd = s2 => pISO(s2).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short' });
+  const wd = s2 => pISO(s2).toLocaleDateString('en-GB', { weekday: 'short' });
   let h = '<div class="page"><h1>' + esc(t('yourPlan')) + '</h1><p class="small muted b">' + esc(planName(p) + (p.source ? ' · ' + t('planBy', { s: p.source }) : '')) + '</p>' + (isEstimate() ? '<p class="note warn">' + esc(Math.abs(scaleF() - 1) > 0.01 ? t('scaledNote', { t: fmt(target()) }) : t('adjustedNote')) + '</p>' : '');
   h += '<div class="weekbar"><button class="iconbtn" data-act="planWeek" data-v="-1" aria-label="' + esc(t('prevWeek')) + '"><span style="display:inline-flex;transform:scaleX(-1)">' + UI.chev + '</span></button><span class="b">' + esc(prettyDate(days7[0]) + ' – ' + prettyDate(days7[6])) + '</span><button class="iconbtn" data-act="planWeek" data-v="1" aria-label="' + esc(t('nextWeek')) + '">' + UI.chev + '</button></div>';
-  h += '<div class="days">' + days7.map(x => '<button data-act="planDate" data-v="' + x + '" aria-pressed="' + (x === date) + '"' + (x === today() ? ' class="is-today"' : '') + ' aria-label="' + esc(pISO(x).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + esc(wd(x)) + '</span><b>' + pISO(x).getDate() + '</b></button>').join('') + '</div>';
+  h += '<div class="days">' + days7.map(x => '<button data-act="planDate" data-v="' + x + '" aria-pressed="' + (x === date) + '"' + (x === today() ? ' class="is-today"' : '') + ' aria-label="' + esc(pISO(x).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + esc(wd(x)) + '</span><b>' + pISO(x).getDate() + '</b></button>').join('') + '</div>';
   const near = Math.abs(total - target()) <= 70;
   h += '<div class="card row" style="margin-top:14px">' + (near ? '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7A9A3A"/><path d="M7 12.5l3.5 3.5L17 9" stroke="#FFF" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
-    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div><button class="btn sec sm" data-act="reroll" data-date="' + date + '" aria-label="' + esc(t('rerollHint')) + '">' + esc(t('rerollDay')) + '</button></div>';
+    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div><button class="btn sec sm" data-act="reroll" data-date="' + date + '" aria-label="' + esc(t('rerollHint')) + '">' + esc(t('rerollDay')) + '</button></div>';
   h += '<div class="stack" style="margin-top:14px">';
   ms.forEach(x => {
     const o = x.r.opt, key = 'p:' + date + ':' + x.slot, open = ui.open.has(key), locked = !!(((S.logs[date] || {}).locks || {})[x.slot]);
@@ -680,7 +664,7 @@ function renderPlan() {
     h += '<div class="card mcard"><button class="mhead" data-act="expand" data-k="' + key + '" aria-expanded="' + open + '">' +
       '<span class="tilewrap">' + foodTile(mealIcon(o), 38, 58) + '</span>' +
       '<span class="flex1"><span class="small muted b block">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</span><span class="h3 block">' + esc(dispTitle(x)) + '</span>' +
-      '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(L() === 'ar' ? '، ' : ', ') : '') + '</span></span></button>';
+      '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(', ') : '') + '</span></span></button>';
     if (open) h += mealDetail(x, d, date);
     h += '<div class="row" style="margin-top:10px">' + (o.recipe && p.recipes.some(r => r.id === o.recipe) ? '<button class="btn sec sm flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
       (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '<button class="btn ghost sm" data-act="lock" data-slot="' + x.slot + '" data-date="' + date + '" aria-pressed="' + locked + '">' + esc(locked ? t('lockedMeal') : t('lockMeal')) + '</button></div></div>';
@@ -728,17 +712,17 @@ function groItems() {
 function renderGroceries() {
   const { g, rg, shown, hidden } = groItems();
   const total = shown.reduce((s, e) => s + (e.alt ? 0 : (e.price || 0)), 0), unpriced = shown.filter(e => e.price == null && !e.alt).length, altN = shown.filter(e => e.alt && e.price != null).length;
-  const wd = x => pISO(x).toLocaleDateString(L() === 'ar' ? 'ar-LB' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const wd = x => pISO(x).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   let h = '<div class="page has-bar"><h1>' + esc(t('tabGroceries')) + '</h1>' +
     '<button class="btn pri block" style="margin-top:12px" data-act="shopNow">' + UI.navCart + esc(t('shopNow')) + '</button>' +
     '<div class="b" style="margin-top:14px">' + esc(t('howManyDays')) + '</div><div class="dpick">';
   for (let i = 1; i <= 7; i++) h += '<button data-act="groDays" data-v="' + i + '" aria-pressed="' + (rg.n === i) + '">' + (i === 7 ? esc(t('week')) : i) + '</button>';
   h += '</div><div class="small muted b" style="margin-top:8px">' + esc(t('groDates', { a: wd(rg.dates[0]), b: wd(rg.dates[rg.dates.length - 1]) })) + (rg.fromPlan ? ' <button class="link" data-act="groToday">' + esc(t('groFromToday')) + '</button>' : '') + '</div>';
   h += '<p class="small muted b">' + esc(t('groAuto2')) + (altN ? ' ' + t('altNote') : '') + '</p>';
-  GCATS.forEach(([cid, en, ar]) => {
+  GCATS.forEach(([cid, en]) => {
     const list = shown.filter(e => e.cat === cid).sort((a, b) => nm(a).localeCompare(nm(b)));
     if (!list.length) return;
-    h += '<div class="h3 sec-title">' + esc(L() === 'ar' ? ar : en) + '</div><div class="card list">' + list.map(e => '<div class="grow">' + foodTile(e.icon, 26, 40) + '<span class="flex1"><span class="gname block">' + esc(nm(e)) + '</span><span class="small muted b">' + esc(e.qty) + '</span></span>' + (e.price != null ? '<span class="b price">' + money(e.price) + '</span>' : '<span class="noprice">' + esc(t('noPrice')) + '</span>') + '<button class="iconbtn" data-act="groHide" data-id="' + esc(e.id) + '" aria-label="' + esc(t('dontNeed', { f: nm(e) })) + '">' + UI.x + '</button></div>').join('') + '</div>';
+    h += '<div class="h3 sec-title">' + esc(en) + '</div><div class="card list">' + list.map(e => '<div class="grow">' + foodTile(e.icon, 26, 40) + '<span class="flex1"><span class="gname block">' + esc(nm(e)) + '</span><span class="small muted b">' + esc(e.qty) + '</span></span>' + (e.price != null ? '<span class="b price">' + money(e.price) + '</span>' : '<span class="noprice">' + esc(t('noPrice')) + '</span>') + '<button class="iconbtn" data-act="groHide" data-id="' + esc(e.id) + '" aria-label="' + esc(t('dontNeed', { f: nm(e) })) + '">' + UI.x + '</button></div>').join('') + '</div>';
   });
   h += '<div class="h3 sec-title">' + esc(t('ownItems')) + '</div><div class="card list dashed">' + g.extra.map(e => '<div class="grow"><span class="flex1 gname">' + esc(e.name) + '</span><button class="iconbtn" data-act="delGro" data-id="' + esc(e.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') +
     '<form class="row" data-form="addGro" style="padding:10px 0"><label class="flex1"><span class="sr">' + esc(t('ownItems')) + '</span><input class="inp" id="groNew" placeholder="' + esc(t('ownPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
@@ -789,9 +773,9 @@ function renderProgress() {
   // badges
   const cnt = badgeCounts();
   h += '<div class="h3 sec-title">' + esc(t('badges')) + '</div><div class="badges">' + BADGES.map(b => {
-    const n = cnt[b[0]], lv = badgeLevel(b, n), next = b[7][lv], A = L() === 'ar';
+    const n = cnt[b[0]], lv = badgeLevel(b, n), next = b[7][lv];
     if (b[0] === 'kg' && S.settings.hideNums) return '';
-    return '<div class="badge">' + badgeSvg(b[5], b[6], lv > 0, 70) + '<b' + (lv ? '' : ' class="muted"') + '>' + esc(A ? b[2] : b[1]) + '</b><span class="tiny b">' + (lv ? esc(TIER_NAMES[lv - 1][A ? 1 : 0]) + ' ' + '★'.repeat(lv) : esc(t('locked'))) + '</span><span class="tiny muted">' + esc(fmt(n) + ' ' + (A ? b[4] : n === 1 ? b[3].replace(/\b(meals|days|weigh-ins|photos|lists)\b/, w => w.slice(0, -1)) : b[3])) + '</span>' + (next != null ? '<span class="bbar" title="' + esc(t('nextAt', { n: next })) + '"><i style="width:' + Math.min(100, Math.round(n / next * 100)) + '%;background:' + b[5] + '"></i></span><span class="tiny muted">' + esc(t('nextAt', { n: next })) + '</span>' : '') + '</div>';
+    return '<div class="badge">' + badgeSvg(b[5], b[6], lv > 0, 70) + '<b' + (lv ? '' : ' class="muted"') + '>' + esc(b[1]) + '</b><span class="tiny b">' + (lv ? esc(TIER_NAMES[lv - 1][0]) + ' ' + '★'.repeat(lv) : esc(t('locked'))) + '</span><span class="tiny muted">' + esc(fmt(n) + ' ' + (n === 1 ? b[3].replace(/\b(meals|days|weigh-ins|photos|lists)\b/, w => w.slice(0, -1)) : b[3])) + '</span>' + (next != null ? '<span class="bbar" title="' + esc(t('nextAt', { n: next })) + '"><i style="width:' + Math.min(100, Math.round(n / next * 100)) + '%;background:' + b[5] + '"></i></span><span class="tiny muted">' + esc(t('nextAt', { n: next })) + '</span>' : '') + '</div>';
   }).join('') + '</div>';
   return h + '</div>';
 }
@@ -847,8 +831,7 @@ function renderSettings() {
   h += '<p class="small muted b">' + esc(t('calHint')) + '</p><p class="tiny muted b" style="margin:0">' + esc(t('kcalExplain')) + '</p></div>';
   h += '<div class="h3 sec-title">' + esc(t('you')) + '</div><div class="card list">' +
     '<label class="srow2"><span class="b">' + esc(t('name')) + '</span><input class="inp sm" data-set="name" value="' + esc(st.name) + '" autocomplete="given-name"></label>' +
-    '<div class="srow2"><span class="b">' + esc(t('language')) + '</span><span class="seg sm"><button data-act="lang" data-v="en" aria-pressed="' + (L() === 'en') + '">English</button><button data-act="lang" data-v="ar" aria-pressed="' + (L() === 'ar') + '">عربي</button></span></div>' +
-    '<label class="srow2"><span class="b">' + esc(t('height')) + '</span><input class="inp sm" type="number" inputmode="numeric" min="120" max="230" placeholder="cm" data-set="height" value="' + esc(st.height || '') + '"></label>' +
+        '<label class="srow2"><span class="b">' + esc(t('height')) + '</span><input class="inp sm" type="number" inputmode="numeric" min="120" max="230" placeholder="cm" data-set="height" value="' + esc(st.height || '') + '"></label>' +
     '<div class="srow2"><span><span class="b block">' + esc(t('startedOn', { d: longDate(st.start) })) + '</span><span class="tiny muted b">' + esc(diffDays(st.start, today()) >= 0 ? t('dayOfPlan', { n: diffDays(st.start, today()) + 1 }) : t('notStarted')) + '</span></span><button class="link" data-act="restart">' + esc(t('restartPlan')) + '</button></div>' +
     '<label class="srow2"><span><span class="b block">' + esc(t('hideNums')) + '</span><span class="tiny muted b">' + esc(t('hideNumsHint')) + '</span></span><input type="checkbox" class="swc" data-set="hideNums"' + (st.hideNums ? ' checked' : '') + '></label></div>';
   h += '<div class="h3 sec-title">' + esc(t('waterSteps')) + '</div><div class="card">' +
@@ -865,7 +848,7 @@ function renderSettings() {
   FOOD_CATS.forEach(c => {
     const n = c.foods.filter(fd => st.excl[fd[0]]).length;
     h += '<details class="cat"' + (ui.open.has('cat:' + c.id) || n ? ' open' : '') + ' data-cat="' + c.id + '"><summary><span class="b">' + esc(nm(c)) + '</span><span class="tiny muted b">' + esc(n ? t('nHidden', { n }) : t('allEaten')) + ' ' + UI.chev + '</span></summary><div class="chips"><button class="chip grp" data-act="foodAll" data-cat="' + c.id + '" aria-pressed="' + (n === c.foods.length) + '">' + esc(n === c.foods.length ? t('eatAllAgain') : t('noneOfThese')) + '</button>' +
-      c.foods.map(fd => foodChip(fd[0], L() === 'ar' ? fd[2] : fd[1], st.excl[fd[0]], 'food')).join('') + '</div></details>';
+      c.foods.map(fd => foodChip(fd[0], fd[1], st.excl[fd[0]], 'food')).join('') + '</div></details>';
   });
   h += '<div class="chips" style="margin-top:12px">' + (st.custom || []).map(c => foodChip(c.id, c.label, c.mode, 'cfood') + '<button class="chip" data-act="cdel" data-id="' + esc(c.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button>').join('') + '</div>' +
     '<form class="row" data-form="addFood" style="margin-top:10px"><label class="flex1"><span class="sr">' + esc(t('otherFood')) + '</span><input class="inp" id="foodNew" placeholder="' + esc(t('otherFoodPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
@@ -892,9 +875,9 @@ function render() {
   }
 }
 function renderInner() {
-  document.documentElement.lang = L();
-  document.documentElement.dir = L() === 'ar' ? 'rtl' : 'ltr';
-  if (!S.settings.onboarded || (!unlocked() && !S.settings.browse)) { renderWelcome(); return; }
+  document.documentElement.lang = 'en';
+  document.documentElement.dir = 'ltr';
+  if (!S.settings.onboarded) { renderWelcome(); return; }
   const y = window.scrollY;
   const body = noPlan() && ['today', 'plan', 'groceries'].includes(ui.tab) ? renderNoPlan() : ui.tab === 'today' ? renderToday() : ui.tab === 'plan' ? renderPlan() : ui.tab === 'groceries' ? renderGroceries() : ui.tab === 'progress' ? renderProgress() : renderSettings();
   $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="' + esc(t('mainMenu')) + '"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
@@ -908,8 +891,8 @@ function go(tab) {
 }
 
 /* ---------- characters ---------- */
-const CHAR_NAMES = { shawki: ['Shawki', 'شوقي'], zaytoun: ['Zaytoun', 'زيتون'], limoun: ['Limoun', 'ليمون'], mayya: ['Mayya', 'ميّة'], batata: ['Batata', 'بطاطا'] };
-const charName = n => (CHAR_NAMES[n] ? CHAR_NAMES[n][L() === 'ar' ? 1 : 0] : n);
+const CHAR_NAMES = { shawki: 'Shawki', zaytoun: 'Zaytoun', limoun: 'Limoun', mayya: 'Mayya', batata: 'Batata' };
+const charName = n => (CHAR_NAMES[n] || n);
 const charFig = (n, size) => '<figure class="cfig">' + charSvg(n, size, charName(n)) + '<figcaption>' + esc(charName(n)) + '</figcaption></figure>';
 function greet(force) {
   if (!S.settings.onboarded || !unlocked() || noPlan()) return;
@@ -1154,7 +1137,7 @@ function askBalance(mx, c, always) {
   const b = balanceFor(mx, c);
   if (Math.abs(b.delta) <= 15) { commitSwap(mx, c, always, []); return; }
   ui.bal = { mx, c, always, b };
-  const tgt = target(), m = L() === 'en' ? slotName(mx.slot).toLowerCase() : slotName(mx.slot), ok = Math.abs(b.resid) <= BAL_OK;
+  const tgt = target(), m = slotName(mx.slot).toLowerCase(), ok = Math.abs(b.resid) <= BAL_OK;
   let h = '<div class="h2">' + esc(t(ok ? 'balTitle' : (b.delta > 0 ? 'overTitle' : 'underTitle'), { t: fmt(tgt) })) + '</div>' +
     '<p class="small b" style="margin:6px 0 0">' + esc(t(b.delta > 0 ? 'balMore' : 'balLess', { m, n: fmt(Math.abs(b.delta)) })) + '</p>';
   if (b.changes.length) h += '<p class="b" style="margin:12px 0 6px">' + esc(t(ok ? 'balSuggest' : 'balPartial')) + '</p><div class="stack" style="gap:8px">' + b.changes.map(ch => '<div class="opt">' + foodTile(mealIcon(ch.y.o), 32, 50) + '<span class="flex1"><span class="small muted b block">' + esc(slotName(ch.slot)) + '</span><span class="b block">' + esc(ttl(ch.y.o)) + '</span><span class="small muted">' + esc(t('insteadOf', { a: dispTitle(ch.x) })) + '</span></span><span class="end"><b class="block">' + fmt(ch.y.k) + '</b><span class="tiny b saff-ink2">' + (ch.y.k - ch.x.k > 0 ? '+' : '') + fmt(ch.y.k - ch.x.k) + '</span></span></div>').join('') + '</div>';
@@ -1217,9 +1200,9 @@ function restoreJSON(txt) {
 function groceryText() {
   const { g, rg, shown: items } = groItems();
   let s = 'Shawki · ' + t('avgFor', { n: rg.n }) + '\n';
-  GCATS.forEach(([cid, en, ar]) => {
+  GCATS.forEach(([cid, en]) => {
     const list = items.filter(e => e.cat === cid && !g.checked[e.id]);
-    if (list.length) s += '\n' + (L() === 'ar' ? ar : en) + '\n' + list.map(e => '- ' + nm(e) + ' (' + e.qty + (e.price != null ? ', ' + money(e.price) : '') + ')').join('\n') + '\n';
+    if (list.length) s += '\n' + en + '\n' + list.map(e => '- ' + nm(e) + ' (' + e.qty + (e.price != null ? ', ' + money(e.price) : '') + ')').join('\n') + '\n';
   });
   const ex = g.extra.filter(e => !g.checked[e.id]);
   if (ex.length) s += '\n' + ex.map(e => '- ' + e.name).join('\n') + '\n';
@@ -1321,8 +1304,7 @@ document.addEventListener('click', async e => {
   const a = b.dataset.act, st = S.settings;
   switch (a) {
     case 'tab': closeSheet(); go(b.dataset.v); break;
-    case 'lang': st.lang = b.dataset.v; save('settings'); render(); break;
-    case 'greet': tipSeed++; greet(true); break;
+        case 'greet': tipSeed++; greet(true); break;
     case 'anotherTip': tipSeed++; greet(true); break;
     case 'closeScene': { const s = b.closest('.scene'); if (s) s.remove(); render(); break; }
     case 'toggle': if (b.dataset.close) closeSheet(); toggleMeal(b.dataset.slot); break;
@@ -1412,8 +1394,7 @@ document.addEventListener('click', async e => {
     case 'restart': sheet('<div class="h2">' + esc(t('restartPlan')) + '</div><p>' + esc(t('restartBody')) + '</p><div class="row" style="margin-top:14px"><button class="btn sec flex1" data-act="closeSheet">' + esc(t('cancel')) + '</button><button class="btn pri flex1" data-act="restartYes">' + esc(t('restartYes')) + '</button></div>'); break;
     case 'restartYes': st.start = today(); save('settings'); closeSheet(); toast(t('restarted')); render(); break;
     case 'foodAll': { const c = FOOD_CATS.find(x => x.id === b.dataset.cat); if (!c) break; const all = c.foods.every(fd => st.excl[fd[0]]); c.foods.forEach(fd => { if (all) delete st.excl[fd[0]]; else if (!st.excl[fd[0]]) st.excl[fd[0]] = 'dislike'; }); ui.open.add('cat:' + c.id); Object.keys(dblCache).forEach(k => delete dblCache[k]); save('settings'); render(); break; }
-    case 'lookAround': { const nmv = ($('#wName') && $('#wName').value || '').trim().slice(0, 40); if (nmv) st.name = nmv; const cv = $('#wCal') && Number($('#wCal').value); if (cv) st.target = cv; st.onboarded = true; st.browse = true; st.start = today(); save('settings'); render(); break; }
-    case 'enterCode': st.browse = false; ui.fromBrowse = true; save('settings'); render(); break;
+    case 'retryPlans': loadBundle().then(ok => { if (!ok) toast(t('codeNet')); render(); }); break;
     case 'remToday': b.closest('.remind').remove(); go('today'); break;
     case 'oopsFix': { const a2 = planById(st.activePlan); if (!a2) st.activePlan = null; if (!(Number(st.target) >= MIN_KCAL)) st.target = 1400; ui.calPend = null; ui.planDate = null; save('settings'); go('today'); break; }
     case 'lock': { const l = lg(b.dataset.date); l.locks = l.locks || {}; l.locks[b.dataset.slot] = !l.locks[b.dataset.slot]; save('logs'); render(); break; }
@@ -1532,6 +1513,7 @@ applyPrices(store.get('prices', null));
 if (!inFrame) fetch('data/prices.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(pj => { if (pj && pj.items) { store.set('prices', pj); applyPrices(pj); if (ui.tab === 'groceries') render(); } }).catch(() => { });
 
 /* ---------- start ---------- */
+loadBundle().then(() => {
 const synced = readStepsHash();
 const h0 = location.hash.slice(1);
 if (TABS.some(x => x[0] === h0)) ui.tab = h0;
@@ -1540,6 +1522,7 @@ if (S.settings.onboarded && ui.tab === 'today' && !synced) greet();
 loadPhotos().then(checkBadges);
 setInterval(checkReminders, 20000);
 setTimeout(checkReminders, 3000);
+});
 let lastDay = today();
 setInterval(() => { if (today() !== lastDay) { lastDay = today(); render(); } }, 60000);
 }
