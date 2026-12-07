@@ -614,6 +614,35 @@ function dayWarnings(date, d) {
   return out;
 }
 const GRP_NAME = { protein: 'protein', dairy: 'dairy', grains: 'bread, rice or pasta', veg: 'vegetables', fruit: 'fruit' };
+// Read steps from a file saved from Google Fit (Google Takeout "Daily activity metrics"), Health Connect or any app that saves
+// a csv or json with a date column and a steps column. Returns { 'YYYY-MM-DD': steps }.
+function parseStepsFile(name, text) {
+  const out = {}, add = (d, n) => { n = Math.round(Number(String(n).replace(/[,\s]/g, ''))); if (/^\d{4}-\d{2}-\d{2}$/.test(d) && n >= 0 && n < 200000) out[d] = (out[d] || 0) + n; };
+  const toDate = s => { s = String(s || '').trim(); let m = s.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return m[1] + '-' + m[2] + '-' + m[3]; m = s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})/); if (m) { const a = Number(m[1]), b = Number(m[2]); const dd = a > 12 ? a : b > 12 ? b : a, mm = a > 12 ? b : b > 12 ? a : b; return m[3] + '-' + String(mm).padStart(2, '0') + '-' + String(dd).padStart(2, '0'); } return ''; };
+  const fileDate = toDate(name);
+  const t0 = text.trim();
+  if (t0[0] === '[' || t0[0] === '{') {
+    let j; try { j = JSON.parse(t0); } catch (e) { return out; }
+    (Array.isArray(j) ? j : j.data || j.steps || []).forEach(r => { const d = toDate(r.date || r.day || r.startTime || r.start_time || r.Date), n = r.steps != null ? r.steps : r.count != null ? r.count : r.value != null ? r.value : r.Steps; if (d && n != null) add(d, n); });
+    return out;
+  }
+  const lines = t0.split(/\r?\n/).filter(Boolean); if (lines.length < 2) return out;
+  const sep = lines[0].includes('\t') ? '\t' : lines[0].includes(';') && !lines[0].includes(',') ? ';' : ',';
+  const split = l => { const r = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === sep && !q) { r.push(cur); cur = ''; } else cur += ch; } r.push(cur); return r.map(x => x.trim()); };
+  const head = split(lines[0]).map(h => h.toLowerCase());
+  const si = head.findIndex(h => /step/.test(h) && !/goal|distance/.test(h)), di = head.findIndex(h => /^(date|day)\b|start time|startdate|start date|start/.test(h));
+  if (si < 0) return out;
+  lines.slice(1).forEach(l => { const c = split(l); const d = (di >= 0 ? toDate(c[di]) : '') || fileDate; if (d && c[si] !== '' && c[si] != null) add(d, c[si]); });
+  return out;
+}
+async function handleStepsFiles(files) {
+  let all = {};
+  for (const f of files) { try { const o = parseStepsFile(f.name, await f.text()); Object.keys(o).forEach(d => { all[d] = o[d]; }); } catch (e) { } }
+  const days = Object.keys(all).filter(d => diffDays(d, today()) >= 0 && diffDays(d, today()) <= 400);
+  if (!days.length) { toast(t('stepsImportNone')); return; }
+  days.forEach(d => { lg(d).steps = all[d]; });
+  save('logs'); checkBadges(); closeSheet(); toast(t('stepsImported', { n: days.length })); render();
+}
 function renderToday() {
   const date = today(), m = dayModel(date), st = S.settings, l = S.logs[date] || {};
   const doneN = m.meals.filter(x => x.done).length, n = m.meals.length;
@@ -1529,7 +1558,7 @@ document.addEventListener('click', async e => {
     case 'copyLink': { const link = stepsLink(); try { await navigator.clipboard.writeText(link); toast(t('copied')); } catch (err) { const i = $('#linkBox'); if (i) { i.select(); } toast(t('copyManual')); } break; }
     case 'steps': {
       const l = lg(today());
-      sheet('<div class="h2">' + esc(t('stepsTitle')) + '</div><p class="small muted b">' + esc(t('stepsSheetHint')) + '</p><form data-form="steps"><label class="field"><span>' + esc(t('steps')) + '</span><input class="inp" id="stepsIn" type="number" inputmode="numeric" min="0" max="100000" value="' + esc(l.steps || '') + '" data-autofocus></label><button class="btn pri block" style="margin-top:14px" type="submit">' + esc(t('save')) + '</button></form>');
+      sheet('<div class="h2">' + esc(t('stepsTitle')) + '</div><p class="small muted b">' + esc(t('stepsSheetHint')) + '</p><form data-form="steps"><label class="field"><span>' + esc(t('steps')) + '</span><input class="inp" id="stepsIn" type="number" inputmode="numeric" min="0" max="100000" value="' + esc(l.steps || '') + '" data-autofocus></label><button class="btn pri block" style="margin-top:14px" type="submit">' + esc(t('save')) + '</button></form><div class="hr"></div><p class="small b" style="margin:0 0 6px">' + esc(t('stepsImportTitle')) + '</p><p class="tiny muted b" style="margin:0 0 8px">' + esc(t('stepsImportHint')) + '</p><label class="btn sec block">' + UI.feet + esc(t('stepsImportBtn')) + '<input type="file" class="sr" id="stepsFile" multiple accept=".csv,.json,.tsv,.txt,text/csv,application/json"></label>');
       break;
     }
     case 'quick': openQty({ n: b.dataset.n, k: Number(b.dataset.k), icon: b.dataset.icon }); break;
@@ -1679,6 +1708,7 @@ document.addEventListener('change', async e => {
     st.times[el.dataset.time] = el.value || DEFAULT_TIMES[el.dataset.time];
     const l = lg(today()); delete l.notified[el.dataset.time]; save('settings', 'logs');
   } else if (el.id === 'planIn') { await handlePlanFile(el.files[0]); el.value = ''; }
+  else if (el.id === 'stepsFile') { if (el.files.length) await handleStepsFiles([...el.files]); el.value = ''; }
   else if (el.id === 'labelIn') { const f = el.files[0]; if (f) await handleLabel(f); el.value = ''; }
   else if (el.id === 'restoreIn') { const f = el.files[0]; if (f) restoreJSON(await f.text()); el.value = ''; }
   else if (el.classList && el.classList.contains('photo-in')) {
