@@ -589,6 +589,26 @@ async function loadBundle() {
 }
 
 /* ---------- render: today ---------- */
+// Food groups a day covers, so a mixed day that drops one (or runs short on calories) can be flagged.
+const WARN_GROUPS = ['protein', 'dairy', 'grains', 'veg', 'fruit'];
+function groupsOfMeals(opts) {
+  const set = new Set();
+  opts.forEach(o => (o && !o.flex ? o.items || [] : []).forEach(it => { let work = ' ' + it.text.toLowerCase() + ' '; for (const c of CANON) if (c.kw.test(work)) { set.add(c.cat); work = work.replace(c.kw, ' '); } }));
+  return set;
+}
+function dayWarnings(date, d) {
+  const ex = excluded(), cur = mealsFor(date, d), meal = plan().days[d]; if (!meal) return [];
+  const base = meal.meals.map(m => resolve(null, d, m, ex).opt);
+  const l = (date && S.logs[date]) || {};
+  const changed = Object.keys(l.swaps || {}).length || cur.some(x => x.r.swapped);
+  if (!changed) return [];
+  const have = groupsOfMeals(cur.map(x => x.r.opt)), had = groupsOfMeals(base), out = [];
+  WARN_GROUPS.forEach(g => { if (had.has(g) && !have.has(g)) out.push({ kind: 'grp', g }); });
+  const planned = cur.reduce((s, x) => s + x.k, 0), tg = target();
+  if (planned < tg - 100) out.push({ kind: 'short', n: Math.round(tg - planned) });
+  return out;
+}
+const GRP_NAME = { protein: 'protein', dairy: 'dairy', grains: 'bread, rice or pasta', veg: 'vegetables', fruit: 'fruit' };
 function renderToday() {
   const date = today(), m = dayModel(date), st = S.settings, l = S.logs[date] || {};
   const doneN = m.meals.filter(x => x.done).length, n = m.meals.length;
@@ -605,6 +625,7 @@ function renderToday() {
     '<div class="row" style="margin-top:10px"><div class="bar saff"><i style="width:' + (n ? Math.round(doneN / n * 100) : 0) + '%"></i></div><span class="small muted b">' + esc(t('mealsOf', { a: doneN, b: n })) + '</span></div>' +
     (m.info.preview ? '<p class="small muted" style="margin:8px 0 0">' + esc(m.info.idx === -1 ? t('startsTomorrow') : t('startsIn', { n: -m.info.idx })) + '</p>' : '') +
     '<button class="link" data-act="switchDay">' + esc(t('changeDay')) + '</button></section>';
+  dayWarnings(date, m.info.d).forEach(w => { h += '<p class="note warn" style="margin:10px 16px 0"><b>' + esc(w.kind === 'grp' ? t('grpMissing', { g: GRP_NAME[w.g] }) : t('dayShort', { n: w.n })) + '</b></p>'; });
   h += '<div class="path">';
   m.meals.forEach((x, i) => {
     const off = offsets[i % offsets.length], isNext = next && next.slot === x.slot;
@@ -889,8 +910,14 @@ function renderSettings() {
   h += '<div class="h3 sec-title">' + esc(t('you')) + '</div><div class="card list">' +
     '<label class="srow2"><span class="b">' + esc(t('name')) + '</span><input class="inp sm" data-set="name" value="' + esc(st.name) + '" autocomplete="given-name"></label>' +
         '<label class="srow2"><span class="b">' + esc(t('height')) + '</span><input class="inp sm" type="number" inputmode="numeric" min="120" max="230" placeholder="cm" data-set="height" value="' + esc(st.height || '') + '"></label>' +
-    '<div class="srow2"><span><span class="b block">' + esc(t('startedOn', { d: longDate(st.start) })) + '</span><span class="tiny muted b">' + esc(diffDays(st.start, today()) >= 0 ? t('dayOfPlan', { n: diffDays(st.start, today()) + 1 }) : t('notStarted')) + '</span></span><button class="link" data-act="restart">' + esc(t('restartPlan')) + '</button></div>' +
     '<label class="srow2"><span><span class="b block">' + esc(t('hideNums')) + '</span><span class="tiny muted b">' + esc(t('hideNumsHint')) + '</span></span><input type="checkbox" class="swc" data-set="hideNums"' + (st.hideNums ? ' checked' : '') + '></label></div>';
+  { const dn = diffDays(st.start, today()), pl = planLen(), cur = dn >= 0 ? (dn % pl) + 1 : 0, wk = dn >= 0 ? Math.floor(dn / pl) + 1 : 0;
+    h += '<div class="h3 sec-title">' + esc(t('planStarted')) + '</div><div class="card startcard"><div class="row between"><div><div class="big-date">' + esc(longDate(st.start)) + '</div><div class="tiny muted b">' + esc(dn >= 0 ? t('dayOfPlan', { n: dn + 1 }) : t('notStarted')) + '</div></div>' +
+      (dn >= 0 ? '<span class="pill saff">' + esc(t('weekN', { n: wk })) + '</span>' : '') + '</div>' +
+      (dn >= 0 ? '<div class="dots" aria-hidden="true">' + Array.from({ length: pl }, (_, q) => '<i class="' + (q < cur ? 'on' : '') + '"></i>').join('') + '</div><div class="tiny muted b">' + esc(t('dayOf', { a: cur, b: pl })) + '</div>' : '') +
+      '<label class="srow2" style="margin-top:8px"><span class="b">' + esc(t('changeStart')) + '</span><input class="inp sm" type="date" data-set="start" max="' + today() + '" value="' + esc(st.start) + '"></label>' +
+      '<button class="btn sec block" data-act="restart" style="margin-top:8px">' + esc(t('restartPlan')) + '</button></div>';
+  }
   h += '<div class="h3 sec-title">' + esc(t('waterSteps')) + '</div><div class="card">' +
     '<div class="row between"><span class="b">' + esc(t('waterDay')) + '</span><span class="b blue-ink">' + st.waterL + ' L</span></div><input type="range" min="1" max="4" step="0.25" value="' + st.waterL + '" data-set="waterL" class="range blue" aria-label="' + esc(t('waterDay')) + '"><div class="tiny muted b">' + esc(t('glassesLine', { g: glassesGoal() })) + '</div>' +
     '<div class="hr"></div><div class="row between"><span class="b">' + esc(t('stepsGoal')) + '</span><span class="b green-ink">' + fmt(st.stepsGoal) + '</span></div><input type="range" min="2000" max="20000" step="500" value="' + st.stepsGoal + '" data-set="stepsGoal" class="range green" aria-label="' + esc(t('stepsGoal')) + '">' +
@@ -906,10 +933,11 @@ function renderSettings() {
   h += '<div class="chips" style="margin-top:12px">' + (st.custom || []).map(c => foodChip(c.id, c.label, c.mode, 'cfood') + '<button class="chip" data-act="cdel" data-id="' + esc(c.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button>').join('') + '</div>' +
     '<form class="row" data-form="addFood" style="margin-top:10px"><label class="flex1"><span class="sr">' + esc(t('otherFood')) + '</span><input class="inp" id="foodNew" placeholder="' + esc(t('otherFoodPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
   const own = S.plans.filter(x => !x.builtin && !x.empty && x.days && x.days.length);
-  h += '<div class="h3 sec-title">' + esc(t('yourPlanSec')) + '</div><div class="card"><div class="h3">' + esc(p.builtin ? planName(p) : p.name) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(p.builtin ? t('planFromCal') : t('planOwn', { n: p.days.length })) + '</p>' +
+  let wkCost = 0; try { const ds = []; for (let q = 0; q < 7; q++) ds.push(addDays(today(), q)); wkCost = buildGrocery(ds).reduce((s, e) => s + (e.price || 0), 0); } catch (e) { }
+  h += '<div class="h3 sec-title">' + esc(t('planPrices')) + '</div><div class="card"><div class="h3">' + esc(p.builtin ? planName(p) : p.name) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(p.builtin ? t('planFromCal') : t('planOwn', { n: p.days.length })) + '</p>' +
     (own.length ? '<div class="list" style="margin-top:10px">' + own.map(x => '<div class="srow2"><span class="b">' + esc(x.name) + '</span>' + (x.id === p.id ? '<button class="btn sec sm" data-act="useLevel">' + esc(t('backToLevel')) + '</button>' : '<span class="row"><button class="btn sec sm" data-act="usePlan" data-id="' + esc(x.id) + '">' + esc(t('use')) + '</button><button class="iconbtn" data-act="delPlan" data-id="' + esc(x.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></span>') + '</div>').join('') + '</div>' : '') +
+    '<div class="hr"></div><div class="row between"><span class="b">' + esc(t('groPrices')) + '</span>' + (wkCost ? '<span class="pill saff">≈ $' + wkCost.toFixed(0) + ' / ' + esc(t('week').toLowerCase()) + '</span>' : '') + '</div><p class="small b" style="margin:6px 0 0">' + esc(t('pricesLine2', { s: PRICE_SOURCE.store, d: prettyDate(PRICE_SOURCE.date) })) + '</p><p class="tiny muted b" style="margin:6px 0 0">' + esc(t('pricesHint')) + '</p>' +
     '<details class="fold2" style="margin-top:12px"><summary class="small b">' + esc(t('ownPlanQ')) + '</summary><p class="tiny muted b">' + esc(t('ownPlanHint')) + '</p><label class="btn sec block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="link" data-act="template">' + esc(t('template')) + '</button></details></div>';
-  h += '<div class="h3 sec-title">' + esc(t('groPrices')) + '</div><div class="card"><p class="small b" style="margin:0">' + esc(t('pricesLine2', { s: PRICE_SOURCE.store, d: prettyDate(PRICE_SOURCE.date) })) + '</p><p class="tiny muted b" style="margin:6px 0 0">' + esc(t('pricesHint')) + '</p></div>';
   h += '<p class="note info" style="margin-top:18px">' + esc(t('healthNote')) + '</p>';
   h += '<div class="h3 sec-title">' + esc(t('yourData')) + '</div><div class="card"><p class="small muted b" style="margin:0 0 12px">' + esc(t('dataHint')) + '</p><div class="stack"><button class="btn sec block" data-act="backup">' + esc(t('backup')) + '</button><label class="btn sec block">' + esc(t('restore')) + '<input type="file" class="sr" id="restoreIn" accept=".json,application/json"></label><button class="btn ghost block coral" data-act="wipe">' + esc(t('startOver')) + '</button></div></div>';
   h += '<p class="tiny muted b center" style="margin:24px 0 8px">shawki. · ' + esc(p.source ? t('planBy', { s: p.source }) : '') + '</p>';
