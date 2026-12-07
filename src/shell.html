@@ -161,6 +161,8 @@ div.grow{cursor:default}
 .opt{display:flex;align-items:center;gap:12px;text-align:start;padding:10px 12px;border-radius:18px;border:2px solid var(--line);border-bottom-width:4px;background:#fff;position:relative;width:100%}
 .opt.sel{border-color:var(--terra);background:#FFF3EC}
 .mixfoot{position:sticky;bottom:calc(-1 * (24px + env(safe-area-inset-bottom)));background:var(--bg);margin:14px -18px calc(-24px - env(safe-area-inset-bottom));padding:12px 18px calc(16px + env(safe-area-inset-bottom));border-top:2px solid var(--line)}
+.labelimg{width:100%;max-height:220px;object-fit:contain;border-radius:14px;margin:8px 0;background:#fff}
+.rowbtn{width:100%;background:none;border:0;text-align:start;cursor:pointer;font:inherit;color:inherit}
 .seltick{position:absolute;inset-inline-start:-8px;top:-8px;width:26px;height:26px;border-radius:50%;background:var(--terra);border:3px solid var(--bg);display:grid;place-items:center;color:#fff}
 .seltick svg{width:13px;height:13px}
 .checkrow{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:800}
@@ -239,7 +241,7 @@ details.cat .chips{padding-bottom:14px;margin-top:0}
 .pop{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(480px,calc(100vw - 24px));z-index:55;border-radius:20px;padding:10px 14px;display:flex;align-items:center;gap:10px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15);animation:popin .35s cubic-bezier(.3,1.4,.5,1)}
 .pop b{display:block;font-size:20px;font-weight:900}.pop div div{font-weight:800;font-size:14px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:800;z-index:70;max-width:90vw}
-.remind{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(500px,calc(100vw - 20px));z-index:58;background:#fff;border:2px solid var(--saff);border-bottom-width:5px;border-radius:20px;padding:12px 14px}
+.remind{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(500px,calc(100vw - 20px));z-index:30;background:#fff;border:2px solid var(--saff);border-bottom-width:5px;border-radius:20px;padding:12px 14px}
 .nt,.items li span,.gname,.callout .h2,.mhead .h3,.opt .b,.res span,.xrow span,.sheet .h2{unicode-bidi:plaintext}
 .steps-list{margin:10px 0 0;padding-inline-start:20px}.steps-list li{margin:6px 0;font-weight:700;font-size:15px}
 .wrapr{flex-wrap:wrap}

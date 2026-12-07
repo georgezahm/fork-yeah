@@ -411,6 +411,7 @@ const BADGES = [
   ['weigh', 'On the scale', '', 'weigh-ins', '', '#7A9A3A', 'scale', [1, 10, 30, 60]],
   ['kg', 'Lighter', '', 'kg since Day 1', '', '#7A9A3A', 'scale', [1, 3, 5, 10]],
   ['photo', 'Snapshot', '', 'weekly photos', '', '#8A6BBE', 'camera', [1, 4, 12, 26]],
-  ['cart', 'Cart champion', '', 'full shopping lists', '', '#8A6BBE', 'cart', [1, 4, 12, 26]]
+  ['cart', 'Cart champion', '', 'full shopping lists', '', '#8A6BBE', 'cart', [1, 4, 12, 26]],
+  ['habit', 'Mindful eater', '', 'mindful days', '', '#D2572B', 'plate', [1, 7, 21, 60]]
 ];
 const TIER_NAMES = [['Bronze', ''], ['Silver', ''], ['Gold', ''], ['Platinum', '']];
