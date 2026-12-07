@@ -136,7 +136,7 @@
   const S = v => (v == null ? '' : String(v)).trim();
   const BULLET = /^[•\-–·*●▪◦]+\s*/;
   const DAYNAMES = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-  const DAY_RE = /^(day\s*\d{1,2}\b|(mon|tues|wednes|thurs|fri|satur|sun)day\b|(الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|الأحد)|اليوم\s*\d+)/i;
+  const DAY_RE = /^(day\s*\d{1,2}\b|(mon|tues|wednes|thurs|fri|satur|sun)day\b)/i;
 
   function parseKcal(v) {
     const s = S(v).replace(/(\d),(\d{3})/g, '$1$2');
@@ -155,19 +155,19 @@
     const s = S(label).toLowerCase().replace(/\s+/g, ' ');
     if (!s || s.length > 40) return null;
     let slot = null;
-    if (/^(breakfast|فطور|ترويقة|الفطور)/.test(s)) slot = 'breakfast';
-    else if (/^(lunch|غداء|الغداء)/.test(s)) slot = 'lunch';
-    else if (/^(dinner|supper|عشاء|العشاء)/.test(s)) slot = 'dinner';
-    else if (/^(snack|سناك|وجبة خفيفة)/.test(s)) {
+    if (/^(breakfast)/.test(s)) slot = 'breakfast';
+    else if (/^(lunch)/.test(s)) slot = 'lunch';
+    else if (/^(dinner|supper)/.test(s)) slot = 'dinner';
+    else if (/^(snack)/.test(s)) {
       const n = s.match(/(\d)/);
-      if (/morning|am\b|صباح/.test(s)) slot = 'snack1';
-      else if (/afternoon|evening|pm\b|بعد الظهر|مساء/.test(s)) slot = 'snack2';
+      if (/morning|am\b/.test(s)) slot = 'snack1';
+      else if (/afternoon|evening|pm\b/.test(s)) slot = 'snack2';
       else slot = n ? 'snack' + n[1] : 'snack';
     } else if (/^(mid-?morning)/.test(s)) slot = 'snack1';
     else if (/^(mid-?afternoon)/.test(s)) slot = 'snack2';
     if (!slot) return null;
-    const opt = s.match(/option\s*(\d)|خيار\s*(\d)/);
-    return { slot, option: opt ? parseInt(opt[1] || opt[2], 10) - 1 : 0 };
+    const opt = s.match(/option\s*(\d)/);
+    return { slot, option: opt ? parseInt(opt[1], 10) - 1 : 0 };
   }
 
   function splitTop(s, sepRe) {
@@ -193,7 +193,7 @@
       const lead = t.match(/^((?:\d+(?:[.,]\d+)?|[½¼¾⅓⅔])(?:\s*[-\/]\s*\d+)?\s*(?:g|kg|ml|l|cups?|tbsp|tsp|slices?|pieces?|small|medium|large|bags?|full|eggs?)?\b\.?)\s+(.*)$/i);
       if (lead) { qty = lead[1].trim(); name = lead[2].trim(); }
       else {
-        const trail = t.match(/^(.*?[a-z؀-ۿ)])\s+((?:\d|[½¼¾⅓⅔]).*)$/i);
+        const trail = t.match(/^(.*?[a-z)])\s+((?:\d|[½¼¾⅓⅔]).*)$/i);
         if (trail) { name = trail[1].trim(); qty = trail[2].trim(); }
       }
     }
@@ -241,7 +241,7 @@
       if (slotOf(c)) slots++;
       if (DAY_RE.test(S(c)) && S(c).length < 30) days++;
     }));
-    const nameBonus = /menu|plan|meal|week|diet|قائمة|خطة/i.test(sheet.name) ? 5 : 0;
+    const nameBonus = /menu|plan|meal|week|diet/i.test(sheet.name) ? 5 : 0;
     return slots * 2 + days + nameBonus;
   }
 
@@ -354,7 +354,7 @@
   }
 
   function parseLongLayout(sheet) {
-    const h = findHeader(sheet.rows, { day: /^(day|يوم)/, meal: /^(meal|slot|وجبة)/, dish: /^(dish|food|what|title|name|menu|طبق|الأكل)/, items: /^(items|ingredients|portion|details)/, kcal: /(kcal|cal|calor|سعر)/, option: /^(option|خيار)/ }, 10);
+    const h = findHeader(sheet.rows, { day: /^(day)/, meal: /^(meal|slot)/, dish: /^(dish|food|what|title|name|menu)/, items: /^(items|ingredients|portion|details)/, kcal: /(kcal|cal|calor)/, option: /^(option)/ }, 10);
     if (!h || h.map.day == null || h.map.meal == null) return [];
     const days = [], byLabel = {};
     for (let r = h.row + 1; r < sheet.rows.length; r++) {
@@ -377,7 +377,7 @@
   // ---------- other sections ----------
   function parseRecipes(sheets) {
     for (const sh of sheets) {
-      const h = findHeader(sh.rows, { id: /^(no\.?|#|code|id|ref)$/, name: /^(recipe|dish|name|وصفة)/, time: /^(time|prep|وقت)/, ingredients: /^(ingredient|مكونات)/, method: /^(method|instruction|direction|steps|preparation|طريقة)/, tip: /^(tip|note|نصيحة)/ }, 15);
+      const h = findHeader(sh.rows, { id: /^(no\.?|#|code|id|ref)$/, name: /^(recipe|dish|name)/, time: /^(time|prep)/, ingredients: /^(ingredient)/, method: /^(method|instruction|direction|steps|preparation)/, tip: /^(tip|note)/ }, 15);
       if (!h || h.map.name == null || (h.map.ingredients == null && h.map.method == null)) continue;
       const out = [];
       for (let r = h.row + 1; r < sh.rows.length; r++) {
@@ -415,7 +415,7 @@
 
   function parseSwaps(sheets) {
     for (const sh of sheets) {
-      if (!/swap|exchange|substitut|بدائل/i.test(sh.name)) continue;
+      if (!/swap|exchange|substitut/i.test(sh.name)) continue;
       const h = findHeader(sh.rows, { group: /^(group|category|type)/, option: /^(option|food|item)/, portion: /^(portion|amount|serving)/, kcal: /(kcal|cal)/ }, 12);
       if (!h || h.map.option == null) continue;
       const out = []; let group = '';
