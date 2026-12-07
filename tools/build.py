@@ -30,7 +30,7 @@ def png_bytes(im):
 def foods_json():
     out, seen = [], set()
     lines = []
-    for fn in ('foods.txt', 'foods2.txt', 'foods3.txt'):
+    for fn in ('foods.txt', 'foods2.txt', 'foods3.txt', 'foods4.txt'):
         p = os.path.join(ROOT, 'tools', fn)
         if os.path.exists(p): lines += open(p, encoding='utf-8').read().splitlines()
     for l in lines:

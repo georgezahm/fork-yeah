@@ -1,0 +1,1130 @@
+# More foods (v2c). Same format: name|icon|portion=kcal;portion=kcal  (approximate, typical portions)
+## Vegetables by cooking method
+Zucchini raw|cucumber|1 serving=25;100 g=17
+Zucchini boiled|cucumber|1 serving=25;100 g=16
+Zucchini steamed|cucumber|1 serving=25;100 g=16
+Zucchini roasted|cucumber|1 serving=30;100 g=25
+Zucchini grilled|cucumber|1 serving=30;100 g=25
+Zucchini sauteed|cucumber|1 serving=35;100 g=30
+Zucchini air-fried|cucumber|1 serving=30;100 g=25
+Zucchini in tomato sauce|cucumber|1 serving=40;100 g=20
+Eggplant boiled|onion|1 serving=35;100 g=25
+Eggplant steamed|onion|1 serving=35;100 g=25
+Eggplant roasted|onion|1 serving=45;100 g=40
+Eggplant sauteed|onion|1 serving=50;100 g=40
+Eggplant air-fried|onion|1 serving=40;100 g=35
+Eggplant in tomato sauce|onion|1 serving=60;100 g=30
+Cauliflower raw|broccoli|1 serving=40;100 g=25
+Cauliflower boiled|broccoli|1 serving=35;100 g=25
+Cauliflower grilled|broccoli|1 serving=40;100 g=35
+Cauliflower sauteed|broccoli|1 serving=50;100 g=40
+Cauliflower air-fried|broccoli|1 serving=40;100 g=35
+Cauliflower in tomato sauce|broccoli|1 serving=60;100 g=30
+Broccoli raw|broccoli|1 serving=50;100 g=35
+Broccoli boiled|broccoli|1 serving=50;100 g=30
+Broccoli roasted|broccoli|1 serving=60;100 g=50
+Broccoli grilled|broccoli|1 serving=55;100 g=50
+Broccoli sauteed|broccoli|1 serving=70;100 g=60
+Broccoli air-fried|broccoli|1 serving=55;100 g=45
+Green beans raw|leaf|1 serving=45;100 g=30
+Green beans boiled|leaf|1 serving=45;100 g=30
+Green beans roasted|leaf|1 serving=55;100 g=45
+Green beans grilled|leaf|1 serving=50;100 g=45
+Green beans sauteed|leaf|1 serving=65;100 g=55
+Green beans air-fried|leaf|1 serving=50;100 g=40
+Green beans in tomato sauce|leaf|1 serving=75;100 g=40
+Okra boiled|leaf|1 serving=45;100 g=30
+Okra steamed|leaf|1 serving=45;100 g=30
+Okra roasted|leaf|1 serving=60;100 g=50
+Okra grilled|leaf|1 serving=55;100 g=45
+Okra sauteed|leaf|1 serving=65;100 g=55
+Okra air-fried|leaf|1 serving=55;100 g=45
+Okra in tomato sauce|leaf|1 serving=75;100 g=45
+Carrot raw|carrot|1 serving=40;100 g=40
+Carrot boiled|carrot|1 serving=40;100 g=40
+Carrot steamed|carrot|1 serving=40;100 g=40
+Carrot roasted|carrot|1 serving=50;100 g=60
+Carrot grilled|carrot|1 serving=45;100 g=55
+Carrot sauteed|carrot|1 serving=55;100 g=70
+Carrot air-fried|carrot|1 serving=45;100 g=55
+Carrot in tomato sauce|carrot|1 serving=65;100 g=55
+Spinach raw|leaf|1 serving=25;100 g=25
+Spinach boiled|leaf|1 serving=20;100 g=20
+Spinach steamed|leaf|1 serving=20;100 g=20
+Spinach roasted|leaf|1 serving=30;100 g=35
+Spinach sauteed|leaf|1 serving=30;100 g=40
+Spinach in tomato sauce|leaf|1 serving=35;100 g=30
+Cabbage raw|leaf|1 serving=40;100 g=25
+Cabbage boiled|leaf|1 serving=35;100 g=25
+Cabbage steamed|leaf|1 serving=35;100 g=25
+Cabbage roasted|leaf|1 serving=45;100 g=40
+Cabbage grilled|leaf|1 serving=40;100 g=35
+Cabbage sauteed|leaf|1 serving=50;100 g=40
+Cabbage air-fried|leaf|1 serving=40;100 g=35
+Cabbage in tomato sauce|leaf|1 serving=60;100 g=30
+Bell pepper raw|pepper|1 serving=35;100 g=30
+Bell pepper boiled|pepper|1 serving=35;100 g=30
+Bell pepper steamed|pepper|1 serving=35;100 g=30
+Bell pepper roasted|pepper|1 serving=45;100 g=45
+Bell pepper grilled|pepper|1 serving=40;100 g=45
+Bell pepper sauteed|pepper|1 serving=50;100 g=55
+Bell pepper air-fried|pepper|1 serving=40;100 g=40
+Mushrooms raw|mushroom|1 serving=20;100 g=20
+Mushrooms boiled|mushroom|1 serving=20;100 g=20
+Mushrooms steamed|mushroom|1 serving=20;100 g=20
+Mushrooms roasted|mushroom|1 serving=25;100 g=35
+Mushrooms grilled|mushroom|1 serving=25;100 g=30
+Mushrooms air-fried|mushroom|1 serving=25;100 g=30
+Leeks boiled|onion|1 serving=60;100 g=60
+Leeks steamed|onion|1 serving=60;100 g=60
+Leeks roasted|onion|1 serving=75;100 g=90
+Leeks grilled|onion|1 serving=70;100 g=85
+Leeks sauteed|onion|1 serving=85;100 g=105
+Leeks air-fried|onion|1 serving=65;100 g=80
+Leeks in tomato sauce|onion|1 serving=95;100 g=80
+Asparagus raw|leaf|1 serving=25;100 g=20
+Asparagus boiled|leaf|1 serving=25;100 g=19
+Asparagus steamed|leaf|1 serving=25;100 g=19
+Asparagus roasted|leaf|1 serving=30;100 g=30
+Asparagus grilled|leaf|1 serving=25;100 g=30
+Asparagus sauteed|leaf|1 serving=35;100 g=35
+Asparagus air-fried|leaf|1 serving=25;100 g=25
+Brussels sprouts boiled|leaf|1 serving=40;100 g=40
+Brussels sprouts steamed|leaf|1 serving=40;100 g=40
+Brussels sprouts roasted|leaf|1 serving=50;100 g=65
+Brussels sprouts grilled|leaf|1 serving=50;100 g=60
+Brussels sprouts sauteed|leaf|1 serving=60;100 g=75
+Brussels sprouts air-fried|leaf|1 serving=45;100 g=60
+Pumpkin raw|orange|1 serving=40;100 g=25
+Pumpkin boiled|orange|1 serving=35;100 g=25
+Pumpkin steamed|orange|1 serving=35;100 g=25
+Pumpkin roasted|orange|1 serving=45;100 g=40
+Pumpkin grilled|orange|1 serving=45;100 g=35
+Pumpkin sauteed|orange|1 serving=55;100 g=45
+Pumpkin air-fried|orange|1 serving=40;100 g=35
+Pumpkin in tomato sauce|orange|1 serving=60;100 g=35
+Sweet potato boiled|potato|1 serving=125;100 g=80
+Sweet potato steamed|potato|1 serving=125;100 g=80
+Sweet potato roasted|potato|1 serving=155;100 g=130
+Sweet potato grilled|potato|1 serving=145;100 g=120
+Sweet potato sauteed|potato|1 serving=175;100 g=145
+Sweet potato air-fried|potato|1 serving=140;100 g=115
+Potato boiled|potato|1 serving=110;100 g=75
+Potato steamed|potato|1 serving=110;100 g=75
+Potato roasted|potato|1 serving=140;100 g=115
+Potato grilled|potato|1 serving=130;100 g=110
+Potato sauteed|potato|1 serving=155;100 g=130
+Potato air-fried|potato|1 serving=125;100 g=105
+Potato in tomato sauce|potato|1 serving=180;100 g=100
+Beetroot raw|tomato|1 serving=45;100 g=45
+Beetroot steamed|tomato|1 serving=40;100 g=40
+Beetroot roasted|tomato|1 serving=50;100 g=65
+Beetroot sauteed|tomato|1 serving=60;100 g=75
+Turnip raw|onion|1 serving=30;100 g=30
+Turnip steamed|onion|1 serving=25;100 g=25
+Turnip roasted|onion|1 serving=35;100 g=40
+Turnip sauteed|onion|1 serving=40;100 g=50
+Artichoke steamed|leaf|1 serving=55;100 g=45
+Artichoke roasted|leaf|1 serving=70;100 g=70
+Artichoke grilled|leaf|1 serving=65;100 g=65
+Artichoke sauteed|leaf|1 serving=75;100 g=80
+Artichoke air-fried|leaf|1 serving=60;100 g=65
+Artichoke in tomato sauce|leaf|1 serving=90;100 g=60
+Kohlrabi raw|leaf|1 serving=25;100 g=25
+Kohlrabi boiled|leaf|1 serving=25;100 g=25
+Kohlrabi steamed|leaf|1 serving=25;100 g=25
+Kohlrabi roasted|leaf|1 serving=30;100 g=40
+Kohlrabi sauteed|leaf|1 serving=35;100 g=45
+Peas raw|leaf|1 serving=65;100 g=80
+Peas boiled|leaf|1 serving=60;100 g=75
+Peas steamed|leaf|1 serving=60;100 g=75
+Peas roasted|leaf|1 serving=80;100 g=120
+Peas sauteed|leaf|1 serving=90;100 g=140
+Peas in tomato sauce|leaf|1 serving=100;100 g=105
+Corn kernels raw|popcorn|1 serving=85;100 g=85
+Corn kernels boiled|popcorn|1 serving=80;100 g=80
+Corn kernels steamed|popcorn|1 serving=80;100 g=80
+Corn kernels roasted|popcorn|1 serving=105;100 g=130
+Corn kernels grilled|popcorn|1 serving=95;100 g=120
+Corn kernels sauteed|popcorn|1 serving=115;100 g=145
+Corn kernels air-fried|popcorn|1 serving=95;100 g=115
+Squash raw|orange|1 serving=25;100 g=16
+Squash boiled|orange|1 serving=25;100 g=15
+Squash steamed|orange|1 serving=25;100 g=15
+Squash roasted|orange|1 serving=30;100 g=25
+Squash grilled|orange|1 serving=25;100 g=20
+Squash sauteed|orange|1 serving=35;100 g=25
+Squash air-fried|orange|1 serving=25;100 g=20
+Squash in tomato sauce|orange|1 serving=35;100 g=20
+Tomato raw|tomato|1 serving=25;100 g=18
+Tomato boiled|tomato|1 serving=25;100 g=17
+Tomato steamed|tomato|1 serving=25;100 g=17
+Tomato roasted|tomato|1 serving=30;100 g=25
+Tomato grilled|tomato|1 serving=30;100 g=25
+Tomato sauteed|tomato|1 serving=35;100 g=30
+Tomato air-fried|tomato|1 serving=30;100 g=25
+Onion raw|onion|1 serving=30;100 g=40
+Onion boiled|onion|1 serving=30;100 g=40
+Onion steamed|onion|1 serving=30;100 g=40
+Onion roasted|onion|1 serving=40;100 g=60
+Onion grilled|onion|1 serving=35;100 g=55
+Onion sauteed|onion|1 serving=45;100 g=70
+Onion air-fried|onion|1 serving=35;100 g=55
+Celery raw|leaf|1 serving=16;100 g=16
+Celery boiled|leaf|1 serving=15;100 g=15
+Celery steamed|leaf|1 serving=15;100 g=15
+Celery roasted|leaf|1 serving=19;100 g=25
+Celery sauteed|leaf|1 serving=20;100 g=25
+Fennel raw|leaf|1 serving=30;100 g=30
+Fennel boiled|leaf|1 serving=30;100 g=30
+Fennel steamed|leaf|1 serving=30;100 g=30
+Fennel roasted|leaf|1 serving=35;100 g=45
+Fennel grilled|leaf|1 serving=35;100 g=45
+Fennel sauteed|leaf|1 serving=40;100 g=55
+Fennel air-fried|leaf|1 serving=35;100 g=40
+Radish raw|tomato|1 serving=13;100 g=16
+Radish boiled|tomato|1 serving=12;100 g=15
+Radish steamed|tomato|1 serving=12;100 g=15
+Radish roasted|tomato|1 serving=15;100 g=25
+Radish sauteed|tomato|1 serving=17;100 g=25
+Swiss chard raw|leaf|1 serving=19;100 g=19
+Swiss chard boiled|leaf|1 serving=18;100 g=18
+Swiss chard steamed|leaf|1 serving=18;100 g=18
+Swiss chard roasted|leaf|1 serving=25;100 g=30
+Swiss chard sauteed|leaf|1 serving=25;100 g=30
+Swiss chard in tomato sauce|leaf|1 serving=30;100 g=25
+## Fruit in different forms
+Apple fresh|apple|1 serving=80;100 g=50
+Apple dried|apple|1 serving=75;100 g=200
+Apple smoothie with yogurt|apple|1 serving=155;100 g=40
+Apple baked|apple|1 serving=85;100 g=55
+Banana fresh|banana|1 serving=105;100 g=90
+Banana dried|banana|1 serving=100;100 g=340
+Banana frozen|banana|1 serving=100;100 g=85
+Banana juice|banana|1 serving=95;100 g=40
+Banana smoothie with yogurt|banana|1 serving=215;100 g=70
+Banana baked|banana|1 serving=115;100 g=100
+Banana with honey|banana|1 serving=150;100 g=125
+Orange fresh|orange|1 serving=70;100 g=45
+Orange juice|orange|1 serving=65;100 g=20
+Orange in fruit salad|orange|1 serving=75;100 g=40
+Orange with honey|orange|1 serving=100;100 g=65
+Pear fresh|apple|1 serving=85;100 g=55
+Pear dried|apple|1 serving=80;100 g=215
+Pear juice|apple|1 serving=75;100 g=25
+Pear smoothie with yogurt|apple|1 serving=170;100 g=45
+Pear canned in syrup|apple|1 serving=110;100 g=75
+Pear baked|apple|1 serving=95;100 g=65
+Peach fresh|orange|1 serving=60;100 g=40
+Peach dried|orange|1 serving=55;100 g=150
+Peach frozen|orange|1 serving=55;100 g=35
+Peach juice|orange|1 serving=55;100 g=18
+Peach smoothie with yogurt|orange|1 serving=115;100 g=30
+Peach canned in syrup|orange|1 serving=75;100 g=50
+Peach baked|orange|1 serving=65;100 g=45
+Peach with honey|orange|1 serving=80;100 g=55
+Apricot dried|orange|1 serving=45;100 g=180
+Apricot frozen|orange|1 serving=45;100 g=45
+Apricot juice|orange|1 serving=45;100 g=20
+Apricot smoothie with yogurt|orange|1 serving=95;100 g=40
+Apricot canned in syrup|orange|1 serving=60;100 g=60
+Apricot baked|orange|1 serving=55;100 g=55
+Plum fresh|berries|1 serving=45;100 g=45
+Plum dried|berries|1 serving=45;100 g=175
+Plum juice|berries|1 serving=40;100 g=20
+Plum baked|berries|1 serving=50;100 g=50
+Cherries fresh|berries|1 serving=50;100 g=50
+Cherries dried|berries|1 serving=50;100 g=190
+Cherries frozen|berries|1 serving=50;100 g=50
+Cherries juice|berries|1 serving=45;100 g=20
+Cherries smoothie with yogurt|berries|1 serving=100;100 g=40
+Cherries canned in syrup|berries|1 serving=65;100 g=65
+Grapes fresh|berries|1 serving=70;100 g=70
+Grapes dried|berries|1 serving=65;100 g=260
+Grapes juice|berries|1 serving=60;100 g=30
+Strawberries fresh|berries|1 serving=50;100 g=30
+Strawberries dried|berries|1 serving=45;100 g=120
+Strawberries frozen|berries|1 serving=45;100 g=30
+Strawberries juice|berries|1 serving=45;100 g=14
+Strawberries smoothie with yogurt|berries|1 serving=95;100 g=25
+Strawberries in fruit salad|berries|1 serving=50;100 g=30
+Strawberries with honey|berries|1 serving=65;100 g=45
+Blueberries fresh|berries|1 serving=55;100 g=55
+Blueberries dried|berries|1 serving=55;100 g=215
+Blueberries frozen|berries|1 serving=55;100 g=55
+Blueberries juice|berries|1 serving=50;100 g=25
+Blueberries smoothie with yogurt|berries|1 serving=115;100 g=45
+Raspberries fresh|berries|1 serving=50;100 g=50
+Raspberries dried|berries|1 serving=50;100 g=200
+Raspberries frozen|berries|1 serving=50;100 g=50
+Raspberries juice|berries|1 serving=45;100 g=25
+Raspberries smoothie with yogurt|berries|1 serving=105;100 g=40
+Blackberries fresh|berries|1 serving=45;100 g=45
+Blackberries dried|berries|1 serving=40;100 g=165
+Blackberries frozen|berries|1 serving=40;100 g=40
+Blackberries juice|berries|1 serving=40;100 g=19
+Blackberries smoothie with yogurt|berries|1 serving=85;100 g=35
+Watermelon fresh|orange|1 serving=60;100 g=30
+Watermelon juice|orange|1 serving=55;100 g=14
+Watermelon in fruit salad|orange|1 serving=65;100 g=25
+Melon fresh|orange|1 serving=70;100 g=35
+Melon juice|orange|1 serving=60;100 g=15
+Melon in fruit salad|orange|1 serving=75;100 g=30
+Pineapple fresh|orange|1 serving=75;100 g=50
+Pineapple dried|orange|1 serving=70;100 g=190
+Pineapple frozen|orange|1 serving=70;100 g=50
+Pineapple smoothie with yogurt|orange|1 serving=150;100 g=40
+Pineapple canned in syrup|orange|1 serving=100;100 g=65
+Pineapple in fruit salad|orange|1 serving=80;100 g=45
+Mango fresh|orange|1 serving=90;100 g=60
+Mango dried|orange|1 serving=85;100 g=230
+Mango frozen|orange|1 serving=85;100 g=55
+Mango smoothie with yogurt|orange|1 serving=180;100 g=50
+Mango in fruit salad|orange|1 serving=95;100 g=55
+Papaya fresh|orange|1 serving=65;100 g=45
+Papaya dried|orange|1 serving=60;100 g=165
+Papaya frozen|orange|1 serving=60;100 g=40
+Papaya juice|orange|1 serving=60;100 g=19
+Papaya smoothie with yogurt|orange|1 serving=130;100 g=35
+Kiwi fresh|berries|1 serving=60;100 g=60
+Kiwi dried|berries|1 serving=60;100 g=230
+Kiwi juice|berries|1 serving=55;100 g=25
+Kiwi smoothie with yogurt|berries|1 serving=120;100 g=50
+Kiwi in fruit salad|berries|1 serving=65;100 g=55
+Pomegranate fresh|berries|1 serving=85;100 g=85
+Pomegranate dried|berries|1 serving=80;100 g=315
+Fig fresh|dates|1 serving=75;100 g=75
+Fig dried|dates|1 serving=70;100 g=280
+Fig baked|dates|1 serving=80;100 g=80
+Fig with honey|dates|1 serving=105;100 g=105
+Lemon fresh|lemon|1 serving=17;100 g=30
+Grapefruit fresh|orange|1 serving=65;100 g=40
+Grapefruit juice|orange|1 serving=55;100 g=19
+Tangerine fresh|orange|1 serving=55;100 g=55
+Tangerine juice|orange|1 serving=50;100 g=25
+Persimmon fresh|orange|1 serving=70;100 g=70
+Persimmon dried|orange|1 serving=65;100 g=265
+Loquat fresh|orange|1 serving=45;100 g=45
+Guava fresh|apple|1 serving=70;100 g=70
+Guava juice|apple|1 serving=60;100 g=30
+Guava smoothie with yogurt|apple|1 serving=135;100 g=55
+Passion fruit fresh|berries|1 serving=50;100 g=95
+Passion fruit juice|berries|1 serving=45;100 g=45
+Passion fruit smoothie with yogurt|berries|1 serving=95;100 g=80
+Dragon fruit fresh|berries|1 serving=90;100 g=60
+Dragon fruit smoothie with yogurt|berries|1 serving=180;100 g=50
+Lychee fresh|berries|1 serving=65;100 g=65
+Lychee juice|berries|1 serving=60;100 g=30
+Coconut dried|dates|1 serving=135;100 g=1345
+Coconut juice|dates|1 serving=125;100 g=160
+Quince fresh|apple|1 serving=55;100 g=55
+Quince baked|apple|1 serving=65;100 g=65
+Cranberries dried|berries|1 serving=45;100 g=175
+Cranberries juice|berries|1 serving=40;100 g=20
+Nectarine fresh|orange|1 serving=65;100 g=45
+Nectarine juice|orange|1 serving=60;100 g=20
+Mulberries fresh|berries|1 serving=45;100 g=45
+Mulberries dried|berries|1 serving=40;100 g=165
+Mulberries frozen|berries|1 serving=40;100 g=40
+Jujube fresh|dates|1 serving=40;100 g=80
+Jujube dried|dates|1 serving=40;100 g=300
+## Meat and poultry by cooking method
+Chicken breast baked|chicken|1 portion=200;100 g=165
+Chicken breast pan-fried|chicken|1 portion=250;100 g=205
+Chicken breast air-fried|chicken|1 portion=220;100 g=180
+Chicken breast breaded and fried|chicken|1 portion=405;100 g=280
+Chicken breast shredded|chicken|1 portion=180;100 g=165
+Chicken breast in tomato sauce|chicken|1 portion=295;100 g=190
+Chicken breast stew|chicken|1 portion=325;100 g=180
+Chicken breast skewers|chicken|1 portion=210;100 g=175
+Chicken thigh baked|chicken|1 portion=230;100 g=210
+Chicken thigh boiled|chicken|1 portion=205;100 g=190
+Chicken thigh pan-fried|chicken|1 portion=285;100 g=260
+Chicken thigh air-fried|chicken|1 portion=255;100 g=230
+Chicken thigh breaded and fried|chicken|1 portion=470;100 g=355
+Chicken thigh shredded|chicken|1 portion=205;100 g=210
+Chicken thigh in tomato sauce|chicken|1 portion=345;100 g=240
+Chicken thigh stew|chicken|1 portion=380;100 g=230
+Chicken thigh skewers|chicken|1 portion=240;100 g=220
+Chicken drumstick baked|chicken|1 portion=170;100 g=170
+Chicken drumstick boiled|chicken|1 portion=155;100 g=155
+Chicken drumstick pan-fried|chicken|1 portion=215;100 g=215
+Chicken drumstick air-fried|chicken|1 portion=190;100 g=190
+Chicken drumstick breaded and fried|chicken|1 portion=350;100 g=290
+Chicken drumstick in tomato sauce|chicken|1 portion=255;100 g=200
+Chicken drumstick stew|chicken|1 portion=285;100 g=190
+Chicken wings baked|chicken|1 portion=205;100 g=205
+Chicken wings boiled|chicken|1 portion=185;100 g=185
+Chicken wings pan-fried|chicken|1 portion=255;100 g=255
+Chicken wings air-fried|chicken|1 portion=225;100 g=225
+Chicken wings breaded and fried|chicken|1 portion=415;100 g=345
+Chicken wings in tomato sauce|chicken|1 portion=305;100 g=235
+Chicken wings stew|chicken|1 portion=335;100 g=225
+Chicken liver grilled|chicken|1 portion=135;100 g=165
+Chicken liver baked|chicken|1 portion=135;100 g=165
+Chicken liver boiled|chicken|1 portion=120;100 g=150
+Chicken liver pan-fried|chicken|1 portion=165;100 g=210
+Chicken liver in tomato sauce|chicken|1 portion=200;100 g=190
+Chicken liver stew|chicken|1 portion=220;100 g=185
+Chicken gizzards grilled|chicken|1 portion=75;100 g=95
+Chicken gizzards baked|chicken|1 portion=75;100 g=95
+Chicken gizzards boiled|chicken|1 portion=70;100 g=85
+Chicken gizzards pan-fried|chicken|1 portion=95;100 g=120
+Chicken gizzards in tomato sauce|chicken|1 portion=110;100 g=110
+Chicken gizzards stew|chicken|1 portion=125;100 g=105
+Turkey breast grilled|chicken|1 portion=160;100 g=135
+Turkey breast baked|chicken|1 portion=160;100 g=135
+Turkey breast boiled|chicken|1 portion=145;100 g=120
+Turkey breast pan-fried|chicken|1 portion=200;100 g=170
+Turkey breast air-fried|chicken|1 portion=180;100 g=150
+Turkey breast breaded and fried|chicken|1 portion=330;100 g=230
+Turkey breast shredded|chicken|1 portion=145;100 g=135
+Turkey breast in tomato sauce|chicken|1 portion=240;100 g=155
+Turkey breast stew|chicken|1 portion=265;100 g=150
+Turkey breast skewers|chicken|1 portion=170;100 g=140
+Lean beef grilled|meat|1 portion=240;100 g=200
+Lean beef baked|meat|1 portion=240;100 g=200
+Lean beef boiled|meat|1 portion=215;100 g=180
+Lean beef pan-fried|meat|1 portion=300;100 g=250
+Lean beef air-fried|meat|1 portion=265;100 g=220
+Lean beef breaded and fried|meat|1 portion=490;100 g=340
+Lean beef shredded|meat|1 portion=215;100 g=200
+Lean beef in tomato sauce|meat|1 portion=360;100 g=230
+Lean beef stew|meat|1 portion=395;100 g=220
+Lean beef skewers|meat|1 portion=250;100 g=210
+Beef steak grilled|meat|1 portion=375;100 g=250
+Beef steak baked|meat|1 portion=375;100 g=250
+Beef steak boiled|meat|1 portion=340;100 g=225
+Beef steak pan-fried|meat|1 portion=470;100 g=310
+Beef steak air-fried|meat|1 portion=410;100 g=275
+Beef steak breaded and fried|meat|1 portion=765;100 g=425
+Beef steak in tomato sauce|meat|1 portion=560;100 g=290
+Beef steak stew|meat|1 portion=620;100 g=275
+Beef ribeye grilled|meat|1 portion=435;100 g=290
+Beef ribeye baked|meat|1 portion=435;100 g=290
+Beef ribeye boiled|meat|1 portion=395;100 g=260
+Beef ribeye pan-fried|meat|1 portion=545;100 g=365
+Beef ribeye air-fried|meat|1 portion=480;100 g=320
+Beef ribeye breaded and fried|meat|1 portion=890;100 g=495
+Beef ribeye in tomato sauce|meat|1 portion=655;100 g=335
+Beef ribeye stew|meat|1 portion=720;100 g=320
+Beef sirloin grilled|meat|1 portion=310;100 g=205
+Beef sirloin baked|meat|1 portion=310;100 g=205
+Beef sirloin boiled|meat|1 portion=280;100 g=185
+Beef sirloin pan-fried|meat|1 portion=385;100 g=260
+Beef sirloin air-fried|meat|1 portion=340;100 g=225
+Beef sirloin breaded and fried|meat|1 portion=630;100 g=350
+Beef sirloin shredded|meat|1 portion=280;100 g=205
+Beef sirloin in tomato sauce|meat|1 portion=460;100 g=235
+Beef sirloin stew|meat|1 portion=510;100 g=225
+Beef sirloin skewers|meat|1 portion=325;100 g=215
+Beef tenderloin grilled|meat|1 portion=325;100 g=220
+Beef tenderloin baked|meat|1 portion=325;100 g=220
+Beef tenderloin boiled|meat|1 portion=295;100 g=195
+Beef tenderloin pan-fried|meat|1 portion=410;100 g=270
+Beef tenderloin air-fried|meat|1 portion=360;100 g=240
+Beef tenderloin breaded and fried|meat|1 portion=665;100 g=370
+Beef tenderloin shredded|meat|1 portion=295;100 g=220
+Beef tenderloin in tomato sauce|meat|1 portion=490;100 g=250
+Beef tenderloin stew|meat|1 portion=540;100 g=240
+Beef tenderloin skewers|meat|1 portion=345;100 g=230
+Ground beef 10% fat grilled|meat|1 portion=210;100 g=175
+Ground beef 10% fat baked|meat|1 portion=210;100 g=175
+Ground beef 10% fat boiled|meat|1 portion=190;100 g=160
+Ground beef 10% fat pan-fried|meat|1 portion=265;100 g=220
+Ground beef 10% fat air-fried|meat|1 portion=230;100 g=195
+Ground beef 10% fat breaded and fried|meat|1 portion=430;100 g=300
+Ground beef 10% fat in tomato sauce|meat|1 portion=315;100 g=200
+Ground beef 10% fat stew|meat|1 portion=350;100 g=195
+Ground beef 20% fat grilled|meat|1 portion=305;100 g=255
+Ground beef 20% fat baked|meat|1 portion=305;100 g=255
+Ground beef 20% fat boiled|meat|1 portion=275;100 g=230
+Ground beef 20% fat pan-fried|meat|1 portion=380;100 g=320
+Ground beef 20% fat air-fried|meat|1 portion=335;100 g=280
+Ground beef 20% fat breaded and fried|meat|1 portion=620;100 g=430
+Ground beef 20% fat in tomato sauce|meat|1 portion=455;100 g=290
+Ground beef 20% fat stew|meat|1 portion=505;100 g=280
+Beef liver grilled|meat|1 portion=175;100 g=175
+Beef liver baked|meat|1 portion=175;100 g=175
+Beef liver boiled|meat|1 portion=160;100 g=160
+Beef liver pan-fried|meat|1 portion=220;100 g=220
+Beef liver in tomato sauce|meat|1 portion=260;100 g=200
+Beef liver stew|meat|1 portion=290;100 g=195
+Lamb chops grilled|meat|1 portion=355;100 g=295
+Lamb chops baked|meat|1 portion=355;100 g=295
+Lamb chops boiled|meat|1 portion=320;100 g=265
+Lamb chops pan-fried|meat|1 portion=440;100 g=370
+Lamb chops air-fried|meat|1 portion=390;100 g=325
+Lamb chops breaded and fried|meat|1 portion=720;100 g=500
+Lamb chops in tomato sauce|meat|1 portion=525;100 g=340
+Lamb chops stew|meat|1 portion=580;100 g=325
+Lamb leg grilled|meat|1 portion=260;100 g=215
+Lamb leg baked|meat|1 portion=260;100 g=215
+Lamb leg boiled|meat|1 portion=235;100 g=195
+Lamb leg pan-fried|meat|1 portion=325;100 g=270
+Lamb leg air-fried|meat|1 portion=285;100 g=240
+Lamb leg breaded and fried|meat|1 portion=530;100 g=370
+Lamb leg shredded|meat|1 portion=235;100 g=215
+Lamb leg in tomato sauce|meat|1 portion=390;100 g=250
+Lamb leg stew|meat|1 portion=430;100 g=240
+Lamb leg skewers|meat|1 portion=275;100 g=230
+Lamb shoulder grilled|meat|1 portion=340;100 g=280
+Lamb shoulder baked|meat|1 portion=340;100 g=280
+Lamb shoulder boiled|meat|1 portion=305;100 g=255
+Lamb shoulder pan-fried|meat|1 portion=425;100 g=350
+Lamb shoulder air-fried|meat|1 portion=370;100 g=310
+Lamb shoulder breaded and fried|meat|1 portion=690;100 g=480
+Lamb shoulder shredded|meat|1 portion=305;100 g=280
+Lamb shoulder in tomato sauce|meat|1 portion=505;100 g=325
+Lamb shoulder stew|meat|1 portion=560;100 g=310
+Lamb shoulder skewers|meat|1 portion=355;100 g=295
+Ground lamb grilled|meat|1 portion=340;100 g=280
+Ground lamb baked|meat|1 portion=340;100 g=280
+Ground lamb boiled|meat|1 portion=305;100 g=255
+Ground lamb pan-fried|meat|1 portion=425;100 g=350
+Ground lamb air-fried|meat|1 portion=370;100 g=310
+Ground lamb breaded and fried|meat|1 portion=690;100 g=480
+Ground lamb in tomato sauce|meat|1 portion=505;100 g=325
+Ground lamb stew|meat|1 portion=560;100 g=310
+Veal cutlet grilled|meat|1 portion=205;100 g=170
+Veal cutlet baked|meat|1 portion=205;100 g=170
+Veal cutlet boiled|meat|1 portion=185;100 g=155
+Veal cutlet pan-fried|meat|1 portion=260;100 g=215
+Veal cutlet air-fried|meat|1 portion=225;100 g=190
+Veal cutlet breaded and fried|meat|1 portion=420;100 g=290
+Veal cutlet in tomato sauce|meat|1 portion=310;100 g=200
+Veal cutlet stew|meat|1 portion=340;100 g=190
+Goat meat grilled|meat|1 portion=170;100 g=145
+Goat meat baked|meat|1 portion=170;100 g=145
+Goat meat boiled|meat|1 portion=155;100 g=130
+Goat meat pan-fried|meat|1 portion=215;100 g=180
+Goat meat in tomato sauce|meat|1 portion=255;100 g=165
+Goat meat stew|meat|1 portion=285;100 g=155
+Rabbit grilled|meat|1 portion=210;100 g=175
+Rabbit baked|meat|1 portion=210;100 g=175
+Rabbit boiled|meat|1 portion=185;100 g=155
+Rabbit pan-fried|meat|1 portion=260;100 g=215
+Rabbit in tomato sauce|meat|1 portion=310;100 g=200
+Rabbit stew|meat|1 portion=345;100 g=190
+Duck breast grilled|chicken|1 portion=240;100 g=200
+Duck breast baked|chicken|1 portion=240;100 g=200
+Duck breast boiled|chicken|1 portion=215;100 g=180
+Duck breast pan-fried|chicken|1 portion=300;100 g=250
+Duck breast in tomato sauce|chicken|1 portion=360;100 g=230
+Duck breast stew|chicken|1 portion=400;100 g=220
+Quail grilled|chicken|1 portion=225;100 g=225
+Quail baked|chicken|1 portion=225;100 g=225
+Quail boiled|chicken|1 portion=205;100 g=205
+Quail pan-fried|chicken|1 portion=285;100 g=285
+Quail in tomato sauce|chicken|1 portion=340;100 g=260
+Quail stew|chicken|1 portion=375;100 g=250
+Camel meat grilled|meat|1 portion=180;100 g=150
+Camel meat baked|meat|1 portion=180;100 g=150
+Camel meat boiled|meat|1 portion=160;100 g=135
+Camel meat pan-fried|meat|1 portion=225;100 g=190
+Camel meat in tomato sauce|meat|1 portion=270;100 g=170
+Camel meat stew|meat|1 portion=295;100 g=165
+## Fish and seafood by cooking method
+Salmon grilled|fish|1 portion=270;100 g=210
+Salmon baked|fish|1 portion=270;100 g=210
+Salmon steamed|fish|1 portion=255;100 g=200
+Salmon pan-fried|fish|1 portion=350;100 g=270
+Salmon air-fried|fish|1 portion=295;100 g=230
+Salmon breaded and fried|fish|1 portion=585;100 g=375
+Salmon in tomato sauce|fish|1 portion=405;100 g=240
+Salmon with lemon and olive oil|fish|1 portion=325;100 g=250
+Sea bass baked|fish|1 portion=145;100 g=95
+Sea bass steamed|fish|1 portion=140;100 g=90
+Sea bass pan-fried|fish|1 portion=190;100 g=125
+Sea bass air-fried|fish|1 portion=160;100 g=105
+Sea bass breaded and fried|fish|1 portion=315;100 g=175
+Sea bass in tomato sauce|fish|1 portion=220;100 g=110
+Sea bass with lemon and olive oil|fish|1 portion=175;100 g=115
+Sea bream baked|fish|1 portion=150;100 g=100
+Sea bream steamed|fish|1 portion=140;100 g=95
+Sea bream pan-fried|fish|1 portion=195;100 g=130
+Sea bream air-fried|fish|1 portion=165;100 g=110
+Sea bream breaded and fried|fish|1 portion=325;100 g=180
+Sea bream in tomato sauce|fish|1 portion=225;100 g=115
+Sea bream with lemon and olive oil|fish|1 portion=180;100 g=120
+Cod grilled|fish|1 portion=125;100 g=80
+Cod steamed|fish|1 portion=115;100 g=80
+Cod pan-fried|fish|1 portion=160;100 g=105
+Cod air-fried|fish|1 portion=135;100 g=90
+Cod breaded and fried|fish|1 portion=265;100 g=150
+Cod in tomato sauce|fish|1 portion=185;100 g=95
+Cod with lemon and olive oil|fish|1 portion=150;100 g=100
+Tuna steak grilled|fish|1 portion=185;100 g=145
+Tuna steak baked|fish|1 portion=185;100 g=145
+Tuna steak steamed|fish|1 portion=180;100 g=135
+Tuna steak pan-fried|fish|1 portion=245;100 g=185
+Tuna steak air-fried|fish|1 portion=205;100 g=160
+Tuna steak breaded and fried|fish|1 portion=405;100 g=260
+Tuna steak in tomato sauce|fish|1 portion=280;100 g=165
+Tuna steak with lemon and olive oil|fish|1 portion=225;100 g=175
+Mackerel baked|fish|1 portion=245;100 g=205
+Mackerel steamed|fish|1 portion=235;100 g=195
+Mackerel pan-fried|fish|1 portion=320;100 g=265
+Mackerel air-fried|fish|1 portion=270;100 g=225
+Mackerel breaded and fried|fish|1 portion=530;100 g=370
+Mackerel in tomato sauce|fish|1 portion=370;100 g=235
+Mackerel with lemon and olive oil|fish|1 portion=295;100 g=245
+Sardines grilled|fish|1 portion=210;100 g=210
+Sardines baked|fish|1 portion=210;100 g=210
+Sardines steamed|fish|1 portion=200;100 g=200
+Sardines pan-fried|fish|1 portion=270;100 g=270
+Sardines air-fried|fish|1 portion=230;100 g=230
+Sardines breaded and fried|fish|1 portion=450;100 g=375
+Sardines in tomato sauce|fish|1 portion=310;100 g=240
+Sardines with lemon and olive oil|fish|1 portion=250;100 g=250
+Trout grilled|fish|1 portion=185;100 g=140
+Trout steamed|fish|1 portion=175;100 g=135
+Trout pan-fried|fish|1 portion=240;100 g=185
+Trout air-fried|fish|1 portion=200;100 g=155
+Trout breaded and fried|fish|1 portion=395;100 g=255
+Trout in tomato sauce|fish|1 portion=275;100 g=160
+Trout with lemon and olive oil|fish|1 portion=220;100 g=170
+Tilapia baked|fish|1 portion=125;100 g=95
+Tilapia steamed|fish|1 portion=120;100 g=90
+Tilapia pan-fried|fish|1 portion=160;100 g=125
+Tilapia air-fried|fish|1 portion=135;100 g=105
+Tilapia breaded and fried|fish|1 portion=270;100 g=175
+Tilapia in tomato sauce|fish|1 portion=185;100 g=110
+Tilapia with lemon and olive oil|fish|1 portion=150;100 g=115
+Red mullet grilled|fish|1 portion=130;100 g=110
+Red mullet baked|fish|1 portion=130;100 g=110
+Red mullet steamed|fish|1 portion=125;100 g=105
+Red mullet pan-fried|fish|1 portion=170;100 g=145
+Red mullet air-fried|fish|1 portion=145;100 g=120
+Red mullet breaded and fried|fish|1 portion=285;100 g=200
+Red mullet in tomato sauce|fish|1 portion=195;100 g=125
+Red mullet with lemon and olive oil|fish|1 portion=160;100 g=130
+Grouper grilled|fish|1 portion=140;100 g=90
+Grouper baked|fish|1 portion=140;100 g=90
+Grouper steamed|fish|1 portion=130;100 g=85
+Grouper pan-fried|fish|1 portion=180;100 g=120
+Grouper air-fried|fish|1 portion=150;100 g=100
+Grouper breaded and fried|fish|1 portion=300;100 g=165
+Grouper in tomato sauce|fish|1 portion=205;100 g=105
+Grouper with lemon and olive oil|fish|1 portion=165;100 g=110
+Swordfish grilled|fish|1 portion=185;100 g=145
+Swordfish baked|fish|1 portion=185;100 g=145
+Swordfish steamed|fish|1 portion=180;100 g=135
+Swordfish pan-fried|fish|1 portion=245;100 g=185
+Swordfish air-fried|fish|1 portion=205;100 g=160
+Swordfish breaded and fried|fish|1 portion=405;100 g=260
+Swordfish in tomato sauce|fish|1 portion=280;100 g=165
+Swordfish with lemon and olive oil|fish|1 portion=225;100 g=175
+Shrimp baked|fish|1 portion=100;100 g=100
+Shrimp steamed|fish|1 portion=95;100 g=95
+Shrimp pan-fried|fish|1 portion=130;100 g=130
+Shrimp air-fried|fish|1 portion=110;100 g=110
+Shrimp breaded and fried|fish|1 portion=215;100 g=180
+Shrimp in tomato sauce|fish|1 portion=150;100 g=115
+Shrimp with lemon and olive oil|fish|1 portion=120;100 g=120
+Calamari baked|fish|1 portion=90;100 g=90
+Calamari steamed|fish|1 portion=85;100 g=85
+Calamari pan-fried|fish|1 portion=120;100 g=120
+Calamari air-fried|fish|1 portion=100;100 g=100
+Calamari breaded and fried|fish|1 portion=200;100 g=165
+Calamari in tomato sauce|fish|1 portion=140;100 g=105
+Calamari with lemon and olive oil|fish|1 portion=110;100 g=110
+Octopus baked|fish|1 portion=80;100 g=80
+Octopus steamed|fish|1 portion=80;100 g=80
+Octopus pan-fried|fish|1 portion=105;100 g=105
+Octopus air-fried|fish|1 portion=90;100 g=90
+Octopus breaded and fried|fish|1 portion=175;100 g=150
+Octopus in tomato sauce|fish|1 portion=125;100 g=95
+Octopus with lemon and olive oil|fish|1 portion=100;100 g=100
+Mussels grilled|fish|1 portion=85;100 g=85
+Mussels baked|fish|1 portion=85;100 g=85
+Mussels pan-fried|fish|1 portion=110;100 g=110
+Mussels air-fried|fish|1 portion=95;100 g=95
+Mussels breaded and fried|fish|1 portion=185;100 g=155
+Mussels in tomato sauce|fish|1 portion=130;100 g=100
+Mussels with lemon and olive oil|fish|1 portion=105;100 g=105
+Crab grilled|fish|1 portion=95;100 g=95
+Crab baked|fish|1 portion=95;100 g=95
+Crab steamed|fish|1 portion=90;100 g=90
+Crab pan-fried|fish|1 portion=125;100 g=125
+Crab air-fried|fish|1 portion=105;100 g=105
+Crab breaded and fried|fish|1 portion=210;100 g=175
+Crab in tomato sauce|fish|1 portion=145;100 g=110
+Crab with lemon and olive oil|fish|1 portion=115;100 g=115
+Lobster grilled|fish|1 portion=90;100 g=90
+Lobster baked|fish|1 portion=90;100 g=90
+Lobster steamed|fish|1 portion=85;100 g=85
+Lobster pan-fried|fish|1 portion=115;100 g=115
+Lobster air-fried|fish|1 portion=100;100 g=100
+Lobster breaded and fried|fish|1 portion=190;100 g=160
+Lobster in tomato sauce|fish|1 portion=135;100 g=100
+Lobster with lemon and olive oil|fish|1 portion=105;100 g=105
+Scallops grilled|fish|1 portion=90;100 g=90
+Scallops baked|fish|1 portion=90;100 g=90
+Scallops steamed|fish|1 portion=85;100 g=85
+Scallops pan-fried|fish|1 portion=115;100 g=115
+Scallops air-fried|fish|1 portion=95;100 g=95
+Scallops breaded and fried|fish|1 portion=190;100 g=160
+Scallops in tomato sauce|fish|1 portion=130;100 g=100
+Scallops with lemon and olive oil|fish|1 portion=105;100 g=105
+Anchovies grilled|fish|1 portion=65;100 g=130
+Anchovies baked|fish|1 portion=65;100 g=130
+Anchovies steamed|fish|1 portion=60;100 g=125
+Anchovies pan-fried|fish|1 portion=85;100 g=170
+Anchovies air-fried|fish|1 portion=70;100 g=145
+Anchovies breaded and fried|fish|1 portion=140;100 g=235
+Anchovies in tomato sauce|fish|1 portion=100;100 g=150
+Anchovies with lemon and olive oil|fish|1 portion=80;100 g=155
+Haddock grilled|fish|1 portion=135;100 g=90
+Haddock baked|fish|1 portion=135;100 g=90
+Haddock steamed|fish|1 portion=130;100 g=85
+Haddock pan-fried|fish|1 portion=175;100 g=115
+Haddock air-fried|fish|1 portion=150;100 g=100
+Haddock breaded and fried|fish|1 portion=290;100 g=160
+Haddock in tomato sauce|fish|1 portion=200;100 g=105
+Haddock with lemon and olive oil|fish|1 portion=160;100 g=110
+Herring grilled|fish|1 portion=160;100 g=160
+Herring baked|fish|1 portion=160;100 g=160
+Herring steamed|fish|1 portion=150;100 g=150
+Herring pan-fried|fish|1 portion=205;100 g=205
+Herring air-fried|fish|1 portion=175;100 g=175
+Herring breaded and fried|fish|1 portion=340;100 g=285
+Herring in tomato sauce|fish|1 portion=235;100 g=180
+Herring with lemon and olive oil|fish|1 portion=190;100 g=190
+Halibut grilled|fish|1 portion=165;100 g=110
+Halibut baked|fish|1 portion=165;100 g=110
+Halibut steamed|fish|1 portion=160;100 g=105
+Halibut pan-fried|fish|1 portion=215;100 g=145
+Halibut air-fried|fish|1 portion=185;100 g=120
+Halibut breaded and fried|fish|1 portion=360;100 g=200
+Halibut in tomato sauce|fish|1 portion=250;100 g=130
+Halibut with lemon and olive oil|fish|1 portion=200;100 g=135
+Catfish grilled|fish|1 portion=125;100 g=95
+Catfish baked|fish|1 portion=125;100 g=95
+Catfish steamed|fish|1 portion=115;100 g=90
+Catfish pan-fried|fish|1 portion=160;100 g=125
+Catfish air-fried|fish|1 portion=135;100 g=105
+Catfish breaded and fried|fish|1 portion=265;100 g=170
+Catfish in tomato sauce|fish|1 portion=185;100 g=110
+Catfish with lemon and olive oil|fish|1 portion=150;100 g=115
+Sole grilled|fish|1 portion=110;100 g=85
+Sole baked|fish|1 portion=110;100 g=85
+Sole steamed|fish|1 portion=105;100 g=80
+Sole pan-fried|fish|1 portion=145;100 g=110
+Sole air-fried|fish|1 portion=125;100 g=95
+Sole breaded and fried|fish|1 portion=240;100 g=155
+Sole in tomato sauce|fish|1 portion=165;100 g=100
+Sole with lemon and olive oil|fish|1 portion=135;100 g=105
+## Grains, pasta and legumes cooked
+White rice cooked with butter|rice|1 cup=245;100 g=160
+White rice cooked with olive oil|rice|1 cup=235;100 g=155
+White rice pilaf with vermicelli|rice|1 cup=255;100 g=170
+Brown rice cooked with butter|rice|1 cup=230;100 g=155
+Brown rice cooked with olive oil|rice|1 cup=220;100 g=150
+Brown rice pilaf with vermicelli|rice|1 cup=240;100 g=160
+Basmati rice cooked with butter|rice|1 cup=245;100 g=160
+Basmati rice cooked with olive oil|rice|1 cup=235;100 g=155
+Basmati rice pilaf with vermicelli|rice|1 cup=255;100 g=170
+Egyptian rice cooked with butter|rice|1 cup=245;100 g=160
+Egyptian rice cooked with olive oil|rice|1 cup=235;100 g=155
+Egyptian rice pilaf with vermicelli|rice|1 cup=255;100 g=170
+Jasmine rice cooked with butter|rice|1 cup=245;100 g=160
+Jasmine rice cooked with olive oil|rice|1 cup=235;100 g=155
+Jasmine rice pilaf with vermicelli|rice|1 cup=255;100 g=170
+Wild rice cooked with olive oil|rice|1 cup=180;100 g=120
+Quinoa cooked with butter|rice|1 cup=225;100 g=150
+Quinoa cooked with olive oil|rice|1 cup=215;100 g=145
+Burghul cooked|rice|1 cup=125;100 g=85
+Burghul cooked with butter|rice|1 cup=155;100 g=105
+Burghul cooked with olive oil|rice|1 cup=150;100 g=100
+Burghul salad|rice|1 cup=195;100 g=100
+Freekeh cooked|rice|1 cup=210;100 g=140
+Freekeh cooked with butter|rice|1 cup=260;100 g=175
+Freekeh cooked with olive oil|rice|1 cup=250;100 g=170
+Freekeh salad|rice|1 cup=330;100 g=170
+Couscous cooked with butter|rice|1 cup=210;100 g=140
+Couscous cooked with olive oil|rice|1 cup=200;100 g=135
+Couscous salad|rice|1 cup=260;100 g=135
+Barley cooked with olive oil|rice|1 cup=220;100 g=150
+Barley salad|rice|1 cup=290;100 g=150
+Millet cooked with olive oil|rice|1 cup=215;100 g=145
+Oats cooked|bowl|1 cup=140;100 g=70
+Oats cooked with butter|bowl|1 cup=180;100 g=90
+Oats cooked with olive oil|bowl|1 cup=170;100 g=85
+Buckwheat cooked with olive oil|rice|1 cup=165;100 g=110
+Farro cooked|rice|1 cup=195;100 g=130
+Farro cooked with olive oil|rice|1 cup=235;100 g=155
+Farro salad|rice|1 cup=305;100 g=155
+Spaghetti cooked|pasta|1 cup=235;100 g=160
+Spaghetti cooked with olive oil|pasta|1 cup=285;100 g=190
+Spaghetti salad|pasta|1 cup=370;100 g=190
+Penne cooked|pasta|1 cup=235;100 g=160
+Penne cooked with olive oil|pasta|1 cup=285;100 g=190
+Penne salad|pasta|1 cup=370;100 g=190
+Whole-wheat pasta cooked with olive oil|pasta|1 cup=225;100 g=150
+Whole-wheat pasta salad|pasta|1 cup=290;100 g=150
+Macaroni cooked|pasta|1 cup=235;100 g=160
+Macaroni cooked with olive oil|pasta|1 cup=285;100 g=190
+Macaroni salad|pasta|1 cup=370;100 g=190
+Fusilli cooked|pasta|1 cup=235;100 g=160
+Fusilli cooked with olive oil|pasta|1 cup=285;100 g=190
+Fusilli salad|pasta|1 cup=370;100 g=190
+Egg noodles cooked with olive oil|pasta|1 cup=250;100 g=165
+Rice noodles cooked with olive oil|pasta|1 cup=195;100 g=130
+Vermicelli cooked|pasta|1 cup=235;100 g=160
+Vermicelli cooked with olive oil|pasta|1 cup=285;100 g=190
+Orzo cooked with olive oil|pasta|1 cup=270;100 g=180
+Orzo salad|pasta|1 cup=350;100 g=180
+Lentils cooked with olive oil|lentils|1 cup=210;100 g=140
+Lentils salad|lentils|1 cup=270;100 g=140
+Red lentils cooked with olive oil|lentils|1 cup=210;100 g=140
+Chickpeas cooked with olive oil|lentils|1 cup=295;100 g=195
+Chickpeas salad|lentils|1 cup=385;100 g=195
+White beans cooked|lentils|1 cup=210;100 g=140
+White beans cooked with olive oil|lentils|1 cup=250;100 g=165
+White beans salad|lentils|1 cup=325;100 g=165
+Black beans cooked with olive oil|lentils|1 cup=240;100 g=160
+Black beans salad|lentils|1 cup=310;100 g=160
+Kidney beans cooked with olive oil|lentils|1 cup=230;100 g=150
+Kidney beans salad|lentils|1 cup=295;100 g=150
+Fava beans cooked|lentils|1 cup=165;100 g=110
+Fava beans cooked with olive oil|lentils|1 cup=200;100 g=130
+Fava beans salad|lentils|1 cup=255;100 g=130
+Green peas cooked|lentils|1 cup=120;100 g=80
+Green peas cooked with olive oil|lentils|1 cup=145;100 g=95
+Black-eyed peas cooked with olive oil|lentils|1 cup=210;100 g=140
+Black-eyed peas salad|lentils|1 cup=270;100 g=140
+## Hot drinks and coffee shop
+Espresso single|coffee|1 shot=3
+Espresso double|coffee|1 double=6
+Cappuccino skim milk|coffee|1 medium=80
+Cappuccino oat milk|coffee|1 medium=110
+Cappuccino almond milk|coffee|1 medium=70
+Latte whole milk|coffee|1 medium=190;1 small=130
+Latte skim milk|coffee|1 medium=130
+Latte almond milk|coffee|1 medium=100
+Latte soy milk|coffee|1 medium=150
+Macchiato|coffee|1 cup=15
+Cortado|coffee|1 cup=60
+Mocha whole milk|coffee|1 medium=290
+Mocha with whipped cream|coffee|1 medium=360
+Vanilla latte|coffee|1 medium=250
+Hazelnut latte|coffee|1 medium=260
+Iced coffee black|coffee|1 glass=5
+Iced mocha|coffee|1 glass=290
+Frappe with milk|coffee|1 glass=200
+Frappuccino coffee|coffee|1 medium=290
+Cold brew|coffee|1 glass=5
+Cold brew with milk|coffee|1 glass=60
+Turkish coffee one sugar|coffee|1 cup=30
+Turkish coffee two sugars|coffee|1 cup=50
+White coffee Lebanese|coffee|1 cup=30
+Nescafe with milk and sugar|coffee|1 mug=70
+Decaf coffee|coffee|1 cup=2
+Hot chocolate with marshmallows|coffee|1 mug=250
+Golden milk latte|coffee|1 mug=140
+Hot milk with honey|coffee|1 cup=170
+Black tea one sugar|coffee|1 cup=20
+Black tea with milk|coffee|1 cup=35
+Jasmine tea|coffee|1 cup=2
+Mint tea no sugar|coffee|1 cup=2
+Ginger tea|coffee|1 cup=5
+Ginger and lemon tea with honey|coffee|1 cup=40
+Sage tea|coffee|1 cup=2
+Zhourat herbal tea|coffee|1 cup=2
+Hibiscus tea|coffee|1 cup=2
+Cinnamon tea|coffee|1 cup=2
+Karak tea|coffee|1 cup=130
+Iced tea unsweetened|coffee|1 glass=2
+Bubble tea milk tea|coffee|1 medium=330
+Bubble tea fruit tea|coffee|1 medium=240
+## Cold drinks, juices and shakes
+Fresh apple juice|apple|1 glass=115
+Fresh lemonade with sugar|lemon|1 glass=110
+Fresh lemonade with mint|lemon|1 glass=110
+Fresh pomegranate juice|berries|1 glass=135
+Fresh cocktail juice mixed fruit|orange|1 glass=170
+Fresh sugarcane juice|orange|1 glass=180
+Carob juice|orange|1 glass=140
+Licorice drink|orange|1 glass=40
+Rose syrup drink|orange|1 glass=100
+Rooh Afza drink|orange|1 glass=120
+Avocado shake|avocado|1 glass=330
+Avocado and honey shake|avocado|1 glass=380
+Banana milk shake|banana|1 glass=250
+Strawberry milk shake|berries|1 glass=260
+Chocolate milk shake|choco|1 glass=350
+Vanilla milk shake|pudding|1 glass=330
+Salty lassi|yogurt|1 glass=100
+Doogh|yogurt|1 glass=60
+Almond milk sweetened|jar|1 cup=90
+Soy milk sweetened|jar|1 cup=130
+Skim milk|jar|1 cup=85
+Low-fat milk 1%|jar|1 cup=105
+Whole milk|jar|1 cup=150
+Club soda|jar|1 glass=0
+Root beer|jar|1 can=150
+Energy drink regular|jar|1 can=110
+Energy drink sugar-free|jar|1 can=10
+Malt drink non-alcoholic|jar|1 can=120
+Apple cider non-alcoholic|apple|1 glass=115
+Cranberry juice cocktail|berries|1 glass=140
+Tomato juice|tomato|1 glass=40
+Vegetable juice|tomato|1 glass=50
+Green juice celery cucumber|leaf|1 glass=60
+Beet juice|tomato|1 glass=70
+Wheatgrass shot|leaf|1 shot=10
+Protein shake whey with water|jar|1 scoop=120
+Protein shake whey with milk|jar|1 glass=240
+Protein shake plant-based|jar|1 scoop=110
+Mass gainer shake|jar|1 serving=600
+Meal replacement shake|jar|1 serving=220
+Smoothie green spinach banana|leaf|1 glass=190
+Smoothie berry yogurt|berries|1 glass=220
+Smoothie peanut butter banana|banana|1 glass=380
+Smoothie mango pineapple|orange|1 glass=210
+Detox water lemon cucumber|lemon|1 glass=5
+## Alcohol (approximate)
+Beer lager|jar|1 bottle=150;1 pint=210
+Beer non-alcoholic|jar|1 bottle=60
+Almaza beer|jar|1 bottle=150
+Stout beer|jar|1 pint=210
+Sparkling wine|jar|1 glass=95
+Gin|jar|1 shot=65
+Rum|jar|1 shot=65
+Tequila|jar|1 shot=65
+Brandy|jar|1 shot=65
+Cosmopolitan|jar|1 glass=215
+Bloody Mary|jar|1 glass=125
+Whisky and cola|jar|1 glass=210
+Vodka and orange juice|jar|1 glass=190
+## Soups
+Red lentil soup with lemon|lentils|1 bowl=190
+Chicken and rice soup|chicken|1 bowl=170
+Chicken and vegetable soup|chicken|1 bowl=120
+Cream of tomato soup|tomato|1 bowl=180
+Cream of broccoli soup|broccoli|1 bowl=170
+Potato leek soup|potato|1 bowl=180
+Onion soup with cheese|onion|1 bowl=260
+Harira|lentils|1 bowl=210
+Barley soup|rice|1 bowl=150
+Oat soup|bowl|1 bowl=160
+Shorbet adas with croutons|lentils|1 bowl=210
+Shorbat jarjir|leaf|1 bowl=100
+Shorbat hummus|lentils|1 bowl=200
+Bean soup|lentils|1 bowl=200
+Split pea soup|lentils|1 bowl=210
+Tarhana soup|bowl|1 bowl=150
+Tom kha soup|bowl|1 bowl=250
+Pho chicken|bowl|1 bowl=380
+Beef broth|bowl|1 cup=15
+Chicken broth|bowl|1 cup=15
+Bone broth|bowl|1 cup=40
+Seafood chowder|fish|1 bowl=300
+Egg drop soup|egg|1 bowl=70
+## Salads and sides
+Tabbouleh with oil|leaf|1 plate=170
+Fattoush with pita|leaf|1 plate=210
+Fattoush light|leaf|1 plate=110
+Arabic salad cucumber tomato|cucumber|1 plate=70
+Greek salad with feta|leaf|1 plate=220
+Rocca salad with parmesan|leaf|1 plate=150
+Carrot salad with lemon|carrot|1 plate=90
+Coleslaw with mayo|leaf|1 cup=160
+Lebanese cabbage salad|leaf|1 plate=80
+Tuna salad with veg|fish|1 plate=210
+Chicken salad with mayo|chicken|1 cup=300
+Chicken salad light|chicken|1 plate=230
+Shrimp salad|fish|1 plate=220
+Potato salad Lebanese with parsley|potato|1 cup=180
+Corn salad|popcorn|1 cup=140
+Avocado salad|avocado|1 plate=240
+Quinoa tabbouleh|rice|1 plate=190
+Mixed green salad no dressing|leaf|1 plate=35
+Italian dressing|jar|1 tbsp=45
+Balsamic vinaigrette|jar|1 tbsp=45
+Lemon tahini dressing|jar|1 tbsp=50
+Honey mustard dressing|jar|1 tbsp=60
+Tarator sauce|jar|1 tbsp=60
+Harra sauce|jar|1 tbsp=15
+Grape molasses debs|jar|1 tbsp=60
+Date syrup|jar|1 tbsp=60
+## Sandwiches and wraps
+Falafel plate with salad|bread|1 plate=520
+Sojok sandwich|bread|1 sandwich=520
+Labneh sandwich with olives and mint|bread|1 sandwich=350
+Zaatar sandwich with vegetables|bread|1 sandwich=320
+Cheese sandwich on toast|bread|1 sandwich=380
+Cheese and turkey sandwich|bread|1 sandwich=360
+Tuna sandwich with mayo|bread|1 sandwich=400
+Tuna sandwich light|bread|1 sandwich=300
+Egg and cheese croissant|bread|1 croissant=420
+Omelet sandwich|bread|1 sandwich=380
+Chicken mayo sandwich|bread|1 sandwich=450
+Crispy chicken sandwich|burger|1 sandwich=550
+Fish fillet sandwich|burger|1 sandwich=380
+Hot dog with bun|bread|1 hot dog=290
+Hot dog Lebanese style|bread|1 hot dog=320
+Panini cheese and tomato|bread|1 panini=410
+Panini chicken pesto|bread|1 panini=480
+Panini turkey and cheese|bread|1 panini=420
+Grilled vegetable panini|bread|1 panini=360
+Veggie wrap hummus|bread|1 wrap=330
+Turkey and avocado wrap|bread|1 wrap=380
+Bean and cheese burrito|bread|1 burrito=480
+Gyro sandwich|bread|1 sandwich=530
+Bagel with salmon and cream cheese|bread|1 bagel=430
+Sub sandwich 15 cm turkey|bread|1 sub=280
+Sub sandwich 15 cm meatball|bread|1 sub=480
+Pita with hummus and vegetables|bread|1 pita=300
+Open toast avocado and egg|bread|1 toast=330
+Peanut butter and banana sandwich|bread|1 sandwich=400
+Nutella sandwich|bread|1 sandwich=380
+## Snacks, bars and sweets
+Granola bar chewy|choco|1 bar=120
+Granola bar with chocolate|choco|1 bar=140
+Fruit bar|choco|1 bar=90
+Date and nut bar|dates|1 bar=180
+Energy balls dates and oats|dates|2 balls=160
+Oat biscuit|bread|1 biscuit=55
+Digestive biscuit chocolate|choco|1 biscuit=85
+Maria biscuit|bread|1 biscuit=30
+Shortbread cookie|bread|1 cookie=75
+Sandwich cookie cream|choco|1 cookie=70
+Wafer plain|choco|1 wafer=40
+Wafer chocolate|choco|1 wafer=60
+Wafer bar chocolate|choco|1 bar=120
+Chocolate bar milk|choco|1 bar=230
+Chocolate bar dark 85%|choco|3 squares=130
+Chocolate bar white|choco|1 bar=230
+Chocolate bar with nuts|choco|1 bar=250
+Chocolate covered raisins|choco|1 handful=130
+Chocolate spread|jar|1 tbsp=80
+Caramel candy|choco|1 piece=40
+Toffee|choco|1 piece=40
+Jelly beans|choco|1 handful=100
+Licorice stick|choco|1 stick=80
+Cotton candy|choco|1 serving=100
+Halva plain|choco|30 g=160
+Halva with pistachio|choco|30 g=165
+Halva chocolate|choco|30 g=155
+Marzipan|choco|30 g=130
+Candied fruit|choco|30 g=90
+Popcorn microwave buttered|popcorn|1 bag=300
+Popcorn microwave light|popcorn|1 bag=170
+Popcorn air-popped|popcorn|3 cups=95
+Popcorn cheese|popcorn|1 cup=120
+Potato chips plain|popcorn|1 small bag=150
+Potato chips ripple|popcorn|1 small bag=155
+Potato chips baked|popcorn|1 small bag=110
+Potato sticks|popcorn|1 small bag=150
+Crispbread|bread|1 slice=35
+Plantain chips|popcorn|1 handful=150
+Seaweed snacks|leaf|1 pack=25
+Roasted chickpeas snack|lentils|1/4 cup=130
+Roasted fava beans|lentils|1/4 cup=130
+Sunflower seeds salted in shell|nuts|1 handful=100
+Pumpkin seeds roasted|nuts|1 handful=150
+Watermelon seeds roasted|nuts|1 handful=140
+Mixed nuts roasted salted|nuts|1 handful=170
+Cashews roasted|nuts|1 handful=160
+Peanuts roasted salted|nuts|1 handful=165
+Chestnuts roasted|nuts|5 nuts=100
+Coconut flakes dried|nuts|2 tbsp=70
+Dried mango strips|orange|4 pieces=100
+Goji berries|berries|1 tbsp=35
+## Desserts and bakery, more
+Ice cream strawberry|pudding|1 scoop=130
+Ice cream pistachio|pudding|1 scoop=160
+Ice cream bar with chocolate|pudding|1 bar=220
+Sorbet lemon|pudding|1 scoop=80
+Sorbet mango|pudding|1 scoop=90
+Ashta with bread|bread|1 portion=380
+Sutlac Turkish rice pudding|pudding|1 cup=230
+Custard|pudding|1 cup=220
+Cheesecake plain|pudding|1 slice=400
+Cheesecake with strawberry|pudding|1 slice=420
+Chocolate lava cake|pudding|1 cake=380
+Brownie with nuts|choco|1 square=270
+Cupcake vanilla with frosting|pudding|1 cupcake=290
+Cupcake chocolate|pudding|1 cupcake=310
+Muffin chocolate chip|pudding|1 muffin=420
+Muffin bran|pudding|1 muffin=300
+Sponge cake plain|pudding|1 slice=180
+Date cake|pudding|1 slice=260
+Sfouf semolina cake|pudding|1 piece=190
+Sfouf with tahini|pudding|1 piece=180
+Kunafa with cheese|pudding|1 piece=380
+Kunafa na3ima|pudding|1 piece=360
+Knefeh bi jibneh in bread|bread|1 sandwich=550
+Namoura|pudding|1 piece=220
+Basbousa|pudding|1 piece=250
+Lokum|choco|1 piece=45
+Profiterole|pudding|3 pieces=240
+Pancake plain|bread|1 pancake=95
+Waffle with chocolate and banana|bread|1 waffle=420
+Crepe with cheese and ham|bread|1 crepe=340
+Crepe with fruit|bread|1 crepe=250
+Apple pie slice|pudding|1 slice=300
+## Pantry, spices and extras
+Agave syrup|jar|1 tbsp=60
+Stevia sweetener|jar|1 packet=0
+Artificial sweetener tablet|jar|1 tablet=0
+Jam strawberry|jar|1 tbsp=50
+Jam apricot|jar|1 tbsp=50
+Fig jam|jar|1 tbsp=50
+Orange marmalade|jar|1 tbsp=50
+Tahini plain|jar|1 tbsp=90
+Tahini and grape molasses|jar|1 tbsp=85
+Peanut butter natural|jar|1 tbsp=95
+Sunflower seed butter|jar|1 tbsp=93
+Cream kashta|cheese|1 tbsp=45
+Canola oil|oil|1 tsp=40
+Cooking spray|oil|1 spray=1
+Fish sauce|jar|1 tsp=5
+Oyster sauce|jar|1 tbsp=9
+Hoisin sauce|jar|1 tbsp=35
+Worcestershire sauce|jar|1 tsp=5
+Mustard yellow|jar|1 tsp=3
+Dijon mustard|jar|1 tsp=5
+Pesto basil|jar|1 tbsp=80
+Tomato passata|jar|1/2 cup=45
+Marinara sauce|jar|1/2 cup=70
+Bechamel sauce|jar|1/4 cup=90
+Salsa fresh|jar|2 tbsp=10
+Baba ganoush|jar|2 tbsp=55
+Hummus beiruty|hummus|2 tbsp=60
+Double cream cheese|cheese|30 g=95
+Feta light|cheese|30 g=60
+Halloumi light|cheese|30 g=70
+Cream cheese triangle|cheese|1 triangle=35
+Processed cheese slice|cheese|1 slice=60
+Mixed herbs dried|leaf|1 tsp=3
+Zaatar mix|jar|1 tsp=8
+Cinnamon|jar|1 tsp=6
+Cumin|jar|1 tsp=8
+Paprika|jar|1 tsp=6
+Turmeric|jar|1 tsp=8
+Baking powder|jar|1 tsp=2
+Yeast dry|jar|1 tsp=12
+Flax seeds ground|nuts|1 tbsp=37
+Psyllium husk|nuts|1 tsp=15
+Whey protein powder|jar|1 scoop=120
+Casein protein powder|jar|1 scoop=120
+Plant protein powder|jar|1 scoop=110
+Creatine|jar|1 scoop=0
+Brewer's yeast|jar|1 tbsp=25
+Oat bran|bowl|2 tbsp=30
+Wheat germ|bowl|2 tbsp=50
+Cornflakes|bowl|1 cup=100
+Oatmeal cooked with water|bowl|1 cup=150
+Oatmeal cooked with milk|bowl|1 cup=210
+Grits|bowl|1 cup=150
+Baby food fruit puree|bowl|1 jar=70
+Baby food vegetable puree|bowl|1 jar=50
+Baby cereal|bowl|1 serving=60
+Infant formula|jar|1 bottle=100
+Seitan|meat|100 g=120
+Vegan burger patty|burger|1 patty=190
+Veggie sausage|meat|1 sausage=110
+Hummus wrap vegan|bread|1 wrap=330
