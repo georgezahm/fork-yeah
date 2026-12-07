@@ -765,7 +765,7 @@ function renderPlan() {
 function mealDetail(x, d, date) {
   const ex = excluded(), o = x.r.opt, f = (x.dbl ? 2 : 1) * scaleF();
   let h = '<div class="detail">';
-  if (o.est || Math.abs(scaleF() - 1) > 0.01) h += '<p class="note warn tiny">' + esc(t('estMeal')) + '</p>';
+  if (o.est || Math.abs(scaleF() - 1) > 0.01) h += '<p class="note warn tiny">' + esc(o.estNote && Math.abs(scaleF() - 1) <= 0.01 ? o.estNote : t('estMeal')) + '</p>';
   if (x.r.auto) h += '<p class="note info">' + esc(t('autoSwitched', { f: nm(x.r.autoFood) })) + '</p>';
   x.r.hits.forEach(fd => {
     if (fd.mode === 'allergy') h += '<p class="note bad">' + esc(t('allergyWarn', { f: nm(fd) })) + '</p>';
