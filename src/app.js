@@ -667,16 +667,10 @@ function renderPlan() {
       '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(', ') : '') + '</span></span></button>';
     if (open) h += mealDetail(x, d, date);
     h += '<div class="row" style="margin-top:10px">' + (o.recipe && p.recipes.some(r => r.id === o.recipe) ? '<button class="btn sec sm flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
-      (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '<button class="btn ghost sm" data-act="lock" data-slot="' + x.slot + '" data-date="' + date + '" aria-pressed="' + locked + '">' + esc(locked ? t('lockedMeal') : t('lockMeal')) + '</button></div></div>';
+      (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : locked ? '' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '<button class="btn ghost sm" data-act="lock" data-slot="' + x.slot + '" data-date="' + date + '" aria-pressed="' + locked + '">' + esc(locked ? t('lockedMeal') : t('lockMeal')) + '</button></div></div>';
   });
   h += '</div>';
   if (BUNDLE && BUNDLE.fruit && !p.recipes.length) h += '<details class="card fold"><summary class="h3">' + esc(t('fruitPortions')) + UI.chev + '</summary><ul class="items">' + BUNDLE.fruit.map(x => '<li><span>' + esc(tr(x.fruit)) + '</span><span class="muted">' + esc(tr(x.serving)) + '</span></li>').join('') + '</ul></details>';
-  if ((p.tips || []).length) h += '<details class="card fold"><summary class="h3">' + esc(t('guidelines')) + UI.chev + '</summary><ul class="tips">' + p.tips.map(x => '<li>' + esc(tr(x)) + '</li>').join('') + '</ul></details>';
-  if ((p.swaps || []).length) {
-    const ex = excluded(), groups = [];
-    p.swaps.forEach(s => { let g = groups.find(x => x.name === s.group); if (!g) groups.push(g = { name: s.group, rows: [] }); g.rows.push(s); });
-    h += '<details class="card fold"><summary class="h3">' + esc(t('foodSwaps')) + UI.chev + '</summary><p class="small muted b">' + esc(t('swapsIntro')) + '</p>' + groups.map(g => '<div class="b" style="margin-top:12px">' + esc(tr(g.name)) + '</div>' + g.rows.map(r => '<div class="srow' + (hitsIn(r.option.toLowerCase(), ex).length ? ' x' : '') + '"><span class="flex1">' + esc(tr(r.option)) + '<span class="small muted block">' + esc(tr(r.portion)) + '</span></span><span class="small muted b">' + (r.kcal != null ? fmt(r.kcal) : '') + '</span></div>').join('')).join('') + '</details>';
-  }
   return h + '</div>';
 }
 function mealDetail(x, d, date) {
@@ -1020,7 +1014,7 @@ function openMealSheet(slot, date) {
   sheet('<div class="row">' + foodTile(mealIcon(o), 34, 54) + '<div class="flex1"><div class="small muted b">' + esc(slotName(slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</div><div class="h2">' + esc(dispTitle(x)) + '</div></div></div>' + mealDetail(x, info.d, date) +
     '<div class="stack" style="margin-top:14px"><button class="btn pri block" data-act="toggle" data-slot="' + slot + '" data-close="1">' + esc(x.done ? t('notEaten') : t('iAteIt')) + '</button><div class="row">' +
     (o.recipe && plan().recipes.some(r => r.id === o.recipe) ? '<button class="btn sec flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
-    (o.flex ? '' : '<button class="btn sec flex1" data-act="mix" data-slot="' + slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>');
+    (o.flex || (((S.logs[date] || {}).locks || {})[slot]) ? '' : '<button class="btn sec flex1" data-act="mix" data-slot="' + slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>');
 }
 function candsFor(slot, date, dd) {
   const cur = mealsFor(date, dd).find(z => z.slot === slot);
@@ -1054,15 +1048,31 @@ function openMix(slot, date, d) {
   ui.mix = { slot, date, d: dd, list: r.list, sel: r.list.findIndex(c => c.cur), all: false, always: !date };
   drawMix();
 }
-function drawMix() {
+function mixFootHTML() {
+  const mx = ui.mix, c = mx.list[mx.sel], fav = c && (store.get('favs', []) || []).includes((c.o.title || '').toLowerCase());
+  if (!c || c.cur) return '<button class="btn pri block" disabled>' + esc(t('mixPickFirst')) + '</button>';
+  return '<div class="row between" style="margin-bottom:8px"><span class="small b">' + esc(ttl(c.o)) + ' · ' + (c.diff > 0 ? '+' : '') + fmt(c.diff) + ' ' + esc(t('cal')) + '</span><button class="btn ghost sm" data-act="mixFav">' + esc(fav ? t('favOff') : t('favOn')) + '</button></div>' +
+    (mx.date ? '<label class="checkrow" style="margin:0 0 8px"><input type="checkbox" id="mixAlways"' + (mx.always ? ' checked' : '') + '> ' + esc(t('useEvery', { d: mx.d + 1 })) + '</label>' : '') +
+    '<button class="btn pri block" data-act="mixApply">' + esc(t('confirm')) + '</button>';
+}
+function drawMix(keepTop) {
   const mx = ui.mix, shown = mx.list.map((c, i) => Object.assign({ i }, c)).filter(c => mx.all || Math.abs(c.diff) <= 50 || c.cur);
+  const old = $('.sheet'), top = old && keepTop ? old.scrollTop : 0;
   sheet('<div class="h2">' + esc(t('mixTitle', { m: slotName(mx.slot).toLowerCase() })) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(t('mixSub', { k: fmt(mx.list.find(c => c.cur) ? mx.list.find(c => c.cur).k : 0) })) + '</p>' +
-    '<div class="coach small-coach">' + charSvg('shawki', 60) + '<div class="bubble">' + esc(t('mixTip')) + '</div></div>' +
-    '<div class="row"><button class="chip" data-act="mixAll" data-v="0" aria-pressed="' + !mx.all + '">' + esc(t('within50')) + '</button><button class="chip" data-act="mixAll" data-v="1" aria-pressed="' + mx.all + '">' + esc(t('allMeals', { m: slotName(slotGroup(mx.slot) === 'snack' ? 'snack1' : mx.slot).toLowerCase() })) + '</button></div>' +
-    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(ttl(c.o)) + '</span><span class="small muted b">' + esc(c.from + (c.o.est ? ' · ' + t('estimate') : '') + (c.cur ? ' · ' + t('current') : '')) + '</span></span><span class="end"><b class="block">' + fmt(c.k) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff)) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
-    (mx.list[mx.sel] ? '<button class="btn ghost sm" style="margin-top:10px" data-act="mixFav">' + esc((store.get('favs', []) || []).includes((mx.list[mx.sel].o.title || '').toLowerCase()) ? t('favOff') : t('favOn')) + '</button>' : '') +
-    (mx.date ? '<label class="checkrow"><input type="checkbox" id="mixAlways"' + (mx.always ? ' checked' : '') + '> ' + esc(t('useEvery', { d: mx.d + 1 })) + '</label>' : '') +
-    '<button class="btn pri block" style="margin-top:14px" data-act="mixApply">' + esc(mx.date ? t('swapToday') : t('useOnDay', { d: mx.d + 1 })) + '</button>');
+    '<div class="row" style="margin-top:10px"><button class="chip" data-act="mixAll" data-v="0" aria-pressed="' + !mx.all + '">' + esc(t('within50')) + '</button><button class="chip" data-act="mixAll" data-v="1" aria-pressed="' + mx.all + '">' + esc(t('allMeals', { m: slotName(slotGroup(mx.slot) === 'snack' ? 'snack1' : mx.slot).toLowerCase() })) + '</button></div>' +
+    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '" aria-pressed="' + (mx.sel === c.i) + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(ttl(c.o)) + '</span>' + ((c.o.est || c.cur) ? '<span class="small muted b">' + esc((c.cur ? t('current') : '') + (c.o.est ? (c.cur ? ' · ' : '') + t('estimate') : '')) + '</span>' : '') + '</span><span class="end"><b class="block">' + fmt(c.k) + ' ' + esc(t('cal')) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff) + ' ' + esc(t('cal'))) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
+    '<div class="mixfoot" id="mixFoot">' + mixFootHTML() + '</div>');
+  if (top) { const sh = $('.sheet'); if (sh) sh.scrollTop = top; }
+}
+// Picking an option only highlights it and shows the Confirm button; the list stays where it is.
+function pickMix(i) {
+  const mx = ui.mix, al = $('#mixAlways'); if (al) mx.always = al.checked;
+  mx.sel = i;
+  document.querySelectorAll('.sheet .opt[data-act=mixPick]').forEach(el => {
+    const on = Number(el.dataset.i) === i; el.classList.toggle('sel', on); el.setAttribute('aria-pressed', on);
+    const tk = el.querySelector('.seltick'); if (on && !tk) el.insertAdjacentHTML('beforeend', '<span class="seltick">' + UI.check + '</span>'); if (!on && tk) tk.remove();
+  });
+  const ft = $('#mixFoot'); if (ft) ft.innerHTML = mixFootHTML();
 }
 function applyMix() {
   const mx = ui.mix, c = mx.list[mx.sel]; if (!c || c.cur) { closeSheet(); return; }
@@ -1312,12 +1322,12 @@ document.addEventListener('click', async e => {
     case 'expand': { const k = b.dataset.k; ui.open.has(k) ? ui.open.delete(k) : ui.open.add(k); render(); break; }
     case 'mix': closeSheet(); openMix(b.dataset.slot, b.dataset.date || null, b.dataset.d != null ? Number(b.dataset.d) : null); break;
     case 'mixAll': ui.mix.all = b.dataset.v === '1'; drawMix(); break;
-    case 'mixPick': { const al = $('#mixAlways'); if (al) ui.mix.always = al.checked; ui.mix.sel = Number(b.dataset.i); drawMix(); break; }
+    case 'mixPick': pickMix(Number(b.dataset.i)); break;
     case 'mixApply': applyMix(); break;
     case 'balYes': if (ui.bal) commitSwap(ui.bal.mx, ui.bal.c, ui.bal.always, ui.bal.b.changes); break;
     case 'balJust': if (ui.bal) commitSwap(ui.bal.mx, ui.bal.c, ui.bal.always, []); break;
     case 'balCancel': if (ui.bal) { ui.mix = ui.bal.mx; drawMix(); } break;
-    case 'mixFav': { const c = ui.mix.list[ui.mix.sel]; if (!c) break; const k = (c.o.title || '').toLowerCase(); let fv = store.get('favs', []) || []; fv = fv.includes(k) ? fv.filter(x => x !== k) : fv.concat([k]); store.set('favs', fv); const al = $('#mixAlways'); if (al) ui.mix.always = al.checked; drawMix(); break; }
+    case 'mixFav': { const c = ui.mix.list[ui.mix.sel]; if (!c) break; const k = (c.o.title || '').toLowerCase(); let fv = store.get('favs', []) || []; fv = fv.includes(k) ? fv.filter(x => x !== k) : fv.concat([k]); store.set('favs', fv); const al = $('#mixAlways'); if (al) ui.mix.always = al.checked; drawMix(true); break; }
     case 'part': {
       const slot = b.dataset.slot, c = b.dataset.c, i = Number(b.dataset.i), d = Number(b.dataset.d), date = b.dataset.date || null, pid = plan().id;
       const always = !date || ($('#partAlways') && $('#partAlways').checked);
