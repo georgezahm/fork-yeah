@@ -36,6 +36,7 @@ const S = {
   plans: store.get('plans', null) || [],
   choices: store.get('choices', {}),
   kover: store.get('kover', {}),
+  medits: store.get('medits', {}),
   logs: store.get('logs', {}),
   weights: store.get('weights', []),
   goal: store.get('goal', null),
@@ -142,7 +143,10 @@ function withParts(o, date, d, slot, ex) {
   const tpl = ((S.choices[pid] || {})[d] || {})[slot + '#p'] || {};
   const day = (date && S.logs[date] && S.logs[date].parts && S.logs[date].parts[slot]) || {};
   let auto = null;
-  const parts = o.parts.map(p => {
+  const dm = (plan().days[d] || { meals: [] }).meals.find(m => m.slot === slot), oi = dm ? dm.options.indexOf(o) : -1;
+  const ped = oi >= 0 && ((S.medits || {})[plan().id + '|' + d + '.' + slot + '.' + oi] || {}).ch;
+  const parts = o.parts.map(p0 => {
+    const p = ped ? Object.assign({}, p0, { ch: p0.ch.map((c, q) => ped[p0.c + '.' + q] || c) }) : p0;
     let i = day[p.c] != null ? day[p.c] : tpl[p.c] != null ? tpl[p.c] : p.i;
     if (i >= p.ch.length) i = p.i;
     const h = hitsIn(p.ch[i].toLowerCase(), ex);
@@ -152,10 +156,11 @@ function withParts(o, date, d, slot, ex) {
   const items = parts.map(p => ({ text: p.ch[p.i], name: p.ch[p.i], qty: '', part: p.c }));
   return { o: Object.assign({}, o, { parts, items, title: partTitle(parts) }), auto };
 }
+const editKey = src => plan().id + '|' + (src.alt ? 'a:' + src.alt : src.d + '.' + src.s) + '.' + src.o;
 function resolve(date, d, meal, ex) {
   ex = ex || excluded();
   const pid = plan().id;
-  const fin = (o, src, extra) => { const w = withParts(o, date, d, meal.slot, ex); return Object.assign({ opt: w.o, src, auto: !!w.auto, autoFood: w.auto, hits: hitsIn(optText(w.o), ex) }, extra || {}); };
+  const fin = (o, src, extra) => { const w = withParts(o, date, d, meal.slot, ex); const ed = !o.parts && !o.flex && !src.p && (S.medits || {})[editKey(src)]; if (ed) w.o = Object.assign({}, w.o, { title: ed.title || w.o.title, items: w.o.items.map((it, q) => (ed.items && ed.items[q] ? Object.assign({}, it, { text: ed.items[q], name: ed.items[q], qty: '' }) : it)) }); return Object.assign({ opt: w.o, src, auto: !!w.auto, autoFood: w.auto, hits: hitsIn(optText(w.o), ex) }, extra || {}); };
   const sw = date && S.logs[date] && S.logs[date].swaps && S.logs[date].swaps[meal.slot];
   if (sw && optAt(sw)) return fin(optAt(sw), sw, { swapped: 'day' });
   const ch = ((S.choices[pid] || {})[d] || {})[meal.slot];
@@ -747,6 +752,7 @@ function mealDetail(x, d, date) {
   } else {
     h += '<ul class="items">' + o.items.map(it => { const hit = hitsIn(it.text.toLowerCase(), ex).length; return '<li class="' + (hit ? 'x' : '') + '"><span>' + esc(it.qty ? tr(it.name) : scaleText(tr(it.text), f)) + (it.extra ? ' <small class="saff-ink2">' + esc(t('topUp', { t: fmt(typeof it.extra === 'number' ? it.extra : planBase()) })) + '</small>' : '') + '</span>' + (it.qty ? '<span class="muted">' + esc(scaleText(tr(it.qty), f)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
   }
+  if (!o.flex && !x.r.src.p && !x.r.src.alt) h += '<button class="link" data-act="editMeal" data-d="' + x.r.src.d + '" data-s="' + x.r.src.s + '" data-o="' + x.r.src.o + '">' + esc(t('editMeal')) + '</button> ';
   h += '<button class="link" data-act="kcalEdit" data-d="' + x.r.src.d + '" data-s="' + x.r.src.s + '" data-o="' + x.r.src.o + '">' + esc(t('editKcal')) + '</button>';
   return h + '</div>';
 }
@@ -1361,15 +1367,15 @@ function templateCSV() {
     'Day 1,Snack 2,1,Carrots and hummus,"1 medium carrot; 2 tbsp hummus",120\n' +
     'Day 1,Dinner,1,Lentils and halloumi,"½ cup cooked lentils; 70 g light halloumi; 2 cups salad",370\n';
 }
-function backupJSON() { return JSON.stringify({ app: 'forkyeah', v: 2, saved: new Date().toISOString(), settings: S.settings, plans: S.plans.filter(p => !p.builtin), choices: S.choices, kover: S.kover, logs: S.logs, weights: S.weights, goal: S.goal, gro: S.gro, badges: S.badges }); }
+function backupJSON() { return JSON.stringify({ app: 'forkyeah', v: 2, saved: new Date().toISOString(), settings: S.settings, plans: S.plans.filter(p => !p.builtin), choices: S.choices, kover: S.kover, medits: S.medits, logs: S.logs, weights: S.weights, goal: S.goal, gro: S.gro, badges: S.badges }); }
 function restoreJSON(txt) {
   let o; try { o = JSON.parse(txt); } catch (e) { o = null; }
   if (!o || o.app !== 'forkyeah') { toast(t('restoreBad')); return; }
   S.settings = Object.assign({}, DEF, o.settings || {});
   S.plans = BPLANS.concat((o.plans || []).filter(p => p && p.days && !p.builtin));
-  ['choices', 'kover', 'logs', 'gro', 'badges'].forEach(k => { S[k] = o[k] || {}; });
+  ['choices', 'kover', 'medits', 'logs', 'gro', 'badges'].forEach(k => { S[k] = o[k] || {}; });
   S.weights = o.weights || []; S.goal = o.goal || null;
-  save('settings', 'plans', 'choices', 'kover', 'logs', 'weights', 'goal', 'gro', 'badges');
+  save('settings', 'plans', 'choices', 'kover', 'medits', 'logs', 'weights', 'goal', 'gro', 'badges');
   toast(t('restoreOk')); render();
 }
 function groceryText() {
@@ -1548,6 +1554,17 @@ document.addEventListener('click', async e => {
       sheet('<div class="h2">' + esc(t('editKcal')) + '</div><p class="small muted b">' + esc(o ? ttl(o) : '') + '</p><p class="tiny muted b">' + esc(t('editKcalHint')) + '</p><form data-form="kcal"><label class="field"><span>' + esc(t('kcal')) + '</span><input class="inp" id="kIn" type="number" inputmode="numeric" min="0" max="3000" value="' + baseK(src) + '" data-autofocus></label><div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="kcalReset">' + esc(t('reset')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('save')) + '</button></div></form>');
       break;
     }
+    case 'editMeal': {
+      const src = { d: Number(b.dataset.d), s: b.dataset.s, o: Number(b.dataset.o) }, o = optAt(src); if (!o) break;
+      ui.medit = src; const ed = S.medits[editKey(src)] || {};
+      sheet('<div class="h2">' + esc(t('editMeal')) + '</div><p class="tiny muted b">' + esc(t('editMealHint')) + '</p><form data-form="editMeal">' +
+        (o.parts ? o.parts.map(p => '<div class="small b" style="margin:10px 0 4px">' + esc(p.label) + '</div>' + p.ch.map((c, q) => '<input class="inp" style="margin-bottom:8px" data-emc="' + esc(p.c + '.' + q) + '" maxlength="120" value="' + esc(((ed.ch || {})[p.c + '.' + q]) || c) + '">').join('')).join('') :
+          '<label class="field"><span>' + esc(t('mealName')) + '</span><input class="inp" id="emT" maxlength="80" value="' + esc(ed.title || o.title) + '"></label><div class="small b" style="margin:10px 0 4px">' + esc(t('mealParts')) + '</div>' + o.items.map((it, q) => '<input class="inp" style="margin-bottom:8px" data-emi="' + q + '" maxlength="120" value="' + esc((ed.items && ed.items[q]) || it.text) + '">').join('')) +
+        '<label class="field"><span>' + esc(t('kcal')) + '</span><input class="inp" id="emK" type="number" inputmode="numeric" min="0" max="3000" value="' + baseK(src) + '"></label>' +
+        '<div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="editMealReset">' + esc(t('editReset')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('save')) + '</button></div></form>');
+      break;
+    }
+    case 'editMealReset': { const k = ui.medit; if (k) { delete S.medits[editKey(k)]; const pid = plan().id; if (S.kover[pid]) delete S.kover[pid][k.d + '.' + k.s + '.' + k.o]; save('medits', 'kover'); } Object.keys(dblCache).forEach(q => delete dblCache[q]); closeSheet(); render(); break; }
     case 'kcalReset': { const pid = plan().id, k = ui.kedit; if (S.kover[pid] && k) delete S.kover[pid][k.d + '.' + k.s + '.' + k.o]; save('kover'); closeSheet(); render(); break; }
     case 'groDays': st.groDays = Number(b.dataset.v); save('settings'); render(); break;
     case 'gro': { const { g } = groState(); g.checked[b.dataset.id] = !g.checked[b.dataset.id]; const { shown } = groItems(); const all = shown.map(e => e.id).concat(g.extra.map(e => e.id)); g.complete = all.length > 0 && all.every(id => g.checked[id]); save('gro'); if (g.complete) checkBadges(); const y = ($('.sheet') || {}).scrollTop || 0; openShop(); const sh = $('.sheet'); if (sh) sh.scrollTop = y; break; }
@@ -1610,6 +1627,19 @@ document.addEventListener('submit', async e => {
   if (k === 'extra') { const n = $('#exN').value.trim(), kc = $('#exK').value; if (ui.scanCode && n && kc !== '') { const c = store.get('codes', {}) || {}; c[ui.scanCode] = { n, k: Math.round(Number(kc)) }; store.set('codes', c); ui.scanCode = null; } if (n && kc !== '') addExtra(n, kc); }
   else if (k === 'scanManual') { stopScan(); lookupBarcode($('#scanIn').value); }
   else if (k === 'steps') { const v = parseInt($('#stepsIn').value, 10); const l = lg(today()); const before = l.steps || 0; l.steps = isFinite(v) ? Math.max(0, v) : null; save('logs'); closeSheet(); if (before < st.stepsGoal && (l.steps || 0) >= st.stepsGoal) pop('limoun', t('stepsGoalTitle'), t('stepsGoalBody'), '#7A9A3A'); checkBadges(); render(); }
+  else if (k === 'editMeal') {
+    const s = ui.medit, o = s && optAt(s); if (!o) return;
+    const key = editKey(s), pid = plan().id, kv = $('#emK').value;
+    if (o.parts) {
+      const ch = {}; document.querySelectorAll('[data-emc]').forEach(i => { const [c, q] = i.dataset.emc.split('.'), pp = o.parts.find(x => x.c === c); if (pp && i.value.trim() && i.value.trim() !== pp.ch[Number(q)]) ch[i.dataset.emc] = i.value.trim(); });
+      if (Object.keys(ch).length) S.medits[key] = { ch }; else delete S.medits[key];
+    } else {
+    const items = [...document.querySelectorAll('[data-emi]')].map(i => i.value.trim()), same = items.every((v, q) => v === o.items[q].text), title = $('#emT').value.trim();
+    if (same && (!title || title === o.title)) delete S.medits[key]; else S.medits[key] = { title: title && title !== o.title ? title : '', items: same ? null : items.map((v, q) => (v && v !== o.items[q].text ? v : '')) };
+    }
+    S.kover[pid] = S.kover[pid] || {}; const kk = s.d + '.' + s.s + '.' + s.o; if (kv === '' || Number(kv) === (o.kcal || 0)) delete S.kover[pid][kk]; else S.kover[pid][kk] = Math.max(0, Math.round(Number(kv)));
+    save('medits', 'kover'); Object.keys(dblCache).forEach(q => delete dblCache[q]); closeSheet(); render(); toast(t('saved'));
+  }
   else if (k === 'kcal') { const pid = plan().id, v = $('#kIn').value, s = ui.kedit; S.kover[pid] = S.kover[pid] || {}; const key = s.d + '.' + s.s + '.' + s.o; if (v === '') delete S.kover[pid][key]; else S.kover[pid][key] = Math.max(0, Math.round(Number(v))); save('kover'); closeSheet(); render(); }
   else if (k === 'addGro') { const v = $('#groNew').value.trim(); if (!v) return; const { g } = groState(); v.split(/\s*[,\n]\s*/).filter(Boolean).forEach(x => g.extra.push({ id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: x.slice(0, 60) })); g.complete = false; save('gro'); render(); setTimeout(() => { const i = $('#groNew'); if (i) i.focus(); }, 0); }
   else if (k === 'weight') {
