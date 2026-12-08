@@ -1,9 +1,9 @@
 /* Shawki offline cache. Bump VERSION when you publish a new build. */
-const VERSION = 'fy-2026-12-07-v2c';
+const VERSION = 'fy-2026-12-07-v2d';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== 'fy-vendor').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request;
@@ -16,6 +16,10 @@ self.addEventListener('fetch', e => {
     }
     if (/\/data\//.test(u.pathname)) { // plans and prices: newest first, saved copy when offline
       e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(VERSION).then(c => c.put(r, cp)); } return res; }).catch(() => caches.match(r)));
+      return;
+    }
+    if (/\/vendor\//.test(u.pathname)) { // label reader files: big, so saved only the first time they are used
+      e.respondWith(caches.open('fy-vendor').then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }))));
       return;
     }
     e.respondWith(caches.match(r).then(m => m || fetch(r)));

@@ -119,7 +119,7 @@ function excluded() {
   const out = [];
   for (const id in S.settings.excl) {
     const f = FOODS.find(x => x.id === id);
-    if (f && S.settings.excl[id]) out.push(Object.assign({}, f, { mode: S.settings.excl[id] }));
+    if (f && f.kw instanceof RegExp && S.settings.excl[id]) out.push(Object.assign({}, f, { mode: S.settings.excl[id] }));
   }
   (S.settings.custom || []).forEach(c => { if (c.mode) out.push({ id: c.id, en: c.label, kw: new RegExp(reEsc(c.label.toLowerCase())), cat: null, mode: c.mode }); });
   return out;
@@ -137,6 +137,14 @@ function optAt(src) {
 const tr = x => x;
 const ttl = o => (!o ? '' : o.title);
 const partTitle = parts => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/).map(z => z.replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim()).find(z => z) || ''; const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const cap = z => z.charAt(0).toUpperCase() + z.slice(1); const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; return cap(s1 + (s2 ? ' with ' + s2.toLowerCase() : '')); };
+// Remove an avoided food from an example list, e.g. "(e.g. 1 tomato, 2 cucumbers)" -> "(e.g. 2 cucumbers)".
+function scrubEg(text, ex) {
+  return text.replace(/\((e\.g\.|such as|like)\s*([^)]*)\)/i, (all, lead, list) => {
+    const keep = list.split(/\s*,\s*|\s+or\s+|\s+and\s+/).filter(x => x && !hitsIn(x.toLowerCase(), ex).length);
+    if (!keep.length || hitsIn(text.replace(all, '').toLowerCase(), ex).length) return all;
+    return '(' + lead + ' ' + keep.join(', ') + ')';
+  });
+}
 function withParts(o, date, d, slot, ex) {
   if (!o || !o.parts) return { o, auto: null };
   const pid = plan().id;
@@ -150,7 +158,7 @@ function withParts(o, date, d, slot, ex) {
     let i = day[p.c] != null ? day[p.c] : tpl[p.c] != null ? tpl[p.c] : p.i;
     if (i >= p.ch.length) i = p.i;
     const h = hitsIn(p.ch[i].toLowerCase(), ex);
-    if (h.length) { const j = p.ch.findIndex(c => !hitsIn(c.toLowerCase(), ex).length); if (j >= 0) { auto = auto || h[0]; i = j; } }
+    if (h.length) { const j = p.ch.findIndex(c => !hitsIn(c.toLowerCase(), ex).length); if (j >= 0) { auto = auto || h[0]; i = j; } else { const sc = scrubEg(p.ch[i], ex); if (sc !== p.ch[i]) { auto = auto || h[0]; const ch = p.ch.slice(); ch[i] = sc; return Object.assign({}, p, { ch, i }); } } }
     return Object.assign({}, p, { i });
   });
   const items = parts.map(p => ({ text: p.ch[p.i], name: p.ch[p.i], qty: '', part: p.c }));
@@ -326,11 +334,18 @@ function scene(html, cls, ms) {
   if (ms) setTimeout(() => { if (el.isConnected) el.remove(); }, ms);
   return el;
 }
+// Dark or white text, whichever reads better on a background colour.
+function inkOn(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return '#fff';
+  const lum = [0, 2, 4].map(i => { const c = parseInt(m[1].substr(i, 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+  const L = 0.2126 * lum[0] + 0.7152 * lum[1] + 0.0722 * lum[2];
+  return (L + 0.05) / (0.0145 + 0.05) >= (1.05 / (L + 0.05)) ? '#2A1D14' : '#fff';
+}
 function pop(charName, title, body, color) {
   const old = $('.pop'); if (old) old.remove();
   const el = document.createElement('div');
   el.className = 'pop'; el.setAttribute('role', 'status');
-  el.style.background = color || '#F2A93B';
+  el.style.background = color || '#F2A93B'; el.style.color = inkOn(color || '#F2A93B');
   el.innerHTML = charFig(charName, 64) + '<div><b>' + esc(title) + '</b><div>' + esc(body) + '</div></div>';
   el.addEventListener('click', () => el.remove());
   document.body.appendChild(el);
@@ -557,11 +572,11 @@ function groState() {
 }
 
 /* ---------- render: welcome ---------- */
-const DIET_TIERS = [1300, 1400, 1500, 1700, 1900, 2200, 2300];
+const DIET_TIERS = [1300, 1400, 1500, 1700, 1900, 2200, 2300], PARTLY_EST = 2300;
 function renderWelcome() {
   const st = S.settings;
   let opts = '';
-  for (let k = MIN_KCAL; k <= MAX_KCAL; k += 100) opts += '<option value="' + k + '"' + (k === (Number(st.target) || 1500) ? ' selected' : '') + '>' + esc(fmt(k) + ' ' + t('kcal') + ' · ' + (DIET_TIERS.includes(k) ? t('calDiet') : t('calEst'))) + '</option>';
+  for (let k = MIN_KCAL; k <= MAX_KCAL; k += 100) opts += '<option value="' + k + '"' + (k === (Number(st.target) || 1500) ? ' selected' : '') + '>' + esc(fmt(k) + ' ' + t('kcal') + ' · ' + (k === PARTLY_EST ? t('calDietPart') : DIET_TIERS.includes(k) ? t('calDiet') : t('calEst'))) + '</option>';
   $('#root').innerHTML = '<main class="welcome"><h1 class="sr">' + esc(t('signupTitle')) + '</h1>' +
     '<div class="row">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div>' +
     '<div class="center">' + charSvg('shawki', 140, 'Shawki') + '</div>' +
@@ -603,9 +618,9 @@ function groupsOfMeals(opts) {
 }
 function dayWarnings(date, d) {
   const ex = excluded(), cur = mealsFor(date, d), meal = plan().days[d]; if (!meal) return [];
-  const base = meal.meals.map(m => resolve(null, d, m, ex).opt);
+  const base = meal.meals.map(m => { const o = m.options && m.options[0]; if (!o) return null; try { return withParts(o, null, d, m.slot, ex).o; } catch (e) { return o; } }).filter(Boolean);
   const l = (date && S.logs[date]) || {};
-  const changed = Object.keys(l.swaps || {}).length || cur.some(x => x.r.swapped);
+  const changed = Object.keys(l.swaps || {}).length || cur.some(x => x.r.swapped) || Object.keys((S.choices[plan().id] || {})[d] || {}).length;
   if (!changed) return [];
   const have = groupsOfMeals(cur.map(x => x.r.opt)), had = groupsOfMeals(base), out = [];
   WARN_GROUPS.forEach(g => { if (had.has(g) && !have.has(g)) out.push({ kind: 'grp', g }); });
@@ -670,7 +685,7 @@ function renderToday() {
       h += '<div class="callout"><span class="tail" style="inset-inline-start:' + (off + 30) + 'px"></span><div class="small muted b">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</div>' +
         '<div class="h2">' + esc(dispTitle(x)) + '</div><div class="small muted b">' + esc(after >= 0 ? t('afterLeft', { n: fmt(after) }) : t('afterOver', { n: fmt(-after) })) + '</div>' +
         (x.r.hits.length ? '<p class="note warn">' + esc(t('contains', { f: x.r.hits.map(nm).join(', ') })) + '</p>' : '') +
-        '<div class="row" style="margin-top:12px"><button class="btn pri flex1" data-act="toggle" data-slot="' + x.slot + '">' + esc(t('iAteIt')) + '</button><button class="btn sec flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + esc(t('mixMatch')) + '</button></div></div>';
+        '<div class="row" style="margin-top:12px"><button class="btn pri flex1" data-act="toggle" data-slot="' + x.slot + '">' + esc(t('iAteIt')) + '</button>' + ((((S.logs[date] || {}).locks || {})[x.slot]) ? '' : '<button class="btn sec flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + esc(t('mixMatch')) + '</button>') + '</div></div>';
     } else {
       h += '<div class="node-row" style="margin-inline-start:' + off + 'px"><button class="node ' + (x.done ? 'done' : 'todo') + '" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot) + (x.done ? ', ' + t('eaten') : '')) + '">' + foodIcon(icon, 40) + (x.done ? '<span class="tick">' + UI.check + '</span>' : '') + '</button>' +
         '<span class="node-lbl"><span class="small muted b">' + esc(slotName(x.slot)) + ' · <span class="nw">' + fmtTime(x.time) + '</span></span><span class="nt ' + (x.done ? 'strike' : '') + '">' + esc(dispTitle(x)) + '</span></span></div>';
@@ -746,6 +761,7 @@ function renderPlan() {
   const near = Math.abs(total - target()) <= 70;
   h += '<div class="card row" style="margin-top:14px">' + (near ? '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7A9A3A"/><path d="M7 12.5l3.5 3.5L17 9" stroke="#FFF" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
     '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div><button class="btn sec sm" data-act="reroll" data-date="' + date + '" aria-label="' + esc(t('rerollHint')) + '">' + esc(t('rerollDay')) + '</button></div>';
+  try { dayWarnings(date, d).forEach(w => { h += '<p class="note warn" style="margin:10px 0 0"><b>' + esc(w.kind === 'grp' ? t('grpMissing', { g: GRP_NAME[w.g] }) : t('dayShort', { n: w.n })) + '</b></p>'; }); } catch (e) { }
   h += '<div class="stack" style="margin-top:14px">';
   ms.forEach(x => {
     const o = x.r.opt, key = 'p:' + date + ':' + x.slot, open = ui.open.has(key), locked = !!(((S.logs[date] || {}).locks || {})[x.slot]);
@@ -776,7 +792,10 @@ function mealDetail(x, d, date) {
     const l = (date && S.logs[date]) || {};
     h += '<p class="small b" style="margin:8px 0 0">' + esc(t('flexPick')) + '</p><div class="chips">' + plan().flex.map((fl, i) => '<button class="chip" ' + (date ? 'data-act="flexpick" data-date="' + date + '" data-i="' + i + '"' : 'data-act="flex"') + ' aria-pressed="' + (l.flex === i) + '">' + esc(tr(fl.name)) + (fl.kcal ? ' · ' + fl.kcal : '') + '</button>').join('') + '</div>';
   } else if (o.parts) {
-    h += '<p class="small b" style="margin:10px 0 0">' + esc(t('buildPlate')) + '</p>' + o.parts.map(p => '<div class="part"><div class="tiny muted b">' + esc(t('cat_' + p.label.toLowerCase().replace(/\W+/g, '_')) || p.label) + '</div><div class="chips">' + p.ch.map((c, i) => { const hit = hitsIn(c.toLowerCase(), ex).length; return '<button class="chip' + (hit ? ' x' : '') + '" data-act="part" data-slot="' + x.slot + '" data-c="' + esc(p.c) + '" data-i="' + i + '" data-d="' + d + '"' + (date ? ' data-date="' + date + '"' : '') + ' aria-pressed="' + (i === p.i) + '"' + (hit ? ' disabled' : '') + '>' + esc(scaleText(tr(c), f)) + '</button>'; }).join('') + '</div></div>').join('') +
+    const oSlot = x.slot === 'lunch' ? 'dinner' : x.slot === 'dinner' ? 'lunch' : null;
+    let otherFam = null; try { if (oSlot) { const om = mealsFor(date, d).find(y => y.slot === oSlot); otherFam = om ? protFam(om.r.opt) : null; } } catch (e) { }
+    const clash = (p, c, i) => !!otherFam && i !== p.i && protFam({ title: c }) === otherFam;
+    h += '<p class="small b" style="margin:10px 0 0">' + esc(t('buildPlate')) + '</p>' + o.parts.map(p => '<div class="part"><div class="tiny muted b">' + esc(t('cat_' + p.label.toLowerCase().replace(/\W+/g, '_')) || p.label) + '</div><div class="chips">' + p.ch.map((c, i) => { const hit = hitsIn(c.toLowerCase(), ex).length || clash(p, c, i); return '<button class="chip' + (hit ? ' x' : '') + '" data-act="part" data-slot="' + x.slot + '" data-c="' + esc(p.c) + '" data-i="' + i + '" data-d="' + d + '"' + (date ? ' data-date="' + date + '"' : '') + ' aria-pressed="' + (i === p.i) + '"' + (hit ? ' disabled' : '') + '>' + esc(scaleText(tr(c), f)) + '</button>'; }).join('') + '</div></div>').join('') +
       (date ? '<label class="checkrow"><input type="checkbox" id="partAlways"> ' + esc(t('useEvery', { d: d + 1 })) + '</label>' : '');
   } else {
     h += '<ul class="items">' + o.items.map(it => { const hit = hitsIn(it.text.toLowerCase(), ex).length; return '<li class="' + (hit ? 'x' : '') + '"><span>' + esc(it.qty ? tr(it.name) : scaleText(tr(it.text), f)) + (it.extra ? ' <small class="saff-ink2">' + esc(t('topUp', { t: fmt(typeof it.extra === 'number' ? it.extra : planBase()) })) + '</small>' : '') + '</span>' + (it.qty ? '<span class="muted">' + esc(scaleText(tr(it.qty), f)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
@@ -867,11 +886,9 @@ function renderProgress() {
   const wk = cycleStart(today()), mine = S.photos.find(p => p.week === wk);
   h += '<div class="h3 sec-title">' + esc(t('photos')) + '</div><p class="small muted b" style="margin:0 0 10px">' + esc(t('photosHint')) + '</p>';
   if (S.photos.length) {
-    const f = S.photos[0], lt = S.photos[S.photos.length - 1];
-    h += '<div class="grid2"><div class="ph first"><img alt="' + esc(t('photoAltFirst')) + '" src="' + esc(f.data) + '"><span>' + esc(t('photoStart', { d: prettyDate(f.date) })) + '</span></div>' +
-      (S.photos.length > 1 ? '<div class="ph latest"><img alt="' + esc(t('photoAltLatest')) + '" src="' + esc(lt.data) + '"><span>' + esc(t('photoLatest', { d: prettyDate(lt.date) })) + '</span></div>' : '<div class="ph add">' + photoButtons() + '</div>') + '</div>';
-    if (S.photos.length > 2) h += '<div class="thumbs">' + S.photos.slice(1, -1).map(p => '<img alt="' + esc(t('photoAltWeek', { d: prettyDate(p.date) })) + '" src="' + esc(p.data) + '">').join('') + '</div>';
-    if (S.photos.length > 1) h += '<div class="row wrapr" style="margin-top:10px">' + photoButtons(true) + (mine ? '<button class="btn ghost sm" data-act="delPhoto" data-w="' + esc(wk) + '">' + esc(t('remove')) + '</button>' : '') + '</div>';
+    const lt = S.photos[S.photos.length - 1];
+    h += '<button class="card row photocard" data-act="photoView" data-i="' + (S.photos.length - 1) + '" style="width:100%;text-align:start"><span class="pcam" aria-hidden="true">' + UI.camera + '</span><span class="flex1"><span class="h3 block">' + esc(t('viewPhotos', { n: S.photos.length })) + '</span><span class="small muted b">' + esc(t('photoLatest', { d: prettyDate(lt.date) })) + '</span></span>' + UI.chev + '</button>';
+    h += '<div class="row wrapr" style="margin-top:10px">' + photoButtons(true) + '</div>';
   } else h += '<div class="ph add wide"><span class="b">' + esc(t('addFirstPhoto')) + '</span>' + photoButtons() + '</div>';
   // badges
   const cnt = badgeCounts();
@@ -881,6 +898,18 @@ function renderProgress() {
     return '<div class="badge">' + badgeSvg(b[5], b[6], lv > 0, 70) + '<b' + (lv ? '' : ' class="muted"') + '>' + esc(b[1]) + '</b><span class="tiny b">' + (lv ? esc(TIER_NAMES[lv - 1][0]) + ' ' + '★'.repeat(lv) : esc(t('locked'))) + '</span><span class="tiny muted">' + esc((b[0] === 'kg' ? fmtL(Math.round(n * 10) / 10) : fmt(n)) + ' ' + (n === 1 ? b[3].replace(/\b(meals|days|weigh-ins|photos|lists)\b/, w => w.slice(0, -1)) : b[3])) + '</span>' + (next != null ? '<span class="bbar" title="' + esc(t('nextAt', { n: next })) + '"><i style="width:' + Math.min(100, Math.round(n / next * 100)) + '%;background:' + b[5] + '"></i></span><span class="tiny muted">' + esc(t('nextAt', { n: next })) + '</span>' : '') + '</div>';
   }).join('') + '</div>';
   return h + '</div>';
+}
+// Progress photos open one at a time in their own pop-up, never on the page itself.
+function openPhoto(i) {
+  const n = S.photos.length; if (!n) { closeSheet(); return; }
+  i = Math.max(0, Math.min(n - 1, i)); ui.photoI = i;
+  const p = S.photos[i], lbl = i === 0 ? t('photoStart', { d: prettyDate(p.date) }) : i === n - 1 ? t('photoLatest', { d: prettyDate(p.date) }) : prettyDate(p.date);
+  sheet('<div class="row between"><div class="h2" id="sheetH">' + esc(t('photos')) + '</div><button class="iconbtn" data-act="closeSheet" aria-label="' + esc(t('close')) + '">' + UI.x + '</button></div>' +
+    '<div class="pview"><img src="' + esc(p.data) + '" alt="' + esc(t('photoAltWeek', { d: prettyDate(p.date) })) + '"></div>' +
+    '<div class="row between" style="margin-top:10px"><button class="btn sec sq" data-act="photoView" data-i="' + (i - 1) + '"' + (i ? '' : ' disabled') + ' aria-label="' + esc(t('prevPhoto')) + '"><span style="display:inline-flex;transform:scaleX(-1)">' + UI.chev + '</span></button><span class="b">' + esc(lbl) + ' · ' + (i + 1) + '/' + n + '</span><button class="btn sec sq" data-act="photoView" data-i="' + (i + 1) + '"' + (i < n - 1 ? '' : ' disabled') + ' aria-label="' + esc(t('nextPhoto')) + '">' + UI.chev + '</button></div>' +
+    '<button class="btn ghost sm block" style="margin-top:10px" data-act="delPhoto" data-w="' + esc(p.week) + '">' + esc(t('removePhoto')) + '</button>', 'photosheet');
+  const im = $('.pview');
+  if (im) { let x0 = null; im.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); im.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) openPhoto(ui.photoI + (dx < 0 ? 1 : -1)); }, { passive: true }); }
 }
 function photoButtons(small) {
   return '<label class="btn pri ' + (small ? 'sm' : '') + '">' + UI.camera + esc(t('takePhoto')) + '<input type="file" accept="image/*" capture="environment" class="sr photo-in"></label>' +
@@ -939,8 +968,8 @@ function renderSettings() {
   h += '<div class="card saff-border" style="margin-top:14px"><div class="h3">' + esc(t('dailyCal')) + '</div><div class="stepper"><button class="btn sec sq" data-act="cal" data-v="-100" aria-label="' + esc(t('less')) + '">' + UI.minus + '</button><div class="center"><div class="calbig" aria-live="polite">' + fmt(shown) + '</div><div class="small b muted">' + esc(t('kcalDay')) + '</div></div><button class="btn sec sq" data-act="cal" data-v="100" aria-label="' + esc(t('more')) + '">' + UI.plus + '</button></div>';
   if (pend != null) {
     const diet = DIET_TIERS.includes(pend);
-    h += '<p class="note ' + (diet ? 'good' : 'warn') + '">' + esc(t(diet ? 'calPendDiet' : 'calPendEst', { k: fmt(pend) })) + '</p><div class="row" style="margin-top:10px"><button class="btn sec flex1" data-act="calCancel">' + esc(t('cancel')) + '</button><button class="btn pri flex1" data-act="calOk">' + esc(t('calConfirm', { k: fmt(pend) })) + '</button></div>';
-  } else h += Math.abs(f - 1) < 0.01 ? '<p class="note good">' + esc(t('matchesPlan', { t: fmt(planBase()) })) + '</p>' : '<p class="note warn">' + esc(t('scaledNote', { t: fmt(tg) })) + '</p><button class="link" data-act="calReset">' + esc(t('backToPlan', { t: fmt(planBase()) })) + '</button>';
+    h += '<p class="note ' + (diet ? 'good' : 'warn') + '">' + esc(t(diet ? (pend === PARTLY_EST ? 'calPendPart' : 'calPendDiet') : 'calPendEst', { k: fmt(pend) })) + '</p><div class="row" style="margin-top:10px"><button class="btn sec flex1" data-act="calCancel">' + esc(t('cancel')) + '</button><button class="btn pri flex1" data-act="calOk">' + esc(t('calConfirm', { k: fmt(pend) })) + '</button></div>';
+  } else h += Math.abs(f - 1) < 0.01 ? '<p class="note good">' + esc(t('matchesPlan', { t: fmt(planBase()) }) + (planBase() === PARTLY_EST ? ' ' + t('partEstNote') : '')) + '</p>' : '<p class="note warn">' + esc(t('scaledNote', { t: fmt(tg) })) + '</p><button class="link" data-act="calReset">' + esc(t('backToPlan', { t: fmt(planBase()) })) + '</button>';
   h += '<p class="small muted b">' + esc(t('calHint')) + '</p><p class="tiny muted b" style="margin:0">' + esc(t('kcalExplain')) + '</p></div>';
   h += '<div class="h3 sec-title">' + esc(t('you')) + '</div><div class="card list">' +
     '<label class="srow2"><span class="b">' + esc(t('name')) + '</span><input class="inp sm" data-set="name" value="' + esc(st.name) + '" autocomplete="given-name"></label>' +
@@ -1116,20 +1145,49 @@ function openLabel() {
   sheet('<div class="h2" id="sheetH">' + esc(t('labelBtn')) + '</div><p class="small muted b">' + esc(t('labelHint')) + '</p>' +
     '<label class="btn pri block">' + UI.camera + esc(t('labelTake')) + '<input type="file" accept="image/*" capture="environment" class="sr" id="labelIn"></label>' +
     '<button class="btn sec block" style="margin-top:12px" data-act="closeSheet">' + esc(t('close')) + '</button>');
+  ocrWorker().catch(() => { }); // start getting the reader ready while the camera opens
 }
-// Reads text from the photo when this phone can do it (TextDetector). Otherwise the photo is shown next to the form so you can type the numbers.
+// Offline text reader (Tesseract.js, bundled in vendor/tesseract). Loaded only when a label photo is used.
+let ocrP = null;
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+function ocrWorker() {
+  if (ocrP) return ocrP;
+  const base = new URL('vendor/tesseract/', location.href).href;
+  ocrP = (window.Tesseract ? Promise.resolve() : loadScript(base + 'dist/tesseract.min.js'))
+    .then(() => window.Tesseract.createWorker('eng', 1, { workerPath: base + 'dist/worker.min.js', corePath: base + 'core/', langPath: base + 'lang-data/', gzip: false, cacheMethod: 'none' }))
+    .catch(e => { ocrP = null; throw e; });
+  return ocrP;
+}
+// Finds the calories on a nutrition label. Returns { k, per100 } or null.
+function parseLabel(text) {
+  const tx = String(text || '').replace(/[|]/g, ' ').replace(/(\d)[ ,](\d{3})\b/g, '$1$2');
+  const lines = tx.split(/\n+/);
+  const per100 = /(per|\/)\s*100\s*(g|m[l1])|100\s*(g|m[l1])/i.test(tx);
+  let k = null;
+  const kc = tx.match(/(\d{1,4}(?:[.,]\d)?)\s*k\s*cal/i) || tx.match(/k\s*cal[^\d]{0,6}(\d{1,4}(?:[.,]\d)?)/i);
+  if (kc) k = Math.round(parseFloat(kc[1].replace(',', '.')));
+  if (k == null) { const ln = lines.find(l => /energy|calories|calorie/i.test(l)); const n = ln && ln.match(/\b(\d{2,4})\b(?!\s*k\s*j)/i); if (n) k = Number(n[1]); }
+  if (k == null) { const kj = tx.match(/(\d{2,5})\s*k\s*j/i); if (kj) k = Math.round(Number(kj[1]) / 4.184); }
+  if (k == null || !(k > 0 && k < 3000)) return null;
+  return { k, per100 };
+}
 async function handleLabel(file) {
-  let url = '', text = '';
+  let url = '';
   try { url = URL.createObjectURL(file); } catch (e) { }
+  sheet('<div class="h2" id="sheetH">' + esc(t('labelBtn')) + '</div>' + (url ? '<img class="labelimg" alt="" src="' + url + '">' : '') + '<p class="small b" role="status" id="ocrMsg"><span class="spin" aria-hidden="true"></span> ' + esc(t('labelReading')) + '</p>');
+  let text = '';
   try {
-    if ('TextDetector' in window) { const bmp = await createImageBitmap(file); const res = await new TextDetector().detect(bmp); text = res.map(r => r.rawValue).join('\n'); }
+    const w = await Promise.race([ocrWorker(), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 45000))]);
+    const r = await w.recognize(file);
+    text = (r && r.data && r.data.text) || '';
   } catch (e) { text = ''; }
-  const kc = text.match(/(\d{2,4})\s*kcal/i) || text.match(/(?:energy|calories)[^\d]{0,12}(\d{2,4})/i);
-  const per = /per\s*100\s*(g|ml)|100\s*(g|ml)/i.test(text);
+  if (!$('#ocrMsg')) return; // closed while reading
+  const found = parseLabel(text);
+  const per = found ? found.per100 : false;
   sheet('<div class="h2" id="sheetH">' + esc(t('labelBtn')) + '</div>' + (url ? '<img class="labelimg" alt="" src="' + url + '">' : '') +
-    '<p class="small muted b">' + esc(kc ? t('labelFound') : t('labelNoOcr')) + '</p>' +
+    '<p class="small b ' + (found ? 'saff-ink2' : 'muted') + '">' + esc(found ? t('labelFound') : t('labelNotFound')) + '</p>' +
     '<form data-form="labelAdd"><label class="field"><span>' + esc(t('whatWasIt')) + '</span><input class="inp" id="lbN" required data-autofocus></label>' +
-    '<label class="field"><span>' + esc(per ? t('labelKcal100') : t('labelKcal')) + '</span><input class="inp" id="lbK" type="number" inputmode="numeric" min="0" max="3000" required value="' + (kc ? kc[1] : '') + '"></label>' +
+    '<label class="field"><span>' + esc(per ? t('labelKcal100') : t('labelKcal')) + '</span><input class="inp" id="lbK" type="number" inputmode="numeric" min="0" max="3000" required value="' + (found ? found.k : '') + '"></label>' +
     (per ? '<label class="field"><span>' + esc(t('howManyGrams')) + '</span><input class="inp" id="lbG" type="number" inputmode="numeric" min="5" max="2000" value="100"></label>' : '') +
     '<button class="btn pri block" type="submit" style="margin-top:12px">' + esc(t('add')) + '</button></form>');
   ui.labelPer = per;
@@ -1243,6 +1301,7 @@ function candsFor(slot, date, dd) {
   return { cur, list };
 }
 function openMix(slot, date, d) {
+  if (date && (((S.logs[date] || {}).locks || {})[slot])) { toast(t('lockedMeal')); return; }
   const dd = date ? dayInfo(date).d : d;
   const r = candsFor(slot, date, dd); if (!r) return;
   ui.mix = { slot, date, d: dd, list: r.list, sel: r.list.findIndex(c => c.cur), all: false, always: !date };
@@ -1472,7 +1531,7 @@ function checkReminders() {
       const title = t('remindTitle', { m: slotName(x.slot) }), body = ttl(x.r.opt) + ' · ' + fmt(x.k) + ' ' + t('kcal');
       try { if (notifState() === 'granted') new Notification(title, { body, tag: 'fy-' + x.slot }); } catch (e) { }
       const el = document.createElement('div');
-      el.className = 'remind'; el.setAttribute('role', 'alert');
+      el.className = 'remind'; el.setAttribute('role', 'alert'); el.style.top = 'calc(' + Math.round(window.scrollY || 0) + 'px + 10px + env(safe-area-inset-top))';
       el.innerHTML = '<div class="row">' + charSvg('shawki', 48) + '<div class="flex1"><b>' + esc(title) + '</b><div class="small">' + esc(body) + '</div></div></div><div class="row" style="margin-top:10px"><button class="btn sec sm flex1" data-act="remLater">' + esc(t('later')) + '</button><button class="btn pri sm flex1" data-act="remDone" data-slot="' + x.slot + '">' + esc(t('iAteIt')) + '</button></div>';
       document.body.appendChild(el);
       return;
@@ -1482,7 +1541,7 @@ function checkReminders() {
     if (l.notified[key]) return false;
     l.notified[key] = true; save('logs');
     try { if (notifState() === 'granted') new Notification(title, { body, tag: 'fy-' + key }); } catch (e) { }
-    const el = document.createElement('div'); el.className = 'remind'; el.setAttribute('role', 'alert');
+    const el = document.createElement('div'); el.className = 'remind'; el.setAttribute('role', 'alert'); el.style.top = 'calc(' + Math.round(window.scrollY || 0) + 'px + 10px + env(safe-area-inset-top))';
     el.innerHTML = '<div class="row">' + charSvg('shawki', 48) + '<div class="flex1"><b>' + esc(title) + '</b><div class="small">' + esc(body) + '</div></div></div><div class="row" style="margin-top:10px"><button class="btn sec sm flex1" data-act="remLater">' + esc(t('later')) + '</button><button class="btn pri sm flex1" data-act="' + act + '">' + esc(btn) + '</button></div>';
     document.body.appendChild(el); return true;
   };
@@ -1609,7 +1668,8 @@ document.addEventListener('click', async e => {
         '<button class="btn pri block" style="margin-top:14px" type="submit">' + esc(t('save')) + '</button></form>');
       break;
     case 'delW': S.weights = S.weights.filter(w => w.d !== b.dataset.d); save('weights'); closeSheet(); render(); break;
-    case 'delPhoto': try { await PDB.del(b.dataset.w); } catch (err) { } S.photos = S.photos.filter(p => p.week !== b.dataset.w); render(); break;
+    case 'photoView': openPhoto(Number(b.dataset.i)); break;
+    case 'delPhoto': try { await PDB.del(b.dataset.w); } catch (err) { } S.photos = S.photos.filter(p => p.week !== b.dataset.w); if ($('.photosheet')) { if (S.photos.length) openPhoto(Math.min(ui.photoI || 0, S.photos.length - 1)); else closeSheet(); } render(); break;
     case 'cal': { const base = ui.calPend != null ? ui.calPend : target(); ui.calPend = Math.min(MAX_KCAL, Math.max(MIN_KCAL, base + Number(b.dataset.v))); render(); break; }
     case 'calCancel': ui.calPend = null; render(); break;
     case 'calOk': { if (ui.calPend == null) break; st.target = ui.calPend; ui.calPend = null; if (!planById(st.activePlan) || planById(st.activePlan).builtin) st.activePlan = null; ui.planDate = null; ui.planWeek = 0; save('settings'); toast(t('calSaved', { k: fmt(st.target) })); render(); break; }
@@ -1619,7 +1679,7 @@ document.addEventListener('click', async e => {
     case 'foodAll': { const c = FOOD_CATS.find(x => x.id === b.dataset.cat); if (!c) break; const all = c.foods.every(fd => st.excl[fd[0]]); c.foods.forEach(fd => { if (all) delete st.excl[fd[0]]; else if (!st.excl[fd[0]]) st.excl[fd[0]] = 'dislike'; }); ui.open.add('cat:' + c.id); Object.keys(dblCache).forEach(k => delete dblCache[k]); save('settings'); render(); break; }
     case 'retryPlans': loadBundle().then(ok => { if (!ok) toast(t('codeNet')); render(); }); break;
     case 'remToday': b.closest('.remind').remove(); go('today'); break;
-    case 'oopsFix': { const a2 = planById(st.activePlan); if (!a2) st.activePlan = null; if (!(Number(st.target) >= MIN_KCAL)) st.target = 1400; ui.calPend = null; ui.planDate = null; save('settings'); go('today'); break; }
+    case 'oopsFix': { if (st.excl) Object.keys(st.excl).forEach(id => { const f = FOODS.find(x => x.id === id); if (!f || !(f.kw instanceof RegExp)) delete st.excl[id]; }); if (Array.isArray(st.custom)) st.custom = st.custom.filter(c => c && typeof c.label === 'string'); ui.sheet = null; ui.open = new Set(); const a2 = planById(st.activePlan); if (!a2) st.activePlan = null; if (!(Number(st.target) >= MIN_KCAL)) st.target = 1400; ui.calPend = null; ui.planDate = null; save('settings'); go('today'); break; }
     case 'habit': { const l = lg(today()); l.habits = l.habits || {}; l.habits[b.dataset.k] = !l.habits[b.dataset.k]; save('logs'); checkBadges(); render(); break; }
     case 'lock': { const l = lg(b.dataset.date); l.locks = l.locks || {}; l.locks[b.dataset.slot] = !l.locks[b.dataset.slot]; save('logs'); render(); break; }
     case 'reroll': rerollDay(b.dataset.date); break;
@@ -1765,4 +1825,5 @@ setTimeout(checkReminders, 3000);
 });
 let lastDay = today();
 setInterval(() => { if (today() !== lastDay) { lastDay = today(); render(); } }, 60000);
+window.__fy.fn = { candsFor, setChoice, protFam, plan, resolve, excluded, hitsIn, optText, dayWarnings, mealsFor, dayInfo, inkOn, lg, today, render, CANON, openLabel, parseLabel };
 }

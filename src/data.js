@@ -45,7 +45,7 @@ const FOOD_CATS = [
     ['potato', 'Potatoes', '', /potato|batata|wedges|\bfries\b/]
   ] },
   { id: 'legumes', en: 'Beans and lentils', ar: '', foods: [
-    ['lentils', 'Lentils and mjadara', '', /lentils?|mjadara/],
+    ['lentils', 'Lentils and mujadara', '', /lentils?|mjadara|mujadd?ara/],
     ['chickpeas', 'Chickpeas and hummus', '', /chickpeas?|hummus|hommos|falafel/],
     ['beans', 'Beans, peas and edamame', '', /\bbeans?\b|fasolia|edamame|termous|lupin|bazella|\bpeas\b/]
   ] },
@@ -72,15 +72,15 @@ const FOOD_CATS = [
     ['onion', 'Onion and garlic', '', /onions?|garlic|\btoum\b/],
     ['tomato', 'Tomatoes', '', /tomato/],
     ['avocado', 'Avocado', '', /avocado/],
-    ['olives', 'Olives', '', /\bolives?\b/],
+    ['olives', 'Olives', '', /\bolives\b|\bolive\b(?!\s*oil)/],
     ['mloukhieh', 'Mloukhieh', '', /mloukh|molokh/]
   ] },
   { id: 'sweets', en: 'Sweets and snacks', ar: '', foods: [
     ['chocolate', 'Chocolate (Choco Prince, Tarbouch)', '', /chocolate|choco|cadbury|tarbouch|mignonette/],
     ['pudding', 'Pudding and cake', '', /pudding|(?<!rice )\bcakes?\b/],
-    ['lightpops', 'Light ice pops', '', 'treats', /light pops?|ice pops?/, 'pudding', null, 0],
-  ['grapeful', 'Grapeful protein bar', '', 'treats', /grapeful|protein bar/, 'choco', null, 0],
-  ['popcorn', 'Popcorn', '', /popcorn/],
+    ['lightpops', 'Light ice pops', '', /light pops?|ice pops?/],
+    ['grapeful', 'Grapeful protein bar', '', /grapeful|protein bar/],
+    ['popcorn', 'Popcorn', '', /popcorn/],
     ['puffs', 'Protein puffs', '', /protein puffs?/]
   ] }
 ];
@@ -144,7 +144,7 @@ const CANON = [
   ['pasta', 'Whole-wheat pasta', '', 'grains', /pasta|spaghetti|penne|macaroni|noodles/, 'pasta', { t: 'pack', size: 500, price: 2.32, raw: 0.4 }, 100],
   ['bulgur', 'Burghul', '', 'grains', /bulgh?ur|burghou?l|tabbouleh/, 'rice', { t: 'pack', size: 900, price: 1.32, raw: 0.4 }, 30],
   ['potato', 'Potatoes', '', 'grains', /potato|batata|wedges/, 'potato', { t: 'kg', perKg: 1.56, step: 500, each: 200 }, 120],
-  ['mjadara', 'Mujadara (lentils and rice or burghul)', '', 'legumes', /mjadara|mujadara|mudardara/, 'lentils', null, 220],
+  ['mjadara', 'Mujadara (lentils and rice or burghul)', '', 'legumes', /mjadara|mujadd?ara|mudardara/, 'lentils', null, 220],
   ['lentils', 'Lentils', '', 'legumes', /lentils?/, 'lentils', { t: 'pack', size: 900, price: 1.66, raw: 0.4 }, 100],
   ['foul', 'Fava beans (foul)', '', 'legumes', /\bfoul\b|\bfool\b|fava/, 'lentils', null, 150],
   ['chickpeas', 'Chickpeas', '', 'legumes', /chickpeas?/, 'lentils', { t: 'pack', size: 900, price: 2.01, raw: 0.45 }, 60],
@@ -201,6 +201,8 @@ const CANON = [
   ['cadbury', 'Cadbury snack', '', 'treats', /cadbury/, 'choco', { t: 'each', price: 0.81 }, 0],
   ['tarbouch', 'Tarbouch', '', 'treats', /tarbouch/, 'choco', null, 0],
   ['popcorn', 'Popcorn', '', 'treats', /popcorn/, 'popcorn', null, 0],
+  ['lightpops', 'Light ice pops', '', 'treats', /light (?:ice )?pops?|ice pops?/, 'pudding', null, 0],
+  ['grapeful', 'Grapeful protein bar', '', 'treats', /grapeful|protein bar/, 'choco', null, 0],
   ['pudding', 'Pudding (Ehrmann)', '', 'treats', /pudding/, 'pudding', { t: 'each', price: 2.99 }, 0],
   ['puffs', 'Protein puffs', '', 'treats', /protein puffs?/, 'popcorn', null, 0],
   ['cake', 'Homemade plain cake', '', 'treats', /plain cake/, 'pudding', null, 0]
