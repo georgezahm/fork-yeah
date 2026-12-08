@@ -1,0 +1,1444 @@
+# More foods (v2d). Same format: name|icon|portion=kcal;portion=kcal (approximate, typical portions)
+## Pasta dishes
+Spaghetti arrabbiata|pasta|1 plate (300 g)=360;100 g=120
+Spaghetti pesto|pasta|1 plate (300 g)=570;100 g=190
+Spaghetti alfredo|pasta|1 plate (300 g)=600;100 g=200
+Spaghetti primavera|pasta|1 plate (300 g)=360;100 g=120
+Spaghetti aglio e olio|pasta|1 plate (300 g)=495;100 g=165
+Spaghetti with tomato and basil|pasta|1 plate (300 g)=345;100 g=115
+Spaghetti with mushroom cream sauce|pasta|1 plate (300 g)=525;100 g=175
+Spaghetti with chicken and cream|pasta|1 plate (300 g)=540;100 g=180
+Spaghetti with tuna and tomato|pasta|1 plate (300 g)=420;100 g=140
+Spaghetti with shrimp|pasta|1 plate (300 g)=450;100 g=150
+Spaghetti pomodoro|pasta|1 plate (300 g)=345;100 g=115
+Spaghetti with rose sauce|pasta|1 plate (300 g)=480;100 g=160
+Penne bolognese|meat|1 plate (300 g)=450;100 g=150
+Penne carbonara|pasta|1 plate (300 g)=570;100 g=190
+Penne pesto|pasta|1 plate (300 g)=570;100 g=190
+Penne alfredo|pasta|1 plate (300 g)=600;100 g=200
+Penne primavera|pasta|1 plate (300 g)=360;100 g=120
+Penne aglio e olio|pasta|1 plate (300 g)=495;100 g=165
+Penne with tomato and basil|pasta|1 plate (300 g)=345;100 g=115
+Penne with mushroom cream sauce|pasta|1 plate (300 g)=525;100 g=175
+Penne with tuna and tomato|pasta|1 plate (300 g)=420;100 g=140
+Penne with shrimp|pasta|1 plate (300 g)=450;100 g=150
+Penne pomodoro|pasta|1 plate (300 g)=345;100 g=115
+Penne with rose sauce|pasta|1 plate (300 g)=480;100 g=160
+Fusilli bolognese|meat|1 plate (300 g)=450;100 g=150
+Fusilli arrabbiata|pasta|1 plate (300 g)=360;100 g=120
+Fusilli carbonara|pasta|1 plate (300 g)=570;100 g=190
+Fusilli pesto|pasta|1 plate (300 g)=570;100 g=190
+Fusilli alfredo|pasta|1 plate (300 g)=600;100 g=200
+Fusilli primavera|pasta|1 plate (300 g)=360;100 g=120
+Fusilli aglio e olio|pasta|1 plate (300 g)=495;100 g=165
+Fusilli with tomato and basil|pasta|1 plate (300 g)=345;100 g=115
+Fusilli with mushroom cream sauce|pasta|1 plate (300 g)=525;100 g=175
+Fusilli with chicken and cream|pasta|1 plate (300 g)=540;100 g=180
+Fusilli with tuna and tomato|pasta|1 plate (300 g)=420;100 g=140
+Fusilli with shrimp|pasta|1 plate (300 g)=450;100 g=150
+Fusilli pomodoro|pasta|1 plate (300 g)=345;100 g=115
+Fusilli with rose sauce|pasta|1 plate (300 g)=480;100 g=160
+Farfalle bolognese|meat|1 plate (300 g)=450;100 g=150
+Farfalle arrabbiata|pasta|1 plate (300 g)=360;100 g=120
+Farfalle carbonara|pasta|1 plate (300 g)=570;100 g=190
+Farfalle pesto|pasta|1 plate (300 g)=570;100 g=190
+Farfalle alfredo|pasta|1 plate (300 g)=600;100 g=200
+Farfalle primavera|pasta|1 plate (300 g)=360;100 g=120
+Farfalle aglio e olio|pasta|1 plate (300 g)=495;100 g=165
+Farfalle with tomato and basil|pasta|1 plate (300 g)=345;100 g=115
+Farfalle with mushroom cream sauce|pasta|1 plate (300 g)=525;100 g=175
+Farfalle with chicken and cream|pasta|1 plate (300 g)=540;100 g=180
+Farfalle with tuna and tomato|pasta|1 plate (300 g)=420;100 g=140
+Farfalle with shrimp|pasta|1 plate (300 g)=450;100 g=150
+Farfalle pomodoro|pasta|1 plate (300 g)=345;100 g=115
+Farfalle with rose sauce|pasta|1 plate (300 g)=480;100 g=160
+Linguine bolognese|meat|1 plate (300 g)=450;100 g=150
+Linguine arrabbiata|pasta|1 plate (300 g)=360;100 g=120
+Linguine carbonara|pasta|1 plate (300 g)=570;100 g=190
+Linguine pesto|pasta|1 plate (300 g)=570;100 g=190
+Linguine alfredo|pasta|1 plate (300 g)=600;100 g=200
+Linguine primavera|pasta|1 plate (300 g)=360;100 g=120
+Linguine aglio e olio|pasta|1 plate (300 g)=495;100 g=165
+Linguine with tomato and basil|pasta|1 plate (300 g)=345;100 g=115
+Linguine with mushroom cream sauce|pasta|1 plate (300 g)=525;100 g=175
+Linguine with chicken and cream|pasta|1 plate (300 g)=540;100 g=180
+Linguine with tuna and tomato|pasta|1 plate (300 g)=420;100 g=140
+Linguine with shrimp|pasta|1 plate (300 g)=450;100 g=150
+Linguine pomodoro|pasta|1 plate (300 g)=345;100 g=115
+Linguine with rose sauce|pasta|1 plate (300 g)=480;100 g=160
+Rigatoni bolognese|meat|1 plate (300 g)=450;100 g=150
+Rigatoni arrabbiata|pasta|1 plate (300 g)=360;100 g=120
+Rigatoni carbonara|pasta|1 plate (300 g)=570;100 g=190
+Rigatoni pesto|pasta|1 plate (300 g)=570;100 g=190
+Rigatoni alfredo|pasta|1 plate (300 g)=600;100 g=200
+Rigatoni primavera|pasta|1 plate (300 g)=360;100 g=120
+Rigatoni aglio e olio|pasta|1 plate (300 g)=495;100 g=165
+Rigatoni with tomato and basil|pasta|1 plate (300 g)=345;100 g=115
+Rigatoni with mushroom cream sauce|pasta|1 plate (300 g)=525;100 g=175
+Rigatoni with chicken and cream|pasta|1 plate (300 g)=540;100 g=180
+Rigatoni with tuna and tomato|pasta|1 plate (300 g)=420;100 g=140
+Rigatoni with shrimp|pasta|1 plate (300 g)=450;100 g=150
+Rigatoni pomodoro|pasta|1 plate (300 g)=345;100 g=115
+Rigatoni with rose sauce|pasta|1 plate (300 g)=480;100 g=160
+Tagliatelle bolognese|meat|1 plate (300 g)=450;100 g=150
+Tagliatelle arrabbiata|pasta|1 plate (300 g)=360;100 g=120
+Tagliatelle carbonara|pasta|1 plate (300 g)=570;100 g=190
+Tagliatelle pesto|pasta|1 plate (300 g)=570;100 g=190
+Tagliatelle alfredo|pasta|1 plate (300 g)=600;100 g=200
+Tagliatelle primavera|pasta|1 plate (300 g)=360;100 g=120
+Tagliatelle aglio e olio|pasta|1 plate (300 g)=495;100 g=165
+Tagliatelle with tomato and basil|pasta|1 plate (300 g)=345;100 g=115
+Tagliatelle with mushroom cream sauce|pasta|1 plate (300 g)=525;100 g=175
+Tagliatelle with chicken and cream|pasta|1 plate (300 g)=540;100 g=180
+Tagliatelle with tuna and tomato|pasta|1 plate (300 g)=420;100 g=140
+Tagliatelle with shrimp|pasta|1 plate (300 g)=450;100 g=150
+Tagliatelle pomodoro|pasta|1 plate (300 g)=345;100 g=115
+Tagliatelle with rose sauce|pasta|1 plate (300 g)=480;100 g=160
+Fettuccine bolognese|meat|1 plate (300 g)=450;100 g=150
+Fettuccine arrabbiata|pasta|1 plate (300 g)=360;100 g=120
+Fettuccine carbonara|pasta|1 plate (300 g)=570;100 g=190
+Fettuccine pesto|pasta|1 plate (300 g)=570;100 g=190
+Fettuccine primavera|pasta|1 plate (300 g)=360;100 g=120
+Fettuccine aglio e olio|pasta|1 plate (300 g)=495;100 g=165
+Fettuccine with tomato and basil|pasta|1 plate (300 g)=345;100 g=115
+Fettuccine with mushroom cream sauce|pasta|1 plate (300 g)=525;100 g=175
+Fettuccine with chicken and cream|pasta|1 plate (300 g)=540;100 g=180
+Fettuccine with tuna and tomato|pasta|1 plate (300 g)=420;100 g=140
+Fettuccine with shrimp|pasta|1 plate (300 g)=450;100 g=150
+Fettuccine pomodoro|pasta|1 plate (300 g)=345;100 g=115
+Fettuccine with rose sauce|pasta|1 plate (300 g)=480;100 g=160
+Macaroni bolognese|meat|1 plate (300 g)=450;100 g=150
+Macaroni arrabbiata|pasta|1 plate (300 g)=360;100 g=120
+Macaroni carbonara|pasta|1 plate (300 g)=570;100 g=190
+Macaroni pesto|pasta|1 plate (300 g)=570;100 g=190
+Macaroni alfredo|pasta|1 plate (300 g)=600;100 g=200
+Macaroni primavera|pasta|1 plate (300 g)=360;100 g=120
+Macaroni aglio e olio|pasta|1 plate (300 g)=495;100 g=165
+Macaroni with tomato and basil|pasta|1 plate (300 g)=345;100 g=115
+Macaroni with mushroom cream sauce|pasta|1 plate (300 g)=525;100 g=175
+Macaroni with chicken and cream|pasta|1 plate (300 g)=540;100 g=180
+Macaroni with tuna and tomato|pasta|1 plate (300 g)=420;100 g=140
+Macaroni with shrimp|pasta|1 plate (300 g)=450;100 g=150
+Macaroni pomodoro|pasta|1 plate (300 g)=345;100 g=115
+Macaroni with rose sauce|pasta|1 plate (300 g)=480;100 g=160
+Orecchiette bolognese|meat|1 plate (300 g)=450;100 g=150
+Orecchiette arrabbiata|pasta|1 plate (300 g)=360;100 g=120
+Orecchiette carbonara|pasta|1 plate (300 g)=570;100 g=190
+Orecchiette pesto|pasta|1 plate (300 g)=570;100 g=190
+Orecchiette alfredo|pasta|1 plate (300 g)=600;100 g=200
+Orecchiette primavera|pasta|1 plate (300 g)=360;100 g=120
+Orecchiette aglio e olio|pasta|1 plate (300 g)=495;100 g=165
+Orecchiette with tomato and basil|pasta|1 plate (300 g)=345;100 g=115
+Orecchiette with mushroom cream sauce|pasta|1 plate (300 g)=525;100 g=175
+Orecchiette with chicken and cream|pasta|1 plate (300 g)=540;100 g=180
+Orecchiette with tuna and tomato|pasta|1 plate (300 g)=420;100 g=140
+Orecchiette with shrimp|pasta|1 plate (300 g)=450;100 g=150
+Orecchiette pomodoro|pasta|1 plate (300 g)=345;100 g=115
+Orecchiette with rose sauce|pasta|1 plate (300 g)=480;100 g=160
+## Salads with protein
+Caesar salad with grilled chicken|leaf|1 bowl (350 g)=433;100 g=124
+Caesar salad with grilled salmon|leaf|1 bowl (350 g)=464;100 g=132
+Caesar salad with tuna|leaf|1 bowl (350 g)=402;100 g=115
+Caesar salad with halloumi|leaf|1 bowl (350 g)=516;100 g=148
+Caesar salad with shrimp|leaf|1 bowl (350 g)=376;100 g=108
+Caesar salad with steak strips|leaf|1 bowl (350 g)=472;100 g=135
+Caesar salad with boiled egg|leaf|1 bowl (350 g)=420;100 g=120
+Caesar salad with avocado|leaf|1 bowl (350 g)=429;100 g=122
+Caesar salad with chickpeas|leaf|1 bowl (350 g)=411;100 g=118
+Caesar salad with feta|leaf|1 bowl (350 g)=516;100 g=148
+Greek salad with grilled chicken|leaf|1 bowl (350 g)=394;100 g=112
+Greek salad with grilled salmon|leaf|1 bowl (350 g)=424;100 g=121
+Greek salad with tuna|leaf|1 bowl (350 g)=363;100 g=104
+Greek salad with halloumi|leaf|1 bowl (350 g)=477;100 g=136
+Greek salad with shrimp|leaf|1 bowl (350 g)=337;100 g=96
+Greek salad with steak strips|leaf|1 bowl (350 g)=433;100 g=124
+Greek salad with boiled egg|leaf|1 bowl (350 g)=381;100 g=109
+Greek salad with avocado|leaf|1 bowl (350 g)=389;100 g=111
+Greek salad with chickpeas|leaf|1 bowl (350 g)=372;100 g=106
+Garden salad with grilled chicken|leaf|1 bowl (350 g)=262;100 g=75
+Garden salad with grilled salmon|leaf|1 bowl (350 g)=293;100 g=84
+Garden salad with tuna|leaf|1 bowl (350 g)=232;100 g=66
+Garden salad with halloumi|leaf|1 bowl (350 g)=346;100 g=99
+Garden salad with shrimp|leaf|1 bowl (350 g)=206;100 g=59
+Garden salad with steak strips|leaf|1 bowl (350 g)=302;100 g=86
+Garden salad with boiled egg|leaf|1 bowl (350 g)=249;100 g=71
+Garden salad with avocado|leaf|1 bowl (350 g)=258;100 g=74
+Garden salad with chickpeas|leaf|1 bowl (350 g)=241;100 g=69
+Garden salad with feta|leaf|1 bowl (350 g)=346;100 g=99
+Rocca salad with grilled chicken|leaf|1 bowl (350 g)=328;100 g=94
+Rocca salad with grilled salmon|leaf|1 bowl (350 g)=359;100 g=102
+Rocca salad with tuna|leaf|1 bowl (350 g)=298;100 g=85
+Rocca salad with halloumi|leaf|1 bowl (350 g)=411;100 g=118
+Rocca salad with shrimp|leaf|1 bowl (350 g)=271;100 g=78
+Rocca salad with steak strips|leaf|1 bowl (350 g)=368;100 g=105
+Rocca salad with boiled egg|leaf|1 bowl (350 g)=315;100 g=90
+Rocca salad with avocado|leaf|1 bowl (350 g)=324;100 g=92
+Rocca salad with chickpeas|leaf|1 bowl (350 g)=306;100 g=88
+Rocca salad with feta|leaf|1 bowl (350 g)=411;100 g=118
+Quinoa salad with grilled chicken|leaf|1 bowl (350 g)=486;100 g=139
+Quinoa salad with grilled salmon|leaf|1 bowl (350 g)=516;100 g=148
+Quinoa salad with tuna|leaf|1 bowl (350 g)=455;100 g=130
+Quinoa salad with halloumi|leaf|1 bowl (350 g)=569;100 g=162
+Quinoa salad with shrimp|leaf|1 bowl (350 g)=429;100 g=122
+Quinoa salad with steak strips|leaf|1 bowl (350 g)=525;100 g=150
+Quinoa salad with boiled egg|leaf|1 bowl (350 g)=472;100 g=135
+Quinoa salad with avocado|leaf|1 bowl (350 g)=481;100 g=138
+Quinoa salad with chickpeas|leaf|1 bowl (350 g)=464;100 g=132
+Fattoush with grilled chicken|leaf|1 bowl (350 g)=368;100 g=105
+Fattoush with grilled salmon|leaf|1 bowl (350 g)=398;100 g=114
+Fattoush with tuna|leaf|1 bowl (350 g)=337;100 g=96
+Fattoush with halloumi|leaf|1 bowl (350 g)=451;100 g=129
+Fattoush with shrimp|leaf|1 bowl (350 g)=311;100 g=89
+Fattoush with steak strips|leaf|1 bowl (350 g)=407;100 g=116
+Fattoush with boiled egg|leaf|1 bowl (350 g)=354;100 g=101
+Fattoush with avocado|leaf|1 bowl (350 g)=363;100 g=104
+Fattoush with chickpeas|leaf|1 bowl (350 g)=346;100 g=99
+Fattoush with feta|leaf|1 bowl (350 g)=451;100 g=129
+Tabbouleh with grilled chicken|leaf|1 bowl (350 g)=381;100 g=109
+Tabbouleh with grilled salmon|leaf|1 bowl (350 g)=411;100 g=118
+Tabbouleh with tuna|leaf|1 bowl (350 g)=350;100 g=100
+Tabbouleh with halloumi|leaf|1 bowl (350 g)=464;100 g=132
+Tabbouleh with shrimp|leaf|1 bowl (350 g)=324;100 g=92
+Tabbouleh with steak strips|leaf|1 bowl (350 g)=420;100 g=120
+Tabbouleh with boiled egg|leaf|1 bowl (350 g)=368;100 g=105
+Tabbouleh with avocado|leaf|1 bowl (350 g)=376;100 g=108
+Tabbouleh with chickpeas|leaf|1 bowl (350 g)=359;100 g=102
+Tabbouleh with feta|leaf|1 bowl (350 g)=464;100 g=132
+Spinach salad with grilled chicken|leaf|1 bowl (350 g)=354;100 g=101
+Spinach salad with grilled salmon|leaf|1 bowl (350 g)=385;100 g=110
+Spinach salad with tuna|leaf|1 bowl (350 g)=324;100 g=92
+Spinach salad with halloumi|leaf|1 bowl (350 g)=438;100 g=125
+Spinach salad with shrimp|leaf|1 bowl (350 g)=298;100 g=85
+Spinach salad with steak strips|leaf|1 bowl (350 g)=394;100 g=112
+Spinach salad with boiled egg|leaf|1 bowl (350 g)=341;100 g=98
+Spinach salad with avocado|leaf|1 bowl (350 g)=350;100 g=100
+Spinach salad with chickpeas|leaf|1 bowl (350 g)=332;100 g=95
+Spinach salad with feta|leaf|1 bowl (350 g)=438;100 g=125
+Kale salad with grilled chicken|leaf|1 bowl (350 g)=394;100 g=112
+Kale salad with grilled salmon|leaf|1 bowl (350 g)=424;100 g=121
+Kale salad with tuna|leaf|1 bowl (350 g)=363;100 g=104
+Kale salad with halloumi|leaf|1 bowl (350 g)=477;100 g=136
+Kale salad with shrimp|leaf|1 bowl (350 g)=337;100 g=96
+Kale salad with steak strips|leaf|1 bowl (350 g)=433;100 g=124
+Kale salad with boiled egg|leaf|1 bowl (350 g)=381;100 g=109
+Kale salad with avocado|leaf|1 bowl (350 g)=389;100 g=111
+Kale salad with chickpeas|leaf|1 bowl (350 g)=372;100 g=106
+Kale salad with feta|leaf|1 bowl (350 g)=477;100 g=136
+Cobb salad with grilled chicken|leaf|1 bowl (350 g)=538;100 g=154
+Cobb salad with grilled salmon|leaf|1 bowl (350 g)=569;100 g=162
+Cobb salad with tuna|leaf|1 bowl (350 g)=508;100 g=145
+Cobb salad with halloumi|leaf|1 bowl (350 g)=621;100 g=178
+Cobb salad with shrimp|leaf|1 bowl (350 g)=481;100 g=138
+Cobb salad with steak strips|leaf|1 bowl (350 g)=578;100 g=165
+Cobb salad with boiled egg|leaf|1 bowl (350 g)=525;100 g=150
+Cobb salad with avocado|leaf|1 bowl (350 g)=534;100 g=152
+Cobb salad with chickpeas|leaf|1 bowl (350 g)=516;100 g=148
+Cobb salad with feta|leaf|1 bowl (350 g)=621;100 g=178
+Chef salad with grilled chicken|leaf|1 bowl (350 g)=486;100 g=139
+Chef salad with grilled salmon|leaf|1 bowl (350 g)=516;100 g=148
+Chef salad with tuna|leaf|1 bowl (350 g)=455;100 g=130
+Chef salad with halloumi|leaf|1 bowl (350 g)=569;100 g=162
+Chef salad with shrimp|leaf|1 bowl (350 g)=429;100 g=122
+Chef salad with steak strips|leaf|1 bowl (350 g)=525;100 g=150
+Chef salad with boiled egg|leaf|1 bowl (350 g)=472;100 g=135
+Chef salad with avocado|leaf|1 bowl (350 g)=481;100 g=138
+Chef salad with chickpeas|leaf|1 bowl (350 g)=464;100 g=132
+Chef salad with feta|leaf|1 bowl (350 g)=569;100 g=162
+Asian salad with grilled chicken|leaf|1 bowl (350 g)=407;100 g=116
+Asian salad with grilled salmon|leaf|1 bowl (350 g)=438;100 g=125
+Asian salad with tuna|leaf|1 bowl (350 g)=376;100 g=108
+Asian salad with halloumi|leaf|1 bowl (350 g)=490;100 g=140
+Asian salad with shrimp|leaf|1 bowl (350 g)=350;100 g=100
+Asian salad with steak strips|leaf|1 bowl (350 g)=446;100 g=128
+Asian salad with boiled egg|leaf|1 bowl (350 g)=394;100 g=112
+Asian salad with avocado|leaf|1 bowl (350 g)=402;100 g=115
+Asian salad with chickpeas|leaf|1 bowl (350 g)=385;100 g=110
+Asian salad with feta|leaf|1 bowl (350 g)=490;100 g=140
+## Wraps, sandwiches and pitas
+Chicken tawook wrap|chicken|1 sandwich=437;100 g=190
+Chicken tawook baguette sandwich|chicken|1 sandwich=532;100 g=190
+Chicken tawook pita sandwich|chicken|1 sandwich=475;100 g=190
+Chicken tawook toast sandwich|chicken|1 sandwich=418;100 g=190
+Chicken tawook panini|chicken|1 sandwich=570;100 g=190
+Chicken tawook saj wrap|chicken|1 sandwich=494;100 g=190
+Chicken tawook club sandwich|chicken|1 sandwich=722;100 g=190
+Chicken shawarma baguette sandwich|chicken|1 sandwich=588;100 g=210
+Chicken shawarma pita sandwich|chicken|1 sandwich=525;100 g=210
+Chicken shawarma toast sandwich|chicken|1 sandwich=462;100 g=210
+Chicken shawarma panini|chicken|1 sandwich=630;100 g=210
+Chicken shawarma saj wrap|chicken|1 sandwich=546;100 g=210
+Chicken shawarma club sandwich|chicken|1 sandwich=798;100 g=210
+Beef shawarma baguette sandwich|meat|1 sandwich=644;100 g=230
+Beef shawarma pita sandwich|meat|1 sandwich=575;100 g=230
+Beef shawarma toast sandwich|meat|1 sandwich=506;100 g=230
+Beef shawarma panini|meat|1 sandwich=690;100 g=230
+Beef shawarma saj wrap|meat|1 sandwich=598;100 g=230
+Beef shawarma club sandwich|meat|1 sandwich=874;100 g=230
+Falafel baguette sandwich|hummus|1 sandwich=644;100 g=230
+Falafel pita sandwich|hummus|1 sandwich=575;100 g=230
+Falafel toast sandwich|hummus|1 sandwich=506;100 g=230
+Falafel panini|hummus|1 sandwich=690;100 g=230
+Falafel saj wrap|hummus|1 sandwich=598;100 g=230
+Falafel club sandwich|hummus|1 sandwich=874;100 g=230
+Halloumi baguette sandwich|cheese|1 sandwich=728;100 g=260
+Halloumi pita sandwich|cheese|1 sandwich=650;100 g=260
+Halloumi toast sandwich|cheese|1 sandwich=572;100 g=260
+Halloumi panini|cheese|1 sandwich=780;100 g=260
+Halloumi saj wrap|cheese|1 sandwich=676;100 g=260
+Halloumi club sandwich|cheese|1 sandwich=988;100 g=260
+Tuna baguette sandwich|fish|1 sandwich=532;100 g=190
+Tuna pita sandwich|fish|1 sandwich=475;100 g=190
+Tuna toast sandwich|fish|1 sandwich=418;100 g=190
+Tuna saj wrap|fish|1 sandwich=494;100 g=190
+Tuna club sandwich|fish|1 sandwich=722;100 g=190
+Turkey baguette sandwich|meat|1 sandwich=448;100 g=160
+Turkey pita sandwich|meat|1 sandwich=400;100 g=160
+Turkey toast sandwich|meat|1 sandwich=352;100 g=160
+Turkey panini|meat|1 sandwich=480;100 g=160
+Turkey saj wrap|meat|1 sandwich=416;100 g=160
+Turkey club sandwich|meat|1 sandwich=608;100 g=160
+Roast beef wrap|meat|1 sandwich=414;100 g=180
+Roast beef baguette sandwich|meat|1 sandwich=504;100 g=180
+Roast beef pita sandwich|meat|1 sandwich=450;100 g=180
+Roast beef toast sandwich|meat|1 sandwich=396;100 g=180
+Roast beef panini|meat|1 sandwich=540;100 g=180
+Roast beef saj wrap|meat|1 sandwich=468;100 g=180
+Roast beef club sandwich|meat|1 sandwich=684;100 g=180
+Chicken caesar baguette sandwich|chicken|1 sandwich=616;100 g=220
+Chicken caesar pita sandwich|chicken|1 sandwich=550;100 g=220
+Chicken caesar toast sandwich|chicken|1 sandwich=484;100 g=220
+Chicken caesar panini|chicken|1 sandwich=660;100 g=220
+Chicken caesar saj wrap|chicken|1 sandwich=572;100 g=220
+Chicken caesar club sandwich|chicken|1 sandwich=836;100 g=220
+Crispy chicken wrap|chicken|1 sandwich=598;100 g=260
+Crispy chicken baguette sandwich|chicken|1 sandwich=728;100 g=260
+Crispy chicken pita sandwich|chicken|1 sandwich=650;100 g=260
+Crispy chicken toast sandwich|chicken|1 sandwich=572;100 g=260
+Crispy chicken panini|chicken|1 sandwich=780;100 g=260
+Crispy chicken saj wrap|chicken|1 sandwich=676;100 g=260
+Crispy chicken club sandwich|chicken|1 sandwich=988;100 g=260
+Kafta wrap|meat|1 sandwich=552;100 g=240
+Kafta baguette sandwich|meat|1 sandwich=672;100 g=240
+Kafta pita sandwich|meat|1 sandwich=600;100 g=240
+Kafta toast sandwich|meat|1 sandwich=528;100 g=240
+Kafta panini|meat|1 sandwich=720;100 g=240
+Kafta saj wrap|meat|1 sandwich=624;100 g=240
+Kafta club sandwich|meat|1 sandwich=912;100 g=240
+Labneh and vegetables wrap|bread|1 sandwich=345;100 g=150
+Labneh and vegetables baguette sandwich|bread|1 sandwich=420;100 g=150
+Labneh and vegetables pita sandwich|bread|1 sandwich=375;100 g=150
+Labneh and vegetables toast sandwich|bread|1 sandwich=330;100 g=150
+Labneh and vegetables panini|bread|1 sandwich=450;100 g=150
+Labneh and vegetables saj wrap|bread|1 sandwich=390;100 g=150
+Labneh and vegetables club sandwich|bread|1 sandwich=570;100 g=150
+Egg and cheese wrap|egg|1 sandwich=506;100 g=220
+Egg and cheese baguette sandwich|egg|1 sandwich=616;100 g=220
+Egg and cheese pita sandwich|egg|1 sandwich=550;100 g=220
+Egg and cheese toast sandwich|egg|1 sandwich=484;100 g=220
+Egg and cheese panini|egg|1 sandwich=660;100 g=220
+Egg and cheese saj wrap|egg|1 sandwich=572;100 g=220
+Egg and cheese club sandwich|egg|1 sandwich=836;100 g=220
+Grilled vegetables baguette sandwich|bread|1 sandwich=392;100 g=140
+Grilled vegetables pita sandwich|bread|1 sandwich=350;100 g=140
+Grilled vegetables toast sandwich|bread|1 sandwich=308;100 g=140
+Grilled vegetables saj wrap|bread|1 sandwich=364;100 g=140
+Grilled vegetables club sandwich|bread|1 sandwich=532;100 g=140
+Akkawi cheese wrap|cheese|1 sandwich=575;100 g=250
+Akkawi cheese baguette sandwich|cheese|1 sandwich=700;100 g=250
+Akkawi cheese pita sandwich|cheese|1 sandwich=625;100 g=250
+Akkawi cheese toast sandwich|cheese|1 sandwich=550;100 g=250
+Akkawi cheese panini|cheese|1 sandwich=750;100 g=250
+Akkawi cheese saj wrap|cheese|1 sandwich=650;100 g=250
+Akkawi cheese club sandwich|cheese|1 sandwich=950;100 g=250
+Smoked salmon wrap|fish|1 sandwich=437;100 g=190
+Smoked salmon baguette sandwich|fish|1 sandwich=532;100 g=190
+Smoked salmon pita sandwich|fish|1 sandwich=475;100 g=190
+Smoked salmon toast sandwich|fish|1 sandwich=418;100 g=190
+Smoked salmon panini|fish|1 sandwich=570;100 g=190
+Smoked salmon saj wrap|fish|1 sandwich=494;100 g=190
+Smoked salmon club sandwich|fish|1 sandwich=722;100 g=190
+Chicken fajita wrap|chicken|1 sandwich=460;100 g=200
+Chicken fajita baguette sandwich|chicken|1 sandwich=560;100 g=200
+Chicken fajita pita sandwich|chicken|1 sandwich=500;100 g=200
+Chicken fajita toast sandwich|chicken|1 sandwich=440;100 g=200
+Chicken fajita panini|chicken|1 sandwich=600;100 g=200
+Chicken fajita saj wrap|chicken|1 sandwich=520;100 g=200
+Chicken fajita club sandwich|chicken|1 sandwich=760;100 g=200
+BBQ chicken wrap|chicken|1 sandwich=494;100 g=215
+BBQ chicken baguette sandwich|chicken|1 sandwich=602;100 g=215
+BBQ chicken pita sandwich|chicken|1 sandwich=538;100 g=215
+BBQ chicken toast sandwich|chicken|1 sandwich=473;100 g=215
+BBQ chicken panini|chicken|1 sandwich=645;100 g=215
+BBQ chicken saj wrap|chicken|1 sandwich=559;100 g=215
+BBQ chicken club sandwich|chicken|1 sandwich=817;100 g=215
+Mozzarella and tomato wrap|cheese|1 sandwich=506;100 g=220
+Mozzarella and tomato baguette sandwich|cheese|1 sandwich=616;100 g=220
+Mozzarella and tomato pita sandwich|cheese|1 sandwich=550;100 g=220
+Mozzarella and tomato toast sandwich|cheese|1 sandwich=484;100 g=220
+Mozzarella and tomato panini|cheese|1 sandwich=660;100 g=220
+Mozzarella and tomato saj wrap|cheese|1 sandwich=572;100 g=220
+Mozzarella and tomato club sandwich|cheese|1 sandwich=836;100 g=220
+Hummus and vegetables wrap|hummus|1 sandwich=391;100 g=170
+Hummus and vegetables baguette sandwich|hummus|1 sandwich=476;100 g=170
+Hummus and vegetables pita sandwich|hummus|1 sandwich=425;100 g=170
+Hummus and vegetables toast sandwich|hummus|1 sandwich=374;100 g=170
+Hummus and vegetables panini|hummus|1 sandwich=510;100 g=170
+Hummus and vegetables saj wrap|hummus|1 sandwich=442;100 g=170
+Hummus and vegetables club sandwich|hummus|1 sandwich=646;100 g=170
+Sujuk wrap|meat|1 sandwich=690;100 g=300
+Sujuk baguette sandwich|meat|1 sandwich=840;100 g=300
+Sujuk pita sandwich|meat|1 sandwich=750;100 g=300
+Sujuk toast sandwich|meat|1 sandwich=660;100 g=300
+Sujuk panini|meat|1 sandwich=900;100 g=300
+Sujuk saj wrap|meat|1 sandwich=780;100 g=300
+Sujuk club sandwich|meat|1 sandwich=1140;100 g=300
+Makanek wrap|meat|1 sandwich=667;100 g=290
+Makanek baguette sandwich|meat|1 sandwich=812;100 g=290
+Makanek pita sandwich|meat|1 sandwich=725;100 g=290
+Makanek toast sandwich|meat|1 sandwich=638;100 g=290
+Makanek panini|meat|1 sandwich=870;100 g=290
+Makanek saj wrap|meat|1 sandwich=754;100 g=290
+Makanek club sandwich|meat|1 sandwich=1102;100 g=290
+Chicken escalope wrap|chicken|1 sandwich=575;100 g=250
+Chicken escalope baguette sandwich|chicken|1 sandwich=700;100 g=250
+Chicken escalope pita sandwich|chicken|1 sandwich=625;100 g=250
+Chicken escalope toast sandwich|chicken|1 sandwich=550;100 g=250
+Chicken escalope panini|chicken|1 sandwich=750;100 g=250
+Chicken escalope saj wrap|chicken|1 sandwich=650;100 g=250
+Chicken escalope club sandwich|chicken|1 sandwich=950;100 g=250
+Steak wrap|meat|1 sandwich=529;100 g=230
+Steak baguette sandwich|meat|1 sandwich=644;100 g=230
+Steak pita sandwich|meat|1 sandwich=575;100 g=230
+Steak toast sandwich|meat|1 sandwich=506;100 g=230
+Steak panini|meat|1 sandwich=690;100 g=230
+Steak saj wrap|meat|1 sandwich=598;100 g=230
+Steak club sandwich|meat|1 sandwich=874;100 g=230
+Chicken pesto wrap|chicken|1 sandwich=506;100 g=220
+Chicken pesto baguette sandwich|chicken|1 sandwich=616;100 g=220
+Chicken pesto pita sandwich|chicken|1 sandwich=550;100 g=220
+Chicken pesto toast sandwich|chicken|1 sandwich=484;100 g=220
+Chicken pesto saj wrap|chicken|1 sandwich=572;100 g=220
+Chicken pesto club sandwich|chicken|1 sandwich=836;100 g=220
+## Smoothies and juices
+Strawberry smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Strawberry smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Strawberry milkshake|berries|1 glass (350 ml)=420;100 g=120
+Strawberry cocktail juice|orange|1 glass (300 ml)=195;100 g=65
+Strawberry ice cream scoop|pudding|1 scoop (70 g)=140;100 g=200
+Strawberry yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Strawberry light yogurt|yogurt|1 cup (170 g)=94;100 g=55
+Strawberry cheesecake slice|pudding|1 slice (120 g)=384;100 g=320
+Strawberry muffin|pudding|1 muffin (110 g)=418;100 g=380
+Strawberry tart|pudding|1 tart (100 g)=290;100 g=290
+Strawberry sorbet|pudding|1 scoop (80 g)=104;100 g=130
+Strawberry frozen yogurt|yogurt|1 cup (150 g)=195;100 g=130
+Mango smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Mango smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Mango milkshake|berries|1 glass (350 ml)=420;100 g=120
+Mango cocktail juice|orange|1 glass (300 ml)=195;100 g=65
+Mango ice cream scoop|pudding|1 scoop (70 g)=140;100 g=200
+Mango yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Mango light yogurt|yogurt|1 cup (170 g)=94;100 g=55
+Mango jam|jar|1 tbsp (20 g)=50;100 g=250
+Mango cheesecake slice|pudding|1 slice (120 g)=384;100 g=320
+Mango muffin|pudding|1 muffin (110 g)=418;100 g=380
+Mango tart|pudding|1 tart (100 g)=290;100 g=290
+Mango frozen yogurt|yogurt|1 cup (150 g)=195;100 g=130
+Banana smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Banana milkshake|berries|1 glass (350 ml)=420;100 g=120
+Banana yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Pineapple smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Pineapple smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Pineapple milkshake|berries|1 glass (350 ml)=420;100 g=120
+Pineapple cocktail juice|orange|1 glass (300 ml)=195;100 g=65
+Pineapple ice cream scoop|pudding|1 scoop (70 g)=140;100 g=200
+Pineapple yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Pineapple light yogurt|yogurt|1 cup (170 g)=94;100 g=55
+Pineapple jam|jar|1 tbsp (20 g)=50;100 g=250
+Pineapple cheesecake slice|pudding|1 slice (120 g)=384;100 g=320
+Pineapple muffin|pudding|1 muffin (110 g)=418;100 g=380
+Pineapple tart|pudding|1 tart (100 g)=290;100 g=290
+Pineapple sorbet|pudding|1 scoop (80 g)=104;100 g=130
+Pineapple frozen yogurt|yogurt|1 cup (150 g)=195;100 g=130
+Blueberry smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Blueberry smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Blueberry milkshake|berries|1 glass (350 ml)=420;100 g=120
+Blueberry cocktail juice|orange|1 glass (300 ml)=195;100 g=65
+Blueberry ice cream scoop|pudding|1 scoop (70 g)=140;100 g=200
+Blueberry yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Blueberry light yogurt|yogurt|1 cup (170 g)=94;100 g=55
+Blueberry jam|jar|1 tbsp (20 g)=50;100 g=250
+Blueberry tart|pudding|1 tart (100 g)=290;100 g=290
+Blueberry sorbet|pudding|1 scoop (80 g)=104;100 g=130
+Blueberry frozen yogurt|yogurt|1 cup (150 g)=195;100 g=130
+Raspberry smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Raspberry smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Raspberry milkshake|berries|1 glass (350 ml)=420;100 g=120
+Raspberry cocktail juice|orange|1 glass (300 ml)=195;100 g=65
+Raspberry ice cream scoop|pudding|1 scoop (70 g)=140;100 g=200
+Raspberry yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Raspberry light yogurt|yogurt|1 cup (170 g)=94;100 g=55
+Raspberry jam|jar|1 tbsp (20 g)=50;100 g=250
+Raspberry cheesecake slice|pudding|1 slice (120 g)=384;100 g=320
+Raspberry muffin|pudding|1 muffin (110 g)=418;100 g=380
+Raspberry tart|pudding|1 tart (100 g)=290;100 g=290
+Raspberry sorbet|pudding|1 scoop (80 g)=104;100 g=130
+Raspberry frozen yogurt|yogurt|1 cup (150 g)=195;100 g=130
+Peach smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Peach smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Peach milkshake|berries|1 glass (350 ml)=420;100 g=120
+Peach cocktail juice|orange|1 glass (300 ml)=195;100 g=65
+Peach ice cream scoop|pudding|1 scoop (70 g)=140;100 g=200
+Peach yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Peach light yogurt|yogurt|1 cup (170 g)=94;100 g=55
+Peach jam|jar|1 tbsp (20 g)=50;100 g=250
+Peach cheesecake slice|pudding|1 slice (120 g)=384;100 g=320
+Peach muffin|pudding|1 muffin (110 g)=418;100 g=380
+Peach tart|pudding|1 tart (100 g)=290;100 g=290
+Peach sorbet|pudding|1 scoop (80 g)=104;100 g=130
+Peach frozen yogurt|yogurt|1 cup (150 g)=195;100 g=130
+Kiwi smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Kiwi smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Kiwi milkshake|berries|1 glass (350 ml)=420;100 g=120
+Kiwi yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Kiwi muffin|pudding|1 muffin (110 g)=418;100 g=380
+Watermelon smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Watermelon smoothie with yogurt|berries|1 glass (300 ml)=240;100 g=80
+Watermelon smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Watermelon milkshake|berries|1 glass (350 ml)=420;100 g=120
+Watermelon yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Watermelon muffin|pudding|1 muffin (110 g)=418;100 g=380
+Pomegranate smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Pomegranate smoothie with yogurt|berries|1 glass (300 ml)=240;100 g=80
+Pomegranate smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Pomegranate milkshake|berries|1 glass (350 ml)=420;100 g=120
+Pomegranate yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Pomegranate muffin|pudding|1 muffin (110 g)=418;100 g=380
+Orange smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Orange smoothie with yogurt|berries|1 glass (300 ml)=240;100 g=80
+Orange smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Orange milkshake|berries|1 glass (350 ml)=420;100 g=120
+Orange yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Orange muffin|pudding|1 muffin (110 g)=418;100 g=380
+Apple smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Apple smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Apple milkshake|berries|1 glass (350 ml)=420;100 g=120
+Apple cocktail juice|orange|1 glass (300 ml)=195;100 g=65
+Apple ice cream scoop|pudding|1 scoop (70 g)=140;100 g=200
+Apple yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Apple light yogurt|yogurt|1 cup (170 g)=94;100 g=55
+Apple jam|jar|1 tbsp (20 g)=50;100 g=250
+Apple cheesecake slice|pudding|1 slice (120 g)=384;100 g=320
+Apple muffin|pudding|1 muffin (110 g)=418;100 g=380
+Apple tart|pudding|1 tart (100 g)=290;100 g=290
+Apple sorbet|pudding|1 scoop (80 g)=104;100 g=130
+Apple frozen yogurt|yogurt|1 cup (150 g)=195;100 g=130
+Avocado smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Avocado smoothie with yogurt|berries|1 glass (300 ml)=240;100 g=80
+Avocado smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Avocado milkshake|berries|1 glass (350 ml)=420;100 g=120
+Avocado yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Avocado muffin|pudding|1 muffin (110 g)=418;100 g=380
+Guava smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Guava smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Guava milkshake|berries|1 glass (350 ml)=420;100 g=120
+Guava yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Guava muffin|pudding|1 muffin (110 g)=418;100 g=380
+Melon smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Melon smoothie with yogurt|berries|1 glass (300 ml)=240;100 g=80
+Melon smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Melon milkshake|berries|1 glass (350 ml)=420;100 g=120
+Melon yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Melon muffin|pudding|1 muffin (110 g)=418;100 g=380
+Cherry smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Cherry smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Cherry milkshake|berries|1 glass (350 ml)=420;100 g=120
+Cherry cocktail juice|orange|1 glass (300 ml)=195;100 g=65
+Cherry ice cream scoop|pudding|1 scoop (70 g)=140;100 g=200
+Cherry yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Cherry light yogurt|yogurt|1 cup (170 g)=94;100 g=55
+Cherry jam|jar|1 tbsp (20 g)=50;100 g=250
+Cherry cheesecake slice|pudding|1 slice (120 g)=384;100 g=320
+Cherry muffin|pudding|1 muffin (110 g)=418;100 g=380
+Cherry tart|pudding|1 tart (100 g)=290;100 g=290
+Cherry sorbet|pudding|1 scoop (80 g)=104;100 g=130
+Cherry frozen yogurt|yogurt|1 cup (150 g)=195;100 g=130
+Papaya smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Papaya smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Papaya milkshake|berries|1 glass (350 ml)=420;100 g=120
+Papaya yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Papaya muffin|pudding|1 muffin (110 g)=418;100 g=380
+Passion fruit smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Passion fruit smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Passion fruit milkshake|berries|1 glass (350 ml)=420;100 g=120
+Passion fruit yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Passion fruit muffin|pudding|1 muffin (110 g)=418;100 g=380
+Mixed berry smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Mixed berry smoothie with yogurt|berries|1 glass (300 ml)=240;100 g=80
+Mixed berry smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Mixed berry milkshake|berries|1 glass (350 ml)=420;100 g=120
+Mixed berry yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Mixed berry muffin|pudding|1 muffin (110 g)=418;100 g=380
+Date smoothie with milk|berries|1 glass (300 ml)=210;100 g=70
+Date smoothie with yogurt|berries|1 glass (300 ml)=240;100 g=80
+Date smoothie with water|berries|1 glass (300 ml)=150;100 g=50
+Date milkshake|berries|1 glass (350 ml)=420;100 g=120
+Date yogurt|yogurt|1 cup (170 g)=162;100 g=95
+Date muffin|pudding|1 muffin (110 g)=418;100 g=380
+## Coffee shop drinks by milk
+Latte small with full-fat milk|coffee|1 cup (240 ml)=166;100 g=69
+Latte large with full-fat milk|coffee|1 cup (450 ml)=310;100 g=69
+Latte small with skimmed milk|coffee|1 cup (240 ml)=108;100 g=45
+Latte large with skimmed milk|coffee|1 cup (450 ml)=202;100 g=45
+Latte small with oat milk|coffee|1 cup (240 ml)=144;100 g=60
+Latte large with oat milk|coffee|1 cup (450 ml)=270;100 g=60
+Latte small with almond milk|coffee|1 cup (240 ml)=86;100 g=36
+Latte large with almond milk|coffee|1 cup (450 ml)=162;100 g=36
+Latte small with soy milk|coffee|1 cup (240 ml)=122;100 g=51
+Latte large with soy milk|coffee|1 cup (450 ml)=230;100 g=51
+Latte small with coconut milk|coffee|1 cup (240 ml)=115;100 g=48
+Latte large with coconut milk|coffee|1 cup (450 ml)=216;100 g=48
+Latte small with lactose-free milk|coffee|1 cup (240 ml)=158;100 g=66
+Latte large with lactose-free milk|coffee|1 cup (450 ml)=297;100 g=66
+Cappuccino small with full-fat milk|coffee|1 cup (240 ml)=124;100 g=52
+Cappuccino large with full-fat milk|coffee|1 cup (450 ml)=233;100 g=52
+Cappuccino small with skimmed milk|coffee|1 cup (240 ml)=81;100 g=34
+Cappuccino large with skimmed milk|coffee|1 cup (450 ml)=152;100 g=34
+Cappuccino small with oat milk|coffee|1 cup (240 ml)=108;100 g=45
+Cappuccino large with oat milk|coffee|1 cup (450 ml)=202;100 g=45
+Cappuccino small with almond milk|coffee|1 cup (240 ml)=65;100 g=27
+Cappuccino large with almond milk|coffee|1 cup (450 ml)=122;100 g=27
+Cappuccino small with soy milk|coffee|1 cup (240 ml)=92;100 g=38
+Cappuccino large with soy milk|coffee|1 cup (450 ml)=172;100 g=38
+Cappuccino small with coconut milk|coffee|1 cup (240 ml)=86;100 g=36
+Cappuccino large with coconut milk|coffee|1 cup (450 ml)=162;100 g=36
+Cappuccino small with lactose-free milk|coffee|1 cup (240 ml)=119;100 g=50
+Cappuccino large with lactose-free milk|coffee|1 cup (450 ml)=223;100 g=50
+Flat white small with full-fat milk|coffee|1 cup (240 ml)=152;100 g=63
+Flat white large with full-fat milk|coffee|1 cup (450 ml)=285;100 g=63
+Flat white small with skimmed milk|coffee|1 cup (240 ml)=99;100 g=41
+Flat white large with skimmed milk|coffee|1 cup (450 ml)=186;100 g=41
+Flat white small with oat milk|coffee|1 cup (240 ml)=132;100 g=55
+Flat white large with oat milk|coffee|1 cup (450 ml)=248;100 g=55
+Flat white small with almond milk|coffee|1 cup (240 ml)=79;100 g=33
+Flat white large with almond milk|coffee|1 cup (450 ml)=148;100 g=33
+Flat white small with soy milk|coffee|1 cup (240 ml)=112;100 g=47
+Flat white large with soy milk|coffee|1 cup (450 ml)=210;100 g=47
+Flat white small with coconut milk|coffee|1 cup (240 ml)=106;100 g=44
+Flat white large with coconut milk|coffee|1 cup (450 ml)=198;100 g=44
+Flat white small with lactose-free milk|coffee|1 cup (240 ml)=145;100 g=61
+Flat white large with lactose-free milk|coffee|1 cup (450 ml)=272;100 g=61
+Mocha small with full-fat milk|coffee|1 cup (240 ml)=221;100 g=92
+Mocha large with full-fat milk|coffee|1 cup (450 ml)=414;100 g=92
+Mocha small with skimmed milk|coffee|1 cup (240 ml)=144;100 g=60
+Mocha large with skimmed milk|coffee|1 cup (450 ml)=270;100 g=60
+Mocha small with oat milk|coffee|1 cup (240 ml)=192;100 g=80
+Mocha large with oat milk|coffee|1 cup (450 ml)=360;100 g=80
+Mocha small with almond milk|coffee|1 cup (240 ml)=115;100 g=48
+Mocha large with almond milk|coffee|1 cup (450 ml)=216;100 g=48
+Mocha small with soy milk|coffee|1 cup (240 ml)=163;100 g=68
+Mocha large with soy milk|coffee|1 cup (450 ml)=306;100 g=68
+Mocha small with coconut milk|coffee|1 cup (240 ml)=154;100 g=64
+Mocha large with coconut milk|coffee|1 cup (450 ml)=288;100 g=64
+Mocha small with lactose-free milk|coffee|1 cup (240 ml)=211;100 g=88
+Mocha large with lactose-free milk|coffee|1 cup (450 ml)=396;100 g=88
+Iced latte small with full-fat milk|coffee|1 cup (240 ml)=124;100 g=52
+Iced latte large with full-fat milk|coffee|1 cup (450 ml)=233;100 g=52
+Iced latte small with skimmed milk|coffee|1 cup (240 ml)=81;100 g=34
+Iced latte large with skimmed milk|coffee|1 cup (450 ml)=152;100 g=34
+Iced latte small with oat milk|coffee|1 cup (240 ml)=108;100 g=45
+Iced latte large with oat milk|coffee|1 cup (450 ml)=202;100 g=45
+Iced latte small with almond milk|coffee|1 cup (240 ml)=65;100 g=27
+Iced latte large with almond milk|coffee|1 cup (450 ml)=122;100 g=27
+Iced latte small with soy milk|coffee|1 cup (240 ml)=92;100 g=38
+Iced latte large with soy milk|coffee|1 cup (450 ml)=172;100 g=38
+Iced latte small with coconut milk|coffee|1 cup (240 ml)=86;100 g=36
+Iced latte large with coconut milk|coffee|1 cup (450 ml)=162;100 g=36
+Iced latte small with lactose-free milk|coffee|1 cup (240 ml)=119;100 g=50
+Iced latte large with lactose-free milk|coffee|1 cup (450 ml)=223;100 g=50
+Hot chocolate small with full-fat milk|coffee|1 cup (240 ml)=235;100 g=98
+Hot chocolate large with full-fat milk|coffee|1 cup (450 ml)=440;100 g=98
+Hot chocolate small with skimmed milk|coffee|1 cup (240 ml)=153;100 g=64
+Hot chocolate large with skimmed milk|coffee|1 cup (450 ml)=287;100 g=64
+Hot chocolate small with oat milk|coffee|1 cup (240 ml)=204;100 g=85
+Hot chocolate large with oat milk|coffee|1 cup (450 ml)=382;100 g=85
+Hot chocolate small with almond milk|coffee|1 cup (240 ml)=122;100 g=51
+Hot chocolate large with almond milk|coffee|1 cup (450 ml)=230;100 g=51
+Hot chocolate small with soy milk|coffee|1 cup (240 ml)=173;100 g=72
+Hot chocolate large with soy milk|coffee|1 cup (450 ml)=325;100 g=72
+Hot chocolate small with coconut milk|coffee|1 cup (240 ml)=163;100 g=68
+Hot chocolate large with coconut milk|coffee|1 cup (450 ml)=306;100 g=68
+Hot chocolate small with lactose-free milk|coffee|1 cup (240 ml)=224;100 g=94
+Hot chocolate large with lactose-free milk|coffee|1 cup (450 ml)=421;100 g=94
+Chai latte small with full-fat milk|coffee|1 cup (240 ml)=193;100 g=80
+Chai latte large with full-fat milk|coffee|1 cup (450 ml)=362;100 g=80
+Chai latte small with skimmed milk|coffee|1 cup (240 ml)=126;100 g=52
+Chai latte large with skimmed milk|coffee|1 cup (450 ml)=236;100 g=52
+Chai latte small with oat milk|coffee|1 cup (240 ml)=168;100 g=70
+Chai latte large with oat milk|coffee|1 cup (450 ml)=315;100 g=70
+Chai latte small with almond milk|coffee|1 cup (240 ml)=101;100 g=42
+Chai latte large with almond milk|coffee|1 cup (450 ml)=189;100 g=42
+Chai latte small with soy milk|coffee|1 cup (240 ml)=143;100 g=60
+Chai latte large with soy milk|coffee|1 cup (450 ml)=268;100 g=60
+Chai latte small with coconut milk|coffee|1 cup (240 ml)=134;100 g=56
+Chai latte large with coconut milk|coffee|1 cup (450 ml)=252;100 g=56
+Chai latte small with lactose-free milk|coffee|1 cup (240 ml)=185;100 g=77
+Chai latte large with lactose-free milk|coffee|1 cup (450 ml)=346;100 g=77
+Matcha latte small with full-fat milk|coffee|1 cup (240 ml)=179;100 g=75
+Matcha latte large with full-fat milk|coffee|1 cup (450 ml)=336;100 g=75
+Matcha latte small with skimmed milk|coffee|1 cup (240 ml)=117;100 g=49
+Matcha latte large with skimmed milk|coffee|1 cup (450 ml)=219;100 g=49
+Matcha latte small with oat milk|coffee|1 cup (240 ml)=156;100 g=65
+Matcha latte large with oat milk|coffee|1 cup (450 ml)=292;100 g=65
+Matcha latte small with almond milk|coffee|1 cup (240 ml)=94;100 g=39
+Matcha latte large with almond milk|coffee|1 cup (450 ml)=176;100 g=39
+Matcha latte small with soy milk|coffee|1 cup (240 ml)=133;100 g=55
+Matcha latte large with soy milk|coffee|1 cup (450 ml)=249;100 g=55
+Matcha latte small with coconut milk|coffee|1 cup (240 ml)=125;100 g=52
+Matcha latte large with coconut milk|coffee|1 cup (450 ml)=234;100 g=52
+Matcha latte small with lactose-free milk|coffee|1 cup (240 ml)=172;100 g=72
+Matcha latte large with lactose-free milk|coffee|1 cup (450 ml)=322;100 g=72
+Caramel latte small with full-fat milk|coffee|1 cup (240 ml)=207;100 g=86
+Caramel latte large with full-fat milk|coffee|1 cup (450 ml)=388;100 g=86
+Caramel latte small with skimmed milk|coffee|1 cup (240 ml)=135;100 g=56
+Caramel latte large with skimmed milk|coffee|1 cup (450 ml)=253;100 g=56
+Caramel latte small with oat milk|coffee|1 cup (240 ml)=180;100 g=75
+Caramel latte large with oat milk|coffee|1 cup (450 ml)=338;100 g=75
+Caramel latte small with almond milk|coffee|1 cup (240 ml)=108;100 g=45
+Caramel latte large with almond milk|coffee|1 cup (450 ml)=202;100 g=45
+Caramel latte small with soy milk|coffee|1 cup (240 ml)=153;100 g=64
+Caramel latte large with soy milk|coffee|1 cup (450 ml)=287;100 g=64
+Caramel latte small with coconut milk|coffee|1 cup (240 ml)=144;100 g=60
+Caramel latte large with coconut milk|coffee|1 cup (450 ml)=270;100 g=60
+Caramel latte small with lactose-free milk|coffee|1 cup (240 ml)=198;100 g=82
+Caramel latte large with lactose-free milk|coffee|1 cup (450 ml)=371;100 g=82
+Vanilla latte small with full-fat milk|coffee|1 cup (240 ml)=199;100 g=83
+Vanilla latte large with full-fat milk|coffee|1 cup (450 ml)=373;100 g=83
+Vanilla latte small with skimmed milk|coffee|1 cup (240 ml)=130;100 g=54
+Vanilla latte large with skimmed milk|coffee|1 cup (450 ml)=243;100 g=54
+Vanilla latte small with oat milk|coffee|1 cup (240 ml)=173;100 g=72
+Vanilla latte large with oat milk|coffee|1 cup (450 ml)=324;100 g=72
+Vanilla latte small with almond milk|coffee|1 cup (240 ml)=104;100 g=43
+Vanilla latte large with almond milk|coffee|1 cup (450 ml)=194;100 g=43
+Vanilla latte small with soy milk|coffee|1 cup (240 ml)=147;100 g=61
+Vanilla latte large with soy milk|coffee|1 cup (450 ml)=275;100 g=61
+Vanilla latte small with coconut milk|coffee|1 cup (240 ml)=138;100 g=58
+Vanilla latte large with coconut milk|coffee|1 cup (450 ml)=259;100 g=58
+Vanilla latte small with lactose-free milk|coffee|1 cup (240 ml)=190;100 g=79
+Vanilla latte large with lactose-free milk|coffee|1 cup (450 ml)=356;100 g=79
+Spanish latte small with full-fat milk|coffee|1 cup (240 ml)=262;100 g=109
+Spanish latte large with full-fat milk|coffee|1 cup (450 ml)=492;100 g=109
+Spanish latte small with skimmed milk|coffee|1 cup (240 ml)=171;100 g=71
+Spanish latte large with skimmed milk|coffee|1 cup (450 ml)=321;100 g=71
+Spanish latte small with oat milk|coffee|1 cup (240 ml)=228;100 g=95
+Spanish latte large with oat milk|coffee|1 cup (450 ml)=428;100 g=95
+Spanish latte small with almond milk|coffee|1 cup (240 ml)=137;100 g=57
+Spanish latte large with almond milk|coffee|1 cup (450 ml)=256;100 g=57
+Spanish latte small with soy milk|coffee|1 cup (240 ml)=194;100 g=81
+Spanish latte large with soy milk|coffee|1 cup (450 ml)=363;100 g=81
+Spanish latte small with coconut milk|coffee|1 cup (240 ml)=182;100 g=76
+Spanish latte large with coconut milk|coffee|1 cup (450 ml)=342;100 g=76
+Spanish latte small with lactose-free milk|coffee|1 cup (240 ml)=251;100 g=105
+Spanish latte large with lactose-free milk|coffee|1 cup (450 ml)=470;100 g=105
+Iced mocha small with full-fat milk|coffee|1 cup (240 ml)=207;100 g=86
+Iced mocha large with full-fat milk|coffee|1 cup (450 ml)=388;100 g=86
+Iced mocha small with skimmed milk|coffee|1 cup (240 ml)=135;100 g=56
+Iced mocha large with skimmed milk|coffee|1 cup (450 ml)=253;100 g=56
+Iced mocha small with oat milk|coffee|1 cup (240 ml)=180;100 g=75
+Iced mocha large with oat milk|coffee|1 cup (450 ml)=338;100 g=75
+Iced mocha small with almond milk|coffee|1 cup (240 ml)=108;100 g=45
+Iced mocha large with almond milk|coffee|1 cup (450 ml)=202;100 g=45
+Iced mocha small with soy milk|coffee|1 cup (240 ml)=153;100 g=64
+Iced mocha large with soy milk|coffee|1 cup (450 ml)=287;100 g=64
+Iced mocha small with coconut milk|coffee|1 cup (240 ml)=144;100 g=60
+Iced mocha large with coconut milk|coffee|1 cup (450 ml)=270;100 g=60
+Iced mocha small with lactose-free milk|coffee|1 cup (240 ml)=198;100 g=82
+Iced mocha large with lactose-free milk|coffee|1 cup (450 ml)=371;100 g=82
+## Pizza by topping
+Margherita pizza slice thin crust|bread|1 slice (90 g)=212;100 g=235
+Margherita pizza slice thick crust|bread|1 slice (130 g)=338;100 g=260
+Margherita pizza personal|bread|1 pizza (300 g)=750;100 g=250
+Pepperoni pizza slice thin crust|bread|1 slice (90 g)=248;100 g=275
+Pepperoni pizza slice thick crust|bread|1 slice (130 g)=390;100 g=300
+Pepperoni pizza personal|bread|1 pizza (300 g)=870;100 g=290
+Vegetarian pizza slice thin crust|bread|1 slice (90 g)=184;100 g=205
+Vegetarian pizza slice thick crust|bread|1 slice (130 g)=299;100 g=230
+Vegetarian pizza personal|bread|1 pizza (300 g)=660;100 g=220
+Four cheese pizza slice thin crust|bread|1 slice (90 g)=256;100 g=285
+Four cheese pizza slice thick crust|bread|1 slice (130 g)=403;100 g=310
+Four cheese pizza personal|bread|1 pizza (300 g)=900;100 g=300
+Hawaiian pizza slice thin crust|bread|1 slice (90 g)=202;100 g=225
+Hawaiian pizza slice thick crust|bread|1 slice (130 g)=325;100 g=250
+Hawaiian pizza personal|bread|1 pizza (300 g)=720;100 g=240
+BBQ chicken pizza slice thin crust|bread|1 slice (90 g)=220;100 g=245
+BBQ chicken pizza slice thick crust|bread|1 slice (130 g)=351;100 g=270
+BBQ chicken pizza personal|bread|1 pizza (300 g)=780;100 g=260
+Mushroom pizza slice thin crust|bread|1 slice (90 g)=198;100 g=220
+Mushroom pizza slice thick crust|bread|1 slice (130 g)=318;100 g=245
+Mushroom pizza personal|bread|1 pizza (300 g)=705;100 g=235
+Tuna pizza slice thin crust|bread|1 slice (90 g)=207;100 g=230
+Tuna pizza slice thick crust|bread|1 slice (130 g)=332;100 g=255
+Tuna pizza personal|bread|1 pizza (300 g)=735;100 g=245
+Chicken ranch pizza slice thin crust|bread|1 slice (90 g)=230;100 g=255
+Chicken ranch pizza slice thick crust|bread|1 slice (130 g)=364;100 g=280
+Chicken ranch pizza personal|bread|1 pizza (300 g)=810;100 g=270
+Meat lovers pizza slice thin crust|bread|1 slice (90 g)=266;100 g=295
+Meat lovers pizza slice thick crust|bread|1 slice (130 g)=416;100 g=320
+Meat lovers pizza personal|bread|1 pizza (300 g)=930;100 g=310
+Seafood pizza slice thin crust|bread|1 slice (90 g)=202;100 g=225
+Seafood pizza slice thick crust|bread|1 slice (130 g)=325;100 g=250
+Seafood pizza personal|bread|1 pizza (300 g)=720;100 g=240
+Spinach and feta pizza slice thin crust|bread|1 slice (90 g)=207;100 g=230
+Spinach and feta pizza slice thick crust|bread|1 slice (130 g)=332;100 g=255
+Spinach and feta pizza personal|bread|1 pizza (300 g)=735;100 g=245
+Buffalo chicken pizza slice thin crust|bread|1 slice (90 g)=225;100 g=250
+Buffalo chicken pizza slice thick crust|bread|1 slice (130 g)=358;100 g=275
+Buffalo chicken pizza personal|bread|1 pizza (300 g)=795;100 g=265
+Truffle pizza slice thin crust|bread|1 slice (90 g)=248;100 g=275
+Truffle pizza slice thick crust|bread|1 slice (130 g)=390;100 g=300
+Truffle pizza personal|bread|1 pizza (300 g)=870;100 g=290
+Sujuk pizza slice thin crust|bread|1 slice (90 g)=256;100 g=285
+Sujuk pizza slice thick crust|bread|1 slice (130 g)=403;100 g=310
+Sujuk pizza personal|bread|1 pizza (300 g)=900;100 g=300
+Halloumi pizza slice thin crust|bread|1 slice (90 g)=238;100 g=265
+Halloumi pizza slice thick crust|bread|1 slice (130 g)=377;100 g=290
+Halloumi pizza personal|bread|1 pizza (300 g)=840;100 g=280
+Zaatar and cheese pizza slice thin crust|bread|1 slice (90 g)=248;100 g=275
+Zaatar and cheese pizza slice thick crust|bread|1 slice (130 g)=390;100 g=300
+Zaatar and cheese pizza personal|bread|1 pizza (300 g)=870;100 g=290
+Pesto chicken pizza slice thin crust|bread|1 slice (90 g)=234;100 g=260
+Pesto chicken pizza slice thick crust|bread|1 slice (130 g)=370;100 g=285
+Pesto chicken pizza personal|bread|1 pizza (300 g)=825;100 g=275
+## Lebanese and Middle Eastern dishes
+Kibbeh bil sanieh|meat|1 portion (300 g)=690;100 g=230
+Musakhan|chicken|1 portion (300 g)=780;100 g=260
+Sayadieh fish|fish|1 portion (300 g)=510;100 g=170
+Siyadiyeh rice|rice|1 portion (300 g)=495;100 g=165
+Kafta bil sanieh|meat|1 portion (300 g)=570;100 g=190
+Daoud basha|meat|1 portion (300 g)=570;100 g=190
+Bamieh bil lahme|bowl|1 portion (300 g)=330;100 g=110
+Fasolia bil lahme|bowl|1 portion (300 g)=360;100 g=120
+Loubieh bil zeit|bowl|1 portion (300 g)=285;100 g=95
+Bazella w riz|rice|1 portion (300 g)=450;100 g=150
+Mujadara hamra|lentils|1 portion (300 g)=480;100 g=160
+Shorbet adas|bowl|1 portion (300 g)=210;100 g=70
+Malfouf mehshi|leaf|1 portion (300 g)=420;100 g=140
+Kousa mehshi|bowl|1 portion (300 g)=360;100 g=120
+Batenjen mehshi|bowl|1 portion (300 g)=360;100 g=120
+Fatayer jebneh|bread|1 portion (120 g)=360;100 g=300
+Manakish kishk|bread|1 portion (120 g)=324;100 g=270
+Manakish jebneh w zaatar|bread|1 portion (120 g)=360;100 g=300
+Kaak with zaatar|bread|1 portion (120 g)=432;100 g=360
+Kaak with cheese|bread|1 portion (120 g)=408;100 g=340
+Kaak asrouni|bread|1 portion (120 g)=456;100 g=380
+Ftayer zaatar|bread|1 portion (120 g)=372;100 g=310
+Shish taouk plate|chicken|1 portion (300 g)=540;100 g=180
+Kafta plate|meat|1 portion (300 g)=690;100 g=230
+Arayes kafta|meat|1 portion (300 g)=870;100 g=290
+Arayes cheese|cheese|1 portion (120 g)=360;100 g=300
+Sawda djej|chicken|1 portion (300 g)=570;100 g=190
+Makanek with lemon|meat|1 portion (300 g)=900;100 g=300
+Sujuk with tomato|meat|1 portion (300 g)=870;100 g=290
+Foul medammas with oil|lentils|1 portion (300 g)=390;100 g=130
+Fattoush with chicken|leaf|1 portion (300 g)=360;100 g=120
+Salatet laban w khiar|yogurt|1 portion (120 g)=66;100 g=55
+Raheb salad|leaf|1 portion (300 g)=270;100 g=90
+Mfarakeh potato and egg|potato|1 portion (300 g)=450;100 g=150
+Mfarakeh zucchini|egg|1 portion (300 g)=330;100 g=110
+Ejjeh|egg|1 portion (300 g)=570;100 g=190
+Knefeh bil jebn|pudding|1 portion (80 g)=264;100 g=330
+Mouhallabieh|pudding|1 portion (80 g)=104;100 g=130
+Halawet el jebn|pudding|1 portion (80 g)=240;100 g=300
+Baklava pistachio|pudding|1 portion (80 g)=344;100 g=430
+Baklava walnut|pudding|1 portion (80 g)=336;100 g=420
+Ballorieh|pudding|1 portion (80 g)=360;100 g=450
+Kallaj|pudding|1 portion (80 g)=256;100 g=320
+Moghrabieh with chicken|rice|1 portion (300 g)=510;100 g=170
+Kebbeh arnabieh|bowl|1 portion (300 g)=420;100 g=140
+Yakhnet batata|bowl|1 portion (300 g)=330;100 g=110
+Yakhnet bazella|bowl|1 portion (300 g)=360;100 g=120
+Yakhnet sabanekh|bowl|1 portion (300 g)=300;100 g=100
+Fawarigh|meat|1 portion (300 g)=780;100 g=260
+Ouzi|rice|1 portion (300 g)=630;100 g=210
+Lahme mishwi|meat|1 portion (300 g)=660;100 g=220
+Frog legs garlic lemon|meat|1 portion (300 g)=420;100 g=140
+Ras asfour|meat|1 portion (300 g)=690;100 g=230
+Soujouk wrap|meat|1 portion (300 g)=900;100 g=300
+Hindbeh bil zeit|leaf|1 portion (300 g)=330;100 g=110
+Shmandar salad|leaf|1 portion (300 g)=180;100 g=60
+Bemyeh bil zeit|bowl|1 portion (300 g)=300;100 g=100
+Fasolia bil zeit|bowl|1 portion (300 g)=330;100 g=110
+Mjadra safra|lentils|1 portion (300 g)=450;100 g=150
+Harissa wheat and chicken|bowl|1 portion (300 g)=420;100 g=140
+Shawarma fries|potato|1 portion (300 g)=780;100 g=260
+Debs remman|jar|1 portion (15 g)=38;100 g=250
+Zaatar mix with oil|jar|1 portion (15 g)=63;100 g=420
+## International dishes
+Dal makhani|lentils|1 portion (350 g)=490;100 g=140
+Pad thai shrimp|pasta|1 portion (350 g)=560;100 g=160
+Dim sum shrimp|fish|1 portion (350 g)=630;100 g=180
+Beef teriyaki bowl|rice|1 portion (350 g)=595;100 g=170
+Miso ramen|bowl|1 portion (350 g)=350;100 g=100
+Gyoza chicken|bread|1 portion (120 g)=252;100 g=210
+Paella seafood|rice|1 portion (350 g)=525;100 g=150
+Paella chicken|rice|1 portion (350 g)=560;100 g=160
+Risotto seafood|rice|1 portion (350 g)=508;100 g=145
+Ravioli cheese|pasta|1 portion (350 g)=665;100 g=190
+Tortellini cream|pasta|1 portion (350 g)=735;100 g=210
+Chicken parmigiana|chicken|1 portion (350 g)=700;100 g=200
+Eggplant parmigiana|bowl|1 portion (350 g)=525;100 g=150
+Beef stroganoff with rice|meat|1 portion (350 g)=578;100 g=165
+Shepherds pie|potato|1 portion (350 g)=420;100 g=120
+Moussaka greek|bowl|1 portion (350 g)=490;100 g=140
+Souvlaki chicken|chicken|1 portion (350 g)=630;100 g=180
+Turkish kebab plate|meat|1 portion (350 g)=770;100 g=220
+Chicken tagine|chicken|1 portion (350 g)=455;100 g=130
+Lamb tagine|meat|1 portion (350 g)=525;100 g=150
+Hawawshi|bread|1 portion (120 g)=312;100 g=260
+Sushi platter mixed|fish|1 portion (350 g)=525;100 g=150
+Chicken shawarma bowl|chicken|1 portion (350 g)=560;100 g=160
+Steak with mashed potatoes|meat|1 portion (350 g)=595;100 g=170
+Salmon with rice and vegetables|fish|1 portion (350 g)=525;100 g=150
+Chicken with quinoa and vegetables|chicken|1 portion (350 g)=455;100 g=130
+## Sushi pieces
+Salmon maki roll|fish|6 pieces=190
+Salmon uramaki roll|fish|8 pieces=290
+Salmon hand roll|fish|1 roll=150
+Tuna maki roll|fish|6 pieces=190
+Tuna uramaki roll|fish|8 pieces=290
+Tuna sashimi|fish|3 slices=70
+Tuna hand roll|fish|1 roll=150
+Shrimp nigiri|fish|1 piece=45
+Shrimp maki roll|fish|6 pieces=190
+Shrimp uramaki roll|fish|8 pieces=290
+Shrimp sashimi|fish|3 slices=70
+Shrimp hand roll|fish|1 roll=150
+Eel nigiri|fish|1 piece=45
+Eel maki roll|fish|6 pieces=190
+Eel uramaki roll|fish|8 pieces=290
+Eel sashimi|fish|3 slices=70
+Eel hand roll|fish|1 roll=150
+Crab nigiri|fish|1 piece=45
+Crab maki roll|fish|6 pieces=190
+Crab uramaki roll|fish|8 pieces=290
+Crab sashimi|fish|3 slices=70
+Crab hand roll|fish|1 roll=150
+Avocado nigiri|fish|1 piece=35
+Avocado maki roll|fish|6 pieces=140
+Avocado uramaki roll|fish|8 pieces=290
+Avocado sashimi|fish|3 slices=70
+Avocado hand roll|fish|1 roll=150
+Cucumber nigiri|fish|1 piece=35
+Cucumber maki roll|fish|6 pieces=140
+Cucumber uramaki roll|fish|8 pieces=290
+Cucumber sashimi|fish|3 slices=70
+Cucumber hand roll|fish|1 roll=150
+Yellowtail nigiri|fish|1 piece=45
+Yellowtail maki roll|fish|6 pieces=190
+Yellowtail uramaki roll|fish|8 pieces=290
+Yellowtail sashimi|fish|3 slices=70
+Yellowtail hand roll|fish|1 roll=150
+Sea bass nigiri|fish|1 piece=45
+Sea bass maki roll|fish|6 pieces=190
+Sea bass uramaki roll|fish|8 pieces=290
+Sea bass sashimi|fish|3 slices=70
+Sea bass hand roll|fish|1 roll=150
+Octopus nigiri|fish|1 piece=45
+Octopus maki roll|fish|6 pieces=190
+Octopus uramaki roll|fish|8 pieces=290
+Octopus sashimi|fish|3 slices=70
+Octopus hand roll|fish|1 roll=150
+Salmon and avocado nigiri|fish|1 piece=45
+Salmon and avocado maki roll|fish|6 pieces=190
+Salmon and avocado uramaki roll|fish|8 pieces=290
+Salmon and avocado sashimi|fish|3 slices=70
+Salmon and avocado hand roll|fish|1 roll=150
+Spicy tuna nigiri|fish|1 piece=45
+Spicy tuna maki roll|fish|6 pieces=190
+Spicy tuna uramaki roll|fish|8 pieces=290
+Spicy tuna sashimi|fish|3 slices=70
+Spicy tuna hand roll|fish|1 roll=150
+Spicy salmon nigiri|fish|1 piece=45
+Spicy salmon maki roll|fish|6 pieces=190
+Spicy salmon uramaki roll|fish|8 pieces=290
+Spicy salmon sashimi|fish|3 slices=70
+Spicy salmon hand roll|fish|1 roll=150
+Tempura shrimp nigiri|fish|1 piece=45
+Tempura shrimp maki roll|fish|6 pieces=190
+Tempura shrimp uramaki roll|fish|8 pieces=290
+Tempura shrimp sashimi|fish|3 slices=70
+Tempura shrimp hand roll|fish|1 roll=150
+Crispy salmon nigiri|fish|1 piece=45
+Crispy salmon maki roll|fish|6 pieces=190
+Crispy salmon uramaki roll|fish|8 pieces=290
+Crispy salmon sashimi|fish|3 slices=70
+Crispy salmon hand roll|fish|1 roll=150
+## Breakfast cereals and porridge
+Corn flakes with skimmed milk|bowl|1 bowl with 200 ml milk=220
+Corn flakes with full-fat milk|bowl|1 bowl with 200 ml milk=275
+Bran flakes with skimmed milk|bowl|1 bowl with 200 ml milk=202
+Bran flakes with full-fat milk|bowl|1 bowl with 200 ml milk=257
+Frosted flakes|bowl|1 bowl (40 g)=152;100 g=380
+Frosted flakes with skimmed milk|bowl|1 bowl with 200 ml milk=222
+Frosted flakes with full-fat milk|bowl|1 bowl with 200 ml milk=277
+Rice crispies|bowl|1 bowl (40 g)=154;100 g=385
+Rice crispies with skimmed milk|bowl|1 bowl with 200 ml milk=224
+Rice crispies with full-fat milk|bowl|1 bowl with 200 ml milk=279
+Chocolate cereal with skimmed milk|bowl|1 bowl with 200 ml milk=226
+Chocolate cereal with full-fat milk|bowl|1 bowl with 200 ml milk=281
+Honey loops|bowl|1 bowl (40 g)=152;100 g=380
+Honey loops with skimmed milk|bowl|1 bowl with 200 ml milk=222
+Honey loops with full-fat milk|bowl|1 bowl with 200 ml milk=277
+Granola with nuts|bowl|1 bowl (40 g)=188;100 g=470
+Granola with nuts with skimmed milk|bowl|1 bowl with 200 ml milk=258
+Granola with nuts with full-fat milk|bowl|1 bowl with 200 ml milk=313
+Granola low sugar|bowl|1 bowl (40 g)=168;100 g=420
+Granola low sugar with skimmed milk|bowl|1 bowl with 200 ml milk=238
+Granola low sugar with full-fat milk|bowl|1 bowl with 200 ml milk=293
+Muesli no added sugar|bowl|1 bowl (40 g)=144;100 g=360
+Muesli no added sugar with skimmed milk|bowl|1 bowl with 200 ml milk=214
+Muesli no added sugar with full-fat milk|bowl|1 bowl with 200 ml milk=269
+Fruit muesli|bowl|1 bowl (40 g)=144;100 g=360
+Fruit muesli with skimmed milk|bowl|1 bowl with 200 ml milk=214
+Fruit muesli with full-fat milk|bowl|1 bowl with 200 ml milk=269
+Shredded wheat|bowl|1 bowl (40 g)=136;100 g=340
+Shredded wheat with skimmed milk|bowl|1 bowl with 200 ml milk=206
+Shredded wheat with full-fat milk|bowl|1 bowl with 200 ml milk=261
+Puffed rice cereal with skimmed milk|bowl|1 bowl with 200 ml milk=222
+Puffed rice cereal with full-fat milk|bowl|1 bowl with 200 ml milk=277
+Oat flakes|bowl|1 bowl (40 g)=148;100 g=370
+Oat flakes with skimmed milk|bowl|1 bowl with 200 ml milk=218
+Oat flakes with full-fat milk|bowl|1 bowl with 200 ml milk=273
+Special K style cereal|bowl|1 bowl (40 g)=150;100 g=375
+Special K style cereal with skimmed milk|bowl|1 bowl with 200 ml milk=220
+Special K style cereal with full-fat milk|bowl|1 bowl with 200 ml milk=275
+Cheerios style cereal|bowl|1 bowl (40 g)=150;100 g=375
+Cheerios style cereal with skimmed milk|bowl|1 bowl with 200 ml milk=220
+Cheerios style cereal with full-fat milk|bowl|1 bowl with 200 ml milk=275
+Coco pops style cereal|bowl|1 bowl (40 g)=156;100 g=390
+Coco pops style cereal with skimmed milk|bowl|1 bowl with 200 ml milk=226
+Coco pops style cereal with full-fat milk|bowl|1 bowl with 200 ml milk=281
+Fitness style cereal|bowl|1 bowl (40 g)=150;100 g=375
+Fitness style cereal with skimmed milk|bowl|1 bowl with 200 ml milk=220
+Fitness style cereal with full-fat milk|bowl|1 bowl with 200 ml milk=275
+Oatmeal with banana|bowl|1 bowl (250 g)=250
+Overnight oats with banana|bowl|1 jar (250 g)=310
+Oatmeal with berries|bowl|1 bowl (250 g)=250
+Overnight oats with berries|bowl|1 jar (250 g)=310
+Oatmeal with apple and cinnamon|bowl|1 bowl (250 g)=250
+Overnight oats with apple and cinnamon|bowl|1 jar (250 g)=310
+Oatmeal with peanut butter|bowl|1 bowl (250 g)=295
+Overnight oats with peanut butter|bowl|1 jar (250 g)=355
+Oatmeal with honey|bowl|1 bowl (250 g)=260
+Overnight oats with honey|bowl|1 jar (250 g)=320
+Oatmeal with dates|bowl|1 bowl (250 g)=250
+Overnight oats with dates|bowl|1 jar (250 g)=310
+Oatmeal with chocolate|bowl|1 bowl (250 g)=280
+Overnight oats with chocolate|bowl|1 jar (250 g)=340
+Oatmeal with raisins|bowl|1 bowl (250 g)=250
+Overnight oats with raisins|bowl|1 jar (250 g)=310
+Oatmeal with nuts|bowl|1 bowl (250 g)=290
+Overnight oats with nuts|bowl|1 jar (250 g)=350
+Oatmeal with chia|bowl|1 bowl (250 g)=250
+Overnight oats with chia|bowl|1 jar (250 g)=310
+## Cheese and cold cuts
+Gruyere|cheese|30 g=124;100 g=413
+Cheddar mature|cheese|30 g=125;100 g=416
+Mozzarella light|cheese|30 g=75;100 g=250
+Cottage cheese light|cheese|30 g=22;100 g=72
+Manchego|cheese|30 g=117;100 g=390
+Kiri cheese square|cheese|30 g=87;100 g=290
+Tresse cheese|cheese|30 g=90;100 g=300
+Majdoule cheese|cheese|30 g=87;100 g=290
+Shelal cheese|cheese|30 g=90;100 g=300
+Halloumi light grilled|cheese|30 g=69;100 g=230
+Smoked turkey slices|meat|50 g=52;100 g=105
+Chicken breast slices|meat|50 g=55;100 g=110
+Beef pastrami|meat|50 g=75;100 g=150
+Bresaola|meat|50 g=75;100 g=150
+Prosciutto|meat|50 g=135;100 g=270
+Smoked chicken|meat|50 g=70;100 g=140
+Roast beef slices|meat|50 g=80;100 g=160
+Basterma|meat|50 g=125;100 g=250
+Turkey ham|meat|50 g=55;100 g=110
+Beef salami|meat|50 g=165;100 g=330
+## Breads and bakery, more
+Brown pita bread|bread|1 piece (60 g)=156;100 g=260
+White pita bread|bread|1 piece (60 g)=165;100 g=275
+Mini pita|bread|1 piece (70 g)=192;100 g=275
+Multigrain toast|bread|1 piece (60 g)=150;100 g=250
+Bagel sesame|bread|1 piece (70 g)=189;100 g=270
+Tortilla wrap whole wheat|bread|1 piece (70 g)=203;100 g=290
+Tortilla wrap white|bread|1 piece (70 g)=217;100 g=310
+Rusks|bread|1 piece (70 g)=280;100 g=400
+Pain au raisin|bread|1 piece (70 g)=231;100 g=330
+Donut chocolate|bread|1 piece (70 g)=308;100 g=440
+Oat cookie|bread|1 piece (70 g)=315;100 g=450
+Crepe banana|bread|1 piece (70 g)=161;100 g=230
+## Nuts, seeds and dried fruit, more
+Almonds raw|nuts|30 g=174;100 g=580
+Almonds honey roasted|nuts|30 g=168;100 g=560
+Cashews raw|nuts|30 g=174;100 g=580
+Cashews roasted salted|nuts|30 g=180;100 g=600
+Cashews honey roasted|nuts|30 g=168;100 g=560
+Pistachios raw|nuts|30 g=174;100 g=580
+Pistachios roasted salted|nuts|30 g=180;100 g=600
+Pistachios honey roasted|nuts|30 g=168;100 g=560
+Pistachios butter|nuts|1 tbsp (16 g)=96;100 g=600
+Walnuts raw|nuts|30 g=174;100 g=580
+Walnuts roasted salted|nuts|30 g=180;100 g=600
+Walnuts honey roasted|nuts|30 g=168;100 g=560
+Walnuts butter|nuts|1 tbsp (16 g)=96;100 g=600
+Hazelnuts raw|nuts|30 g=174;100 g=580
+Hazelnuts roasted salted|nuts|30 g=180;100 g=600
+Hazelnuts honey roasted|nuts|30 g=168;100 g=560
+Hazelnuts butter|nuts|1 tbsp (16 g)=96;100 g=600
+Peanuts honey roasted|nuts|30 g=168;100 g=560
+Pecans raw|nuts|30 g=174;100 g=580
+Pecans roasted salted|nuts|30 g=180;100 g=600
+Pecans honey roasted|nuts|30 g=168;100 g=560
+Pecans butter|nuts|1 tbsp (16 g)=96;100 g=600
+Macadamia raw|nuts|30 g=174;100 g=580
+Macadamia roasted salted|nuts|30 g=180;100 g=600
+Macadamia honey roasted|nuts|30 g=168;100 g=560
+Macadamia butter|nuts|1 tbsp (16 g)=96;100 g=600
+Brazil nuts raw|nuts|30 g=174;100 g=580
+Brazil nuts roasted salted|nuts|30 g=180;100 g=600
+Brazil nuts honey roasted|nuts|30 g=168;100 g=560
+Brazil nuts butter|nuts|1 tbsp (16 g)=96;100 g=600
+Pine nuts raw|nuts|30 g=174;100 g=580
+Pine nuts roasted salted|nuts|30 g=180;100 g=600
+Pine nuts honey roasted|nuts|30 g=168;100 g=560
+Pine nuts butter|nuts|1 tbsp (16 g)=96;100 g=600
+Pumpkin seeds raw|nuts|30 g=174;100 g=580
+Pumpkin seeds roasted salted|nuts|30 g=180;100 g=600
+Pumpkin seeds honey roasted|nuts|30 g=168;100 g=560
+Pumpkin seeds butter|nuts|1 tbsp (16 g)=96;100 g=600
+Sunflower seeds raw|nuts|30 g=174;100 g=580
+Sunflower seeds roasted salted|nuts|30 g=180;100 g=600
+Sunflower seeds honey roasted|nuts|30 g=168;100 g=560
+Watermelon seeds raw|nuts|30 g=174;100 g=580
+Watermelon seeds roasted salted|nuts|30 g=180;100 g=600
+Watermelon seeds honey roasted|nuts|30 g=168;100 g=560
+Watermelon seeds butter|nuts|1 tbsp (16 g)=96;100 g=600
+Mixed nuts raw|nuts|30 g=174;100 g=580
+Mixed nuts honey roasted|nuts|30 g=168;100 g=560
+Mixed nuts butter|nuts|1 tbsp (16 g)=96;100 g=600
+## Soups, more
+Cream of pumpkin soup|bowl|1 bowl (300 ml)=150;100 g=50
+Cream of carrot soup|bowl|1 bowl (300 ml)=135;100 g=45
+Cream of spinach soup|bowl|1 bowl (300 ml)=150;100 g=50
+Beef and vegetable soup|bowl|1 bowl (300 ml)=150;100 g=50
+Black bean soup|bowl|1 bowl (300 ml)=240;100 g=80
+Vermicelli soup|bowl|1 bowl (300 ml)=165;100 g=55
+Quinoa soup|bowl|1 bowl (300 ml)=150;100 g=50
+Chickpea soup|bowl|1 bowl (300 ml)=225;100 g=75
+## Burgers
+Classic beef burger|burger|1 burger (220 g)=550;100 g=250
+Mushroom swiss burger|burger|1 burger (220 g)=572;100 g=260
+Halloumi burger|burger|1 burger (220 g)=572;100 g=260
+BBQ burger|burger|1 burger (220 g)=594;100 g=270
+Truffle burger|burger|1 burger (220 g)=616;100 g=280
+Smash burger|burger|1 burger (220 g)=638;100 g=290
+Lamb burger|burger|1 burger (220 g)=594;100 g=270
+## Ice cream and frozen
+Vanilla gelato|pudding|1 scoop (70 g)=140;100 g=200
+Vanilla ice cream cone|pudding|1 cone=230
+Chocolate gelato|pudding|1 scoop (70 g)=140;100 g=200
+Chocolate ice cream cone|pudding|1 cone=230
+Pistachio ice cream cone|pudding|1 cone=230
+Pistachio milkshake|coffee|1 glass (350 ml)=400
+Caramel ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Caramel gelato|pudding|1 scoop (70 g)=140;100 g=200
+Caramel ice cream cone|pudding|1 cone=230
+Caramel milkshake|coffee|1 glass (350 ml)=400
+Cookies and cream ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Cookies and cream gelato|pudding|1 scoop (70 g)=140;100 g=200
+Cookies and cream ice cream cone|pudding|1 cone=230
+Cookies and cream milkshake|coffee|1 glass (350 ml)=400
+Coffee ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Coffee gelato|pudding|1 scoop (70 g)=140;100 g=200
+Coffee ice cream cone|pudding|1 cone=230
+Coffee milkshake|coffee|1 glass (350 ml)=400
+Hazelnut ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Hazelnut gelato|pudding|1 scoop (70 g)=140;100 g=200
+Hazelnut ice cream cone|pudding|1 cone=230
+Hazelnut milkshake|coffee|1 glass (350 ml)=400
+Mint chocolate chip ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Mint chocolate chip gelato|pudding|1 scoop (70 g)=140;100 g=200
+Mint chocolate chip ice cream cone|pudding|1 cone=230
+Mint chocolate chip milkshake|coffee|1 glass (350 ml)=400
+Rum raisin ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Rum raisin gelato|pudding|1 scoop (70 g)=140;100 g=200
+Rum raisin ice cream cone|pudding|1 cone=230
+Rum raisin milkshake|coffee|1 glass (350 ml)=400
+Salted caramel ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Salted caramel gelato|pudding|1 scoop (70 g)=140;100 g=200
+Salted caramel ice cream cone|pudding|1 cone=230
+Salted caramel milkshake|coffee|1 glass (350 ml)=400
+Coconut ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Coconut gelato|pudding|1 scoop (70 g)=140;100 g=200
+Coconut ice cream cone|pudding|1 cone=230
+Coconut milkshake|coffee|1 glass (350 ml)=400
+Lemon ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Lemon gelato|pudding|1 scoop (70 g)=140;100 g=200
+Lemon ice cream cone|pudding|1 cone=230
+Lemon milkshake|coffee|1 glass (350 ml)=400
+Ashta ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Ashta gelato|pudding|1 scoop (70 g)=140;100 g=200
+Ashta ice cream cone|pudding|1 cone=230
+Ashta milkshake|coffee|1 glass (350 ml)=400
+Mastic ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Mastic gelato|pudding|1 scoop (70 g)=140;100 g=200
+Mastic ice cream cone|pudding|1 cone=230
+Mastic milkshake|coffee|1 glass (350 ml)=400
+Dark chocolate ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Dark chocolate gelato|pudding|1 scoop (70 g)=140;100 g=200
+Dark chocolate ice cream cone|pudding|1 cone=230
+Dark chocolate milkshake|coffee|1 glass (350 ml)=400
+Peanut butter ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Peanut butter gelato|pudding|1 scoop (70 g)=140;100 g=200
+Peanut butter ice cream cone|pudding|1 cone=230
+Peanut butter milkshake|coffee|1 glass (350 ml)=400
+Tiramisu ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Tiramisu gelato|pudding|1 scoop (70 g)=140;100 g=200
+Tiramisu ice cream cone|pudding|1 cone=230
+Tiramisu milkshake|coffee|1 glass (350 ml)=400
+Cheesecake ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Cheesecake gelato|pudding|1 scoop (70 g)=140;100 g=200
+Cheesecake ice cream cone|pudding|1 cone=230
+Cheesecake milkshake|coffee|1 glass (350 ml)=400
+Stracciatella ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Stracciatella gelato|pudding|1 scoop (70 g)=140;100 g=200
+Stracciatella ice cream cone|pudding|1 cone=230
+Stracciatella milkshake|coffee|1 glass (350 ml)=400
+Rocky road ice cream|pudding|1 scoop (70 g)=154;100 g=220
+Rocky road gelato|pudding|1 scoop (70 g)=140;100 g=200
+Rocky road ice cream cone|pudding|1 cone=230
+Rocky road milkshake|coffee|1 glass (350 ml)=400
+## Cakes and slices
+Chocolate cake slice|pudding|1 slice (100 g)=380;100 g=380
+Chocolate pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Chocolate crepe|pudding|1 crepe (120 g)=312;100 g=260
+Carrot cake slice|pudding|1 slice (100 g)=380;100 g=380
+Carrot cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Carrot mousse|pudding|1 cup (100 g)=250;100 g=250
+Carrot pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Carrot waffle|pudding|1 waffle (100 g)=330;100 g=330
+Carrot crepe|pudding|1 crepe (120 g)=312;100 g=260
+Red velvet cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Red velvet mousse|pudding|1 cup (100 g)=250;100 g=250
+Red velvet pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Red velvet waffle|pudding|1 waffle (100 g)=330;100 g=330
+Red velvet crepe|pudding|1 crepe (120 g)=312;100 g=260
+Lemon cake slice|pudding|1 slice (100 g)=380;100 g=380
+Lemon cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Lemon mousse|pudding|1 cup (100 g)=250;100 g=250
+Lemon pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Lemon waffle|pudding|1 waffle (100 g)=330;100 g=330
+Lemon crepe|pudding|1 crepe (120 g)=312;100 g=260
+Vanilla cake slice|pudding|1 slice (100 g)=380;100 g=380
+Vanilla cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Vanilla mousse|pudding|1 cup (100 g)=250;100 g=250
+Vanilla pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Vanilla waffle|pudding|1 waffle (100 g)=330;100 g=330
+Vanilla crepe|pudding|1 crepe (120 g)=312;100 g=260
+Coffee cake slice|pudding|1 slice (100 g)=380;100 g=380
+Coffee cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Coffee mousse|pudding|1 cup (100 g)=250;100 g=250
+Coffee pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Coffee waffle|pudding|1 waffle (100 g)=330;100 g=330
+Coffee crepe|pudding|1 crepe (120 g)=312;100 g=260
+Banana cake slice|pudding|1 slice (100 g)=380;100 g=380
+Banana cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Banana mousse|pudding|1 cup (100 g)=250;100 g=250
+Banana pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Banana waffle|pudding|1 waffle (100 g)=330;100 g=330
+Marble cake slice|pudding|1 slice (100 g)=380;100 g=380
+Marble cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Marble mousse|pudding|1 cup (100 g)=250;100 g=250
+Marble pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Marble waffle|pudding|1 waffle (100 g)=330;100 g=330
+Marble crepe|pudding|1 crepe (120 g)=312;100 g=260
+Coconut cake slice|pudding|1 slice (100 g)=380;100 g=380
+Coconut cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Coconut mousse|pudding|1 cup (100 g)=250;100 g=250
+Coconut pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Coconut waffle|pudding|1 waffle (100 g)=330;100 g=330
+Coconut crepe|pudding|1 crepe (120 g)=312;100 g=260
+Orange cake slice|pudding|1 slice (100 g)=380;100 g=380
+Orange cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Orange mousse|pudding|1 cup (100 g)=250;100 g=250
+Orange pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Orange waffle|pudding|1 waffle (100 g)=330;100 g=330
+Orange crepe|pudding|1 crepe (120 g)=312;100 g=260
+Almond cake slice|pudding|1 slice (100 g)=380;100 g=380
+Almond cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Almond mousse|pudding|1 cup (100 g)=250;100 g=250
+Almond pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Almond waffle|pudding|1 waffle (100 g)=330;100 g=330
+Almond crepe|pudding|1 crepe (120 g)=312;100 g=260
+Black forest cake slice|pudding|1 slice (100 g)=380;100 g=380
+Black forest cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Black forest mousse|pudding|1 cup (100 g)=250;100 g=250
+Black forest pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Black forest waffle|pudding|1 waffle (100 g)=330;100 g=330
+Black forest crepe|pudding|1 crepe (120 g)=312;100 g=260
+Tiramisu cake slice|pudding|1 slice (100 g)=380;100 g=380
+Tiramisu cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Tiramisu mousse|pudding|1 cup (100 g)=250;100 g=250
+Tiramisu pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Tiramisu waffle|pudding|1 waffle (100 g)=330;100 g=330
+Tiramisu crepe|pudding|1 crepe (120 g)=312;100 g=260
+Opera cake slice|pudding|1 slice (100 g)=380;100 g=380
+Opera cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Opera mousse|pudding|1 cup (100 g)=250;100 g=250
+Opera pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Opera waffle|pudding|1 waffle (100 g)=330;100 g=330
+Opera crepe|pudding|1 crepe (120 g)=312;100 g=260
+Fruit cake slice|pudding|1 slice (100 g)=380;100 g=380
+Fruit cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Fruit mousse|pudding|1 cup (100 g)=250;100 g=250
+Fruit pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Fruit waffle|pudding|1 waffle (100 g)=330;100 g=330
+Honey cake slice|pudding|1 slice (100 g)=380;100 g=380
+Honey cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Honey mousse|pudding|1 cup (100 g)=250;100 g=250
+Honey pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Honey waffle|pudding|1 waffle (100 g)=330;100 g=330
+Honey crepe|pudding|1 crepe (120 g)=312;100 g=260
+Date cake slice|pudding|1 slice (100 g)=380;100 g=380
+Date cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Date mousse|pudding|1 cup (100 g)=250;100 g=250
+Date pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Date waffle|pudding|1 waffle (100 g)=330;100 g=330
+Date crepe|pudding|1 crepe (120 g)=312;100 g=260
+Pistachio cake slice|pudding|1 slice (100 g)=380;100 g=380
+Pistachio cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Pistachio mousse|pudding|1 cup (100 g)=250;100 g=250
+Pistachio pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Pistachio waffle|pudding|1 waffle (100 g)=330;100 g=330
+Pistachio crepe|pudding|1 crepe (120 g)=312;100 g=260
+Caramel cake slice|pudding|1 slice (100 g)=380;100 g=380
+Caramel cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Caramel mousse|pudding|1 cup (100 g)=250;100 g=250
+Caramel pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Caramel waffle|pudding|1 waffle (100 g)=330;100 g=330
+Caramel crepe|pudding|1 crepe (120 g)=312;100 g=260
+Lotus cake slice|pudding|1 slice (100 g)=380;100 g=380
+Lotus cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Lotus mousse|pudding|1 cup (100 g)=250;100 g=250
+Lotus pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Lotus waffle|pudding|1 waffle (100 g)=330;100 g=330
+Lotus crepe|pudding|1 crepe (120 g)=312;100 g=260
+Nutella cake slice|pudding|1 slice (100 g)=380;100 g=380
+Nutella cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Nutella mousse|pudding|1 cup (100 g)=250;100 g=250
+Oreo cake slice|pudding|1 slice (100 g)=380;100 g=380
+Oreo cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Oreo mousse|pudding|1 cup (100 g)=250;100 g=250
+Oreo pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Oreo waffle|pudding|1 waffle (100 g)=330;100 g=330
+Oreo crepe|pudding|1 crepe (120 g)=312;100 g=260
+Mango cake slice|pudding|1 slice (100 g)=380;100 g=380
+Mango cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Mango mousse|pudding|1 cup (100 g)=250;100 g=250
+Mango pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Mango waffle|pudding|1 waffle (100 g)=330;100 g=330
+Mango crepe|pudding|1 crepe (120 g)=312;100 g=260
+Blueberry cake slice|pudding|1 slice (100 g)=380;100 g=380
+Blueberry cupcake|pudding|1 cupcake (70 g)=259;100 g=370
+Blueberry mousse|pudding|1 cup (100 g)=250;100 g=250
+Blueberry pancakes|pudding|2 pancakes (150 g)=375;100 g=250
+Blueberry waffle|pudding|1 waffle (100 g)=330;100 g=330
+Blueberry crepe|pudding|1 crepe (120 g)=312;100 g=260
+## Tea and herbal drinks
+Green tea no sugar|coffee|1 cup=2
+Green tea with 1 tsp sugar|coffee|1 cup=18
+Green tea with honey|coffee|1 cup=45
+Black tea with 1 tsp sugar|coffee|1 cup=18
+Black tea with honey|coffee|1 cup=45
+Chamomile tea no sugar|coffee|1 cup=2
+Chamomile tea with 1 tsp sugar|coffee|1 cup=18
+Chamomile tea with honey|coffee|1 cup=45
+Mint tea with 1 tsp sugar|coffee|1 cup=18
+Mint tea with honey|coffee|1 cup=45
+Anise tea no sugar|coffee|1 cup=2
+Anise tea with 1 tsp sugar|coffee|1 cup=18
+Anise tea with honey|coffee|1 cup=45
+Zhourat tea no sugar|coffee|1 cup=2
+Zhourat tea with 1 tsp sugar|coffee|1 cup=18
+Zhourat tea with honey|coffee|1 cup=45
+Ginger tea no sugar|coffee|1 cup=2
+Ginger tea with 1 tsp sugar|coffee|1 cup=18
+Cinnamon tea no sugar|coffee|1 cup=2
+Cinnamon tea with 1 tsp sugar|coffee|1 cup=18
+Cinnamon tea with honey|coffee|1 cup=45
+Sage tea no sugar|coffee|1 cup=2
+Sage tea with 1 tsp sugar|coffee|1 cup=18
+Sage tea with honey|coffee|1 cup=45
+Hibiscus tea no sugar|coffee|1 cup=2
+Hibiscus tea with 1 tsp sugar|coffee|1 cup=18
+Hibiscus tea with honey|coffee|1 cup=45
+Earl grey tea no sugar|coffee|1 cup=2
+Earl grey tea with 1 tsp sugar|coffee|1 cup=18
+Earl grey tea with honey|coffee|1 cup=45
+Jasmine tea no sugar|coffee|1 cup=2
+Jasmine tea with 1 tsp sugar|coffee|1 cup=18
+Jasmine tea with honey|coffee|1 cup=45
+Rooibos tea no sugar|coffee|1 cup=2
+Rooibos tea with 1 tsp sugar|coffee|1 cup=18
+Rooibos tea with honey|coffee|1 cup=45
+Lemon ginger tea no sugar|coffee|1 cup=2
+Lemon ginger tea with 1 tsp sugar|coffee|1 cup=18
+Thyme tea no sugar|coffee|1 cup=2
+Thyme tea with 1 tsp sugar|coffee|1 cup=18
+Thyme tea with honey|coffee|1 cup=45
+Matcha tea no sugar|coffee|1 cup=2
+Matcha tea with 1 tsp sugar|coffee|1 cup=18
+Matcha tea with honey|coffee|1 cup=45
+Iced tea lemon no sugar|coffee|1 cup=5
+Iced tea lemon with 1 tsp sugar|coffee|1 cup=18
+Iced tea lemon with honey|coffee|1 cup=45
+Iced tea peach no sugar|coffee|1 cup=5
+Iced tea peach with 1 tsp sugar|coffee|1 cup=18
+Iced tea peach with honey|coffee|1 cup=45
+## Vegetables and fruit varieties
+Red apple|apple|1 portion (150 g)=78;100 g=52
+Gala apple|apple|1 portion (150 g)=86;100 g=57
+Fuji apple|apple|1 portion (150 g)=94;100 g=63
+Golden apple|apple|1 portion (150 g)=86;100 g=57
+Conference pear|apple|1 portion (150 g)=87;100 g=58
+Asian pear|apple|1 portion (150 g)=63;100 g=42
+Mandarin clementine|orange|1 portion (150 g)=70;100 g=47
+Navel orange|orange|1 portion (150 g)=74;100 g=49
+Pink grapefruit|orange|1 portion (150 g)=63;100 g=42
+Black grapes|berries|1 portion (150 g)=105;100 g=70
+Yellow peach|orange|1 portion (150 g)=58;100 g=39
+White peach|orange|1 portion (150 g)=60;100 g=40
+Flat peach|orange|1 portion (150 g)=58;100 g=39
+Black plum|berries|1 portion (150 g)=69;100 g=46
+Red plum|berries|1 portion (150 g)=69;100 g=46
+Prickly pear|berries|1 portion (150 g)=62;100 g=41
+Baby carrots|carrot|1 portion (150 g)=52;100 g=35
+Plum tomatoes|tomato|1 portion (150 g)=27;100 g=18
+Purple cabbage|leaf|1 portion (150 g)=46;100 g=31
+Iceberg lettuce|leaf|1 portion (150 g)=21;100 g=14
+Romaine lettuce|leaf|1 portion (150 g)=26;100 g=17
+Baby spinach|leaf|1 portion (150 g)=34;100 g=23
+Endive|leaf|1 portion (150 g)=26;100 g=17
+Artichoke hearts|broccoli|1 portion (150 g)=70;100 g=47
+Turnip|potato|1 portion (150 g)=42;100 g=28
+Sweet corn on the cob|potato|1 portion (150 g)=144;100 g=96
+Mixed salad leaves|leaf|1 portion (150 g)=26;100 g=17
+## Sauces and dressings, more
+Balsamic dressing|jar|1 tbsp (15 g)=42;100 g=280
+Lemon and oil dressing|jar|1 tbsp (15 g)=75;100 g=500
+Light vinaigrette|jar|1 tbsp (15 g)=18;100 g=120
+Yogurt dressing|jar|1 tbsp (15 g)=14;100 g=90
+Tahini dressing|jar|1 tbsp (15 g)=52;100 g=350
+Pomegranate molasses dressing|jar|1 tbsp (15 g)=39;100 g=260
+Tomato pasta sauce|jar|1 tbsp (15 g)=8;100 g=50
+Hollandaise sauce|jar|1 tbsp (15 g)=75;100 g=500
+Buffalo sauce|jar|1 tbsp (15 g)=6;100 g=40
+Harissa paste|jar|1 tbsp (15 g)=14;100 g=90

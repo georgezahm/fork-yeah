@@ -4,7 +4,6 @@ Zucchini raw|cucumber|1 serving=25;100 g=17
 Zucchini boiled|cucumber|1 serving=25;100 g=16
 Zucchini steamed|cucumber|1 serving=25;100 g=16
 Zucchini roasted|cucumber|1 serving=30;100 g=25
-Zucchini grilled|cucumber|1 serving=30;100 g=25
 Zucchini sauteed|cucumber|1 serving=35;100 g=30
 Zucchini air-fried|cucumber|1 serving=30;100 g=25
 Zucchini in tomato sauce|cucumber|1 serving=40;100 g=20
@@ -52,7 +51,6 @@ Spinach raw|leaf|1 serving=25;100 g=25
 Spinach boiled|leaf|1 serving=20;100 g=20
 Spinach steamed|leaf|1 serving=20;100 g=20
 Spinach roasted|leaf|1 serving=30;100 g=35
-Spinach sauteed|leaf|1 serving=30;100 g=40
 Spinach in tomato sauce|leaf|1 serving=35;100 g=30
 Cabbage raw|leaf|1 serving=40;100 g=25
 Cabbage boiled|leaf|1 serving=35;100 g=25
@@ -109,12 +107,10 @@ Sweet potato roasted|potato|1 serving=155;100 g=130
 Sweet potato grilled|potato|1 serving=145;100 g=120
 Sweet potato sauteed|potato|1 serving=175;100 g=145
 Sweet potato air-fried|potato|1 serving=140;100 g=115
-Potato boiled|potato|1 serving=110;100 g=75
 Potato steamed|potato|1 serving=110;100 g=75
 Potato roasted|potato|1 serving=140;100 g=115
 Potato grilled|potato|1 serving=130;100 g=110
 Potato sauteed|potato|1 serving=155;100 g=130
-Potato air-fried|potato|1 serving=125;100 g=105
 Potato in tomato sauce|potato|1 serving=180;100 g=100
 Beetroot raw|tomato|1 serving=45;100 g=45
 Beetroot steamed|tomato|1 serving=40;100 g=40
@@ -194,28 +190,21 @@ Swiss chard roasted|leaf|1 serving=25;100 g=30
 Swiss chard sauteed|leaf|1 serving=25;100 g=30
 Swiss chard in tomato sauce|leaf|1 serving=30;100 g=25
 ## Fruit in different forms
-Apple fresh|apple|1 serving=80;100 g=50
 Apple dried|apple|1 serving=75;100 g=200
 Apple smoothie with yogurt|apple|1 serving=155;100 g=40
-Apple baked|apple|1 serving=85;100 g=55
-Banana fresh|banana|1 serving=105;100 g=90
 Banana dried|banana|1 serving=100;100 g=340
 Banana frozen|banana|1 serving=100;100 g=85
 Banana juice|banana|1 serving=95;100 g=40
 Banana smoothie with yogurt|banana|1 serving=215;100 g=70
 Banana baked|banana|1 serving=115;100 g=100
 Banana with honey|banana|1 serving=150;100 g=125
-Orange fresh|orange|1 serving=70;100 g=45
-Orange juice|orange|1 serving=65;100 g=20
 Orange in fruit salad|orange|1 serving=75;100 g=40
 Orange with honey|orange|1 serving=100;100 g=65
-Pear fresh|apple|1 serving=85;100 g=55
 Pear dried|apple|1 serving=80;100 g=215
 Pear juice|apple|1 serving=75;100 g=25
 Pear smoothie with yogurt|apple|1 serving=170;100 g=45
 Pear canned in syrup|apple|1 serving=110;100 g=75
 Pear baked|apple|1 serving=95;100 g=65
-Peach fresh|orange|1 serving=60;100 g=40
 Peach dried|orange|1 serving=55;100 g=150
 Peach frozen|orange|1 serving=55;100 g=35
 Peach juice|orange|1 serving=55;100 g=18
@@ -223,113 +212,82 @@ Peach smoothie with yogurt|orange|1 serving=115;100 g=30
 Peach canned in syrup|orange|1 serving=75;100 g=50
 Peach baked|orange|1 serving=65;100 g=45
 Peach with honey|orange|1 serving=80;100 g=55
-Apricot dried|orange|1 serving=45;100 g=180
 Apricot frozen|orange|1 serving=45;100 g=45
 Apricot juice|orange|1 serving=45;100 g=20
 Apricot smoothie with yogurt|orange|1 serving=95;100 g=40
 Apricot canned in syrup|orange|1 serving=60;100 g=60
 Apricot baked|orange|1 serving=55;100 g=55
-Plum fresh|berries|1 serving=45;100 g=45
 Plum dried|berries|1 serving=45;100 g=175
 Plum juice|berries|1 serving=40;100 g=20
 Plum baked|berries|1 serving=50;100 g=50
-Cherries fresh|berries|1 serving=50;100 g=50
 Cherries dried|berries|1 serving=50;100 g=190
 Cherries frozen|berries|1 serving=50;100 g=50
 Cherries juice|berries|1 serving=45;100 g=20
 Cherries smoothie with yogurt|berries|1 serving=100;100 g=40
 Cherries canned in syrup|berries|1 serving=65;100 g=65
-Grapes fresh|berries|1 serving=70;100 g=70
 Grapes dried|berries|1 serving=65;100 g=260
-Grapes juice|berries|1 serving=60;100 g=30
-Strawberries fresh|berries|1 serving=50;100 g=30
 Strawberries dried|berries|1 serving=45;100 g=120
 Strawberries frozen|berries|1 serving=45;100 g=30
 Strawberries juice|berries|1 serving=45;100 g=14
 Strawberries smoothie with yogurt|berries|1 serving=95;100 g=25
 Strawberries in fruit salad|berries|1 serving=50;100 g=30
 Strawberries with honey|berries|1 serving=65;100 g=45
-Blueberries fresh|berries|1 serving=55;100 g=55
 Blueberries dried|berries|1 serving=55;100 g=215
 Blueberries frozen|berries|1 serving=55;100 g=55
 Blueberries juice|berries|1 serving=50;100 g=25
 Blueberries smoothie with yogurt|berries|1 serving=115;100 g=45
-Raspberries fresh|berries|1 serving=50;100 g=50
 Raspberries dried|berries|1 serving=50;100 g=200
 Raspberries frozen|berries|1 serving=50;100 g=50
 Raspberries juice|berries|1 serving=45;100 g=25
 Raspberries smoothie with yogurt|berries|1 serving=105;100 g=40
-Blackberries fresh|berries|1 serving=45;100 g=45
 Blackberries dried|berries|1 serving=40;100 g=165
 Blackberries frozen|berries|1 serving=40;100 g=40
 Blackberries juice|berries|1 serving=40;100 g=19
 Blackberries smoothie with yogurt|berries|1 serving=85;100 g=35
-Watermelon fresh|orange|1 serving=60;100 g=30
 Watermelon juice|orange|1 serving=55;100 g=14
 Watermelon in fruit salad|orange|1 serving=65;100 g=25
 Melon fresh|orange|1 serving=70;100 g=35
 Melon juice|orange|1 serving=60;100 g=15
 Melon in fruit salad|orange|1 serving=75;100 g=30
-Pineapple fresh|orange|1 serving=75;100 g=50
 Pineapple dried|orange|1 serving=70;100 g=190
 Pineapple frozen|orange|1 serving=70;100 g=50
 Pineapple smoothie with yogurt|orange|1 serving=150;100 g=40
 Pineapple canned in syrup|orange|1 serving=100;100 g=65
 Pineapple in fruit salad|orange|1 serving=80;100 g=45
-Mango fresh|orange|1 serving=90;100 g=60
-Mango dried|orange|1 serving=85;100 g=230
 Mango frozen|orange|1 serving=85;100 g=55
 Mango smoothie with yogurt|orange|1 serving=180;100 g=50
 Mango in fruit salad|orange|1 serving=95;100 g=55
-Papaya fresh|orange|1 serving=65;100 g=45
 Papaya dried|orange|1 serving=60;100 g=165
 Papaya frozen|orange|1 serving=60;100 g=40
 Papaya juice|orange|1 serving=60;100 g=19
 Papaya smoothie with yogurt|orange|1 serving=130;100 g=35
-Kiwi fresh|berries|1 serving=60;100 g=60
 Kiwi dried|berries|1 serving=60;100 g=230
 Kiwi juice|berries|1 serving=55;100 g=25
 Kiwi smoothie with yogurt|berries|1 serving=120;100 g=50
 Kiwi in fruit salad|berries|1 serving=65;100 g=55
-Pomegranate fresh|berries|1 serving=85;100 g=85
 Pomegranate dried|berries|1 serving=80;100 g=315
-Fig fresh|dates|1 serving=75;100 g=75
-Fig dried|dates|1 serving=70;100 g=280
 Fig baked|dates|1 serving=80;100 g=80
 Fig with honey|dates|1 serving=105;100 g=105
 Lemon fresh|lemon|1 serving=17;100 g=30
-Grapefruit fresh|orange|1 serving=65;100 g=40
 Grapefruit juice|orange|1 serving=55;100 g=19
-Tangerine fresh|orange|1 serving=55;100 g=55
 Tangerine juice|orange|1 serving=50;100 g=25
-Persimmon fresh|orange|1 serving=70;100 g=70
 Persimmon dried|orange|1 serving=65;100 g=265
 Loquat fresh|orange|1 serving=45;100 g=45
-Guava fresh|apple|1 serving=70;100 g=70
 Guava juice|apple|1 serving=60;100 g=30
 Guava smoothie with yogurt|apple|1 serving=135;100 g=55
-Passion fruit fresh|berries|1 serving=50;100 g=95
 Passion fruit juice|berries|1 serving=45;100 g=45
 Passion fruit smoothie with yogurt|berries|1 serving=95;100 g=80
-Dragon fruit fresh|berries|1 serving=90;100 g=60
 Dragon fruit smoothie with yogurt|berries|1 serving=180;100 g=50
-Lychee fresh|berries|1 serving=65;100 g=65
 Lychee juice|berries|1 serving=60;100 g=30
 Coconut dried|dates|1 serving=135;100 g=1345
 Coconut juice|dates|1 serving=125;100 g=160
-Quince fresh|apple|1 serving=55;100 g=55
 Quince baked|apple|1 serving=65;100 g=65
-Cranberries dried|berries|1 serving=45;100 g=175
-Cranberries juice|berries|1 serving=40;100 g=20
-Nectarine fresh|orange|1 serving=65;100 g=45
 Nectarine juice|orange|1 serving=60;100 g=20
-Mulberries fresh|berries|1 serving=45;100 g=45
 Mulberries dried|berries|1 serving=40;100 g=165
 Mulberries frozen|berries|1 serving=40;100 g=40
 Jujube fresh|dates|1 serving=40;100 g=80
 Jujube dried|dates|1 serving=40;100 g=300
 ## Meat and poultry by cooking method
-Chicken breast baked|chicken|1 portion=200;100 g=165
 Chicken breast pan-fried|chicken|1 portion=250;100 g=205
 Chicken breast air-fried|chicken|1 portion=220;100 g=180
 Chicken breast breaded and fried|chicken|1 portion=405;100 g=280
@@ -436,14 +394,6 @@ Ground beef 10% fat air-fried|meat|1 portion=230;100 g=195
 Ground beef 10% fat breaded and fried|meat|1 portion=430;100 g=300
 Ground beef 10% fat in tomato sauce|meat|1 portion=315;100 g=200
 Ground beef 10% fat stew|meat|1 portion=350;100 g=195
-Ground beef 20% fat grilled|meat|1 portion=305;100 g=255
-Ground beef 20% fat baked|meat|1 portion=305;100 g=255
-Ground beef 20% fat boiled|meat|1 portion=275;100 g=230
-Ground beef 20% fat pan-fried|meat|1 portion=380;100 g=320
-Ground beef 20% fat air-fried|meat|1 portion=335;100 g=280
-Ground beef 20% fat breaded and fried|meat|1 portion=620;100 g=430
-Ground beef 20% fat in tomato sauce|meat|1 portion=455;100 g=290
-Ground beef 20% fat stew|meat|1 portion=505;100 g=280
 Beef liver grilled|meat|1 portion=175;100 g=175
 Beef liver baked|meat|1 portion=175;100 g=175
 Beef liver boiled|meat|1 portion=160;100 g=160
@@ -569,7 +519,6 @@ Mackerel air-fried|fish|1 portion=270;100 g=225
 Mackerel breaded and fried|fish|1 portion=530;100 g=370
 Mackerel in tomato sauce|fish|1 portion=370;100 g=235
 Mackerel with lemon and olive oil|fish|1 portion=295;100 g=245
-Sardines grilled|fish|1 portion=210;100 g=210
 Sardines baked|fish|1 portion=210;100 g=210
 Sardines steamed|fish|1 portion=200;100 g=200
 Sardines pan-fried|fish|1 portion=270;100 g=270
@@ -776,10 +725,8 @@ Vermicelli cooked with olive oil|pasta|1 cup=285;100 g=190
 Orzo cooked with olive oil|pasta|1 cup=270;100 g=180
 Orzo salad|pasta|1 cup=350;100 g=180
 Lentils cooked with olive oil|lentils|1 cup=210;100 g=140
-Lentils salad|lentils|1 cup=270;100 g=140
 Red lentils cooked with olive oil|lentils|1 cup=210;100 g=140
 Chickpeas cooked with olive oil|lentils|1 cup=295;100 g=195
-Chickpeas salad|lentils|1 cup=385;100 g=195
 White beans cooked|lentils|1 cup=210;100 g=140
 White beans cooked with olive oil|lentils|1 cup=250;100 g=165
 White beans salad|lentils|1 cup=325;100 g=165
@@ -787,7 +734,6 @@ Black beans cooked with olive oil|lentils|1 cup=240;100 g=160
 Black beans salad|lentils|1 cup=310;100 g=160
 Kidney beans cooked with olive oil|lentils|1 cup=230;100 g=150
 Kidney beans salad|lentils|1 cup=295;100 g=150
-Fava beans cooked|lentils|1 cup=165;100 g=110
 Fava beans cooked with olive oil|lentils|1 cup=200;100 g=130
 Fava beans salad|lentils|1 cup=255;100 g=130
 Green peas cooked|lentils|1 cup=120;100 g=80
@@ -796,7 +742,6 @@ Black-eyed peas cooked with olive oil|lentils|1 cup=210;100 g=140
 Black-eyed peas salad|lentils|1 cup=270;100 g=140
 ## Hot drinks and coffee shop
 Espresso single|coffee|1 shot=3
-Espresso double|coffee|1 double=6
 Cappuccino skim milk|coffee|1 medium=80
 Cappuccino oat milk|coffee|1 medium=110
 Cappuccino almond milk|coffee|1 medium=70
@@ -831,7 +776,6 @@ Mint tea no sugar|coffee|1 cup=2
 Ginger tea|coffee|1 cup=5
 Ginger and lemon tea with honey|coffee|1 cup=40
 Sage tea|coffee|1 cup=2
-Zhourat herbal tea|coffee|1 cup=2
 Hibiscus tea|coffee|1 cup=2
 Cinnamon tea|coffee|1 cup=2
 Karak tea|coffee|1 cup=130
@@ -839,11 +783,7 @@ Iced tea unsweetened|coffee|1 glass=2
 Bubble tea milk tea|coffee|1 medium=330
 Bubble tea fruit tea|coffee|1 medium=240
 ## Cold drinks, juices and shakes
-Fresh apple juice|apple|1 glass=115
 Fresh lemonade with sugar|lemon|1 glass=110
-Fresh lemonade with mint|lemon|1 glass=110
-Fresh pomegranate juice|berries|1 glass=135
-Fresh cocktail juice mixed fruit|orange|1 glass=170
 Fresh sugarcane juice|orange|1 glass=180
 Carob juice|orange|1 glass=140
 Licorice drink|orange|1 glass=40
@@ -859,13 +799,9 @@ Salty lassi|yogurt|1 glass=100
 Doogh|yogurt|1 glass=60
 Almond milk sweetened|jar|1 cup=90
 Soy milk sweetened|jar|1 cup=130
-Skim milk|jar|1 cup=85
-Low-fat milk 1%|jar|1 cup=105
-Whole milk|jar|1 cup=150
 Club soda|jar|1 glass=0
 Root beer|jar|1 can=150
 Energy drink regular|jar|1 can=110
-Energy drink sugar-free|jar|1 can=10
 Malt drink non-alcoholic|jar|1 can=120
 Apple cider non-alcoholic|apple|1 glass=115
 Cranberry juice cocktail|berries|1 glass=140
@@ -939,7 +875,6 @@ Shrimp salad|fish|1 plate=220
 Potato salad Lebanese with parsley|potato|1 cup=180
 Corn salad|popcorn|1 cup=140
 Avocado salad|avocado|1 plate=240
-Quinoa tabbouleh|rice|1 plate=190
 Mixed green salad no dressing|leaf|1 plate=35
 Italian dressing|jar|1 tbsp=45
 Balsamic vinaigrette|jar|1 tbsp=45
@@ -955,7 +890,6 @@ Sojok sandwich|bread|1 sandwich=520
 Labneh sandwich with olives and mint|bread|1 sandwich=350
 Zaatar sandwich with vegetables|bread|1 sandwich=320
 Cheese sandwich on toast|bread|1 sandwich=380
-Cheese and turkey sandwich|bread|1 sandwich=360
 Tuna sandwich with mayo|bread|1 sandwich=400
 Tuna sandwich light|bread|1 sandwich=300
 Egg and cheese croissant|bread|1 croissant=420
@@ -963,13 +897,10 @@ Omelet sandwich|bread|1 sandwich=380
 Chicken mayo sandwich|bread|1 sandwich=450
 Crispy chicken sandwich|burger|1 sandwich=550
 Fish fillet sandwich|burger|1 sandwich=380
-Hot dog with bun|bread|1 hot dog=290
 Hot dog Lebanese style|bread|1 hot dog=320
 Panini cheese and tomato|bread|1 panini=410
-Panini chicken pesto|bread|1 panini=480
 Panini turkey and cheese|bread|1 panini=420
 Grilled vegetable panini|bread|1 panini=360
-Veggie wrap hummus|bread|1 wrap=330
 Turkey and avocado wrap|bread|1 wrap=380
 Bean and cheese burrito|bread|1 burrito=480
 Gyro sandwich|bread|1 sandwich=530
@@ -991,10 +922,7 @@ Digestive biscuit chocolate|choco|1 biscuit=85
 Maria biscuit|bread|1 biscuit=30
 Shortbread cookie|bread|1 cookie=75
 Sandwich cookie cream|choco|1 cookie=70
-Wafer plain|choco|1 wafer=40
 Wafer chocolate|choco|1 wafer=60
-Wafer bar chocolate|choco|1 bar=120
-Chocolate bar milk|choco|1 bar=230
 Chocolate bar dark 85%|choco|3 squares=130
 Chocolate bar white|choco|1 bar=230
 Chocolate bar with nuts|choco|1 bar=250
@@ -1014,13 +942,11 @@ Popcorn microwave buttered|popcorn|1 bag=300
 Popcorn microwave light|popcorn|1 bag=170
 Popcorn air-popped|popcorn|3 cups=95
 Popcorn cheese|popcorn|1 cup=120
-Potato chips plain|popcorn|1 small bag=150
 Potato chips ripple|popcorn|1 small bag=155
 Potato chips baked|popcorn|1 small bag=110
 Potato sticks|popcorn|1 small bag=150
 Crispbread|bread|1 slice=35
 Plantain chips|popcorn|1 handful=150
-Seaweed snacks|leaf|1 pack=25
 Roasted chickpeas snack|lentils|1/4 cup=130
 Roasted fava beans|lentils|1/4 cup=130
 Sunflower seeds salted in shell|nuts|1 handful=100
@@ -1028,29 +954,23 @@ Pumpkin seeds roasted|nuts|1 handful=150
 Watermelon seeds roasted|nuts|1 handful=140
 Mixed nuts roasted salted|nuts|1 handful=170
 Cashews roasted|nuts|1 handful=160
-Peanuts roasted salted|nuts|1 handful=165
-Chestnuts roasted|nuts|5 nuts=100
 Coconut flakes dried|nuts|2 tbsp=70
 Dried mango strips|orange|4 pieces=100
 Goji berries|berries|1 tbsp=35
 ## Desserts and bakery, more
 Ice cream strawberry|pudding|1 scoop=130
 Ice cream pistachio|pudding|1 scoop=160
-Ice cream bar with chocolate|pudding|1 bar=220
 Sorbet lemon|pudding|1 scoop=80
 Sorbet mango|pudding|1 scoop=90
 Ashta with bread|bread|1 portion=380
 Sutlac Turkish rice pudding|pudding|1 cup=230
 Custard|pudding|1 cup=220
-Cheesecake plain|pudding|1 slice=400
 Cheesecake with strawberry|pudding|1 slice=420
 Chocolate lava cake|pudding|1 cake=380
 Brownie with nuts|choco|1 square=270
 Cupcake vanilla with frosting|pudding|1 cupcake=290
 Cupcake chocolate|pudding|1 cupcake=310
 Muffin chocolate chip|pudding|1 muffin=420
-Muffin bran|pudding|1 muffin=300
-Sponge cake plain|pudding|1 slice=180
 Date cake|pudding|1 slice=260
 Sfouf semolina cake|pudding|1 piece=190
 Sfouf with tahini|pudding|1 piece=180
@@ -1060,10 +980,7 @@ Knefeh bi jibneh in bread|bread|1 sandwich=550
 Namoura|pudding|1 piece=220
 Basbousa|pudding|1 piece=250
 Lokum|choco|1 piece=45
-Profiterole|pudding|3 pieces=240
-Pancake plain|bread|1 pancake=95
 Waffle with chocolate and banana|bread|1 waffle=420
-Crepe with cheese and ham|bread|1 crepe=340
 Crepe with fruit|bread|1 crepe=250
 Apple pie slice|pudding|1 slice=300
 ## Pantry, spices and extras
@@ -1074,7 +991,6 @@ Jam strawberry|jar|1 tbsp=50
 Jam apricot|jar|1 tbsp=50
 Fig jam|jar|1 tbsp=50
 Orange marmalade|jar|1 tbsp=50
-Tahini plain|jar|1 tbsp=90
 Tahini and grape molasses|jar|1 tbsp=85
 Peanut butter natural|jar|1 tbsp=95
 Sunflower seed butter|jar|1 tbsp=93
@@ -1091,14 +1007,12 @@ Pesto basil|jar|1 tbsp=80
 Tomato passata|jar|1/2 cup=45
 Marinara sauce|jar|1/2 cup=70
 Bechamel sauce|jar|1/4 cup=90
-Salsa fresh|jar|2 tbsp=10
 Baba ganoush|jar|2 tbsp=55
 Hummus beiruty|hummus|2 tbsp=60
 Double cream cheese|cheese|30 g=95
 Feta light|cheese|30 g=60
 Halloumi light|cheese|30 g=70
 Cream cheese triangle|cheese|1 triangle=35
-Processed cheese slice|cheese|1 slice=60
 Mixed herbs dried|leaf|1 tsp=3
 Zaatar mix|jar|1 tsp=8
 Cinnamon|jar|1 tsp=6
@@ -1109,9 +1023,7 @@ Baking powder|jar|1 tsp=2
 Yeast dry|jar|1 tsp=12
 Flax seeds ground|nuts|1 tbsp=37
 Psyllium husk|nuts|1 tsp=15
-Whey protein powder|jar|1 scoop=120
 Casein protein powder|jar|1 scoop=120
-Plant protein powder|jar|1 scoop=110
 Creatine|jar|1 scoop=0
 Brewer's yeast|jar|1 tbsp=25
 Oat bran|bowl|2 tbsp=30

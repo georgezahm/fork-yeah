@@ -2,7 +2,7 @@
    python3 tools/build.py           -> index.html and icons/ in the repo root (public, no built-in plan)
    python3 tools/build.py --with-plan private/plan.json -> build/index.html (single file with a built-in plan)
 """
-import json, base64, io, os, sys
+import re, json, base64, io, os, sys
 from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
@@ -27,18 +27,26 @@ def logo_png(size, pad=0.0, rounded=False):
 def png_bytes(im):
     b = io.BytesIO(); im.save(b, 'PNG', optimize=True); return b.getvalue()
 
+STOP = {'and', 'with', 'the', 'a', 'of', 'fresh', 'plain'}
+def norm_name(n):
+    # one key for near-duplicates: 'Dried figs' = 'Fig dried', 'Tahini sauce (tarator)' = 'Tahini sauce'
+    n = re.sub(r'\(.*?\)', '', n.lower())
+    n = re.sub(r'[^a-z0-9 ]', ' ', n)
+    return ' '.join(sorted(w.rstrip('s') for w in n.split() if w not in STOP))
+
 def foods_json():
     out, seen = [], set()
     lines = []
-    for fn in ('foods.txt', 'foods2.txt', 'foods3.txt', 'foods4.txt'):
+    for fn in ('foods.txt', 'foods2.txt', 'foods3.txt', 'foods4.txt', 'foods5.txt'):
         p = os.path.join(ROOT, 'tools', fn)
         if os.path.exists(p): lines += open(p, encoding='utf-8').read().splitlines()
     for l in lines:
         l = l.strip()
         if not l or l.startswith('#'): continue
         name, icon, por = l.split('|')
-        if name.lower() in seen: continue
-        seen.add(name.lower())
+        key = norm_name(name)
+        if key in seen: continue
+        seen.add(key)
         for p in por.split(';'):
             lab, k = p.rsplit('=', 1)
             out.append([name + ' (' + lab + ')', int(k), icon])

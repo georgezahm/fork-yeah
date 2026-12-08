@@ -51,7 +51,7 @@ Rocca salad|leaf|1 plate=150
 Grape leaves (warak enab) veggie|leaf|5 pieces=180;10 pieces=360
 Grape leaves with meat|leaf|5 pieces=250
 Stuffed zucchini (kousa mehshi)|cucumber|2 pieces=320
-Mjadara|lentils|1 cup=330;1 plate=500
+Mujadara|lentils|1 cup=330;1 plate=500
 Mdardara|lentils|1 cup=350
 Lentil soup|lentils|1 bowl=230
 Foul medammas|lentils|1 cup=300;1 plate=450
@@ -787,7 +787,7 @@ Labneh balls in oil|bowl|3=210
 Zaatar salad|leaf|1 cup=120
 Moghrabieh|rice|1 plate=700
 Kebbe arnabieh|meat|1 bowl=600
-Mujaddara salad|lentils|1 cup=280
+Mujadara salad|lentils|1 cup=280
 Ka3ak asrouni|bread|1=280
 Mankoushe veggie|bread|1=480
 Chicken fatayer|bread|1=180
