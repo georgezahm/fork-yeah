@@ -2575,11 +2575,29 @@ function openLabel() {
 // Offline text reader (Tesseract.js, bundled in vendor/tesseract). Loaded only when a label photo is used.
 let ocrP = null;
 function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+// The English reading data goes into the reader's own cache first. Hosts that can't serve a .traineddata file get a text copy instead.
+function idbKV(mode, key, val) {
+  return new Promise((ok, no) => {
+    const rq = indexedDB.open('keyval-store');
+    rq.onupgradeneeded = () => rq.result.createObjectStore('keyval');
+    rq.onerror = () => no(rq.error);
+    rq.onsuccess = () => { const db = rq.result; const tx = db.transaction('keyval', mode === 'get' ? 'readonly' : 'readwrite'); const st = tx.objectStore('keyval'); const r = mode === 'get' ? st.get(key) : st.put(val, key); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); };
+  });
+}
+async function ocrLangReady(base) {
+  const key = 'shawki-ocr/eng.traineddata';
+  try { if (await idbKV('get', key)) return; } catch (e) { return; }
+  let res = await fetch(base + 'lang-data/eng.traineddata').catch(() => null), bytes = null;
+  if (res && res.ok) bytes = new Uint8Array(await res.arrayBuffer());
+  else { res = await fetch(base + 'lang-data/eng.traineddata.b64.txt').catch(() => null); if (res && res.ok) { const bin = atob((await res.text()).trim()); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); } }
+  if (bytes && bytes.length > 100000) try { await idbKV('put', key, bytes); } catch (e) { }
+}
 function ocrWorker() {
   if (ocrP) return ocrP;
   const base = new URL('vendor/tesseract/', location.href).href;
   ocrP = (window.Tesseract ? Promise.resolve() : loadScript(base + 'dist/tesseract.min.js'))
-    .then(() => window.Tesseract.createWorker('eng', 1, { workerPath: base + 'dist/worker.min.js', corePath: base + 'core/', langPath: base + 'lang-data/', gzip: false, cacheMethod: 'none' }))
+    .then(() => ocrLangReady(base))
+    .then(() => window.Tesseract.createWorker('eng', 1, { workerPath: base + 'dist/worker.min.js', corePath: base + 'core/', langPath: base + 'lang-data/', cachePath: 'shawki-ocr', gzip: false }))
     .catch(e => { ocrP = null; throw e; });
   return ocrP;
 }
