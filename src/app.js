@@ -1823,10 +1823,10 @@ window.addEventListener('popstate', () => {
 });
 window.addEventListener('hashchange', () => { if (readStepsHash()) { render(); return; } const h = location.hash.slice(1); if (TABS.some(x => x[0] === h) && h !== ui.tab) { ui.tab = h; render(); } });
 
-/* ---------- weekly prices (data/prices.json, updated by a GitHub job on Sundays) ---------- */
+/* ---------- prices (data/prices.json, made from the price sheet tools/prices.csv) ---------- */
 function applyPrices(pj) {
   if (!pj || !pj.items) return;
-  CANON.forEach(c => { const v = pj.items[c.id]; if (!v || !c.buy) return; if (v.perKg && c.buy.t === 'kg') c.buy.perKg = v.perKg; if (v.price && c.buy.t !== 'kg') c.buy.price = v.price; });
+  CANON.forEach(c => { const v = pj.items[c.id]; if (!v) return; if (!c.buy) { if (!v.t) return; c.buy = v.t === 'kg' ? { t: 'kg', perKg: v.perKg, step: 250 } : { t: v.t, price: v.price, size: v.size, uses: 1 }; if (!c.buy.size) delete c.buy.size; return; } if (v.perKg && c.buy.t === 'kg') c.buy.perKg = v.perKg; if (v.price && c.buy.t !== 'kg') c.buy.price = v.price; if (v.size && c.buy.t !== 'kg') c.buy.size = v.size; });
   if (pj.date) PRICE_SOURCE.date = pj.date;
 }
 applyPrices(store.get('prices', null));

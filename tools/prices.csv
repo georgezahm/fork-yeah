@@ -1,0 +1,92 @@
+updated,2026-11-29,store,La Valeur Mazraat Yachouh,currency,USD,
+id,item,category,sold_as,size,price_usd,note
+chicken,Chicken breast,protein,kg,1 kg,10.6,
+turkey,Turkey breast slices,protein,pack,200,8.99,
+minced,Lean minced meat,protein,kg,1 kg,10,
+beef,Lean beef,protein,kg,1 kg,11,
+salmon,Salmon,protein,,,,not priced yet
+tuna,Tuna in water,protein,,,,not priced yet
+fish,White fish,protein,,,,not priced yet
+shrimp,Shrimp,protein,,,,not priced yet
+eggs,Eggs,protein,count,6,1.44,
+greek,Plain Greek yogurt,dairy,pack,170,1.41,
+yogurt,Plain low-fat yogurt (laban),dairy,pack,1000,2.57,
+labneh,Labneh,dairy,pack,450,3.16,
+halloumi,Light halloumi,dairy,pack,200,3.41,
+akkawi,Light akkawi,dairy,pack,200,3.07,
+feta,Feta cheese,dairy,pack,400,2.7,
+mozzarella,Light mozzarella,dairy,pack,200,2.52,
+cottage,Low-fat cottage cheese,dairy,,,,not priced yet
+cheese,Light cheese slices,dairy,,,,not priced yet
+tortilla,Tortilla or oat bread,grains,pack,340,1.84,
+bun,Burger buns,grains,,,,not priced yet
+toast,Whole-grain toast,grains,,,,not priced yet
+bread,"Whole-wheat bread (abaa, pita)",grains,pack,450,1.5,
+ricecake,Plain rice cakes,grains,,,,not priced yet
+rice,Rice,grains,pack,1000,1.47,
+quinoa,Quinoa,grains,pack,500,4.63,
+pasta,Whole-wheat pasta,grains,pack,500,2.32,
+bulgur,Burghul,grains,pack,900,1.32,
+potato,Potatoes,grains,kg,1 kg,1.56,
+mjadara,Mujadara (lentils and rice or burghul),legumes,,,,not priced yet
+lentils,Lentils,legumes,pack,900,1.66,
+foul,Fava beans (foul),legumes,,,,not priced yet
+chickpeas,Chickpeas,legumes,pack,900,2.01,
+hummus,Hummus,legumes,pack,400,1.52,
+whitebeans,White beans (fasolia),legumes,pack,1000,2.5,
+peas,Peas (bazella),legumes,kg,1 kg,3.34,
+edamame,Edamame,legumes,,,,not priced yet
+termous,Termous,legumes,,,,not priced yet
+tomsauce,Tomato sauce,pantry,,,,not priced yet
+salad,Lettuce and salad greens,veg,piece,,1.28,
+cucumber,Cucumbers,veg,kg,1 kg,1.96,
+tomato,Tomatoes,veg,kg,1 kg,2.38,
+carrot,Carrots,veg,kg,1 kg,1.12,
+onion,Onions,veg,kg,1 kg,1.22,
+garlic,Garlic,veg,piece,,2.23,
+zucchini,Zucchini,veg,kg,1 kg,2.28,
+pepper,Bell peppers,veg,kg,1 kg,3.48,
+broccoli,Broccoli,veg,kg,1 kg,3.34,
+spinach,Spinach,veg,kg,1 kg,2.22,
+mushrooms,Mushrooms,veg,pack,200,1.9,
+kale,Kale,veg,piece,,1.11,
+mloukhieh,Mloukhieh,veg,,,,not priced yet
+herbs,Parsley and mint,veg,,,,not priced yet
+radish,Radishes,veg,,,,not priced yet
+lemon,Lemons,veg,kg,1 kg,1.42,
+avocado,Avocado,veg,kg,1 kg,4.88,
+warak,Vine leaves (warak inab),veg,,,,not priced yet
+vegmix,Mixed vegetables,veg,,,,not priced yet
+cranberries,Dried cranberries,fruit,,,,not priced yet
+berries,Berries,fruit,pack,125,5.3,
+banana,Bananas,fruit,kg,1 kg,0.9,
+apple,Apples,fruit,kg,1 kg,2.42,
+orange,Oranges,fruit,kg,1 kg,1.6,
+clementine,Clementines,fruit,kg,1 kg,1.68,
+dates,Dates,fruit,kg,1 kg,1.26,
+fruitany,Fruit of your choice,fruit,,,,not priced yet
+almonds,Almonds,nuts,pack,100,4.39,
+walnuts,Walnuts,nuts,pack,200,2.69,
+mixednuts,Mixed nuts,nuts,pack,35,0.76,
+pb,Peanut butter,nuts,,,,not priced yet
+seeds,Mixed seeds,nuts,,,,not priced yet
+oil,Olive oil,nuts,pack,500,7.38,
+olives,Olives,nuts,pack,500,0.56,
+pesto,Pesto,pantry,,,,not priced yet
+zaatar,Za’atar,pantry,,,,not priced yet
+sumac,Sumac,pantry,pack,50,1.84,
+mustard,Mustard,pantry,,,,not priced yet
+ketchup,Ketchup,pantry,,,,not priced yet
+salsa,Salsa,pantry,,,,not priced yet
+pickles,Pickles,pantry,,,,not priced yet
+balsamic,Balsamic vinegar,pantry,,,,not priced yet
+darkchoc,Dark chocolate,treats,each,,1.71,
+chocoprince,Choco Prince,treats,count,6,2.47,
+cadbury,Cadbury snack,treats,each,,0.81,
+tarbouch,Tarbouch,treats,,,,not priced yet
+popcorn,Popcorn,treats,,,,not priced yet
+lightpops,Light ice pops,treats,,,,not priced yet
+grapeful,Grapeful protein bar,treats,,,,not priced yet
+pudding,Pudding (Ehrmann),treats,each,,2.99,
+puffs,Protein puffs,treats,,,,not priced yet
+cake,Homemade plain cake,treats,,,,not priced yet

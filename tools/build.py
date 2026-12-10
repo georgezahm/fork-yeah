@@ -80,3 +80,6 @@ if __name__ == '__main__':
         logo_png(512, pad=0.12).save(os.path.join(site, 'icons', 'maskable-512.png'))
         logo_png(180).convert('RGB').save(os.path.join(site, 'icons', 'apple-touch-icon.png'))
         print('index.html')
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import prices_to_json
+        print('prices.json:', prices_to_json.convert(), 'items')
