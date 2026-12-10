@@ -584,14 +584,12 @@ function renderWelcome() {
     '<form data-form="signup" class="stack" style="gap:2px">' +
     '<label class="field"><span>' + esc(t('welcomeName')) + '</span><input class="inp" id="wName" autocomplete="given-name" placeholder="' + esc(t('namePh')) + '" value="' + esc(st.name) + '" required maxlength="40"></label>' +
     '<label class="field"><span>' + esc(t('calLabel')) + '</span><select class="inp" id="wCal">' + opts + '</select></label><p class="tiny muted b" style="margin:4px 0 0">' + esc(t('calHelp')) + '</p>' +
-    '<label class="checkrow" style="margin:12px 0 0"><input type="checkbox" id="w18" required> ' + esc(t('age18')) + '</label>' +
     '<p class="note info">' + esc(t('healthNote')) + '</p>' +
     '<button class="btn pri block" type="submit" id="wGo" style="margin-top:10px">' + esc(t('startBtn')) + '</button></form>' +
     (!storageOK ? '<p class="note bad">' + esc(t('storageOff')) + '</p>' : '') + '</main>';
 }
 function submitSignup() {
   const st = S.settings;
-  const a18 = $('#w18'); if (a18 && !a18.checked) { a18.focus(); return; }
   st.name = ($('#wName').value || '').trim().slice(0, 40);
   st.target = Number($('#wCal').value) || 1500;
   st.start = today(); st.onboarded = true; st.activePlan = null;
