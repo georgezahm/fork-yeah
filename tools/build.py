@@ -12,7 +12,7 @@ LOGO_INNER = open(os.path.join(ROOT, 'tools', 'logo-inner.svg'), encoding='utf-8
 
 def logo_svg(rx=36, pad=0.0):
     k = 1 - 2 * pad; off = 160 * pad
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="%s" fill="#D2572B"/>'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="%s" fill="#F24E12"/>'
             '<g transform="translate(%.2f %.2f) scale(%.4f)">%s</g></svg>') % (rx, off, off, k, LOGO_INNER)
 
 def logo_png(size, pad=0.0, rounded=False):
@@ -58,8 +58,11 @@ def build(plan_json, pwa):
     h = rd(os.path.join(SRC, 'shell.html'))
     h = h.replace('/*ICON_SVG*/', svgu)
     h = h.replace('/*ICON_PNG*/', 'icons/apple-touch-icon.png' if pwa else 'data:image/png;base64,' + base64.b64encode(png_bytes(logo_png(180))).decode())
-    for ph, f in [('/*PARSER*/', 'parser.js'), ('/*DATA*/', 'data.js'), ('/*ICONS*/', 'icons.js'), ('/*I18N*/', 'i18n.js'), ('/*APP*/', 'app.js')]:
-        h = h.replace(ph, rd(os.path.join(SRC, f)).replace('</script', '<\\/script'))
+    for ph, f in [('/*PARSER*/', 'parser.js'), ('/*DATA*/', 'data.js'), ('/*ICONS*/', 'icons.js'), ('/*I18N*/', 'i18n.js'), ('/*APP*/', ['app.js', 'v3.js'])]:
+        src = rd(os.path.join(SRC, f[0])) if isinstance(f, list) else rd(os.path.join(SRC, f))
+        if isinstance(f, list):  # v3.js goes inside app.js's strict block, just before its closing brace
+            k = src.rstrip().rfind('}'); src = src[:k] + '\n' + rd(os.path.join(SRC, f[1])) + '\n' + src[k:]
+        h = h.replace(ph, src.replace('</script', '<\\/script'))
     h = h.replace('/*PLAN*/', plan_json).replace('/*FOODS*/', foods_json())
     h = h.replace('/*PWA_HEAD*/', '<link rel="manifest" href="manifest.webmanifest">' if pwa else '')
     h = h.replace('/*PWA_BODY*/', "<script>if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>" if pwa else '')

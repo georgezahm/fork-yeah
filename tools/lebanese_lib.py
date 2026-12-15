@@ -70,6 +70,38 @@ K = {
     'tomonion_hcup': 30, # cooked tomato and onion, 1/2 cup
     'daqqus_qcup': 15,   # daqqus tomato sauce, 1/4 cup
     'labandrink_cup': 98, # low-fat laban drink, 1 cup (Gulf)
+    'pasta_hcup': 110,   # cooked pasta, 1/2 cup (221 per cup)
+    'tuna_10g': 11.6,    # tuna in water, 10 g (99 per 85 g)
+    'parmesan_tbsp': 21,
+    'salmon_10g': 20.6,  # salmon, cooked, 10 g (206 per 100 g)
+    'tofu_10g': 14.4,    # firm tofu, 10 g
+    'broccoli_cup': 55,  # broccoli and peppers, cooked, 1 cup
+    'soy_tbsp': 9,
+    'blackbeans_qcup': 57, # black beans, cooked, 1/4 cup
+    'kidney_qcup': 56,   # kidney beans, cooked, 1/4 cup
+    'tortilla': 57,      # 1 medium corn tortilla
+    'salsa_qcup': 20,
+    'avocado_8th': 40,   # 1/8 avocado
+    'feta_10g': 26.3,    # feta, 10 g
+    'plantain_qtr': 52,  # boiled plantain, 1/4
+    'oats_10g': 39,      # oats, dry, 10 g
+    'milk_cup': 102,     # low-fat milk, 1 cup
+    'banana_half': 53,
+    'greekyog_170': 100, # plain non-fat Greek yogurt, 170 g
+    'blueberry_hcup': 42,
+    'almond': 6.9,       # 1 almond
+    'honey_tsp': 21,
+    'wwbread_slice': 81, # whole-wheat bread, 1 slice
+    'lettuce_cup': 8,
+    'tomato': 22,        # 1 medium tomato
+    'corn_qcup': 39,
+    'redlentil_qcup': 57, # cooked red lentils, 1/4 cup
+    'potato_50g_b': 44,
+    'cherrytom_hcup': 13,
+    'cucumber_small': 6,
+    'yogmarinade': 19,   # 2 tbsp yogurt marinade
+    'eggwhite': 17,
+    'potato_50': 44,
     'sumac': 0, 'herbs': 0, 'lemon': 0, 'garlic': 0, 'spices': 0,
 }
 
@@ -380,6 +412,173 @@ DISHES = {
  ],
 }
 
+# World kitchens (Hala's doc, USDA FDC per-ingredient values). Halal by default.
+WORLD = {
+ 'breakfast': [
+  ('w-menemen', 'Menemen', '15 min', [
+     ('Eggs', 'egg', 2, cnt('egg'), None),
+     ('Tomato and pepper', 'veg_cup', 1, plain('1 cup'), None),
+     ('Olive oil', 'oil_tsp', 1, tsp, None),
+     ('Whole-wheat bread', 'wwbread_slice', 1, lambda a: q(a) + (' slices' if a > 1 else ' slice'), (0.5, 3, 0.5)),
+   ], 'Soften the pepper in the oil, add the chopped tomato and cook until saucy. Stir in the eggs gently until just set.', 'Use ripe tomatoes for the sweetest taste.'),
+  ('w-huevos', 'Egg and black bean tacos', '10 min', [
+     ('Corn tortillas', 'tortilla', 2, lambda a: q(a) + (' tortillas' if a > 1 else ' tortilla'), (1, 3, 1)),
+     ('Eggs', 'egg', 2, cnt('egg'), (1, 3, 1)),
+     ('Black beans, cooked', 'blackbeans_qcup', 1, cup, None),
+     ('Salsa', 'salsa_qcup', 1, plain('¼ cup'), None),
+   ], 'Warm the tortillas in a dry pan. Scramble the eggs, warm the beans and fill the tortillas. Top with salsa.', None),
+  ('w-oats', 'Oatmeal with milk and banana', '5 min', [
+     ('Oats', 'oats_10g', 4, grams, (3, 6, 1)),
+     ('Low-fat milk', 'milk_cup', 1, plain('1 cup'), None),
+     ('Banana', 'banana_half', 1, plain('½'), None),
+   ], 'Simmer the oats in the milk for 4 minutes, stirring. Top with sliced banana.', None),
+  ('w-greekyog', 'Greek yogurt with berries and almonds', '2 min', [
+     ('Plain non-fat Greek yogurt', 'greekyog_170', 1, plain('170 g'), None),
+     ('Blueberries', 'blueberry_hcup', 1, plain('½ cup'), None),
+     ('Almonds', 'almond', 10, lambda a: str(int(a)) + ' almonds', (5, 20, 1)),
+     ('Honey', 'honey_tsp', 1, tsp, (0, 1, 1)),
+   ], None, None),
+  ('w-eggtoast', 'Eggs on toast with avocado', '8 min', [
+     ('Eggs', 'egg', 2, cnt('egg'), None),
+     ('Whole-wheat toast', 'wwbread_slice', 1, lambda a: q(a) + (' slices' if a > 1 else ' slice'), (1, 2, 1)),
+     ('Avocado', 'avocado_8th', 2, lambda a: {1: '⅛', 2: '¼', 3: '⅜', 4: '½'}.get(int(a), '¼'), (1, 4, 1)),
+     ('Tomato slices', 'tomato', 0.5, plain('½ tomato'), None),
+   ], None, None),
+ ],
+ 'lunch': [
+  ('w-greeksalad', 'Greek salad with chicken', '10 min', [
+     ('Chicken breast, grilled', 'chicken_10g', 10, grams, (6, 16, 1)),
+     ('Tomato and cucumber', 'veg_cup', 2, plain('2 cups'), None),
+     ('Feta', 'feta_10g', 3, grams, (1, 3, 1)),
+     ('Olives', 'olives5', 1, plain('5'), None),
+     ('Olive oil', 'oil_tsp', 2, tsp, (1, 2, 1)),
+   ], 'Chop the tomato and cucumber, add the olives and feta, dress with the oil and oregano, and top with sliced grilled chicken.', None),
+  ('w-pastatuna', 'Pasta al pomodoro with tuna', '15 min', [
+     ('Pasta, cooked', 'pasta_qcup', 4, cup, (2, 6, 1)),
+     ('Tomato sauce', 'tomsauce_hcup', 1, plain('½ cup'), None),
+     ('Tuna in water', 'tuna_10g', 8.5, lambda a: str(int(a * 10)) + ' g', None),
+     ('Olive oil', 'oil_tsp', 1, tsp, None),
+     ('Parmesan', 'parmesan_tbsp', 1, tbsp, None),
+   ], 'Warm the sauce with the oil, stir in the drained tuna and the cooked pasta, and finish with parmesan.', None),
+  ('w-mercimek', 'Red lentil soup (mercimek)', '30 min', [
+     ('Red lentils, cooked', 'redlentil_qcup', 3, cup, (2, 5, 1)),
+     ('Onion', 'onion_qcup', 1, plain('¼ cup'), None),
+     ('Carrot', 'carrot_hcup', 0.65, plain('¼ cup'), None),
+     ('Olive oil', 'oil_tsp', 1, tsp, None),
+     ('Whole-wheat bread', 'wwbread_slice', 1, lambda a: q(a) + (' slices' if a > 1 else ' slice'), (0, 2, 1)),
+   ], 'Soften the onion and carrot in the oil, add the lentils and water and simmer for 20 minutes. Blend smooth and serve with lemon.', None),
+  ('w-koobideh', 'Kabab koobideh with rice', '25 min', [
+     ('Lean minced beef, grilled', 'beef_10g', 10, grams, (7, 14, 1)),
+     ('Rice, cooked', 'rice_qcup', 2, cup, (1, 4, 1)),
+     ('Grilled tomato', 'tomato', 1, plain('1'), None),
+     ('Salad with lemon', 'salad_2cup', 1, plain('2 cups'), None),
+   ], 'Mix the beef with grated onion and pepper, press onto skewers and grill. Serve with rice and grilled tomato.', None),
+  ('w-dal', 'Dal with rice', '30 min', [
+     ('Lentils, cooked', 'lentil_qcup', 4, cup, (2, 5, 1)),
+     ('Onion', 'onion_qcup', 1, plain('¼ cup'), None),
+     ('Tomato', 'tomsauce_hcup', 1, plain('½ cup'), None),
+     ('Oil', 'oil_tsp', 1, tsp, None),
+     ('Rice, cooked', 'rice_qcup', 2, cup, (1, 3, 1)),
+   ], 'Cook the onion in the oil with cumin and turmeric, add tomato and the lentils, and simmer until thick. Serve with rice.', None),
+  ('w-stirfry', 'Chicken and vegetable stir-fry with rice', '20 min', [
+     ('Chicken breast', 'chicken_10g', 10, grams, (7, 14, 1)),
+     ('Broccoli and peppers', 'broccoli_cup', 1, plain('1 cup'), None),
+     ('Oil', 'oil_tsp', 2, tsp, (1, 2, 1)),
+     ('Soy sauce', 'soy_tbsp', 1, tbsp, None),
+     ('Rice, cooked', 'rice_qcup', 2.67, lambda a: '⅔ cup' if a > 2.5 else cup(a), (2, 3, 1)),
+   ], 'Stir-fry the chicken in hot oil, add the vegetables and soy sauce and toss for 3 minutes. Serve over rice.', None),
+  ('w-salmonbowl', 'Salmon rice bowl', '15 min', [
+     ('Salmon, cooked', 'salmon_10g', 10, grams, (7, 13, 1)),
+     ('Rice, cooked', 'rice_qcup', 2, cup, (1, 3, 1)),
+     ('Cucumber', 'cucumber_small', 1, plain('½'), None),
+     ('Soy sauce', 'soy_tbsp', 1, tbsp, None),
+   ], 'Bake or pan-sear the salmon, flake it over the rice and add sliced cucumber and soy sauce.', None),
+  ('w-burrito', 'Chicken burrito bowl', '20 min', [
+     ('Chicken breast, grilled', 'chicken_10g', 10, grams, (6, 13, 1)),
+     ('Black beans, cooked', 'blackbeans_qcup', 2, cup, (1, 2, 1)),
+     ('Rice, cooked', 'rice_qcup', 2, cup, (0, 3, 1)),
+     ('Salsa', 'salsa_qcup', 1, plain('¼ cup'), None),
+     ('Avocado', 'avocado_8th', 2, lambda a: {1: '⅛', 2: '¼'}.get(int(a), '¼'), (1, 2, 1)),
+     ('Lettuce', 'lettuce_cup', 1, plain('1 cup'), None),
+   ], 'Layer rice, beans, lettuce and sliced chicken in a bowl. Top with salsa and avocado.', None),
+  ('w-sandwich', 'Chicken and avocado sandwich', '5 min', [
+     ('Whole-wheat bread', 'wwbread_slice', 2, lambda a: q(a) + (' slices' if a > 1 else ' slice'), (1, 2, 1)),
+     ('Chicken breast, cooked', 'chicken_10g', 8, grams, (6, 12, 1)),
+     ('Avocado', 'avocado_8th', 2, lambda a: {1: '⅛', 2: '¼'}.get(int(a), '¼'), None),
+     ('Lettuce and tomato', 'lettuce_cup', 1.6, plain('a few slices'), None),
+   ], None, None),
+  ('w-jollof', 'Jollof rice with chicken', '40 min', [
+     ('Rice, cooked', 'rice_qcup', 2.67, lambda a: '⅔ cup' if a > 2.5 else cup(a), (2, 4, 1)),
+     ('Tomato sauce', 'tomsauce_hcup', 1, plain('½ cup'), None),
+     ('Onion', 'onion_qcup', 1, plain('¼ cup'), None),
+     ('Oil', 'oil_tsp', 2, tsp, (1, 2, 1)),
+     ('Chicken breast', 'chicken_10g', 10, grams, (7, 13, 1)),
+   ], 'Cook the onion in the oil, add tomato sauce and spices, stir in the rice and water and simmer until soft. Serve with grilled chicken.', None),
+  ('w-misirwot', 'Misir wot', '30 min', [
+     ('Red lentils, cooked', 'redlentil_qcup', 3, cup, (2, 5, 1)),
+     ('Onion', 'onion_qcup', 1, plain('¼ cup'), None),
+     ('Oil', 'oil_tsp', 2, tsp, (1, 2, 1)),
+     ('Rice, cooked', 'rice_qcup', 2, cup, (1, 3, 1)),
+   ], 'Cook the onion slowly in the oil with berbere spice, add the lentils and water and simmer until thick. Serve with rice.', None),
+ ],
+ 'dinner': [
+  ('w-salmonpot', 'Baked salmon with potato and green beans', '30 min', [
+     ('Salmon, baked', 'salmon_10g', 12, grams, (8, 14, 1)),
+     ('Potato, baked', 'potato_50g', 3, lambda a: str(int(a * 50)) + ' g', (1, 4, 1)),
+     ('Green beans', 'greenbeans_cup', 1, plain('1 cup'), None),
+     ('Olive oil', 'oil_tsp', 1, tsp, None),
+   ], 'Bake the salmon and sliced potato at 200°C for 20 minutes. Steam the green beans and drizzle everything with the oil.', None),
+  ('w-cacciatora', 'Chicken alla cacciatora with pasta', '35 min', [
+     ('Chicken breast', 'chicken_10g', 12, grams, (8, 14, 1)),
+     ('Tomato sauce', 'tomsauce_hcup', 1, plain('½ cup'), None),
+     ('Olives', 'olives5', 1, plain('5'), None),
+     ('Olive oil', 'oil_tsp', 1, tsp, None),
+     ('Pasta, cooked', 'pasta_qcup', 2, cup, (0, 4, 1)),
+   ], 'Brown the chicken in the oil, add tomato sauce, olives and herbs and simmer for 20 minutes. Serve with pasta.', None),
+  ('w-ghormeh', 'Ghormeh sabzi with rice', '60 min', [
+     ('Lean beef', 'beef_10g', 8, grams, (6, 10, 1)),
+     ('Kidney beans, cooked', 'kidney_qcup', 1, cup, None),
+     ('Herbs and onion', 'onion_qcup', 1, plain('1 cup'), None),
+     ('Oil', 'oil_tsp', 2, tsp, (1, 2, 1)),
+     ('Rice, cooked', 'rice_qcup', 2, cup, (1, 3, 1)),
+   ], 'Fry the herbs and onion in the oil, add the beef, dried lime and water and simmer slowly. Add the beans for the last 20 minutes. Serve with rice.', None),
+  ('w-tikka', 'Chicken tikka with rice and raita', '30 min', [
+     ('Chicken breast', 'chicken_10g', 12, grams, (8, 14, 1)),
+     ('Yogurt marinade', 'yogmarinade', 1, plain('2 tbsp'), None),
+     ('Rice, cooked', 'rice_qcup', 2, cup, (0, 3, 1)),
+     ('Raita (yogurt and cucumber)', 'yogurt_qcup', 1, plain('¼ cup'), None),
+   ], 'Marinate the chicken in yogurt and tikka spices, then grill or bake until charred. Serve with rice and raita.', None),
+  ('w-tofu', 'Tofu and vegetable stir-fry', '20 min', [
+     ('Firm tofu', 'tofu_10g', 15, grams, (10, 20, 1)),
+     ('Broccoli and peppers', 'broccoli_cup', 1, plain('1 cup'), None),
+     ('Oil', 'oil_tsp', 1, tsp, None),
+     ('Soy sauce', 'soy_tbsp', 1, tbsp, None),
+     ('Rice, cooked', 'rice_qcup', 2, cup, (0, 3, 1)),
+   ], 'Press and cube the tofu, sear it in the oil, add the vegetables and soy sauce and toss. Serve with rice.', None),
+  ('w-chixsalad', 'Grilled chicken salad', '15 min', [
+     ('Chicken breast, grilled', 'chicken_10g', 12, grams, (8, 16, 1)),
+     ('Lettuce', 'lettuce_cup', 2, plain('2 cups'), None),
+     ('Cherry tomatoes', 'cherrytom_hcup', 1, plain('½ cup'), None),
+     ('Corn', 'corn_qcup', 1, cup, (0, 2, 1)),
+     ('Olive oil', 'oil_tsp', 2, tsp, (1, 2, 1)),
+   ], None, None),
+  ('w-fishplantain', 'Grilled fish with boiled plantain', '25 min', [
+     ('White fish, grilled', 'fish_10g', 12, grams, (8, 16, 1)),
+     ('Boiled plantain', 'plantain_qtr', 2, lambda a: {1: '¼', 2: '½', 3: '¾'}.get(int(a), '½'), (1, 3, 1)),
+     ('Tomato and onion salad', 'veg_cup', 1, plain('1 cup'), None),
+     ('Oil', 'oil_tsp', 1, tsp, None),
+   ], 'Season and grill the fish. Boil the plantain in salted water until tender and serve with the salad.', None),
+ ],
+}
+WORLD_AR = {'w-menemen': 'منمن', 'w-huevos': 'تاكو بالبيض والفاصوليا السوداء', 'w-oats': 'شوفان بالحليب والموز', 'w-greekyog': 'زبادي يوناني بالتوت واللوز', 'w-eggtoast': 'بيض على توست مع أفوكادو',
+ 'w-greeksalad': 'سلطة يونانية بالدجاج', 'w-pastatuna': 'معكرونة بصلصة الطماطم والتونة', 'w-mercimek': 'شوربة عدس أحمر', 'w-koobideh': 'كباب كوبيده مع أرز', 'w-dal': 'دال مع أرز', 'w-stirfry': 'دجاج سوتيه بالخضار مع أرز',
+ 'w-salmonbowl': 'وعاء أرز بالسلمون', 'w-burrito': 'وعاء بوريتو بالدجاج', 'w-sandwich': 'ساندويتش دجاج وأفوكادو', 'w-jollof': 'أرز جولوف بالدجاج', 'w-misirwot': 'مسر وات',
+ 'w-salmonpot': 'سلمون بالفرن مع بطاطا وفاصوليا خضراء', 'w-cacciatora': 'دجاج كاتشياتورا مع معكرونة', 'w-ghormeh': 'قورمه سبزي مع أرز', 'w-tikka': 'دجاج تكا مع أرز ورايتا', 'w-tofu': 'توفو سوتيه بالخضار', 'w-chixsalad': 'سلطة دجاج مشوي', 'w-fishplantain': 'سمك مشوي مع موز الجنة'}
+WORLD_KT = {'w-menemen': 'turkish', 'w-mercimek': 'turkish', 'w-huevos': 'latin', 'w-burrito': 'latin', 'w-oats': 'breakfasts', 'w-greekyog': 'breakfasts', 'w-eggtoast': 'breakfasts',
+ 'w-greeksalad': 'med', 'w-salmonpot': 'med', 'w-pastatuna': 'italian', 'w-cacciatora': 'italian', 'w-koobideh': 'persian', 'w-ghormeh': 'persian', 'w-dal': 'indian', 'w-tikka': 'indian',
+ 'w-stirfry': 'eastasian', 'w-tofu': 'eastasian', 'w-salmonbowl': 'eastasian', 'w-sandwich': 'american', 'w-chixsalad': 'american', 'w-jollof': 'african', 'w-fishplantain': 'african', 'w-misirwot': 'african'}
+for _g, _v in WORLD.items(): DISHES[_g].extend(_v)
+
 AR = {
  'lb-foul': 'فول مدمّس', 'lb-labneh': 'صحن لبنة وزعتر', 'lb-bayd': 'بيض بالطماطم', 'lb-halloumi': 'فطور حلوم مشوي', 'lb-fatteh': 'فتّة حمّص خفيفة', 'lb-manoushe': 'منقوشة زعتر',
  'lb-taouk': 'شيش طاووق مع فتوش', 'lb-loubieh': 'لوبية بزيت مع زبادي', 'lb-samkeh': 'سمكة حرّة', 'lb-adas': 'شوربة عدس مع فتوش', 'lb-moghrabieh': 'مغربية بالدجاج', 'lb-kafta': 'كفتة بالصينية', 'lb-sheikh': 'شيخ المحشي', 'lb-sbanekh': 'يخنة سبانخ', 'lb-mujaddara': 'مجدّرة مع سلطة',
@@ -388,9 +587,10 @@ AR = {
  'ar-balaleet': 'بلاليط', 'ar-shakshuka': 'شكشوكة', 'ar-kabsa': 'كبسة دجاج', 'ar-machboos': 'مجبوس لحم', 'ar-hammour': 'هامور مشوي مع رز', 'ar-saleeg': 'سليق', 'ar-maqluba': 'مقلوبة', 'ar-musakhan': 'مسخّن خفيف',
  'ar-koshari': 'كشري خفيف', 'ar-molokhia': 'ملوخية بالدجاج', 'ar-couscous': 'كسكس بالدجاج والخضار', 'ar-harees': 'هريس', 'ar-jareesh': 'جريش', 'ar-datelaban': 'تمر ولبن',
 }
-KT = {'ar-balaleet': 'gulf', 'ar-kabsa': 'gulf', 'ar-machboos': 'gulf', 'ar-hammour': 'gulf', 'ar-saleeg': 'gulf', 'ar-harees': 'gulf', 'ar-jareesh': 'gulf', 'ar-datelaban': 'gulf', 'ar-shakshuka': 'egypt',
+KT = dict(WORLD_KT); KT.update({'ar-balaleet': 'gulf', 'ar-kabsa': 'gulf', 'ar-machboos': 'gulf', 'ar-hammour': 'gulf', 'ar-saleeg': 'gulf', 'ar-harees': 'gulf', 'ar-jareesh': 'gulf', 'ar-datelaban': 'gulf', 'ar-shakshuka': 'egypt',
       'ar-koshari': 'egypt', 'ar-molokhia': 'egypt', 'ar-couscous': 'egypt', 'lb-foul': 'egypt',
-      'lb-dates': 'every', 'lb-pom': 'every', 'lb-bayd': 'every'}
+      'lb-dates': 'every', 'lb-pom': 'every', 'lb-bayd': 'every'})
+AR.update(WORLD_AR)
 
 def build(dish, target):
     rid, title, time_, comps, method, tip = dish
@@ -435,7 +635,7 @@ def main():
     for p in d['plans']:
         # drop an earlier run
         p['alts'] = {s: [o for o in v if o.get('from') != 'lb'] for s, v in (p.get('alts') or {}).items()}
-        p['recipes'] = [r for r in p['recipes'] if not str(r.get('id', '')).startswith(('R-lb-', 'R-ar-'))]
+        p['recipes'] = [r for r in p['recipes'] if not str(r.get('id', '')).startswith(('R-lb-', 'R-ar-', 'R-w-'))]
         sizes = {}
         for day in p['days']:
             for m in day['meals']:
@@ -452,7 +652,7 @@ def main():
                     p['recipes'].append(recipe(dish, opt))
                 if not dish[4]: opt.pop('recipe')
                 report.append((p['id'], slot, opt['title'], opt['kcal'], med[slot]))
-    d['v'] = max(d.get('v', 1), 5)
+    d['v'] = max(d.get('v', 1), 6)
     arp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'ar_food.json')
     if os.path.exists(arp): d['tr'] = json.load(open(arp, encoding='utf-8'))
     PLANS.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
