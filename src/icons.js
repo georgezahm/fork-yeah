@@ -80,6 +80,7 @@ function charSvg(name, size, label) {
 }
 
 const BADGE_GLYPH = {
+  move: '<circle cx="40" cy="27" r="5" fill="#FFF6EA"/><path d="M40 34v13M40 37l-11-7M40 37l11-7M40 47l-8 11M40 47l8 11" stroke="#FFF6EA" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
   plate: '<circle cx="40" cy="44" r="16" fill="#FFF6EA"/><circle cx="40" cy="44" r="9" fill="rgba(0,0,0,.08)"/>',
   check: '<circle cx="40" cy="44" r="16" fill="#FFF6EA"/><path d="M32 44l6 6 10-12" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
   flame: '<path d="M40 22c2 7 10 10 10 20a10 10 0 0 1-20 0c0-4 2-6 4-8 0 4 2 6 4 6 0-7-2-11 2-18z" fill="#FFF6EA"/>',
@@ -112,9 +113,10 @@ const UI = {
   drop: '<svg width="16" height="18" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2S3 13 3 19a9 9 0 0 0 18 0C21 13 12 2 12 2z" fill="#5AB4E5"/></svg>',
   glass: '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M3 3h18l-2 23a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="currentColor"/></svg>',
   feet: '<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="14" cy="15" rx="6" ry="9" fill="#7A9A3A"/><ellipse cx="14" cy="29" rx="4" ry="4" fill="#7A9A3A"/><ellipse cx="27" cy="19" rx="6" ry="9" fill="#9BBE5A"/><ellipse cx="27" cy="33" rx="4" ry="4" fill="#9BBE5A"/></svg>',
-  navToday: '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="3.5" height="10" rx="1.75" fill="currentColor"/><rect x="10.25" y="7" width="3.5" height="13" rx="1.75" fill="currentColor"/><rect x="15.5" y="3" width="3.5" height="17" rx="1.75" fill="currentColor"/></svg>',
+  navToday: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>',
   navPlan: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2.5v3M16 2.5v3M8 11h8M8 15h5"/></svg>',
   navCart: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>',
+  navMove: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="2"/><path d="M7 21l3-6 3 2v5M10 15l1-5 4 3 3-1M8 11l3-1"/></svg>',
   navProg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M5 15l4.5-5 3.5 3 6-7"/></svg>',
   navSet: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.3"/><circle cx="10" cy="17" r="2.3"/></svg>',
   camera: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',

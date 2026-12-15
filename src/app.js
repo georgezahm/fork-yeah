@@ -48,7 +48,7 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const BUNDLE_V = 4; // plans + Lebanese favourites (15 Dec); phones with older plans download the new ones
+const BUNDLE_V = 5; // plans + Arab favourites + Arabic food names (15 Dec); phones with older plans download the new ones
 const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;  // true once the plans are loaded
 const planById = id => S.plans.find(p => p.id === id);
 const MIN_KCAL = 1200, MAX_KCAL = 3000;
@@ -61,14 +61,19 @@ function tierPlanFor(kcal) {
 }
 
 /* ---------- i18n ---------- */
+const lang = () => (S && S.settings && S.settings.lang === 'ar') ? 'ar' : 'en';
+const LOC = () => lang() === 'ar' ? 'ar-LB-u-nu-latn' : 'en-GB';
 function t(k, v) {
-  let s = I18N.en[k] || k;
+  const L = lang();
+  let s = (L !== 'en' && I18N[L] && I18N[L][k] != null) ? I18N[L][k] : (I18N.en[k] != null ? I18N.en[k] : k);
+  if (L !== 'en') { if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
   if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
   // "1 days" -> "1 day", "1 items have" -> "1 item has"
   s = s.replace(/(^|[^\d.,])1 (days|meals|weigh-ins|items|glasses|photos|lists|weeks|steps)\b( have\b)?/g, (m, a, w, h) => a + '1 ' + (w === 'glasses' ? 'glass' : w.slice(0, -1)) + (h ? ' has' : ''));
   return s;
 }
-const nm = o => o.en;
+const nm = o => (lang() === 'ar' && o.ar) ? o.ar : o.en;
+const LL = (en, ar) => (lang() === 'ar' && ar) ? ar : en;
 const slotName = s => t('slot_' + s);
 
 /* ---------- dates ---------- */
@@ -78,12 +83,12 @@ const pISO = s => { const [y, m, d] = String(s).split('-').map(Number); return n
 const today = () => iso(new Date());
 const addDays = (s, n) => { const d = pISO(s); d.setDate(d.getDate() + n); return iso(d); };
 const diffDays = (a, b) => Math.round((pISO(b) - pISO(a)) / 864e5);
-const longDate = s => pISO(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const prettyDate = s => pISO(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const longDate = s => pISO(s).toLocaleDateString(LOC(), { day: 'numeric', month: 'long', year: 'numeric' });
+const prettyDate = s => pISO(s).toLocaleDateString(LOC(), { day: 'numeric', month: 'short' });
 function fmtTime(hm) {
   const [h, m] = String(hm || '00:00').split(':').map(Number);
   const pm = h >= 12, h12 = ((h + 11) % 12) + 1;
-  return h12 + ':' + pad(m) + ' ' + (pm ? 'PM' : 'AM');
+  return h12 + ':' + pad(m) + ' ' + (lang() === 'ar' ? (pm ? 'م' : 'ص') : (pm ? 'PM' : 'AM'));
 }
 const toMin = hm => { const [h, m] = String(hm || '0:0').split(':').map(Number); return h * 60 + m; };
 
@@ -125,6 +130,15 @@ function excluded() {
   return out;
 }
 const optText = o => ((o.title || '') + ' ' + (o.items || []).map(i => i.text).join(' ')).toLowerCase();
+// allergen tags shown on each meal (built from the same food words as the "foods I don't eat" list)
+const ALLERGENS = [['nuts', ['almonds', 'walnuts', 'peanuts', 'nuts']], ['sesame', ['sesame']], ['dairy', ['milk', 'yogurt', 'labneh', 'halloumi', 'akkawi', 'feta', 'mozzarella', 'cottage', 'cheese']],
+  ['egg', ['eggs']], ['gluten', ['gluten']], ['fish', ['salmon', 'tuna', 'fish', 'shrimp', 'shellfish']]];
+const ALLERGEN_MORE = { dairy: /shanklish|ayran|\blaban\b/, gluten: /moghrab|kibb?e|fatteh|manoush|freekeh/ };
+function allergensOf(o) {
+  const s = optText(o);
+  return ALLERGENS.filter(([k, ids]) => ids.some(id => { const f = FOODS.find(x => x.id === id); return f && f.kw instanceof RegExp && f.kw.test(s); }) || (ALLERGEN_MORE[k] && ALLERGEN_MORE[k].test(s))).map(a => a[0]);
+}
+const allergenRow = o => { const a = allergensOf(o); return a.length ? '<div class="alg" aria-label="' + esc(t('algContains')) + '"><span class="tiny b muted">' + esc(t('algContains')) + '</span>' + a.map(k => '<span class="alg-t alg-' + k + '">' + esc(t('alg_' + k)) + '</span>').join('') + '</div>' : ''; };
 const hitsIn = (txt, ex) => ex.filter(f => f.kw.test(txt));
 function optAt(src) {
   const p = src.p ? planById(src.p) : plan(); if (!p) return null;
@@ -134,15 +148,27 @@ function optAt(src) {
   return m.options[src.o] || null;
 }
 // "Build your plate" meals: one pick per group (protein, carbs, vegetables...). Picks can be changed for a day or every week.
-const tr = x => x;
-const ttl = o => (!o ? '' : o.title);
+// Arabic food words: exact lines first, then a phrase list for anything else (scaled portions etc.).
+let TRRX = null;
+const tr = x => {
+  if (!x || lang() !== 'ar' || !BUNDLE || !BUNDLE.tr) return x;
+  const T = BUNDLE.tr, ex = T.trx || {}, ph = T.trp || {};
+  if (ex[x]) return ex[x];
+  if (!TRRX) { const ks = Object.keys(ph).sort((a, b) => b.length - a.length); TRRX = new RegExp('(^|[^a-z])(' + ks.map(k => k.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')).join('|') + ')(?=[^a-z]|$)', 'gi'); }
+  return String(x).replace(/(\d)([a-zA-Z])/g, '$1 $2').replace(TRRX, (m, pre, w) => pre + (ph[w.toLowerCase()] != null ? ph[w.toLowerCase()] : w)).replace(/,/g, '،').replace(/;/g, '؛').replace(/ و /g, ' و').replace(/\s{2,}/g, ' ').trim();
+};
+const ttl = o => (!o ? '' : lang() !== 'ar' ? o.title : (o.ar || tr(o.title)));
+const ttl2 = o => '';
+const KITCHENS = { gulf: 'ktGulf', levant: 'ktLevant', egypt: 'ktEgypt', every: 'ktEvery' };
+const ktLove = o => { const k = S.settings.kitchens || []; return k.length && o && k.includes(o.kt || 'levant') ? 1 : 0; };
+const kitchenChip = o => (o && o.kt && KITCHENS[o.kt]) ? '<span class="kt kt-' + o.kt + '">' + esc(t(KITCHENS[o.kt])) + '</span>' : '';
 const partTitle = parts => { const sh = t => String(t).replace(/\b(boiled or baked|baked or boiled|baked\/boiled|boiled\/baked|scrambled or boiled|boiled or scrambled)\s*/ig, '').split(/\s+or\s+|,|\(|\+/).map(z => z.replace(/^\s*(?:\d+(?:[.,/]\d+)?|[½¼¾⅓⅔])\s*(?:g|kg|ml|cups?|tbsp|tsp|slices?|pieces?|large|small|medium)?\b\s*/i, '').replace(/\b(cooked|raw)\b/ig, '').replace(/\s+/g, ' ').trim()).find(z => z) || ''; const a = parts[0], b = parts.find(x => /^carb/.test(x.c)) || parts[1]; const cap = z => z.charAt(0).toUpperCase() + z.slice(1); const s1 = sh(a.ch[a.i]); const s2 = b && b !== a ? sh(b.ch[b.i]) : ''; return cap(s1 + (s2 ? ' with ' + s2.toLowerCase() : '')); };
 // Remove an avoided food from an example list, e.g. "(e.g. 1 tomato, 2 cucumbers)" -> "(e.g. 2 cucumbers)".
 function scrubEg(text, ex) {
   return text.replace(/\((e\.g\.|such as|like)\s*([^)]*)\)/i, (all, lead, list) => {
     const keep = list.split(/\s*,\s*|\s+or\s+|\s+and\s+/).filter(x => x && !hitsIn(x.toLowerCase(), ex).length);
     if (!keep.length || hitsIn(text.replace(all, '').toLowerCase(), ex).length) return all;
-    return '(' + lead + ' ' + keep.join(', ') + ')';
+    return '(' + lead + ' ' + keep.join(lang() === 'ar' ? '، ' : ', ') + ')';
   });
 }
 function withParts(o, date, d, slot, ex) {
@@ -229,8 +255,8 @@ function mealsFor(date, d) {
     const isDbl = dbl === m.slot;
     let k = baseK(r.src);
     if (r.opt && r.opt.flex && l.flex != null && plan().flex[l.flex] && plan().flex[l.flex].kcal) k = plan().flex[l.flex].kcal;
-    k = Math.round(k * (isDbl ? 2 : 1) * f);
-    return { slot: m.slot, meal: m, r, k, dbl: isDbl, done: !!(l.done || {})[m.slot], time: S.settings.times[m.slot] || DEFAULT_TIMES[m.slot] || '12:00' };
+    k = Math.abs(f - 1) > 0.01 ? Math.round(k * (isDbl ? 2 : 1) * f / 10) * 10 : Math.round(k * (isDbl ? 2 : 1));
+    return { slot: m.slot, meal: m, r, k, dbl: isDbl, done: !!(l.done || {})[m.slot], part: (l.part || {})[m.slot] || 1, time: S.settings.times[m.slot] || DEFAULT_TIMES[m.slot] || '12:00' };
   });
 }
 function dayModel(date) {
@@ -238,7 +264,7 @@ function dayModel(date) {
   const meals = mealsFor(date, info.d);
   const l = S.logs[date] || { extras: [] };
   const extras = (l.extras || []).reduce((s, e) => s + (Number(e.k) || 0), 0);
-  const eaten = meals.filter(m => m.done).reduce((s, m) => s + m.k, 0) + extras;
+  const eaten = meals.filter(m => m.done).reduce((s, m) => s + Math.round(m.k * m.part), 0) + extras;
   const planned = meals.reduce((s, m) => s + m.k, 0);
   return { info, meals, eaten, planned, extras, left: target() - eaten };
 }
@@ -283,6 +309,7 @@ function toast(msg) {
   const old = $('.toast'); if (old) old.remove();
   const el = document.createElement('div');
   el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg;
+  const pp = $('.pop'); if (pp) el.style.bottom = Math.round(innerHeight - pp.getBoundingClientRect().top + 10) + 'px';
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2600);
 }
@@ -317,7 +344,7 @@ function sheet(html, cls) {
 // A Back started by closeSheet is still on its way: push new history only after it lands, so Back never jumps tabs.
 let afterPop = null;
 function afterBack(f) { if (ignorePop) { const prev = afterPop; afterPop = () => { if (prev) prev(); f(); }; } else f(); }
-function removeSheet() { stopScan(); const s = $('.sheet-bg'); if (s) s.remove(); document.body.style.overflow = ''; }
+function removeSheet() { stopScan(); if (typeof stopMv === 'function') stopMv(); const s = $('.sheet-bg'); if (s) s.remove(); document.body.style.overflow = ''; }
 function closeSheet() {
   if (!$('.sheet-bg')) return;
   removeSheet();
@@ -419,7 +446,7 @@ function shrinkImage(file) {
 }
 
 /* ---------- streaks, tips, badges ---------- */
-const active = date => { const l = S.logs[date]; return !!(l && (Object.values(l.done || {}).some(Boolean) || (l.extras || []).length)); };
+const active = date => { const l = S.logs[date]; return !!(l && (Object.values(l.done || {}).some(Boolean) || (l.extras || []).length || (l.moves || []).length)); };
 // A day saved by a shield keeps the streak going but doesn't add to it.
 function streak() {
   let n = 0, d = today(), guard = 0;
@@ -431,7 +458,7 @@ const daysShowed = () => Object.keys(S.logs).filter(active).length;
 const missedYesterday = () => Object.keys(S.logs).some(active) && !active(today()) && !active(addDays(today(), -1)) && !K.used.includes(addDays(today(), -1));
 let tipSeed = 0;
 function pickTip(m) {
-  const hr = new Date().getHours(), L2 = 0;
+  const hr = new Date().getHours(), L2 = lang() === 'ar' ? 1 : 0;
   const done = m.meals.filter(x => x.done).length, n = m.meals.length;
   const pool = [];
   const add = (k, w) => { for (let i = 0; i < (w || 1); i++) pool.push(k); };
@@ -464,18 +491,18 @@ function badgeCounts() {
     streak: bestStreak(),
     water: logs.filter(l => (l.water || 0) >= glassesGoal()).length,
     steps: logs.filter(l => (l.steps || 0) >= S.settings.stepsGoal).length,
-    weigh: S.weights.length,
-    kg: Math.max(0, Math.floor(kgLost() * 10) / 10),
+    weigh: new Set(S.weights.map(w => addDays(w.d, -((pISO(w.d).getDay() + 6) % 7)))).size,
     photo: S.photos.length,
     cart: Object.values(S.gro).filter(g => g.complete).length,
-    habit: logs.filter(habitDay).length
+    habit: logs.filter(habitDay).length,
+    move: logs.filter(l => movedMin(l) >= 10).length
   };
 }
 const badgeLevel = (b, n) => b[7].filter(x => n >= x).length;
 function checkBadges() {
   const c = badgeCounts(); let fresh = null;
   BADGES.forEach(b => { const lv = badgeLevel(b, c[b[0]]); const was = typeof S.badges[b[0]] === 'number' ? S.badges[b[0]] : 0; if (lv > was) { S.badges[b[0]] = lv; fresh = [b, lv]; } });
-  if (fresh) { save('badges'); const [b, lv] = fresh; setTimeout(() => toast(t('badgeNew', { b: b[1] + ' · ' + TIER_NAMES[lv - 1][0] })), 900); }
+  if (fresh) { save('badges'); const [b, lv] = fresh; setTimeout(() => toast(t('badgeNew', { b: LL(b[1], b[2]) + ' · ' + LL(TIER_NAMES[lv - 1][0], TIER_NAMES[lv - 1][1]) })), 900); }
   earnShield();
 }
 /* ---------- v3: garden, daily quests and streak shields ----------
@@ -497,7 +524,9 @@ const QUESTS = {
   body: [
     ['wh', 'qWaterHalf', l => l.water || 0, () => Math.max(2, Math.ceil(glassesGoal() / 2))],
     ['wf', 'qWaterFull', l => l.water || 0, () => glassesGoal()],
-    ['st', 'qStepsHalf', l => l.steps || 0, () => Math.round(S.settings.stepsGoal / 2 / 500) * 500 || 2000]
+    ['st', 'qStepsHalf', l => l.steps || 0, () => Math.round(S.settings.stepsGoal / 2 / 500) * 500 || 2000],
+    ['mv', 'qMove', l => movedMin(l), () => 10],
+    ['mv', 'qMove', l => movedMin(l), () => 10]
   ],
   mind: [
     ['slow', 'habSlow', l => (l.habits || {}).slow ? 1 : 0, () => 1],
@@ -577,7 +606,7 @@ function gardenHTML(m) {
     const lbl = shield ? t('gDayShield') : act ? t(st === 3 ? 'gDayBloom' : 'gDayGrew') : isT ? t('gDayToday') : t('gDayRest');
     h += '<li class="' + (isT ? 'is-today' : '') + '"><span class="sr">' + esc(prettyDate(d) + ': ' + lbl) + '</span>' +
       plantSvg(isT ? stage : st, petalFor(d), 34, { shield, empty: !act && !shield && !isT }) +
-      '<b aria-hidden="true">' + esc(pISO(d).toLocaleDateString('en-GB', { weekday: 'narrow' })) + '</b></li>';
+      '<b aria-hidden="true">' + esc(pISO(d).toLocaleDateString(LOC(), { weekday: 'narrow' })) + '</b></li>';
   }
   h += '</ol>';
   // quests
@@ -585,9 +614,10 @@ function gardenHTML(m) {
   qs.forEach(q => {
     const lbl = t(q.key, { n: fmt(q.goal) });
     let act = '';
-    if (!q.done && q.g === 'body' && q.id !== 'st') act = '<button class="btn sec sm g-go" data-act="qWater">' + esc(t('qAddGlass')) + '</button>';
+    if (!q.done && q.g === 'body' && q.id !== 'st' && q.id !== 'mv') act = '<button class="btn sec sm g-go" data-act="qWater">' + esc(t('qAddGlass')) + '</button>';
     else if (!q.done && q.g === 'mind' && q.id !== 'h2') act = '<button class="btn sec sm g-go" data-act="habit" data-k="' + q.id + '">' + esc(t('qDidIt')) + '</button>';
     else if (!q.done && q.g === 'meal') act = '<button class="btn sec sm g-go" data-act="qPath">' + esc(t('qToPath')) + '</button>';
+    else if (!q.done && q.id === 'mv') act = '<button class="btn sec sm g-go" data-act="mvOpen" data-v="' + mvPick(date).id + '">' + esc(t('mvStart')) + '</button>';
     else if (!q.done && q.id === 'st') act = '<button class="btn sec sm g-go" data-act="steps">' + esc(t('addSteps')) + '</button>';
     h += '<div class="g-q' + (q.done ? ' done' : '') + '"><span class="g-ic">' + (q.done ? UI.check : QGLYPH[QICON[q.g]]) + '</span><span class="flex1"><span class="b block">' + esc(lbl) + '</span>' +
       (q.goal > 1 ? '<span class="g-meter"><i style="width:' + Math.round(q.have / q.goal * 100) + '%"></i></span><span class="tiny muted b">' + fmt(q.have) + ' / ' + fmt(q.goal) + '</span>' : '') + '</span>' + act + '</div>';
@@ -621,8 +651,9 @@ function buddySvg(b, size, opts) {
   const belly = '<ellipse cx="60" cy="98" rx="22" ry="15" fill="#fff" opacity=".3"/>';
   const face = '<circle cx="47" cy="76" r="8.5" fill="#fff"/><circle cx="73" cy="76" r="8.5" fill="#fff"/><circle cx="48.5" cy="77.5" r="4.6" fill="' + ink + '"/><circle cx="74.5" cy="77.5" r="4.6" fill="' + ink + '"/><circle cx="50" cy="75.5" r="1.6" fill="#fff"/><circle cx="76" cy="75.5" r="1.6" fill="#fff"/>' +
     '<ellipse cx="37" cy="89" rx="6" ry="3.6" fill="#F28C8C" opacity=".75"/><ellipse cx="83" cy="89" rx="6" ry="3.6" fill="#F28C8C" opacity=".75"/><path d="M52 90q8 8 16 0" stroke="' + ink + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
-  const armL = '<path d="M24 88q-10 4-8 14" stroke="' + d + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
+  const armL = o.cheer ? '<path class="arm-l" d="M26 84q-12-8-12-24" stroke="' + d + '" stroke-width="8" fill="none" stroke-linecap="round"/>' : '<path d="M24 88q-10 4-8 14" stroke="' + d + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
   const armR = o.water ? '<path d="M94 86q10-2 14-8" stroke="' + d + '" stroke-width="8" fill="none" stroke-linecap="round"/><g transform="translate(100 60) rotate(18)"><rect x="0" y="6" width="22" height="18" rx="5" fill="#8FB7CF"/><path d="M22 10l14-8" stroke="#8FB7CF" stroke-width="5" stroke-linecap="round"/><path d="M4 6q7-10 14 0" stroke="#6E98B2" stroke-width="3" fill="none"/></g>'
+    : o.cheer ? '<path class="arm-r" d="M94 84q12-8 12-24" stroke="' + d + '" stroke-width="8" fill="none" stroke-linecap="round"/>'
     : '<path d="M96 88q10 4 8 14" stroke="' + d + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
   const y = top;
   const HAT = {
@@ -650,6 +681,240 @@ function openBuddy() {
     '<div class="field"><span>' + esc(t('buddyHat')) + '</span><div class="bgrid">' + HATS.map(x => { const locked = n < x[2]; return opt('budHat', x[0], BD.hat === x[0], buddySvg(Object.assign({}, BD, { hat: x[0] }), 46) + (locked ? '<span class="lockt">' + esc(t('hatAt', { n: x[2] })) + '</span>' : ''), t(x[1]) + (locked ? ', ' + t('hatAt', { n: x[2] }) : ''), locked); }).join('') + '</div></div>' +
     '<button class="btn pri block" style="margin-top:16px" data-act="budDone">' + esc(t('done')) + '</button>');
 }
+/* ---------- v3: Move (no-gym workouts) ----------
+   Simple home and outdoor sessions with a guided timer, plus a quick log for anything else.
+   New saved data: logs[date].moves = [{ id, min, n? }] (n = name for "other" activities). Additive. */
+const MV_REST = (s) => ({ n: 'mvRest', s, how: 'mvRestHow', rest: 1 });
+const mvRounds = (k, list) => { const out = []; for (let r = 0; r < k; r++) list.forEach(x => out.push(x)); return out; };
+const MOVES = [
+  { id: 'wake', where: 'home', kit: 'mvKitChair', color: '#F2A93B', steps: [
+    { n: 'mvMarch', s: 60, how: 'mvMarchHow' }, { n: 'mvArms', s: 30, how: 'mvArmsHow' },
+    { n: 'mvSit', s: 45, how: 'mvSitHow', easy: 'mvSitEasy' }, { n: 'mvWallPush', s: 45, how: 'mvWallPushHow', easy: 'mvWallPushEasy' },
+    { n: 'mvSide', s: 30, how: 'mvSideHow' }, { n: 'mvCalf', s: 30, how: 'mvCalfHow', easy: 'mvCalfEasy' }, { n: 'mvBreathe', s: 60, how: 'mvBreatheHow' }] },
+  { id: 'living', where: 'home', kit: 'mvKitChairWall', color: '#6D3FC0', steps: [{ n: 'mvMarch', s: 60, how: 'mvMarchHow' }].concat(mvRounds(2, [
+    { n: 'mvSit', s: 40, how: 'mvSitHow', easy: 'mvSitEasy' }, MV_REST(20), { n: 'mvWallPush', s: 40, how: 'mvWallPushHow', easy: 'mvWallPushEasy' }, MV_REST(20),
+    { n: 'mvBridge', s: 40, how: 'mvBridgeHow', easy: 'mvBridgeEasy' }, MV_REST(20), { n: 'mvKnee', s: 40, how: 'mvKneeHow', easy: 'mvKneeEasy' }, MV_REST(20)])).concat([{ n: 'mvStretchEnd', s: 60, how: 'mvStretchEndHow' }]) },
+  { id: 'stretch', where: 'home', kit: 'mvKitChair', color: '#E36FA6', steps: [
+    { n: 'mvNeck', s: 40, how: 'mvNeckHow' }, { n: 'mvShoulder', s: 40, how: 'mvShoulderHow' }, { n: 'mvChest', s: 40, how: 'mvChestHow' },
+    { n: 'mvSide', s: 60, how: 'mvSideHow' }, { n: 'mvCatCow', s: 60, how: 'mvCatCowHow' }, { n: 'mvHam', s: 60, how: 'mvHamHow' },
+    { n: 'mvCalfSt', s: 60, how: 'mvCalfStHow' }, { n: 'mvHip', s: 60, how: 'mvHipHow' }, { n: 'mvBreathe', s: 60, how: 'mvBreatheHow' }] },
+  { id: 'dance', where: 'home', kit: 'mvKitMusic', color: '#E0546A', steps: [
+    { n: 'mvSong1', s: 200, how: 'mvSong1How' }, { n: 'mvSong2', s: 200, how: 'mvSong2How' }, { n: 'mvSong3', s: 200, how: 'mvSong3How' }] },
+  { id: 'stairs', where: 'home', kit: 'mvKitStairs', color: '#1F6FA3', steps: [{ n: 'mvFlat', s: 120, how: 'mvFlatHow' }].concat(mvRounds(3, [
+    { n: 'mvUp', s: 60, how: 'mvUpHow', easy: 'mvUpEasy' }, { n: 'mvDown', s: 60, how: 'mvDownHow' }])).concat([{ n: 'mvFlatEnd', s: 120, how: 'mvFlatEndHow' }]) },
+  { id: 'walk', where: 'out', kit: 'mvKitShoes', color: '#5C7A2A', steps: [
+    { n: 'mvEasyWalk', s: 180, how: 'mvEasyWalkHow' }, { n: 'mvBrisk', s: 840, how: 'mvBriskHow', easy: 'mvBriskEasy' }, { n: 'mvCool', s: 180, how: 'mvCoolHow' }] },
+  { id: 'park', where: 'out', kit: 'mvKitBench', color: '#2E9E8F', steps: [{ n: 'mvEasyWalk', s: 180, how: 'mvEasyWalkHow' }].concat(mvRounds(2, [
+    { n: 'mvStepUp', s: 40, how: 'mvStepUpHow', easy: 'mvStepUpEasy' }, { n: 'mvWalkOn', s: 60, how: 'mvWalkOnHow' },
+    { n: 'mvBenchPush', s: 40, how: 'mvBenchPushHow', easy: 'mvBenchPushEasy' }, { n: 'mvWalkOn', s: 60, how: 'mvWalkOnHow' },
+    { n: 'mvCalf', s: 40, how: 'mvCalfHow', easy: 'mvCalfEasy' }, { n: 'mvWalkOn', s: 60, how: 'mvWalkOnHow' }])).concat([{ n: 'mvCool', s: 120, how: 'mvCoolHow' }]) }
+];
+const MV_FEEL = ['easy', 'ok', 'tough'];
+const MV_OTHER = [['walk', 'mvTWalk'], ['jog', 'mvTJog'], ['bike', 'mvTBike'], ['swim', 'mvTSwim'], ['dance', 'mvTDance'], ['yoga', 'mvTYoga'], ['ball', 'mvTBall'], ['chores', 'mvTChores'], ['other', 'mvTOther']];
+const mvById = id => MOVES.find(w => w.id === id);
+const mvSecs = w => w.steps.reduce((n, x) => n + x.s, 0);
+const mvMins = w => Math.round(mvSecs(w) / 60);
+const mvName = w => t('mv_' + w.id);
+const movedMin = l => ((l && l.moves) || []).reduce((n, m) => n + (m.min || 0), 0);
+const mvPick = date => MOVES[(dSeed(date) >> 4) % MOVES.length];
+const mvLabel = m => m.n ? m.n : mvById(m.id) ? mvName(mvById(m.id)) : t('mvTOther');
+const mvMeta = w => t('mvMeta', { m: mvMins(w), w: t(w.where === 'out' ? 'mvOut' : 'mvHome') });
+const MV_GLYPH = {
+  home: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>',
+  out: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="17" cy="6" r="3.2" fill="currentColor"/><path d="M2 20l6-9 4 5 3-3 7 7z" fill="currentColor"/></svg>'
+};
+
+const mvBusyWeek = date => { let n = 0; for (let i = 1; i <= 6; i++) if (movedMin(S.logs[addDays(date, -i)]) >= 10) n++; return n >= 4; };
+function moveCard(date, onPage) {
+  const l = S.logs[date] || {}, mv = l.moves || [], mins = movedMin(l), w = mvPick(date);
+  let h = '<section class="card move-card"><div class="row between"><span class="h3">' + esc(t('mvTitle')) + '</span><span class="h3 mv-ink">' + esc(t('mvToday', { n: mins })) + '</span></div>' +
+    '<div class="mv-hero" style="--mv:' + w.color + '"><div class="mv-bud" aria-hidden="true">' + buddySvg(BD, 74, { cheer: 1 }) + '</div><div class="flex1"><div class="tiny b mv-tag">' + esc(t('mvPickToday')) + '</div>' +
+    '<div class="h3">' + esc(mvName(w)) + '</div><div class="small b muted row" style="gap:6px">' + MV_GLYPH[w.where] + esc(mvMeta(w)) + '</div>' +
+    (mv.some(m => m.id === w.id) ? '<div class="row" style="gap:8px;margin-top:8px"><span class="mv-donechip">' + UI.check + esc(t('mvPickDone')) + '</span><button class="btn sec sm" data-act="mvOpen" data-v="' + w.id + '">' + esc(t('mvAgain')) + '</button></div>'
+      : '<button class="btn pri sm" style="margin-top:8px" data-act="mvOpen" data-v="' + w.id + '">' + esc(t('mvStart')) + '</button>') + '</div></div>';
+  if (mv.length) h += '<div class="stack" style="margin-top:10px;gap:8px">' + mv.map((m, i) => '<div class="xrow"><span class="mv-dot" aria-hidden="true">' + UI.check + '</span><span class="flex1"><span class="b block">' + esc(mvLabel(m)) + '</span>' + (m.feel ? '<span class="tiny muted b">' + esc(t('mvFeel_' + m.feel)) + '</span>' : '') + '</span><span class="b">' + esc(t('mvMin', { n: m.min })) + '</span><button class="iconbtn" data-act="mvDel" data-i="' + i + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') + '</div>';
+  h += (onPage ? '<button class="btn sec sm block" style="margin-top:10px" data-act="mvLog">' + esc(t('mvLogBtn')) + '</button>' : '<div class="grid2" style="margin-top:10px"><button class="btn sec sm" data-act="mvLib">' + esc(t('mvMore')) + '</button><button class="btn sec sm" data-act="mvLog">' + esc(t('mvLogBtn')) + '</button></div>') +
+    '<p class="small muted b" style="margin:10px 0 0">' + esc(mins >= 30 ? t('mvLine30') : mins ? t('mvLineSome') : mvBusyWeek(date) ? t('mvLineRest') : t('mvLineNone')) + '</p></section>';
+  return h;
+}
+function mvLibrary() {
+  sheet('<div class="h2">' + esc(t('mvLibTitle')) + '</div><p class="small muted b">' + esc(t('mvLibSub')) + '</p>' + mvListHTML() +
+    '<div class="hr"></div><button class="btn sec block" data-act="mvLog">' + esc(t('mvLogBtn')) + '</button>');
+}
+function mvListHTML() {
+  const f = ui.mvWhere || 'all';
+  const list = MOVES.filter(w => f === 'all' || w.where === f);
+  return (    '<div class="chips" role="group" aria-label="' + esc(t('mvWhere')) + '">' + [['all', 'mvAll'], ['home', 'mvHome'], ['out', 'mvOut']].map(x => '<button class="chip' + (f === x[0] ? ' on' : '') + '" aria-pressed="' + (f === x[0]) + '" data-act="mvWhere" data-v="' + x[0] + '">' + esc(t(x[1])) + '</button>').join('') + '</div>' +
+    '<div class="stack" style="margin-top:12px;gap:10px">' + list.map(w => '<button class="mv-item" style="--mv:' + w.color + '" data-act="mvOpen" data-v="' + w.id + '"><span class="mv-badge" aria-hidden="true">' + MV_GLYPH[w.where] + '</span><span class="flex1"><span class="b block">' + esc(mvName(w)) + '</span><span class="small muted b block">' + esc(mvMeta(w)) + ' · ' + esc(t(w.kit)) + '</span><span class="tiny muted b block">' + esc(t('mvd_' + w.id)) + '</span></span><span class="mv-min">' + mvMins(w) + '<small>' + esc(t('mvMinShort')) + '</small></span></button>').join('') + '</div>');
+}
+function mvIntro(id) {
+  const w = mvById(id); if (!w) return;
+  const uniq = []; w.steps.forEach(x => { if (!x.rest && !uniq.some(u => u.n === x.n)) uniq.push(x); });
+  sheet('<div class="mv-head" style="--mv:' + w.color + '"><div class="mv-bud big" aria-hidden="true">' + buddySvg(BD, 92, { cheer: 1 }) + '</div><div><div class="h2" style="margin:0">' + esc(mvName(w)) + '</div><div class="small b row" style="gap:6px">' + MV_GLYPH[w.where] + esc(mvMeta(w)) + '</div><div class="tiny b">' + esc(t(w.kit)) + '</div></div></div>' +
+    '<p class="small b" style="margin:12px 0 6px">' + esc(t('mvd_' + w.id)) + '</p>' +
+    '<ol class="mv-steps">' + uniq.map(x => '<li><b>' + esc(t(x.n)) + '</b><span class="small muted b">' + esc(t(x.how)) + (x.easy ? ' ' + esc(t('mvEasier')) + ' ' + esc(t(x.easy)) : '') + '</span></li>').join('') + '</ol>' +
+    '<p class="mv-safe tiny b">' + esc(t('mvSafe')) + '</p>' +
+    '<button class="btn pri block" data-act="mvGo" data-v="' + w.id + '">' + esc(t('mvGoBtn', { m: mvMins(w) })) + '</button>' +
+    '<button class="btn sec block" style="margin-top:10px" data-act="mvDid" data-v="' + w.id + '">' + esc(t('mvDidAlready')) + '</button>', 'mv-sheet');
+}
+
+/* guided player: works from timestamps so a locked phone doesn't lose time */
+let MVP = null;
+function mvBeep(f, ms) {
+  if (!MVP || !MVP.sound) return;
+  try {
+    const ac = MVP.ac || (MVP.ac = new (window.AudioContext || window.webkitAudioContext)());
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = f; o.type = 'sine'; g.gain.setValueAtTime(0.0001, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.18, ac.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + ms / 1000);
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + ms / 1000 + 0.05);
+  } catch (e) { }
+}
+function mvBuzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { } }
+async function mvWake(on) {
+  try {
+    if (on && 'wakeLock' in navigator && !MVP.lock) MVP.lock = await navigator.wakeLock.request('screen');
+    if (!on && MVP && MVP.lock) { MVP.lock.release(); MVP.lock = null; }
+  } catch (e) { }
+}
+function stopMv() {
+  if (!MVP) return;
+  clearInterval(MVP.tmr); mvWake(false);
+  try { if (MVP.ac) MVP.ac.close(); } catch (e) { }
+  MVP = null;
+}
+const MV_ARR = r => '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"' + (r ? ' style="transform:scaleX(-1)"' : '') + '><path d="M6 5v14M19 5l-9 7 9 7z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+const mm = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function mvStart(id) {
+  const w = mvById(id); if (!w) return;
+  stopMv();
+  const sound = store.get('mvSound', true) !== false;
+  const ring = '<svg viewBox="0 0 120 120" class="mv-ring" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="mvArc" cx="60" cy="60" r="52" fill="none" stroke="' + w.color + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg>';
+  sheet('<div class="mv-play" style="--mv:' + w.color + '"><div class="row between"><span class="small b muted" id="mvCount"></span><button class="iconbtn" data-act="mvSound" id="mvSoundBtn" aria-pressed="' + sound + '"></button></div>' +
+    '<div class="mv-stage">' + ring + '<div class="mv-in"><div class="mv-bud dancing" id="mvBud" aria-hidden="true">' + buddySvg(BD, 84, { cheer: 1 }) + '</div><div class="mv-time" id="mvTime" role="timer" aria-live="off"></div></div></div>' +
+    '<div class="h2 center" id="mvName" aria-live="polite"></div><p class="small b center" id="mvHow"></p><p class="tiny b center mv-easy" id="mvEasy"></p>' +
+    '<p class="tiny muted b center" id="mvNext"></p>' +
+    '<div class="mv-ctrl"><button class="btn sec sq" data-act="mvPrev" aria-label="' + esc(t('mvPrev')) + '">' + MV_ARR(0) + '</button><button class="btn pri mv-pp" data-act="mvPause" id="mvPP"></button><button class="btn sec sq" data-act="mvNextBtn" aria-label="' + esc(t('mvSkip')) + '">' + MV_ARR(1) + '</button></div>' +
+    '<div class="bar" style="margin-top:14px"><i id="mvAll" style="width:0%;background:var(--mv)"></i></div>' +
+    '<button class="btn sec block" style="margin-top:14px" data-act="mvFinish">' + esc(t('mvFinishNow')) + '</button></div>', 'mv-sheet');
+  MVP = { w, i: 0, left: w.steps[0].s, end: Date.now() + w.steps[0].s * 1000, run: true, sound, tmr: 0, last: -1 };
+  mvWake(true); mvBeep(660, 180); mvShow(); mvSoundBtn();
+  MVP.tmr = setInterval(mvTick, 250);
+}
+function mvSoundBtn() {
+  const b = $('#mvSoundBtn'); if (!b || !MVP) return;
+  b.setAttribute('aria-pressed', MVP.sound); b.setAttribute('aria-label', t(MVP.sound ? 'mvSoundOff' : 'mvSoundOn'));
+  b.innerHTML = MVP.sound ? '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+}
+function mvShow() {
+  if (!MVP) return;
+  const w = MVP.w, x = w.steps[MVP.i], nx = w.steps[MVP.i + 1];
+  const set = (id, v) => { const el = $('#' + id); if (el) el.textContent = v; };
+  set('mvCount', t('mvStepOf', { a: MVP.i + 1, b: w.steps.length }));
+  set('mvName', t(x.n)); set('mvHow', t(x.how)); set('mvEasy', x.easy ? t('mvEasier') + ' ' + t(x.easy) : '');
+  set('mvNext', nx ? t('mvUpNext', { n: t(nx.n) }) : t('mvLast'));
+  const bud = $('#mvBud'); if (bud) bud.classList.toggle('dancing', !x.rest && MVP.run);
+  const pp = $('#mvPP'); if (pp) pp.textContent = t(MVP.run ? 'mvPause' : 'mvResume');
+  mvPaint();
+}
+function mvPaint() {
+  const w = MVP.w, x = w.steps[MVP.i];
+  const tm = $('#mvTime'); if (tm) tm.textContent = mm(Math.max(0, MVP.left));
+  const arc = $('#mvArc'); if (arc) arc.setAttribute('stroke-dashoffset', (326.7 * (1 - MVP.left / x.s)).toFixed(1));
+  const past = w.steps.slice(0, MVP.i).reduce((n, s) => n + s.s, 0) + (x.s - MVP.left);
+  const all = $('#mvAll'); if (all) all.style.width = Math.min(100, past / mvSecs(w) * 100) + '%';
+}
+function mvTick() {
+  if (!MVP) return;
+  if (!$('.mv-play')) { stopMv(); return; }
+  if (!MVP.run) return;
+  const w = MVP.w;
+  let left = Math.ceil((MVP.end - Date.now()) / 1000);
+  while (left <= 0) {
+    if (MVP.i >= w.steps.length - 1) { MVP.left = 0; mvPaint(); mvComplete(Math.max(1, mvMins(w))); return; }
+    MVP.i++; MVP.end += w.steps[MVP.i].s * 1000; left = Math.ceil((MVP.end - Date.now()) / 1000);
+    mvBeep(880, 260); mvBuzz([120, 80, 120]); MVP.last = -1; MVP.left = left; mvShow();
+  }
+  if (left !== MVP.left) { MVP.left = left; if (left <= 3 && left > 0 && MVP.last !== left) { MVP.last = left; mvBeep(520, 90); } mvPaint(); }
+}
+function mvJump(d) {
+  if (!MVP) return;
+  const w = MVP.w, i = Math.max(0, Math.min(w.steps.length - 1, MVP.i + d));
+  if (d > 0 && MVP.i === w.steps.length - 1) { mvComplete(Math.max(1, mvMins(w))); return; }
+  MVP.i = i; MVP.left = w.steps[i].s; MVP.end = Date.now() + MVP.left * 1000; MVP.last = -1; mvShow();
+}
+function mvToggle() {
+  if (!MVP) return;
+  MVP.run = !MVP.run;
+  if (MVP.run) { MVP.end = Date.now() + MVP.left * 1000; mvWake(true); } else mvWake(false);
+  mvShow();
+}
+function mvFinishEarly() {
+  if (!MVP) return;
+  const w = MVP.w, past = w.steps.slice(0, MVP.i).reduce((n, s) => n + s.s, 0) + (w.steps[MVP.i].s - Math.max(0, MVP.left));
+  const min = Math.round(past / 60);
+  if (min < 1) { stopMv(); closeSheet(); toast(t('mvTooShort')); return; }
+  mvComplete(min);
+}
+function mvComplete(min) {
+  const w = MVP ? MVP.w : null;
+  if (MVP) { mvBeep(988, 400); mvBuzz([200, 100, 200, 100, 300]); }
+  stopMv();
+  mvFinishSheet(w ? { id: w.id, min } : { id: 'other', min });
+}
+// save first (so closing the sheet never loses it), then ask how it felt
+function mvFinishSheet(entry) {
+  const date = today(), l = lg(date), before = { min: movedMin(l), st: stageOf(date) };
+  l.moves = (l.moves || []).concat([entry]); save('logs'); render();
+  ui.mvDone = { date, idx: l.moves.length - 1, before, entry };
+  sheet('<div class="mv-fin center"><div class="mv-bud dancing" aria-hidden="true">' + buddySvg(BD, 120, { cheer: 1 }) + '</div><div class="h2">' + esc(t('mvFinTitle')) + '</div>' +
+    '<p class="small b">' + esc(t('mvFinBody', { w: mvLabel(entry), m: entry.min })) + '</p><p class="b" style="margin:14px 0 8px">' + esc(t('mvFeelQ')) + '</p>' +
+    '<div class="mv-feel">' + MV_FEEL.map(f => '<button class="btn sec" data-act="mvFeel" data-v="' + f + '">' + esc(t('mvFeel_' + f)) + '</button>').join('') + '</div>' +
+    '<button class="btn ghost block" style="margin-top:10px" data-act="mvFeel" data-v="">' + esc(t('mvFeelSkip')) + '</button></div>', 'mv-sheet');
+}
+function mvCelebrate(feel) {
+  const d = ui.mvDone; ui.mvDone = null; if (!d) return;
+  const l = lg(d.date), m = (l.moves || [])[d.idx];
+  if (m && feel) { m.feel = feel; save('logs'); }
+  const after = movedMin(l), undo = () => { const ll = lg(d.date); ll.moves = (ll.moves || []).filter((x, i) => i !== d.idx); save('logs'); render(); toast(t('mvUndone')); };
+  const key = feel === 'tough' ? 'mvDoneTough' : stageOf(d.date) > d.before.st ? 'mvDoneGrew' : after >= 30 && d.before.min < 30 ? 'mvDone30' : 'mvDoneBody';
+  pop('buddy', t('mvDoneTitle', { w: mvLabel(d.entry) }), t(key, { b: buddyName(), m: d.entry.min, n: after }), '#2E9E8F', undo);
+  checkBadges(); render();
+}
+function mvAdd(entry) {
+  const date = today(), l = lg(date);
+  ui.mvDone = { date, idx: (l.moves || []).length, before: { min: movedMin(l), st: stageOf(date) }, entry };
+  l.moves = (l.moves || []).concat([entry]); save('logs');
+  mvCelebrate(entry.feel || '');
+}
+function mvLogSheet() {
+  const sel = ui.mvType || 'walk', min = ui.mvMin || 20;
+  sheet('<div class="h2">' + esc(t('mvLogTitle')) + '</div><p class="small muted b">' + esc(t('mvLogSub')) + '</p>' +
+    '<form data-form="mvLog"><div class="field"><span>' + esc(t('mvWhat')) + '</span><div class="chips">' + MV_OTHER.map(x => '<button type="button" class="chip' + (sel === x[0] ? ' on' : '') + '" aria-pressed="' + (sel === x[0]) + '" data-act="mvType" data-v="' + x[0] + '">' + esc(t(x[1])) + '</button>').join('') + '</div></div>' +
+    '<label class="field"><span>' + esc(t('mvHowLong')) + '</span><input class="inp" id="mvMinIn" type="number" inputmode="numeric" min="1" max="600" value="' + min + '"></label>' +
+    '<div class="chips">' + [10, 20, 30, 45, 60].map(n => '<button type="button" class="chip" data-act="mvMinQ" data-v="' + n + '">' + esc(t('mvMin', { n })) + '</button>').join('') + '</div>' +
+    '<div class="field" style="margin-top:12px"><span>' + esc(t('mvFeelQ')) + '</span><div class="chips">' + MV_FEEL.map(f => '<button type="button" class="chip' + (ui.mvFeel === f ? ' on' : '') + '" aria-pressed="' + (ui.mvFeel === f) + '" data-act="mvFeelPick" data-v="' + f + '">' + esc(t('mvFeel_' + f)) + '</button>').join('') + '</div></div>' +
+    '<button class="btn pri block" style="margin-top:16px" type="submit">' + esc(t('mvSaveLog')) + '</button></form>');
+}
+
+function renderMove() {
+  const d = today(), l = S.logs[d] || {};
+  let h = '<div class="page"><h1>' + esc(t('tabMove')) + '</h1><p class="small muted b" style="margin-top:-4px">' + esc(t('mvPageSub')) + '</p>';
+  if (!(S.logs && Object.values(S.logs).some(x => (x.moves || []).length))) h += '<p class="mv-safe tiny b" style="margin:12px 0 0">' + esc(t('mvSafe')) + '</p>';
+  h += moveCard(d, true);
+  // this week: every day counts, rest days included
+  h += '<section class="card"><div class="row between"><span class="h3">' + esc(t('mvWeekTitle')) + '</span><span class="small b muted">' + esc(t('mvWeekSub')) + '</span></div><div class="mv-week">';
+  for (let i = 6; i >= 0; i--) {
+    const dd = addDays(d, -i), mn = movedMin(S.logs[dd]), wd = pISO(dd).toLocaleDateString(LOC(), { weekday: 'narrow' });
+    const st = mn >= 10 ? 'on' : i === 0 ? 'now' : 'rest';
+    h += '<div class="mv-wd ' + st + '"><span class="mv-wdot">' + (st === 'on' ? UI.check : st === 'rest' ? LEAF_MINI : '') + '</span><b>' + (mn ? mn : '') + '</b><span class="tiny muted b">' + esc(wd) + '</span></div>';
+  }
+  h += '</div><p class="small muted b" style="margin:10px 0 0">' + esc(t('mvRestWin')) + '</p></section>';
+  h += '<section class="card"><div class="h3">' + esc(t('mvLibTitle')) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(t('mvLibSub')) + '</p>' + mvListHTML() + '</section>';
+  return h + '</div>';
+}
+const LEAF_MINI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13C12 8 8 6 4 6c0 5 4 7 8 7z"/><path d="M12 15c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg>';
 // Concept only: a real tree planted for 30 blooming days. Nothing is sent anywhere.
 function treeCard() {
   const n = bloomCount(), goal = 30, pct = Math.min(100, Math.round(n / goal * 100));
@@ -777,16 +1042,25 @@ function renderWelcome() {
   let opts = '';
   for (let k = MIN_KCAL; k <= MAX_KCAL; k += 100) opts += '<option value="' + k + '"' + (k === (Number(st.target) || 1500) ? ' selected' : '') + '>' + esc(fmt(k) + ' ' + t('kcal')) + '</option>';
   $('#root').innerHTML = '<main class="welcome"><h1 class="sr">' + esc(t('signupTitle')) + '</h1>' +
-    '<div class="row">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div>' +
+    '<div class="row between">' + '<div class="row">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div>' + langSwitch() + '</div>' +
     '<div class="center welcome-bud">' + buddySvg(BD, 140, { label: buddyName() }) + '</div>' +
     '<div class="bubble big"><b>' + esc(t('welcomeHi')) + '</b><p>' + esc(t('signupSub')) + '</p></div>' +
     '<form data-form="signup" class="stack" style="gap:2px">' +
     '<label class="field"><span>' + esc(t('welcomeName')) + '</span><input class="inp" id="wName" autocomplete="given-name" placeholder="' + esc(t('namePh')) + '" value="' + esc(st.name) + '" required maxlength="40"></label>' +
     '<label class="field"><span>' + esc(t('wBuddy')) + '</span><input class="inp" id="wBuddy" maxlength="20" placeholder="' + esc(t('buddyDefault')) + '" value="' + esc(BD.name) + '"></label>' +
     '<label class="field"><span>' + esc(t('calLabel')) + '</span><select class="inp" id="wCal">' + opts + '</select></label><p class="tiny muted b" style="margin:4px 0 0">' + esc(t('calHelpSign')) + '</p>' +
+    '<div class="field"><span>' + esc(t('ktAsk')) + '</span>' + kitchenPicker() + '<p class="tiny muted b" style="margin:6px 0 0">' + esc(t('ktHelp')) + '</p></div>' +
     '<p class="note info">' + esc(t('healthNote')) + '</p>' +
     '<button class="btn pri block" type="submit" id="wGo" style="margin-top:10px">' + esc(t('startBtn')) + '</button></form>' +
     (!storageOK ? '<p class="note bad">' + esc(t('storageOff')) + '</p>' : '') + '</main>';
+}
+function kitchenPicker() {
+  const on = S.settings.kitchens || [];
+  return '<div class="chips kt-pick" role="group" aria-label="' + esc(t('ktAsk')) + '">' + Object.keys(KITCHENS).map(k => '<button type="button" class="chip kt-chip kt-' + k + '" data-act="kitchen" data-v="' + k + '" aria-pressed="' + on.includes(k) + '">' + esc(t(KITCHENS[k])) + '</button>').join('') + '</div>';
+}
+function langSwitch() {
+  const L = lang();
+  return '<div class="lang-sw" role="group" aria-label="Language / اللغة">' + [['en', 'English'], ['ar', 'عربي']].map(x => '<button type="button" lang="' + x[0] + '" data-act="lang" data-v="' + x[0] + '" aria-pressed="' + (L === x[0]) + '"' + (L === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>').join('') + '</div>';
 }
 function submitSignup() {
   const st = S.settings;
@@ -829,7 +1103,9 @@ function dayWarnings(date, d) {
   if (planned < tg - 100) out.push({ kind: 'short', n: Math.round(tg - planned) });
   return out;
 }
-const GRP_NAME = { protein: 'protein', dairy: 'dairy', grains: 'bread, rice or pasta', veg: 'vegetables', fruit: 'fruit' };
+const GRP_NAME_EN = { protein: 'protein', dairy: 'dairy', grains: 'bread, rice or pasta', veg: 'vegetables', fruit: 'fruit' };
+const GRP_NAME_AR = { protein: 'البروتين', dairy: 'الألبان', grains: 'الخبز أو الأرز أو المعكرونة', veg: 'الخضار', fruit: 'الفاكهة' };
+const GRP_NAME = new Proxy({}, { get: (o, k) => (lang() === 'ar' ? GRP_NAME_AR : GRP_NAME_EN)[k] });
 // Read steps from a file saved from Google Fit (Google Takeout "Daily activity metrics"), Health Connect or any app that saves
 // a csv or json with a date column and a steps column. Returns { 'YYYY-MM-DD': steps }.
 function parseStepsFile(name, text) {
@@ -866,8 +1142,9 @@ function renderToday() {
   const water = l.water || 0, gGoal = glassesGoal();
   const sk = Math.max(0.3, Math.min(1, (Math.min(window.innerWidth || 390, 520) - 210) / 180));
   const offsets = [34, 104, 150, 104, 34, 104, 150].map(o => Math.round(o * sk));
-  let h = '<h1 class="sr">' + esc(t('tabToday')) + '</h1><header class="top"><div class="brand">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div><div class="pills">' +
-    '<span class="pill saff" title="' + esc(t('streakDays')) + '">' + UI.flame + streak() + '</span><button class="pill sky" data-act="shieldInfo" aria-label="' + esc(t('shieldsHeld', { n: K.n })) + '">' + UI.shield + K.n + '</button><span class="pill blue">' + UI.drop + '<bdi dir="ltr">' + fmtL(water * 0.25) + ' L</bdi></span></div></header>';
+  const lvN = buddyLevel(bloomCount()) + 1;
+  let h = '<header class="top today-top"><div class="brand"><button class="lv-badge" data-act="buddy" aria-label="' + esc(t('lvBadge', { n: lvN })) + '">' + lvN + '</button><div class="col"><span class="small muted b">' + esc(pISO(date).toLocaleDateString(LOC(), { weekday: 'long', day: 'numeric', month: 'short' })) + '</span><h1 class="today-h">' + esc(t('tabToday')) + '</h1></div></div><div class="pills">' +
+    '<span class="pill saff" title="' + esc(t('streakDays')) + '">' + UI.flame + streak() + '</span><button class="pill sky" data-act="shieldInfo" aria-label="' + esc(t('shieldsHeld', { n: K.n })) + '">' + UI.shield + K.n + '</button><button class="pill gear" data-act="tab" data-v="setup" aria-label="' + esc(t('tabSettings')) + '">' + UI.navSet + '</button></div></header>';
   const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
   if (!standalone && !inFrame && !S.settings.a2hsDone) { const ios = /iphone|ipad|ipod/i.test(navigator.userAgent); h += '<section class="card a2hs"><div class="row between"><span class="h3">' + esc(t('a2hsTitle')) + '</span><button class="iconbtn" data-act="a2hsHide" aria-label="' + esc(t('close')) + '">' + UI.x + '</button></div><p class="small b" style="margin:6px 0 0">' + esc(ios ? t('a2hsIos') : t('a2hsAndroid')) + '</p>' + (installEvt ? '<button class="btn pri sm" style="margin-top:10px" data-act="a2hsInstall">' + esc(t('a2hsBtn')) + '</button>' : '') + '</section>'; }
   h += gardenHTML(m);
@@ -885,8 +1162,8 @@ function renderToday() {
       const after = target() - m.eaten - x.k;
       h += '<div class="callout"><span class="tail" style="inset-inline-start:' + (off + 30) + 'px"></span><div class="small muted b">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</div>' +
         '<div class="h2">' + esc(dispTitle(x)) + '</div><div class="small muted b">' + esc(after >= 0 ? t('afterLeft', { n: fmt(after) }) : t('afterOver', { n: fmt(-after) })) + '</div>' +
-        (x.r.hits.length ? '<p class="note warn">' + esc(t('contains', { f: x.r.hits.map(nm).join(', ') })) + '</p>' : '') +
-        '<div class="row" style="margin-top:12px"><button class="btn pri flex1" data-act="toggle" data-slot="' + x.slot + '">' + esc(t('iAteIt')) + '</button>' + ((((S.logs[date] || {}).locks || {})[x.slot]) ? '' : '<button class="btn sec flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + esc(t('mixMatch')) + '</button>') + '</div></div>';
+        (x.r.hits.length ? '<p class="note warn">' + esc(t('contains', { f: x.r.hits.map(nm).join(lang() === 'ar' ? '، ' : ', ') })) + '</p>' : '') +
+        '<button class="btn pri block ate" style="margin-top:12px" data-act="toggle" data-slot="' + x.slot + '">' + UI.check + esc(t('ateAsPlanned')) + '</button><div class="ate-more">' + ((((S.logs[date] || {}).locks || {})[x.slot]) ? '' : '<button class="link" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + esc(t('swapFood')) + '</button>') + '<button class="link muted" data-act="ateSome" data-slot="' + x.slot + '">' + esc(t('ateSome')) + '</button></div></div>';
     } else {
       h += '<div class="node-row" style="margin-inline-start:' + off + 'px"><span class="nwrap"><button class="node ' + (x.done ? 'done' : 'todo') + '" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot) + (x.done ? ', ' + t('eaten') : '')) + '">' + foodIcon(icon, 40) + (x.done ? '<span class="tick">' + UI.check + '</span>' : '') + '</button>' +
         (x.done ? '' : '<button class="qtick" data-act="toggle" data-slot="' + x.slot + '" aria-label="' + esc(t('quickTick', { m: slotName(x.slot) })) + '">' + UI.check + '</button>') + '</span>' +
@@ -897,6 +1174,9 @@ function renderToday() {
   h += '</div>';
   // mindful eating habits
   h += '<section class="card"><div class="row between"><span class="h3">' + esc(t('habitsTitle')) + '</span><span class="small b muted">' + HABITS.filter(x => (l.habits || {})[x[0]]).length + ' / ' + HABITS.length + '</span></div><div class="small muted b">' + esc(t('habitsSub')) + '</div><div class="stack" style="margin-top:10px;gap:8px">' + HABITS.map(x => '<button class="opt' + ((l.habits || {})[x[0]] ? ' sel' : '') + '" data-act="habit" data-k="' + x[0] + '" aria-pressed="' + !!(l.habits || {})[x[0]] + '"><span class="flex1 b">' + esc(t(x[1])) + '</span>' + ((l.habits || {})[x[0]] ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div></section>';
+  // move
+  { const mn = movedMin(l), w = mvPick(today());
+    h += '<button class="card mv-row" data-act="tab" data-v="move" style="--mv:' + w.color + '"><span class="mv-badge" aria-hidden="true">' + MV_GLYPH[w.where] + '</span><span class="flex1"><span class="tiny b muted block">' + esc(t(mn ? 'mvRowDone' : 'mvPickToday')) + '</span><span class="b block">' + esc(mn ? t('mvToday', { n: mn }) : mvName(w) + ' · ' + mvMeta(w)) + '</span></span>' + (mn ? '<span class="mv-dot" aria-hidden="true">' + UI.check + '</span>' : '<span class="mv-go">' + esc(t('mvStart')) + '</span>') + '</button>'; }
   // water
   h += '<section class="card blue-card"><div class="row between"><span class="h3">' + esc(t('water')) + '</span><span class="h3 blue-ink">' + esc(t('litresOf', { a: fmtL(water * 0.25), b: st.waterL })) + '</span></div><div class="glasses" style="grid-template-columns:repeat(' + Math.min(gGoal, 10) + ',minmax(0,1fr))">';
   for (let i = 0; i < gGoal; i++) h += '<button class="' + (i < water ? 'on' : '') + '" data-act="water" data-i="' + (i + 1) + '" aria-label="' + esc(t('glassN', { n: i + 1 })) + '">' + UI.glass + '</button>';
@@ -956,13 +1236,13 @@ function renderPlan() {
   // Calendar week strip (Monday to Sunday), scrollable by week
   const t0 = pISO(today()), mon = addDays(today(), -((t0.getDay() + 6) % 7) + 7 * ui.planWeek);
   const days7 = []; for (let i = 0; i < 7; i++) days7.push(addDays(mon, i));
-  const wd = s2 => pISO(s2).toLocaleDateString('en-GB', { weekday: 'short' });
+  const wd = s2 => pISO(s2).toLocaleDateString(LOC(), { weekday: 'short' });
   let h = '<div class="page"><h1>' + esc(t('yourPlan')) + '</h1><p class="small muted b">' + esc(planName(p)) + '</p>';
   h += '<div class="weekbar"><button class="iconbtn" data-act="planWeek" data-v="-1" aria-label="' + esc(t('prevWeek')) + '"><span style="display:inline-flex;transform:scaleX(-1)">' + UI.chev + '</span></button><span class="b">' + esc(prettyDate(days7[0]) + ' – ' + prettyDate(days7[6])) + '</span><button class="iconbtn" data-act="planWeek" data-v="1" aria-label="' + esc(t('nextWeek')) + '">' + UI.chev + '</button></div>';
-  h += '<div class="days">' + days7.map(x => '<button data-act="planDate" data-v="' + x + '" aria-pressed="' + (x === date) + '"' + (x === today() ? ' class="is-today"' : '') + ' aria-label="' + esc(pISO(x).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + esc(wd(x)) + '</span><b>' + pISO(x).getDate() + '</b></button>').join('') + '</div>';
+  h += '<div class="days">' + days7.map(x => '<button data-act="planDate" data-v="' + x + '" aria-pressed="' + (x === date) + '"' + (x === today() ? ' class="is-today"' : '') + ' aria-label="' + esc(pISO(x).toLocaleDateString(LOC(), { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + esc(wd(x)) + '</span><b>' + pISO(x).getDate() + '</b></button>').join('') + '</div>';
   const near = Math.abs(total - target()) <= 70;
   h += '<div class="card row" style="margin-top:14px">' + (near ? '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7A9A3A"/><path d="M7 12.5l3.5 3.5L17 9" stroke="#FFF" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
-    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div><button class="btn sec sm" data-act="reroll" data-date="' + date + '" aria-label="' + esc(t('rerollHint')) + '">' + esc(t('rerollDay')) + '</button></div>';
+    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString(LOC(), { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div><button class="btn sec sm" data-act="reroll" data-date="' + date + '" aria-label="' + esc(t('rerollHint')) + '">' + esc(t('rerollDay')) + '</button></div>';
   try { dayWarnings(date, d).forEach(w => { h += '<p class="note warn" style="margin:10px 0 0"><b>' + esc(w.kind === 'grp' ? t('grpMissing', { g: GRP_NAME[w.g] }) : t('dayShort', { n: w.n })) + '</b></p>'; }); } catch (e) { }
   h += '<div class="stack" style="margin-top:14px">';
   ms.forEach(x => {
@@ -971,7 +1251,7 @@ function renderPlan() {
     h += '<div class="card mcard"><button class="mhead" data-act="expand" data-k="' + key + '" aria-expanded="' + open + '">' +
       '<span class="tilewrap">' + foodTile(mealIcon(o), 38, 58) + '</span>' +
       '<span class="flex1"><span class="small muted b block">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</span><span class="h3 block">' + esc(dispTitle(x)) + '</span>' +
-      '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(', ') : '') + '</span></span></button>';
+      '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(lang() === 'ar' ? '، ' : ', ') : '') + '</span></span></button>';
     if (open) h += mealDetail(x, d, date);
     h += '<div class="row" style="margin-top:10px">' + (o.recipe && p.recipes.some(r => r.id === o.recipe) ? '<button class="btn sec sm flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
       (o.flex ? '<button class="btn sec sm flex1" data-act="flex">' + esc(t('flexMeals')) + '</button>' : locked ? '' : '<button class="btn sec sm flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '<button class="btn ghost sm" data-act="lock" data-slot="' + x.slot + '" data-date="' + date + '" aria-pressed="' + locked + '">' + esc(locked ? t('lockedMeal') : t('lockMeal')) + '</button></div></div>';
@@ -999,7 +1279,7 @@ function mealDetail(x, d, date) {
     h += '<p class="small b" style="margin:10px 0 0">' + esc(t('buildPlate')) + '</p>' + o.parts.map(p => '<div class="part"><div class="tiny muted b">' + esc(t('cat_' + p.label.toLowerCase().replace(/\W+/g, '_')) || p.label) + '</div><div class="chips">' + p.ch.map((c, i) => { const hit = hitsIn(c.toLowerCase(), ex).length || clash(p, c, i); return '<button class="chip' + (hit ? ' x' : '') + '" data-act="part" data-slot="' + x.slot + '" data-c="' + esc(p.c) + '" data-i="' + i + '" data-d="' + d + '"' + (date ? ' data-date="' + date + '"' : '') + ' aria-pressed="' + (i === p.i) + '"' + (hit ? ' disabled' : '') + '>' + esc(scaleText(tr(c), f)) + '</button>'; }).join('') + '</div></div>').join('') +
       (date ? '<label class="checkrow"><input type="checkbox" id="partAlways"> ' + esc(t('useEvery', { d: d + 1 })) + '</label>' : '');
   } else {
-    h += '<ul class="items">' + o.items.map(it => { const hit = hitsIn(it.text.toLowerCase(), ex).length; return '<li class="' + (hit ? 'x' : '') + '"><span>' + esc(it.qty ? tr(it.name) : scaleText(tr(it.text), f)) + (it.extra ? ' <small class="saff-ink2">' + esc(t('topUp', { t: fmt(typeof it.extra === 'number' ? it.extra : planBase()) })) + '</small>' : '') + '</span>' + (it.qty ? '<span class="muted">' + esc(scaleText(tr(it.qty), f)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+    h += '<ul class="items">' + o.items.map(it => { const hit = hitsIn(it.text.toLowerCase(), ex).length; return '<li class="' + (hit ? 'x' : '') + '"><span>' + esc(it.qty ? tr(it.name) : scaleText(tr(it.text), f)) + '' + '</span>' + (it.qty ? '<span class="muted">' + esc(scaleText(tr(it.qty), f)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
   }
   if (!o.flex && !x.r.src.p && !x.r.src.alt) h += '<button class="link" data-act="editMeal" data-d="' + x.r.src.d + '" data-s="' + x.r.src.s + '" data-o="' + x.r.src.o + '">' + esc(t('editMeal')) + '</button> ';
   h += '<button class="link" data-act="kcalEdit" data-d="' + x.r.src.d + '" data-s="' + x.r.src.s + '" data-o="' + x.r.src.o + '">' + esc(t('editKcal')) + '</button>';
@@ -1022,14 +1302,14 @@ function groItems() {
 function renderGroceries() {
   const { g, rg, shown, hidden, staples } = groItems();
   const total = shown.reduce((s, e) => s + (e.alt ? 0 : (e.price || 0)), 0), unpriced = shown.filter(e => e.price == null && !e.alt).length, altN = shown.filter(e => e.alt && e.price != null).length;
-  const wd = x => pISO(x).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const wd = x => pISO(x).toLocaleDateString(LOC(), { weekday: 'short', day: 'numeric', month: 'short' });
   let h = '<div class="page has-bar"><h1>' + esc(t('tabGroceries')) + '</h1>' +
     '<button class="btn pri block" style="margin-top:12px" data-act="shopNow">' + UI.navCart + esc(t('shopNow')) + '</button>' +
     '<div class="b" style="margin-top:14px">' + esc(t('howManyDays')) + '</div><div class="dpick">';
   for (let i = 1; i <= 7; i++) h += '<button data-act="groDays" data-v="' + i + '" aria-pressed="' + (rg.n === i) + '">' + (i === 7 ? esc(t('week')) : i) + '</button>';
   h += '</div><div class="small muted b" style="margin-top:8px">' + esc(t('groDates', { a: wd(rg.dates[0]), b: wd(rg.dates[rg.dates.length - 1]) })) + (rg.fromPlan ? ' <button class="link" data-act="groToday">' + esc(t('groFromToday')) + '</button>' : '') + '</div>';
   if (altN) h += '<p class="small muted b">' + esc(t('altNote')) + '</p>';
-  GCATS.forEach(([cid, en]) => {
+  GCATS.forEach(([cid, en0, ar0]) => { const en = LL(en0, ar0);
     const list = shown.filter(e => e.cat === cid).sort((a, b) => nm(a).localeCompare(nm(b)));
     if (!list.length) return;
     h += '<div class="h3 sec-title">' + esc(en) + '</div><div class="card list">' + list.map(e => '<div class="grow">' + foodTile(e.icon, 26, 40) + '<span class="flex1"><span class="gname block">' + esc(nm(e)) + '</span><span class="small muted b">' + esc(e.qty) + '</span></span>' + (e.price != null ? '<span class="b price">' + money(e.price) + '</span>' : '<span class="noprice">' + esc(t('noPrice')) + '</span>') + '<button class="iconbtn" data-act="groHide" data-id="' + esc(e.id) + '" aria-label="' + esc(t('dontNeed', { f: nm(e) })) + '">' + UI.x + '</button></div>').join('') + '</div>';
@@ -1061,14 +1341,15 @@ function weekStats() {
   const habits = logs.filter(habitDay).length;
   const ws = S.weights.filter(w => w.d >= days[6]).sort((a, b) => a.d < b.d ? -1 : 1);
   const kg = ws.length >= 2 ? Math.round((ws[0].kg - ws[ws.length - 1].kg) * 10) / 10 : null;
-  return { meals, water, steps, habits, kg };
+  const moved = logs.reduce((n, l) => n + movedMin(l), 0);
+  return { meals, water, steps, habits, kg, moved };
 }
 function weekCard() {
   const w = weekStats(), hide = S.settings.hideNums;
   const tile = (icon, big, small) => '<div class="mini"><b>' + big + '</b><span>' + esc(small) + '</span></div>';
   return '<section class="card" style="margin-top:12px"><div class="row between"><span class="h3">' + esc(t('weekTitle')) + '</span><span class="small b muted">' + esc(t('last7')) + '</span></div><div class="grid2" style="margin-top:10px">' +
     tile('', w.meals, t('weekMeals')) + tile('', w.water + ' / 7', t('weekWater')) + tile('', w.steps ? fmt(w.steps) : '-', t('weekSteps')) +
-    tile('', hide ? '-' : (w.kg == null ? '-' : (w.kg > 0 ? '-' : w.kg < 0 ? '+' : '') + Math.abs(w.kg) + ' kg'), t('weekWeight')) + tile('', w.habits + ' / 7', t('weekHabits')) + '</div></section>';
+    tile('', hide ? '-' : (w.kg == null ? '-' : (w.kg > 0 ? '-' : w.kg < 0 ? '+' : '') + Math.abs(w.kg) + ' kg'), t('weekWeight')) + tile('', w.habits + ' / 7', t('weekHabits')) + tile('', w.moved ? fmt(w.moved) : '-', t('weekMove')) + '</div></section>';
 }
 function renderProgress() {
   const u = S.settings.unit || 'kg';
@@ -1103,7 +1384,7 @@ function renderProgress() {
   h += '<div class="h3 sec-title">' + esc(t('badges')) + '</div><div class="badges">' + BADGES.map(b => {
     const n = cnt[b[0]], lv = badgeLevel(b, n), next = b[7][lv];
     if (b[0] === 'kg' && S.settings.hideNums) return '';
-    return '<div class="badge">' + badgeSvg(b[5], b[6], lv > 0, 70) + '<b' + (lv ? '' : ' class="muted"') + '>' + esc(b[1]) + '</b><span class="tiny b">' + (lv ? esc(TIER_NAMES[lv - 1][0]) + ' ' + '★'.repeat(lv) : esc(t('locked'))) + '</span><span class="tiny muted">' + esc((b[0] === 'kg' ? fmtL(Math.round(n * 10) / 10) : fmt(n)) + ' ' + (n === 1 ? b[3].replace(/\b(meals|days|weigh-ins|photos|lists)\b/, w => w.slice(0, -1)) : b[3])) + '</span>' + (next != null ? '<span class="bbar" title="' + esc(t('nextAt', { n: next })) + '"><i style="width:' + Math.min(100, Math.round(n / next * 100)) + '%;background:' + b[5] + '"></i></span><span class="tiny muted">' + esc(t('nextAt', { n: next })) + '</span>' : '') + '</div>';
+    return '<div class="badge">' + badgeSvg(b[5], b[6], lv > 0, 70) + '<b' + (lv ? '' : ' class="muted"') + '>' + esc(LL(b[1], b[2])) + '</b><span class="tiny b">' + (lv ? esc(LL(TIER_NAMES[lv - 1][0], TIER_NAMES[lv - 1][1])) + ' ' + '★'.repeat(lv) : esc(t('locked'))) + '</span><span class="tiny muted">' + esc((b[0] === 'kg' ? fmtL(Math.round(n * 10) / 10) : fmt(n)) + ' ' + (lang() === 'ar' ? b[4] : n === 1 ? b[3].replace(/\b(meals|days|weigh-ins|photos|lists)\b/, w => w.slice(0, -1)) : b[3])) + '</span>' + (next != null ? '<span class="bbar" title="' + esc(t('nextAt', { n: next })) + '"><i style="width:' + Math.min(100, Math.round(n / next * 100)) + '%;background:' + b[5] + '"></i></span><span class="tiny muted">' + esc(t('nextAt', { n: next })) + '</span>' : '') + '</div>';
   }).join('') + '</div>';
   return h + '</div>';
 }
@@ -1172,6 +1453,8 @@ function remindersSheetHTML() {
 function renderSettings() {
   const st = S.settings, p = plan(), tg = target(), f = scaleF();
   let h = '<div class="page"><h1>' + esc(t('tabSettings')) + '</h1>';
+  h += '<div class="card row between" style="margin-top:14px"><span class="h3">' + esc(t('langTitle')) + '</span>' + langSwitch() + '</div>';
+  h += '<div class="card" style="margin-top:10px"><span class="h3 block">' + esc(t('ktAsk')) + '</span>' + kitchenPicker() + '<p class="tiny muted b" style="margin:6px 0 0">' + esc(t('ktHelp')) + '</p></div>';
   const pend = ui.calPend != null && ui.calPend !== tg ? ui.calPend : null, shown = pend != null ? pend : tg;
   h += '<div class="card saff-border" style="margin-top:14px"><div class="h3">' + esc(t('dailyCal')) + '</div><div class="stepper"><button class="btn sec sq" data-act="cal" data-v="-100" aria-label="' + esc(t('less')) + '">' + UI.minus + '</button><div class="center"><div class="calbig" aria-live="polite">' + fmt(shown) + '</div><div class="small b muted">' + esc(t('kcalDay')) + '</div></div><button class="btn sec sq" data-act="cal" data-v="100" aria-label="' + esc(t('more')) + '">' + UI.plus + '</button></div>';
   if (pend != null) {
@@ -1200,7 +1483,7 @@ function renderSettings() {
   FOOD_CATS.forEach(c => {
     const n = c.foods.filter(fd => st.excl[fd[0]]).length;
     h += '<details class="cat"' + (ui.open.has('cat:' + c.id) || n ? ' open' : '') + ' data-cat="' + c.id + '"><summary><span class="b">' + esc(nm(c)) + '</span><span class="tiny muted b">' + esc(n ? t('nHidden', { n }) : t('allEaten')) + ' ' + UI.chev + '</span></summary><div class="chips"><button class="chip grp" data-act="foodAll" data-cat="' + c.id + '" aria-pressed="' + (n === c.foods.length) + '">' + esc(n === c.foods.length ? t('eatAllAgain') : t('noneOfThese')) + '</button>' +
-      c.foods.map(fd => foodChip(fd[0], fd[1], st.excl[fd[0]], 'food')).join('') + '</div></details>';
+      c.foods.map(fd => foodChip(fd[0], LL(fd[1], fd[2]), st.excl[fd[0]], 'food')).join('') + '</div></details>';
   });
   h += '<div class="chips" style="margin-top:12px">' + (st.custom || []).map(c => foodChip(c.id, c.label, c.mode, 'cfood') + '<button class="chip" data-act="cdel" data-id="' + esc(c.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button>').join('') + '</div>' +
     '<form class="row" data-form="addFood" style="margin-top:10px"><label class="flex1"><span class="sr">' + esc(t('otherFood')) + '</span><input class="inp" id="foodNew" placeholder="' + esc(t('otherFoodPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
@@ -1221,7 +1504,7 @@ function foodChip(id, label, mode, act) {
 }
 
 /* ---------- main render ---------- */
-const TABS = [['today', 'tabToday', 'navToday'], ['plan', 'tabPlan', 'navPlan'], ['groceries', 'tabGroceries', 'navCart'], ['progress', 'tabProgress', 'navProg'], ['setup', 'tabSettings', 'navSet']];
+const TABS = [['today', 'tabToday', 'navToday'], ['plan', 'tabPlan', 'navPlan'], ['move', 'tabMove', 'navMove'], ['groceries', 'tabGroceries', 'navCart'], ['progress', 'tabProgress', 'navProg']];
 function render() {
   try { renderInner(); } catch (err) {
     try { console.error(err); } catch (e2) { }
@@ -1229,11 +1512,11 @@ function render() {
   }
 }
 function renderInner() {
-  document.documentElement.lang = 'en';
-  document.documentElement.dir = 'ltr';
+  document.documentElement.lang = lang();
+  document.documentElement.dir = lang() === 'ar' ? 'rtl' : 'ltr';
   if (!S.settings.onboarded) { renderWelcome(); return; }
   const y = window.scrollY;
-  const body = noPlan() && ['today', 'plan', 'groceries'].includes(ui.tab) ? renderNoPlan() : ui.tab === 'today' ? renderToday() : ui.tab === 'plan' ? renderPlan() : ui.tab === 'groceries' ? renderGroceries() : ui.tab === 'progress' ? renderProgress() : renderSettings();
+  const body = noPlan() && ['today', 'plan', 'groceries'].includes(ui.tab) ? renderNoPlan() : ui.tab === 'today' ? renderToday() : ui.tab === 'plan' ? renderPlan() : ui.tab === 'groceries' ? renderGroceries() : ui.tab === 'progress' ? renderProgress() : ui.tab === 'move' ? renderMove() : renderSettings();
   $('#root').innerHTML = '<div class="app">' + body + '</div><nav class="nav" aria-label="' + esc(t('mainMenu')) + '"><div>' + TABS.map(([id, k, ic]) => '<button data-act="tab" data-v="' + id + '" ' + (ui.tab === id ? 'aria-current="page"' : '') + '>' + UI[ic] + '<span>' + esc(t(k)) + '</span></button>').join('') + '</div></nav>';
   if (ui.tab === 'progress') drawWeight();
   window.scrollTo(0, y);
@@ -1246,7 +1529,8 @@ function go(tab) {
 
 /* ---------- characters ---------- */
 const CHAR_NAMES = { shawki: 'Shawki', zaytoun: 'Zaytoun', limoun: 'Limoun', mayya: 'Mayya', batata: 'Batata' };
-const charName = n => (CHAR_NAMES[n] || n);
+const CHAR_NAMES_AR = { shawki: 'شوقي', zaytoun: 'زيتون', limoun: 'ليمون', mayya: 'ميّا', batata: 'بطاطا' };
+const charName = n => ((lang() === 'ar' ? CHAR_NAMES_AR[n] : 0) || CHAR_NAMES[n] || n);
 const charFig = (n, size) => '<figure class="cfig">' + charSvg(n, size, charName(n)) + '<figcaption>' + esc(charName(n)) + '</figcaption></figure>';
 function greet(force) {
   if (!S.settings.onboarded || !unlocked() || noPlan()) return;
@@ -1289,21 +1573,35 @@ function celebrateMeal(m, slot) {
 function celebrateDay() {
   scene('<div class="sc-body"><div class="crew">' + charFig('limoun', 88) + charFig('zaytoun', 88) + charFig('mayya', 88) + '</div><div class="sc-big">' + esc(t('dayDoneTitle')) + '</div><p class="sc-p">' + esc(t('dayDoneBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra', 6000);
 }
-function celebrateKg(kg) {
-  if (S.settings.hideNums) return;
-  scene('<div class="sc-body"><div class="crew">' + buddySvg(BD, 92) + charFig('zaytoun', 88) + charFig('limoun', 88) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
-}
 
 /* ---------- actions ---------- */
 function toggleMeal(slot) {
   const date = today(), l = lg(date);
   l.done[slot] = !l.done[slot];
+  if (l.part) delete l.part[slot];
   const m = dayModel(date);
   save('logs');
   if (l.done[slot]) {
     if (m.meals.length && m.meals.every(x => x.done)) { if (!l.full) { l.full = true; save('logs'); celebrateDay(); } }
     else celebrateMeal(m, slot);
   }
+  checkBadges(); render();
+}
+function ateSomeSheet(slot) {
+  const x = dayModel(today()).meals.find(m => m.slot === slot); if (!x) return;
+  sheet('<div class="h2">' + esc(t('ateSomeTitle', { m: slotName(slot) })) + '</div><p class="small muted b">' + esc(t('ateSomeSub')) + '</p>' +
+    '<div class="grid3" style="margin-top:12px">' + [[0.25, '¼'], [0.5, '½'], [0.75, '¾']].map(p => '<button class="btn sec" data-act="atePart" data-slot="' + slot + '" data-v="' + p[0] + '"><b class="big-frac">' + p[1] + '</b><span class="tiny b muted block"><bdi>' + fmt(Math.round(x.k * p[0])) + '</bdi> ' + esc(t('kcal')) + '</span></button>').join('') + '</div>' +
+    '<form data-form="ateKcal" data-slot="' + slot + '" class="row" style="margin-top:14px;gap:8px"><label class="flex1"><span class="sr">' + esc(t('ateSomeKcal')) + '</span><input class="inp" id="ateK" type="number" inputmode="numeric" min="1" max="3000" placeholder="' + esc(t('ateSomeKcal')) + '"></label><button class="btn pri" type="submit">' + esc(t('save')) + '</button></form>');
+}
+function atePart(slot, f) {
+  const date = today(), l = lg(date), x = dayModel(date).meals.find(m => m.slot === slot);
+  if (!x || !(f > 0)) return;
+  closeSheet();
+  if (f >= 0.97) { if (!l.done[slot]) toggleMeal(slot); return; }
+  l.part = l.part || {}; l.part[slot] = Math.round(f * 100) / 100; l.done[slot] = true;
+  save('logs');
+  const m = dayModel(date);
+  if (m.meals.every(z => z.done)) { if (!l.full) { l.full = true; save('logs'); celebrateDay(); } } else celebrateMeal(m, slot);
   checkBadges(); render();
 }
 /* ---------- barcode scan (camera + Open Food Facts; needs the internet) ---------- */
@@ -1498,8 +1796,8 @@ function openMealSheet(slot, date) {
   const info = dayInfo(date), x = mealsFor(date, info.d).find(z => z.slot === slot);
   if (!x) return;
   const o = x.r.opt;
-  sheet('<div class="row">' + foodTile(mealIcon(o), 34, 54) + '<div class="flex1"><div class="small muted b">' + esc(slotName(slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</div><div class="h2">' + esc(dispTitle(x)) + '</div></div></div>' + mealDetail(x, info.d, date) +
-    '<div class="stack" style="margin-top:14px"><button class="btn pri block" data-act="toggle" data-slot="' + slot + '" data-close="1">' + esc(x.done ? t('notEaten') : t('iAteIt')) + '</button><div class="row">' +
+  sheet('<div class="row">' + foodTile(mealIcon(o), 34, 54) + '<div class="flex1"><div class="small muted b">' + esc(slotName(slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</div><div class="h2">' + esc(dispTitle(x)) + '</div>' + (ttl2(o) ? '<div class="small b muted alt-name" lang="' + (lang() === 'ar' ? 'en' : 'ar') + '">' + esc(ttl2(o)) + ' ' + kitchenChip(o) + '</div>' : '') + '<div hidden></div></div></div>' + allergenRow(o) + mealDetail(x, info.d, date) +
+    '<div class="stack" style="margin-top:14px"><button class="btn pri block" data-act="toggle" data-slot="' + slot + '" data-close="1">' + esc(x.done ? t('notEaten') : t('ateAsPlanned')) + '</button>' + (x.done ? '' : '<button class="btn sec block" style="margin-top:10px" data-act="ateSome" data-slot="' + slot + '">' + esc(t('ateSome')) + '</button>') + '<div class="row">' +
     (o.recipe && plan().recipes.some(r => r.id === o.recipe) ? '<button class="btn sec flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
     (o.flex || (((S.logs[date] || {}).locks || {})[slot]) ? '' : '<button class="btn sec flex1" data-act="mix" data-slot="' + slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>');
 }
@@ -1529,7 +1827,7 @@ function candsFor(slot, date, dd) {
   S.plans.filter(p => p.builtin && p.id !== me.id && p.days && p.days.length).sort((a, b) => Math.abs(a.target - me.target) - Math.abs(b.target - me.target)).forEach(p => scan(p, false));
   const seen = new Set();
   const favs = store.get('favs', []) || [];
-  const list = cands.filter(c => { const key = (c.o.title || '').toLowerCase() + '|' + c.k; if (seen.has(key)) return false; seen.add(key); return true; }).sort((a, b) => (favs.includes((b.o.title || '').toLowerCase()) - favs.includes((a.o.title || '').toLowerCase())) || Math.abs(a.diff) - Math.abs(b.diff));
+  const list = cands.filter(c => { const key = (c.o.title || '').toLowerCase() + '|' + c.k; if (seen.has(key)) return false; seen.add(key); return true; }).sort((a, b) => (favs.includes((b.o.title || '').toLowerCase()) - favs.includes((a.o.title || '').toLowerCase())) || ((Math.abs(a.diff) > 50) - (Math.abs(b.diff) > 50)) || (ktLove(b.o) - ktLove(a.o)) || Math.abs(a.diff) - Math.abs(b.diff));
   return { cur, list };
 }
 function openMix(slot, date, d) {
@@ -1547,11 +1845,12 @@ function mixFootHTML() {
     '<button class="btn pri block" data-act="mixApply">' + esc(t('confirm')) + '</button>';
 }
 function drawMix(keepTop) {
-  const mx = ui.mix, shown = mx.list.map((c, i) => Object.assign({ i }, c)).filter(c => mx.all || Math.abs(c.diff) <= 50 || c.cur);
+  const mx = ui.mix, rows = mx.list.map((c, i) => Object.assign({ i }, c)), near = c => Math.abs(c.diff) <= 50 || c.cur;
+  const far = mx.all ? rows.filter(c => !near(c)) : [], shown = rows.filter(near).concat(far.length ? [{ fold: 1 }] : [], far);
   const old = $('.sheet'), top = old && keepTop ? old.scrollTop : 0;
   sheet('<div class="h2">' + esc(t('mixTitle', { m: slotName(mx.slot).toLowerCase() })) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(t('mixSub', { k: fmt(mx.list.find(c => c.cur) ? mx.list.find(c => c.cur).k : 0) })) + '</p>' +
     '<div class="row" style="margin-top:10px"><button class="chip" data-act="mixAll" data-v="0" aria-pressed="' + !mx.all + '">' + esc(t('within50')) + '</button><button class="chip" data-act="mixAll" data-v="1" aria-pressed="' + mx.all + '">' + esc(t('allMeals', { m: slotName(slotGroup(mx.slot) === 'snack' ? 'snack1' : mx.slot).toLowerCase() })) + '</button></div>' +
-    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '" aria-pressed="' + (mx.sel === c.i) + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(ttl(c.o)) + '</span>' + (c.cur ? '<span class="small muted b">' + esc(t('current')) + '</span>' : '') + '</span><span class="end"><b class="block">' + fmt(c.k) + ' ' + esc(t('cal')) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff) + ' ' + esc(t('cal'))) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
+    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => c.fold ? '<div class="mix-fold">' + esc(t('mixFold')) + '</div>' : '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '" aria-pressed="' + (mx.sel === c.i) + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(ttl(c.o)) + '</span>' + (c.cur ? '<span class="small muted b">' + esc(t('current')) + '</span>' : kitchenChip(c.o) ? '<span class="block" style="margin-top:2px">' + kitchenChip(c.o).replace('class="kt', 'style="margin:0" class="kt') + '</span>' : '') + '</span><span class="end"><b class="block">' + fmt(c.k) + ' ' + esc(t('cal')) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff) + ' ' + esc(t('cal'))) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
     '<div class="mixfoot" id="mixFoot">' + mixFootHTML() + '</div>');
   if (top) { const sh = $('.sheet'); if (sh) sh.scrollTop = top; }
 }
@@ -1651,7 +1950,7 @@ function askBalance(mx, c, always) {
 function openRecipe(id) {
   const r = plan().recipes.find(x => x.id === id);
   if (!r) return;
-  sheet('<div class="row">' + foodTile(pickIcon(r.name), 34, 54) + '<div class="flex1"><div class="h2">' + esc(tr(r.name)) + '</div><div class="small muted b">' + esc(r.time) + '</div></div></div>' +
+  sheet('<div class="row">' + foodTile(pickIcon(r.name), 34, 54) + '<div class="flex1"><div class="h2">' + esc(lang() === 'ar' && r.ar ? r.ar : tr(r.name)) + '</div><div class="small muted b">' + esc(lang() === 'ar' ? String(r.time || '').replace(/\bmins?\b/g, 'دقيقة').replace(/\bhours?\b|\bhrs?\b/g, 'ساعة') : r.time) + '</div></div></div>' +
     '<p class="note info">' + esc(t('recipeNote')) + '</p>' +
     (r.ingredients.length ? '<div class="h3" style="margin-top:14px">' + esc(t('ingredients')) + '</div><ul class="items">' + r.ingredients.map(i => '<li><span>' + esc(tr(i)) + '</span></li>').join('') + '</ul>' : '') +
     (r.method ? '<div class="h3" style="margin-top:14px">' + esc(t('method')) + '</div><p>' + esc(tr(r.method)) + '</p>' : '') +
@@ -1703,7 +2002,7 @@ function restoreJSON(txt) {
 function groceryText() {
   const { g, rg, shown: items } = groItems();
   let s = 'Shawki · ' + t('avgFor', { n: rg.n }) + '\n';
-  GCATS.forEach(([cid, en]) => {
+  GCATS.forEach(([cid, en0, ar0]) => { const en = LL(en0, ar0);
     const list = items.filter(e => e.cat === cid && !g.checked[e.id]);
     if (list.length) s += '\n' + en + '\n' + list.map(e => '- ' + nm(e) + ' (' + e.qty + (e.price != null ? ', ' + money(e.price) : '') + ')').join('\n') + '\n';
   });
@@ -1724,7 +2023,7 @@ function reviewPlan(p) {
   sheet('<div class="h2">' + esc(t('reviewTitle')) + '</div><form data-form="review"><label class="field"><span>' + esc(t('reviewName')) + '</span><input class="inp" id="rvName" value="' + esc(p.name) + '" required></label>' +
     '<label class="field"><span>' + esc(t('reviewTarget')) + '</span><input class="inp" id="rvT" type="number" inputmode="numeric" min="800" max="5000" step="10" value="' + esc(p.target || '') + '" placeholder="1500"></label>' +
     '<p class="small b">' + esc(t(p.days.length === 1 ? 'reviewFound1' : 'reviewFound', { d: p.days.length, m: meals, r: p.recipes.length, f: p.flex.length, s: p.swaps.length })) + '</p>' +
-    '<div class="card"><div class="small muted b">' + esc(d0.label) + '</div><ul class="items">' + d0.meals.map(m => '<li><span><b>' + esc(slotName(m.slot)) + '</b> · ' + esc(m.options[0].title) + '</span><span class="muted">' + (m.options[0].kcal ? fmt(m.options[0].kcal) : '—') + '</span></li>').join('') + '</ul></div>' +
+    '<div class="card"><div class="small muted b">' + esc(d0.label) + '</div><ul class="items">' + d0.meals.map(m => '<li><span><b>' + esc(slotName(m.slot)) + '</b> · ' + esc(ttl(m.options[0])) + '</span><span class="muted">' + (m.options[0].kcal ? fmt(m.options[0].kcal) : '—') + '</span></li>').join('') + '</ul></div>' +
     '<div class="row" style="margin-top:14px"><button class="btn sec flex1" type="button" data-act="closeSheet">' + esc(t('cancel')) + '</button><button class="btn pri flex1" type="submit">' + esc(t('reviewSave')) + '</button></div></form>');
 }
 
@@ -1809,6 +2108,22 @@ document.addEventListener('click', async e => {
     case 'greet': tipSeed++; greet(true); break;
     case 'tip': tipSeed++; render(); break;
     case 'buddy': openBuddy(); break;
+    case 'mvOpen': mvIntro(b.dataset.v); break;
+    case 'mvLib': mvLibrary(); break;
+    case 'mvWhere': ui.mvWhere = b.dataset.v; if (document.querySelector('.sheet')) mvLibrary(); else render(); break;
+    case 'mvGo': mvStart(b.dataset.v); break;
+    case 'mvDid': { const w = mvById(b.dataset.v); if (w) mvFinishSheet({ id: w.id, min: mvMins(w) }); break; }
+    case 'mvFeel': closeSheet(); mvCelebrate(b.dataset.v); break;
+    case 'mvFeelPick': { const i = $('#mvMinIn'); if (i) ui.mvMin = parseInt(i.value, 10) || ui.mvMin; ui.mvFeel = ui.mvFeel === b.dataset.v ? '' : b.dataset.v; mvLogSheet(); break; }
+    case 'mvPause': mvToggle(); break;
+    case 'mvPrev': mvJump(-1); break;
+    case 'mvNextBtn': mvJump(1); break;
+    case 'mvFinish': mvFinishEarly(); break;
+    case 'mvSound': if (MVP) { MVP.sound = !MVP.sound; store.set('mvSound', MVP.sound); mvSoundBtn(); } break;
+    case 'mvLog': mvLogSheet(); break;
+    case 'mvType': { const i = $('#mvMinIn'); if (i) ui.mvMin = parseInt(i.value, 10) || ui.mvMin; ui.mvType = b.dataset.v; mvLogSheet(); break; }
+    case 'mvMinQ': { const i = $('#mvMinIn'); if (i) i.value = b.dataset.v; ui.mvMin = Number(b.dataset.v); break; }
+    case 'mvDel': { const l = lg(today()); l.moves = (l.moves || []).filter((m, i) => i !== Number(b.dataset.i)); save('logs'); render(); break; }
     case 'budColor': case 'budShape': case 'budHat': {
       if (b.getAttribute('aria-disabled') === 'true') { toast(t('hatLocked')); break; }
       const ni = $('#budName'); if (ni) BD.name = ni.value.trim().slice(0, 20);
@@ -1818,6 +2133,18 @@ document.addEventListener('click', async e => {
     case 'closeScene': { const s = b.closest('.scene'); if (s) s.remove(); render(); break; }
     case 'toggle': if (b.dataset.close) closeSheet(); toggleMeal(b.dataset.slot); break;
     case 'mealSheet': openMealSheet(b.dataset.slot); break;
+    case 'kitchen': {
+      const k = S.settings.kitchens = (S.settings.kitchens || []).slice(), v = b.dataset.v, i = k.indexOf(v);
+      if (i >= 0) k.splice(i, 1); else k.push(v);
+      b.setAttribute('aria-pressed', String(i < 0)); save('settings'); break;
+    }
+    case 'lang': {
+      const st = S.settings;
+      if (!st.onboarded) { const n = $('#wName'), bn = $('#wBuddy'), c = $('#wCal'); if (n) st.name = n.value.trim().slice(0, 40); if (bn && bn.value.trim()) { BD.name = bn.value.trim().slice(0, 20); saveBuddy(); } if (c) st.target = Number(c.value) || st.target; }
+      st.lang = b.dataset.v === 'ar' ? 'ar' : 'en'; save('settings'); render(); break;
+    }
+    case 'ateSome': ateSomeSheet(b.dataset.slot); break;
+    case 'atePart': atePart(b.dataset.slot, Number(b.dataset.v)); break;
     case 'expand': { const k = b.dataset.k; ui.open.has(k) ? ui.open.delete(k) : ui.open.add(k); render(); break; }
     case 'mix': closeSheet(); openMix(b.dataset.slot, b.dataset.date || null, b.dataset.d != null ? Number(b.dataset.d) : null); break;
     case 'mixAll': ui.mix.all = b.dataset.v === '1'; drawMix(); break;
@@ -1960,6 +2287,8 @@ document.addEventListener('submit', async e => {
   if (k === 'labelAdd') { const n = $('#lbN').value.trim(), kk = Number($('#lbK').value) || 0, g = ui.labelPer ? (Number($('#lbG').value) || 100) : 0; if (n) addExtra(g ? n + ' (' + g + ' g)' : n, g ? kk * g / 100 : kk); return; }
   if (k === 'extra') { const n = $('#exN').value.trim(), kc = $('#exK').value; if (ui.scanCode && n && kc !== '') { const c = store.get('codes', {}) || {}; c[ui.scanCode] = { n, k: Math.round(Number(kc)) }; store.set('codes', c); ui.scanCode = null; } if (n && kc !== '') addExtra(n, kc); }
   else if (k === 'scanManual') { stopScan(); lookupBarcode($('#scanIn').value); }
+  else if (k === 'ateKcal') { const v = parseInt($('#ateK').value, 10), x = dayModel(today()).meals.find(m => m.slot === f.dataset.slot); if (!x || !isFinite(v) || v < 1) { toast(t('mvNeedMin2')); return; } atePart(x.slot, Math.min(1, v / x.k)); }
+  else if (k === 'mvLog') { const v = parseInt($('#mvMinIn').value, 10); if (!isFinite(v) || v < 1) { toast(t('mvNeedMin')); return; } const min = Math.min(600, v), ty = ui.mvType || 'walk'; ui.mvMin = min; closeSheet(); mvAdd(Object.assign({ id: 'other', n: t((MV_OTHER.find(x => x[0] === ty) || MV_OTHER[0])[1]), min }, ui.mvFeel ? { feel: ui.mvFeel } : {})); ui.mvFeel = ''; }
   else if (k === 'steps') { const v = parseInt($('#stepsIn').value, 10); const l = lg(today()); const before = l.steps || 0; l.steps = isFinite(v) ? Math.max(0, v) : null; save('logs'); closeSheet(); if (before < st.stepsGoal && (l.steps || 0) >= st.stepsGoal) pop('limoun', t('stepsGoalTitle'), t('stepsGoalBody'), '#7A9A3A'); checkBadges(); render(); }
   else if (k === 'editMeal') {
     const s = ui.medit, o = s && optAt(s); if (!o) return;
@@ -1988,12 +2317,9 @@ document.addEventListener('submit', async e => {
       if (gl < minG) { say(t('goalTooLow', { k: minG })); return; }
     }
     S.goal = isFinite(gl) ? Math.round(gl * 10) / 10 : null;
-    const lostBefore = kgLost();
     S.weights = S.weights.filter(w => w.d !== d); S.weights.push({ d, kg: Math.round(v * 10) / 10 });
     save('weights', 'goal'); closeSheet(); checkBadges(); render();
-    const lostNow = kgLost();
     if (tooFast()) scene('<div class="sc-body">' + charFig('batata', 180) + '<div class="bubble big"><b>' + esc(t('fastTitle')) + '</b><p>' + esc(t('fastBody')) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('okThanks')) + '</button></div>', 'cream');
-    else if (Math.floor(lostNow) >= 1 && Math.floor(lostNow) > Math.floor(lostBefore)) celebrateKg(Math.round(lostNow * 10) / 10);
     else toast(t('weightSaved'));
   }
   else if (k === 'addFood') { const v = $('#foodNew').value.trim(); if (!v) return; st.custom = st.custom || []; st.custom.push({ id: 'c' + Date.now().toString(36), label: v.slice(0, 40), mode: 'dislike' }); save('settings'); render(); }

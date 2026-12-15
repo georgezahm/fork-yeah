@@ -8,7 +8,7 @@ SR Legacy / FNDDS) for each ingredient. Team record: everything this script
 adds carries "from": "lb" in plans.json; Imane's original meals are untouched.
 Run:  python3 tools/lebanese_lib.py
 """
-import json, statistics, pathlib
+import json, os, statistics, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLANS = ROOT / 'data' / 'plans.json'
@@ -18,12 +18,12 @@ K = {
     'bread_q': 40,       # 1/4 medium whole-wheat Arabic bread (15 g), 266 kcal/100 g
     'oil_tsp': 40,       # olive oil, 1 tsp (4.5 g)
     'tahini_tbsp': 89,   # tahini, 1 tbsp (15 g)
-    'hummus_tbsp': 25,   # hummus, 1 tbsp (15 g), 166 kcal/100 g
+    'hummus_tbsp': 35,   # hummus with tahini, 1 tbsp (~15 g); 2 tbsp ≈ 70 (Hala's table)
     'labneh_tbsp': 20,   # light labneh, 1 tbsp (20 g), ~100 kcal/100 g
     'foul_qcup': 47,     # cooked fava beans, 1/4 cup (43 g), 110 kcal/100 g
     'egg': 72,           # 1 large egg
     'halloumi_10g': 23,  # light halloumi, 10 g (~230 kcal/100 g)
-    'zaatar_tbsp': 16,   # za'atar mix, 1 tbsp (6 g)
+    'zaatar_tbsp': 20,   # za'atar mix with sesame, 1 tbsp (brand labels ~20)
     'veg_cup': 25,       # 1 cup tomato and cucumber
     'chicken_10g': 16.5, # grilled chicken breast, cooked, 10 g (165 kcal/100 g)
     'kafta_10g': 21.7,   # 90% lean minced beef, cooked, 10 g (217 kcal/100 g)
@@ -53,6 +53,23 @@ K = {
     'cucumber': 12,      # 1 cucumber (100 g)
     'fattoush_cup': 25,  # fattoush vegetables, 1 cup (no bread, no oil)
     'tabbouleh_cup': 60, # tabbouleh (parsley, tomato, 2 tbsp burghul), 1 cup, no oil
+    'salad_2cup': 50,    # 2 cups mixed salad with lemon
+    'lamb_10g': 19.1,    # lean lamb, cooked, 10 g (191 kcal/100 g)
+    'hammour_10g': 11.8, # grouper (hammour), cooked, 10 g (118 kcal/100 g)
+    'wheat_qcup': 38,    # cooked cracked or crushed wheat, 1/4 cup (151 per cup)
+    'milk_qcup': 25.5,   # low-fat milk, 1/4 cup
+    'ghee_tsp': 41,      # ghee, 1 tsp
+    'vermicelli_qcup': 55, # cooked vermicelli, 1/4 cup
+    'sugar_tsp': 16,
+    'molokhia_hcup': 16, # cooked molokhia, 1/2 cup
+    'couscous_qcup': 44, # cooked couscous, 1/4 cup
+    'carrot_hcup': 20,   # cooked carrot and courgette, 1/2 cup
+    'pasta_qcup': 55,    # cooked pasta, 1/4 cup
+    'crispyonion_tbsp': 30,
+    'cauli_cup': 29,     # baked cauliflower, 1 cup
+    'tomonion_hcup': 30, # cooked tomato and onion, 1/2 cup
+    'daqqus_qcup': 15,   # daqqus tomato sauce, 1/4 cup
+    'labandrink_cup': 98, # low-fat laban drink, 1 cup (Gulf)
     'sumac': 0, 'herbs': 0, 'lemon': 0, 'garlic': 0, 'spices': 0,
 }
 
@@ -115,6 +132,27 @@ DISHES = {
      ('Garlic and lemon', 'garlic', 1, plain('to taste'), None),
      ('Whole-wheat Arabic bread, toasted', 'bread_q', 1, bread, (1, 6, 1)),
    ], 'Break the toasted bread into a bowl. Add the warm chickpeas. Mix the yogurt with the tahini, garlic and lemon, pour it on top and finish with cumin and paprika.', 'Toast the bread in the oven instead of frying it.'),
+  ('lb-manoushe', 'Mini manoushe za’atar', '8 min', [
+     ('Whole-wheat Arabic bread', 'bread_q', 4, bread, (3, 8, 1)),
+     ('Za’atar', 'zaatar_tbsp', 1, tbsp, None),
+     ('Olive oil', 'oil_tsp', 1, tsp, None),
+     ('Tomato and cucumber', 'veg_cup', 1, plain('1 cup'), None),
+     ('Light labneh', 'labneh_tbsp', 2, tbsp, (1, 6, 1)),
+   ], 'Mix the za’atar with the olive oil and spread it thinly over the bread. Warm it in a hot pan or the oven for 3 to 4 minutes until crisp at the edges. Serve with the labneh, tomato and cucumber.', 'A thin layer of za’atar paste goes a long way: brush it on rather than pouring.'),
+  ('ar-balaleet', 'Balaleet', '15 min', [
+     ('Vermicelli, cooked', 'vermicelli_qcup', 2, cup, (1, 4, 1)),
+     ('Egg, as a thin omelette', 'egg', 1, cnt('egg'), (1, 3, 1)),
+     ('Oil', 'oil_tsp', 1, tsp, None),
+     ('Sugar', 'sugar_tsp', 1, tsp, (0, 1, 1)),
+     ('Saffron and cardamom', 'spices', 1, plain('a pinch'), None),
+   ], 'Boil the vermicelli, drain it and toss it with the oil, sugar, saffron and cardamom. Cook the egg as a thin omelette and lay it on top.', 'Cardamom and saffron bring the sweetness, so the sugar can stay small.'),
+  ('ar-shakshuka', 'Shakshuka', '15 min', [
+     ('Eggs', 'egg', 2, cnt('eggs'), (1, 4, 1)),
+     ('Tomato, pepper and onion, cooked', 'veg_cup', 2, plain('1 cup'), None),
+     ('Oil', 'oil_tsp', 1, tsp, None),
+     ('Cumin and paprika', 'spices', 1, plain('to taste'), None),
+     ('Whole-wheat bread', 'bread_q', 2, bread, (0, 6, 1)),
+   ], 'Soften the onion and pepper in the oil, add the tomato and spices and simmer for 5 minutes. Make small wells, crack in the eggs, cover and cook until set.', 'Use more pepper and tomato for a bigger pan without more calories.'),
  ],
  'lunch': [
   ('lb-taouk', 'Shish taouk plate with fattoush', '25 min', [
@@ -124,12 +162,12 @@ DISHES = {
      ('Hummus', 'hummus_tbsp', 2, tbsp, (1, 6, 1)),
      ('Whole-wheat Arabic bread', 'bread_q', 1, bread, (0, 10, 1)),
    ], 'Marinate the chicken cubes in yogurt, lemon, garlic and paprika, then grill or bake at 220 °C for 15 minutes. Toss the fattoush with sumac, lemon and the olive oil.', 'Bake the bread pieces for the fattoush instead of frying them.'),
-  ('lb-loubieh', 'Loubieh bi zeit with laban', '30 min', [
+  ('lb-loubieh', 'Loubieh bi zeit with yogurt', '30 min', [
      ('Green beans', 'greenbeans_cup', 2, plain('2 cups'), None),
      ('Tomato sauce', 'tomsauce_hcup', 1, plain('½ cup'), None),
      ('Onion and garlic', 'onion_qcup', 1, plain('¼ cup'), None),
      ('Olive oil', 'oil_tsp', 2, tsp, None),
-     ('Plain low-fat yogurt (laban)', 'yogurt_qcup', 2, cup, (2, 6, 1)),
+     ('Plain low-fat yogurt', 'yogurt_qcup', 2, cup, (2, 6, 1)),
      ('Whole-wheat Arabic bread', 'bread_q', 2, bread, (1, 10, 1)),
    ], 'Soften the onion and garlic in the olive oil, add the beans and stir for 5 minutes. Add the tomato sauce and a little water, then simmer for 20 minutes until soft. Eat warm or at room temperature.', 'Make a big pot: it tastes even better the next day.'),
   ('lb-samkeh', 'Samkeh harra (spicy baked fish)', '30 min', [
@@ -175,8 +213,98 @@ DISHES = {
      ('Olive oil', 'oil_tsp', 1, tsp, None),
      ('Rice, cooked', 'rice_qcup', 2, cup, (1, 10, 1)),
    ], 'Brown the beef and onion in the olive oil, add water and simmer for 20 minutes. Add the spinach and coriander, cook for 5 more minutes and finish with lemon.', 'Frozen spinach works just as well.'),
+  ('ar-kabsa', 'Chicken kabsa', '45 min', [
+     ('Rice, cooked', 'rice_qcup', 3, cup, (1, 5, 1)),
+     ('Skinless chicken breast', 'chicken_10g', 13, grams, (8, 20, 1)),
+     ('Oil', 'oil_tsp', 1, tsp, None),
+     ('Tomato and onion', 'tomonion_hcup', 1, plain('½ cup'), None),
+     ('Daqqus tomato sauce', 'daqqus_qcup', 1, plain('¼ cup'), None),
+     ('Kabsa spices, dried lime', 'spices', 1, plain('to taste'), None),
+     ('Salad with lemon', 'salad_2cup', 1, plain('2 cups'), None),
+   ], 'Brown the onion in the oil, add the chicken, tomato and kabsa spices with a dried lime and cover with water. Cook for 20 minutes, add the rice and cook until tender. Serve with daqqus and salad.', 'Keep the rice to the cup in the plan: a shared platter is much bigger.'),
+  ('ar-machboos', 'Lamb machboos', '60 min', [
+     ('Lean lamb', 'lamb_10g', 10, grams, (6, 16, 1)),
+     ('Rice, cooked', 'rice_qcup', 3, cup, (1, 5, 1)),
+     ('Oil', 'oil_tsp', 1, tsp, None),
+     ('Tomato and onion', 'tomonion_hcup', 1, plain('½ cup'), None),
+     ('Baharat and dried lime', 'spices', 1, plain('to taste'), None),
+     ('Salad with lemon', 'salad_2cup', 1, plain('2 cups'), None),
+   ], 'Brown the lamb and onion in the oil, add the tomato, baharat and dried lime and simmer in water until tender. Cook the rice in the broth and serve with salad.', 'Trim the fat off the lamb before cooking.'),
+  ('ar-hammour', 'Grilled hammour with rice', '25 min', [
+     ('Hammour fillet, grilled', 'hammour_10g', 18, grams, (10, 26, 1)),
+     ('Rice, cooked', 'rice_qcup', 3, cup, (1, 5, 1)),
+     ('Oil', 'oil_tsp', 1, tsp, None),
+     ('Lemon, garlic and cumin', 'lemon', 1, plain('to taste'), None),
+     ('Salad with lemon', 'salad_2cup', 1, plain('2 cups'), None),
+   ], 'Rub the fish with lemon, garlic, cumin and the oil. Grill or bake at 200 °C for 12 to 15 minutes. Serve with the rice and salad.', 'Any white fish works: sea bream or hamour.'),
+  ('ar-saleeg', 'Saleeg', '45 min', [
+     ('Rice cooked in broth', 'rice_qcup', 3, cup, (1, 5, 1)),
+     ('Low-fat milk', 'milk_qcup', 2, plain('½ cup'), None),
+     ('Skinless chicken breast', 'chicken_10g', 12, grams, (8, 18, 1)),
+     ('Ghee', 'ghee_tsp', 1, tsp, None),
+   ], 'Boil the chicken with cardamom and bay leaf. Cook the rice in that broth, then stir in the milk until creamy. Top with the chicken and the ghee.', 'Brown the chicken in the oven instead of in ghee.'),
+  ('ar-maqluba', 'Maqluba', '60 min', [
+     ('Rice, cooked', 'rice_qcup', 3, cup, (1, 5, 1)),
+     ('Skinless chicken breast', 'chicken_10g', 10, grams, (6, 16, 1)),
+     ('Eggplant, baked', 'eggplant_cup', 1, plain('1 cup'), None),
+     ('Cauliflower, baked', 'cauli_cup', 1, plain('1 cup'), None),
+     ('Olive oil', 'oil_tsp', 2, tsp, None),
+     ('Plain low-fat yogurt', 'yogurt_qcup', 1, cup, None),
+   ], 'Bake the eggplant and cauliflower with the oil instead of frying. Layer the chicken, vegetables and rice in a pot with the spices and broth, cook until done and flip onto a plate. Serve with yogurt.', 'Baking the vegetables saves a lot of oil.'),
+  ('ar-musakhan', 'Light musakhan', '35 min', [
+     ('Whole-wheat Arabic bread', 'bread_q', 3, bread, (1, 6, 1)),
+     ('Skinless chicken breast', 'chicken_10g', 10, grams, (6, 16, 1)),
+     ('Onion, sliced', 'onion_qcup', 2, plain('½ cup'), None),
+     ('Olive oil', 'oil_tsp', 2, tsp, None),
+     ('Sumac', 'sumac', 1, plain('1 tbsp'), None),
+     ('Salad with lemon', 'salad_2cup', 1, plain('2 cups'), None),
+   ], 'Cook the onion slowly in the oil with the sumac. Bake the chicken with sumac and spices. Spread the onion on the bread, add the chicken and warm in the oven for 5 minutes.', 'A good sprinkle of sumac gives the flavour without extra oil.'),
+  ('ar-koshari', 'Light koshari', '40 min', [
+     ('Lentils, cooked', 'lentil_qcup', 2, cup, (1, 4, 1)),
+     ('Rice, cooked', 'rice_qcup', 2, cup, (1, 4, 1)),
+     ('Pasta, cooked', 'pasta_qcup', 1, cup, (0, 2, 1)),
+     ('Chickpeas, cooked', 'chickpea_qcup', 1, cup, None),
+     ('Tomato sauce with garlic and vinegar', 'tomsauce_hcup', 1, plain('½ cup'), None),
+     ('Crispy onion', 'crispyonion_tbsp', 1, tbsp, None),
+     ('Salad with lemon', 'salad_2cup', 1, plain('2 cups'), None),
+   ], 'Mix the lentils, rice, pasta and chickpeas in a bowl. Pour the hot tomato sauce on top and finish with the crispy onion. Serve with salad.', 'Bake the onion until crisp instead of frying it.'),
+  ('ar-molokhia', 'Molokhia with chicken', '40 min', [
+     ('Molokhia, cooked', 'molokhia_hcup', 3, plain('1½ cups'), None),
+     ('Skinless chicken breast', 'chicken_10g', 12, grams, (8, 18, 1)),
+     ('Rice, cooked', 'rice_qcup', 3, cup, (1, 5, 1)),
+     ('Oil', 'oil_tsp', 1, tsp, None),
+     ('Garlic and coriander', 'garlic', 1, plain('to taste'), None),
+   ], 'Simmer the molokhia in chicken broth. Fry the garlic and coriander in the oil and stir it in. Serve with the chicken and rice.', 'Use the broth from boiling the chicken: lots of flavour, no extra fat.'),
+  ('ar-couscous', 'Couscous with chicken and vegetables', '35 min', [
+     ('Couscous, cooked', 'couscous_qcup', 4, cup, (2, 6, 1)),
+     ('Skinless chicken breast', 'chicken_10g', 10, grams, (6, 16, 1)),
+     ('Carrot and courgette, cooked', 'carrot_hcup', 3, plain('1½ cups'), None),
+     ('Chickpeas, cooked', 'chickpea_qcup', 1, cup, None),
+     ('Oil', 'oil_tsp', 1, tsp, None),
+   ], 'Simmer the chicken, vegetables and chickpeas in a spiced broth. Pour some hot broth over the couscous, cover for 5 minutes and fluff it. Serve together.', 'Fill half the plate with the vegetables.'),
+  ('lb-mujaddara', 'Mujaddara bowl with salad', '40 min', [
+     ('Brown lentils, cooked', 'lentil_qcup', 4, cup, (3, 8, 1)),
+     ('Bulgur, cooked', 'bulgur_qcup', 2, cup, (1, 4, 1)),
+     ('Caramelised onion', 'onion_qcup', 1, plain('¼ cup'), None),
+     ('Olive oil', 'oil_tsp', 2, tsp, None),
+     ('Salad with lemon', 'fattoush_cup', 2, plain('2 cups'), None),
+     ('Plain low-fat yogurt', 'yogurt_qcup', 1, cup, (1, 4, 1)),
+   ], 'Slice the onion thinly and cook it slowly in the olive oil until deep golden. Simmer the lentils for 15 minutes, add the bulgur, cumin and water, and cook covered until soft. Top with the onion and serve with the salad and yogurt.', 'Cook the onion slowly in a little oil and a splash of water: it browns without needing more oil.'),
  ],
  'dinner': [
+  ('ar-harees', 'Harees', '60 min', [
+     ('Cracked wheat, cooked', 'wheat_qcup', 4, plain('1 cup'), (2, 6, 1)),
+     ('Skinless chicken breast', 'chicken_10g', 10, grams, (6, 14, 1)),
+     ('Ghee', 'ghee_tsp', 1, tsp, None),
+     ('Cinnamon and cardamom', 'spices', 1, plain('a pinch'), None),
+   ], 'Cook the soaked wheat and chicken slowly in water until soft, then beat it smooth. Top with the ghee and a pinch of cinnamon.', 'A slow cooker makes this easy.'),
+  ('ar-jareesh', 'Jareesh', '50 min', [
+     ('Crushed wheat, cooked', 'wheat_qcup', 4, plain('1 cup'), (2, 6, 1)),
+     ('Skinless chicken breast', 'chicken_10g', 6, grams, (4, 12, 1)),
+     ('Plain low-fat yogurt', 'yogurt_qcup', 2, cup, None),
+     ('Onion', 'onion_qcup', 1, plain('¼ cup'), None),
+     ('Oil', 'oil_tsp', 1, tsp, None),
+   ], 'Cook the crushed wheat with the chicken and broth until soft, then stir in the yogurt. Top with onion softened in the oil.', 'Stir in the yogurt off the heat so it stays creamy.'),
   ('lb-tabbouleh', 'Tabbouleh with grilled halloumi', '15 min', [
      ('Tabbouleh (with burghul)', 'tabbouleh_cup', 2, plain('2 cups'), None),
      ('Olive oil', 'oil_tsp', 1, tsp, None),
@@ -223,12 +351,16 @@ DISHES = {
      ('Dates', 'date_small', 2, cnt('small dates'), (1, 6, 1)),
      ('Walnuts', 'walnut_half', 2, cnt('walnut halves'), (1, 10, 1)),
    ], None, None),
+  ('ar-datelaban', 'Dates and laban drink', '1 min', [
+     ('Small dates (sukkari or khalas)', 'date_small', 3, cnt('small dates'), (1, 5, 1)),
+     ('Low-fat laban drink', 'labandrink_cup', 1, plain('1 cup'), None),
+   ], None, None),
   ('lb-termous', 'Termous with lemon', '1 min', [
      ('Termous (lupini), cooked', 'lupini_qcup', 2, cup, (1, 6, 1)),
      ('Lemon and cumin', 'lemon', 1, plain('to taste'), None),
    ], None, None),
   ('lb-ayran', 'Ayran + Cucumber', '2 min', [
-     ('Laban ayran (yogurt drink)', 'ayran_cup', 1, plain('1 cup'), None),
+     ('Ayran (laban drink)', 'ayran_cup', 1, plain('1 cup'), None),
      ('Cucumber', 'cucumber', 1, cnt('cucumber'), (1, 2, 1)),
      ('Walnuts', 'walnut_half', 0, cnt('walnut halves'), (0, 6, 1)),
    ], None, None),
@@ -247,6 +379,18 @@ DISHES = {
    ], None, None),
  ],
 }
+
+AR = {
+ 'lb-foul': 'فول مدمّس', 'lb-labneh': 'صحن لبنة وزعتر', 'lb-bayd': 'بيض بالطماطم', 'lb-halloumi': 'فطور حلوم مشوي', 'lb-fatteh': 'فتّة حمّص خفيفة', 'lb-manoushe': 'منقوشة زعتر',
+ 'lb-taouk': 'شيش طاووق مع فتوش', 'lb-loubieh': 'لوبية بزيت مع زبادي', 'lb-samkeh': 'سمكة حرّة', 'lb-adas': 'شوربة عدس مع فتوش', 'lb-moghrabieh': 'مغربية بالدجاج', 'lb-kafta': 'كفتة بالصينية', 'lb-sheikh': 'شيخ المحشي', 'lb-sbanekh': 'يخنة سبانخ', 'lb-mujaddara': 'مجدّرة مع سلطة',
+ 'lb-tabbouleh': 'تبّولة مع حلوم مشوي', 'lb-fattoush-chicken': 'فتوش مع دجاج مشوي', 'lb-shanklish': 'سلطة شنكليش', 'lb-hindbeh': 'هندباء بزيت مع لبنة', 'lb-khiyar': 'لبن بخيار مع بيض', 'lb-batata': 'بطاطا حرّة بالفرن مع بيض',
+ 'lb-dates': 'تمر وجوز', 'lb-termous': 'ترمس بالليمون', 'lb-ayran': 'عيران وخيار', 'lb-pom': 'زبادي مع رمّان', 'lb-qudameh': 'قضامة', 'lb-labcuc': 'لبنة وخيار وزعتر',
+ 'ar-balaleet': 'بلاليط', 'ar-shakshuka': 'شكشوكة', 'ar-kabsa': 'كبسة دجاج', 'ar-machboos': 'مجبوس لحم', 'ar-hammour': 'هامور مشوي مع رز', 'ar-saleeg': 'سليق', 'ar-maqluba': 'مقلوبة', 'ar-musakhan': 'مسخّن خفيف',
+ 'ar-koshari': 'كشري خفيف', 'ar-molokhia': 'ملوخية بالدجاج', 'ar-couscous': 'كسكس بالدجاج والخضار', 'ar-harees': 'هريس', 'ar-jareesh': 'جريش', 'ar-datelaban': 'تمر ولبن',
+}
+KT = {'ar-balaleet': 'gulf', 'ar-kabsa': 'gulf', 'ar-machboos': 'gulf', 'ar-hammour': 'gulf', 'ar-saleeg': 'gulf', 'ar-harees': 'gulf', 'ar-jareesh': 'gulf', 'ar-datelaban': 'gulf', 'ar-shakshuka': 'egypt',
+      'ar-koshari': 'egypt', 'ar-molokhia': 'egypt', 'ar-couscous': 'egypt', 'lb-foul': 'egypt',
+      'lb-dates': 'every', 'lb-pom': 'every', 'lb-bayd': 'every'}
 
 def build(dish, target):
     rid, title, time_, comps, method, tip = dish
@@ -279,11 +423,11 @@ def build(dish, target):
         if a <= 0: continue
         qty = c[3](a)
         items.append({'text': c[0] + ': ' + qty, 'name': c[0], 'qty': qty})
-    return {'title': title, 'recipe': 'R-' + rid, 'items': items, 'kcal': int(round(kc() / 5) * 5), 'from': 'lb'}, abs(target - kc())
+    return {'title': title, 'ar': AR.get(rid, ''), 'kt': KT.get(rid, 'levant'), 'recipe': 'R-' + rid, 'items': items, 'kcal': int(round(kc() / 5) * 5), 'from': 'lb'}, abs(target - kc())
 
 def recipe(dish, opt):
     rid, title, time_, comps, method, tip = dish
-    return {'id': 'R-' + rid, 'name': title, 'time': time_, 'ingredients': [i['text'].replace(': ', ', ', 1) for i in opt['items']], 'method': method or '', 'tip': tip or ''}
+    return {'id': 'R-' + rid, 'name': title, 'ar': AR.get(rid, ''), 'time': time_, 'ingredients': [i['text'].replace(': ', ', ', 1) for i in opt['items']], 'method': method or '', 'tip': tip or ''}
 
 def main():
     d = json.loads(PLANS.read_text(encoding='utf-8'))
@@ -291,7 +435,7 @@ def main():
     for p in d['plans']:
         # drop an earlier run
         p['alts'] = {s: [o for o in v if o.get('from') != 'lb'] for s, v in (p.get('alts') or {}).items()}
-        p['recipes'] = [r for r in p['recipes'] if not str(r.get('id', '')).startswith('R-lb-')]
+        p['recipes'] = [r for r in p['recipes'] if not str(r.get('id', '')).startswith(('R-lb-', 'R-ar-'))]
         sizes = {}
         for day in p['days']:
             for m in day['meals']:
@@ -308,7 +452,9 @@ def main():
                     p['recipes'].append(recipe(dish, opt))
                 if not dish[4]: opt.pop('recipe')
                 report.append((p['id'], slot, opt['title'], opt['kcal'], med[slot]))
-    d['v'] = max(d.get('v', 1), 4)
+    d['v'] = max(d.get('v', 1), 5)
+    arp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'ar_food.json')
+    if os.path.exists(arp): d['tr'] = json.load(open(arp, encoding='utf-8'))
     PLANS.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
     for r in report: print(*r)
     print(len(report), 'options added')
