@@ -48,10 +48,10 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const BUNDLE_V = 6; // plans + Arab favourites + Arabic food names (15 Dec); phones with older plans download the new ones
+const BUNDLE_V = 7; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
 const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;  // true once the plans are loaded
 const planById = id => S.plans.find(p => p.id === id);
-const MIN_KCAL = 1200, MAX_KCAL = 3000;
+const MIN_KCAL = 1200, MAX_KCAL = 2600;
 function tierPlanFor(kcal) {
   const ts = Object.keys(TIERS).map(Number).sort((a, b) => a - b);
   if (!ts.length) return null;
@@ -1037,7 +1037,7 @@ function groState() {
 }
 
 /* ---------- render: welcome ---------- */
-const DIET_TIERS = [1300, 1400, 1500, 1700, 1900, 2200, 2300], PARTLY_EST = 2300;
+const DIET_TIERS = [1200, 1400, 1600, 1800, 2000], PARTLY_EST = 2000;
 function renderWelcome() {
   const st = S.settings;
   let opts = '';
@@ -1238,7 +1238,7 @@ function renderPlan() {
     const o = x.r.opt, key = 'p:' + date + ':' + x.slot, open = ui.open.has(key), locked = !!(((S.logs[date] || {}).locks || {})[x.slot]);
     const alt = x.meal.options.length > 1 ? x.meal.options.filter(op => op !== o).map(op => ttl(op))[0] : '';
     h += '<div class="card mcard"><button class="mhead" data-act="expand" data-k="' + key + '" aria-expanded="' + open + '">' +
-      '<span class="tilewrap">' + foodTile(mealIcon(o), 38, 58) + '</span>' +
+      '<span class="tilewrap">' + lArt(o, 54, '#FFF4B8') + '</span>' +
       '<span class="flex1"><span class="small muted b block">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</span><span class="h3 block">' + esc(dispTitle(x)) + '</span>' +
       '<span class="small b block muted">' + esc(x.r.swapped ? t('swappedIn') : alt ? t('orAlt', { a: alt }) : o.items.length > 1 ? o.items.slice(0, 3).map(i => tr(i.name)).join(lang() === 'ar' ? '، ' : ', ') : '') + '</span></span></button>';
     if (open) h += mealDetail(x, d, date);
@@ -1786,7 +1786,7 @@ function openMealSheet(slot, date) {
   const info = dayInfo(date), x = mealsFor(date, info.d).find(z => z.slot === slot);
   if (!x) return;
   const o = x.r.opt;
-  sheet('<div class="row">' + foodTile(mealIcon(o), 34, 54) + '<div class="flex1"><div class="small muted b">' + esc(slotName(slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</div><div class="h2">' + esc(dispTitle(x)) + '</div>' + (ttl2(o) ? '<div class="small b muted alt-name" lang="' + (lang() === 'ar' ? 'en' : 'ar') + '">' + esc(ttl2(o)) + ' ' + kitchenChip(o) + '</div>' : '') + '<div hidden></div></div></div>' + allergenRow(o) + mealDetail(x, info.d, date) +
+  sheet('<div class="row">' + lArt(o, 50, '#FFF4B8') + '<div class="flex1"><div class="small muted b">' + esc(slotName(slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</div><div class="h2">' + esc(dispTitle(x)) + '</div>' + (ttl2(o) ? '<div class="small b muted alt-name" lang="' + (lang() === 'ar' ? 'en' : 'ar') + '">' + esc(ttl2(o)) + ' ' + kitchenChip(o) + '</div>' : '') + '<div hidden></div></div></div>' + allergenRow(o) + mealDetail(x, info.d, date) +
     '<div class="stack" style="margin-top:14px"><button class="btn pri block" data-act="toggle" data-slot="' + slot + '" data-close="1">' + esc(x.done ? t('notEaten') : t('ateAsPlanned')) + '</button>' + (x.done ? '' : '<button class="btn sec block" style="margin-top:10px" data-act="ateSome" data-slot="' + slot + '">' + esc(t('ateSome')) + '</button>') + '<div class="row">' +
     (o.recipe && plan().recipes.some(r => r.id === o.recipe) ? '<button class="btn sec flex1" data-act="recipe" data-id="' + esc(o.recipe) + '">' + UI.book + esc(t('recipe')) + '</button>' : '') +
     (o.flex || (((S.logs[date] || {}).locks || {})[slot]) ? '' : '<button class="btn sec flex1" data-act="mix" data-slot="' + slot + '" data-date="' + date + '">' + UI.swap + esc(t('mixMatch')) + '</button>') + '</div></div>');
@@ -1840,7 +1840,7 @@ function drawMix(keepTop) {
   const old = $('.sheet'), top = old && keepTop ? old.scrollTop : 0;
   sheet('<div class="h2">' + esc(t('mixTitle', { m: slotName(mx.slot).toLowerCase() })) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(t('mixSub', { k: fmt(mx.list.find(c => c.cur) ? mx.list.find(c => c.cur).k : 0) })) + '</p>' +
     '<div class="row" style="margin-top:10px"><button class="chip" data-act="mixAll" data-v="0" aria-pressed="' + !mx.all + '">' + esc(t('within50')) + '</button><button class="chip" data-act="mixAll" data-v="1" aria-pressed="' + mx.all + '">' + esc(t('allMeals', { m: slotName(slotGroup(mx.slot) === 'snack' ? 'snack1' : mx.slot).toLowerCase() })) + '</button></div>' +
-    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => c.fold ? '<div class="mix-fold">' + esc(t('mixFold')) + '</div>' : '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '" aria-pressed="' + (mx.sel === c.i) + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(ttl(c.o)) + '</span>' + (c.cur ? '<span class="small muted b">' + esc(t('current')) + '</span>' : kitchenChip(c.o) ? '<span class="block" style="margin-top:2px">' + kitchenChip(c.o).replace('class="kt', 'style="margin:0" class="kt') + '</span>' : '') + '</span><span class="end"><b class="block">' + fmt(c.k) + ' ' + esc(t('cal')) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff) + ' ' + esc(t('cal'))) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
+    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => c.fold ? '<div class="mix-fold">' + esc(t('mixFold')) + '</div>' : '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '" aria-pressed="' + (mx.sel === c.i) + '">' + lArt(c.o, 46, '#FFF4B8') + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(ttl(c.o)) + '</span>' + (c.cur ? '<span class="small muted b">' + esc(t('current')) + '</span>' : kitchenChip(c.o) ? '<span class="block" style="margin-top:2px">' + kitchenChip(c.o).replace('class="kt', 'style="margin:0" class="kt') + '</span>' : '') + '</span><span class="end"><b class="block">' + fmt(c.k) + ' ' + esc(t('cal')) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff) + ' ' + esc(t('cal'))) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
     '<div class="mixfoot" id="mixFoot">' + mixFootHTML() + '</div>');
   if (top) { const sh = $('.sheet'); if (sh) sh.scrollTop = top; }
 }
@@ -1930,7 +1930,7 @@ function askBalance(mx, c, always) {
   const tgt = target(), m = slotName(mx.slot).toLowerCase(), ok = Math.abs(b.resid) <= BAL_OK;
   let h = '<div class="h2">' + esc(t(ok ? 'balTitle' : (b.delta > 0 ? 'overTitle' : 'underTitle'), { t: fmt(tgt) })) + '</div>' +
     '<p class="small b" style="margin:6px 0 0">' + esc(t(b.delta > 0 ? 'balMore' : 'balLess', { m, n: fmt(Math.abs(b.delta)) })) + '</p>';
-  if (b.changes.length) h += '<p class="b" style="margin:12px 0 6px">' + esc(t(ok ? 'balSuggest' : 'balPartial')) + '</p><div class="stack" style="gap:8px">' + b.changes.map(ch => '<div class="opt">' + foodTile(mealIcon(ch.y.o), 32, 50) + '<span class="flex1"><span class="small muted b block">' + esc(slotName(ch.slot)) + '</span><span class="b block">' + esc(ttl(ch.y.o)) + '</span><span class="small muted">' + esc(t('insteadOf', { a: dispTitle(ch.x) })) + '</span></span><span class="end"><b class="block">' + fmt(ch.y.k) + '</b><span class="tiny b saff-ink2">' + (ch.y.k - ch.x.k > 0 ? '+' : '') + fmt(ch.y.k - ch.x.k) + '</span></span></div>').join('') + '</div>';
+  if (b.changes.length) h += '<p class="b" style="margin:12px 0 6px">' + esc(t(ok ? 'balSuggest' : 'balPartial')) + '</p><div class="stack" style="gap:8px">' + b.changes.map(ch => '<div class="opt">' + lArt(ch.y.o, 46, '#FFF4B8') + '<span class="flex1"><span class="small muted b block">' + esc(slotName(ch.slot)) + '</span><span class="b block">' + esc(ttl(ch.y.o)) + '</span><span class="small muted">' + esc(t('insteadOf', { a: dispTitle(ch.x) })) + '</span></span><span class="end"><b class="block">' + fmt(ch.y.k) + '</b><span class="tiny b saff-ink2">' + (ch.y.k - ch.x.k > 0 ? '+' : '') + fmt(ch.y.k - ch.x.k) + '</span></span></div>').join('') + '</div>';
   h += ok ? '<p class="note good">' + esc(t('balAfter', { k: fmt(tgt + b.resid) })) + '</p>' : '<p class="note warn">' + esc(t(b.resid > 0 ? 'overNote' : 'underNote', { k: fmt(tgt + b.resid), n: fmt(Math.abs(b.resid)), t: fmt(tgt) })) + '</p>';
   h += '<div class="stack" style="margin-top:14px">' + (b.changes.length ? '<button class="btn pri block" data-act="balYes">' + esc(t(ok ? 'balYes' : 'balYesPart')) + '</button>' : '') +
     '<button class="btn ' + (b.changes.length ? 'sec' : 'pri') + ' block" data-act="balJust">' + esc(ok || b.changes.length ? t('balJust', { m }) : t('balAnyway')) + '</button>' +
