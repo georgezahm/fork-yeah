@@ -589,13 +589,13 @@ const QGLYPH = {
   leaf: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20C4 9 11 4 21 3c0 10-6 17-17 17z" fill="#7BB548"/><path d="M5 19c4-5 8-8 12-11" stroke="#4E7F2C" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
 };
 let lastStage = null;
+const daysTxt = n => lang() === 'ar' ? (n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n <= 10 ? n + ' أيام' : n + ' يومًا') : (n === 1 ? '1 day' : n + ' days');
 function gardenHTML(m) {
   const date = today(), qs = questsFor(date), stage = qs.filter(q => q.done).length, petal = petalFor(date);
   const grew = lastStage != null && stage > lastStage; lastStage = stage;
   const stageTxt = t(['gStage0', 'gStage1', 'gStage2', 'gStage3'][stage]);
   let h = '<section class="garden" aria-label="' + esc(t('gardenTitle')) + '">' +
     '<div class="g-scene"><div class="g-sun" aria-hidden="true"></div><div class="g-hill" aria-hidden="true"></div>' +
-    '<button class="g-bubble" data-act="' + (BD.name ? 'tip' : 'buddy') + '"><span class="g-who">' + esc(buddyName()) + '</span>' + esc(BD.name ? pickTip(m) : t('buddyHello')) + '</button>' +
     '<div class="g-ground"><button class="g-buddy' + (grew ? ' watering' : '') + '" data-act="buddy" aria-label="' + esc(t('buddyOpen', { n: buddyName() })) + '">' + buddySvg(BD, 96, { water: grew || stage > 0 }) + '</button>' +
     '<div class="g-pot' + (grew ? ' grew' : '') + '">' + plantSvg(stage, petal, 104) + '<span class="g-stage">' + esc(stageTxt) + '</span></div></div></div>';
   // the week: one pot per day
@@ -631,20 +631,21 @@ function shieldScene(n) {
 
 /* ---------- v3: your buddy (named, dressed up, unlocks hats as your garden blooms) ----------
    New saved data: 'buddy' = { name, color, shape, hat }. */
-const BUDDY_DEF = { name: '', color: '#F2A93B', shape: 'round', hat: 'sprout' };
+const BUDDY_DEF = { name: '', color: '#C42F4A', shape: 'fork', hat: 'none' };
 const BD = Object.assign({}, BUDDY_DEF, store.get('buddy', {}));
 const saveBuddy = () => store.set('buddy', BD);
-const BUDDY_COLORS = [['#F2A93B', 'cSaffron'], ['#E07A4F', 'cApricot'], ['#7BB548', 'cLeaf'], ['#5AB4E5', 'cSky'], ['#E0546A', 'cBerry'], ['#A07FD8', 'cLilac']];
-const BUDDY_SHAPES = [['round', 'sRound'], ['bean', 'sBean'], ['drop', 'sDrop']];
+const BUDDY_COLORS = [['#C42F4A', 'cPom'], ['#1FA29B', 'cTurq'], ['#F2A93B', 'cSaffron'], ['#E07A4F', 'cApricot'], ['#7BB548', 'cLeaf'], ['#5AB4E5', 'cSky'], ['#E0546A', 'cBerry'], ['#A07FD8', 'cLilac']];
+const BUDDY_SHAPES = [['fork', 'sFork'], ['round', 'sRound'], ['bean', 'sBean'], ['drop', 'sDrop']];
 const HATS = [['none', 'hNone', 0], ['sprout', 'hSprout', 0], ['beanie', 'hBeanie', 0], ['chef', 'hChef', 3], ['sunhat', 'hSunhat', 7], ['flowers', 'hFlowers', 14], ['crown', 'hCrown', 30]];
 const LEVELS = [[0, 'lv0'], [3, 'lv1'], [7, 'lv2'], [14, 'lv3'], [30, 'lv4']];
 function bloomCount() { return Object.keys(S.logs).filter(d => d <= today() && active(d) && stageOf(d) === 3).length; }
 const buddyLevel = n => LEVELS.filter(l => n >= l[0]).length - 1;
 const buddyName = () => BD.name || t('buddyDefault');
 function buddySvg(b, size, opts) {
-  const o = opts || {}, c = b.color, d = shade(c, 0.78), ink = '#2B3A31';
-  const top = { round: 44, bean: 36, drop: 30 }[b.shape] || 44;
-  const body = b.shape === 'bean' ? '<rect x="28" y="36" width="64" height="84" rx="32" fill="' + c + '"/>'
+  const o = opts || {}, c = b.color, d = shade(c, 0.78), ink = '#1D2B5B';
+  const top = { round: 44, bean: 36, drop: 30, fork: 14 }[b.shape] || 44;
+  const body = b.shape === 'fork' ? [30, 49, 68, 87].map(x => '<rect x="' + (x - 6) + '" y="14" width="13" height="48" rx="6.5" fill="' + c + '"/>').join('') + '<path d="M18 62Q18 50 30 50H90Q102 50 102 62V82Q102 116 72 118H48Q18 116 18 82Z" fill="' + c + '"/>'
+    : b.shape === 'bean' ? '<rect x="28" y="36" width="64" height="84" rx="32" fill="' + c + '"/>'
     : b.shape === 'drop' ? '<path d="M60 28C60 28 22 66 22 88a38 34 0 0 0 76 0C98 66 60 28 60 28Z" fill="' + c + '"/>'
     : '<ellipse cx="60" cy="82" rx="40" ry="38" fill="' + c + '"/>';
   const feet = '<ellipse cx="46" cy="121" rx="11" ry="6" fill="' + d + '"/><ellipse cx="74" cy="121" rx="11" ry="6" fill="' + d + '"/>';
@@ -691,7 +692,7 @@ const MOVES = [
     { n: 'mvMarch', s: 60, how: 'mvMarchHow' }, { n: 'mvArms', s: 30, how: 'mvArmsHow' },
     { n: 'mvSit', s: 45, how: 'mvSitHow', easy: 'mvSitEasy' }, { n: 'mvWallPush', s: 45, how: 'mvWallPushHow', easy: 'mvWallPushEasy' },
     { n: 'mvSide', s: 30, how: 'mvSideHow' }, { n: 'mvCalf', s: 30, how: 'mvCalfHow', easy: 'mvCalfEasy' }, { n: 'mvBreathe', s: 60, how: 'mvBreatheHow' }] },
-  { id: 'living', where: 'home', kit: 'mvKitChairWall', color: '#6D3FC0', steps: [{ n: 'mvMarch', s: 60, how: 'mvMarchHow' }].concat(mvRounds(2, [
+  { id: 'living', where: 'home', kit: 'mvKitChairWall', color: '#C42F4A', steps: [{ n: 'mvMarch', s: 60, how: 'mvMarchHow' }].concat(mvRounds(2, [
     { n: 'mvSit', s: 40, how: 'mvSitHow', easy: 'mvSitEasy' }, MV_REST(20), { n: 'mvWallPush', s: 40, how: 'mvWallPushHow', easy: 'mvWallPushEasy' }, MV_REST(20),
     { n: 'mvBridge', s: 40, how: 'mvBridgeHow', easy: 'mvBridgeEasy' }, MV_REST(20), { n: 'mvKnee', s: 40, how: 'mvKneeHow', easy: 'mvKneeEasy' }, MV_REST(20)])).concat([{ n: 'mvStretchEnd', s: 60, how: 'mvStretchEndHow' }]) },
   { id: 'stretch', where: 'home', kit: 'mvKitChair', color: '#E36FA6', steps: [
@@ -1042,7 +1043,7 @@ function renderWelcome() {
   let opts = '';
   for (let k = MIN_KCAL; k <= MAX_KCAL; k += 100) opts += '<option value="' + k + '"' + (k === (Number(st.target) || 1500) ? ' selected' : '') + '>' + esc(fmt(k) + ' ' + t('kcal')) + '</option>';
   $('#root').innerHTML = '<main class="welcome"><h1 class="sr">' + esc(t('signupTitle')) + '</h1>' +
-    '<div class="row between">' + '<div class="row">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div>' + langSwitch() + '</div>' +
+    '<div class="row between">' + '<div class="row">' + UI.logo + '<span class="wm">' + (lang() === 'ar' ? 'شوكي' : 'Shawki') + '</span></div>' + langSwitch() + '</div>' +
     '<div class="center welcome-bud">' + buddySvg(BD, 140, { label: buddyName() }) + '</div>' +
     '<div class="bubble big"><b>' + esc(t('welcomeHi')) + '</b><p>' + esc(t('signupSub')) + '</p></div>' +
     '<form data-form="signup" class="stack" style="gap:2px">' +
@@ -1143,35 +1144,37 @@ function renderToday() {
   const sk = Math.max(0.3, Math.min(1, (Math.min(window.innerWidth || 390, 520) - 210) / 180));
   const offsets = [34, 104, 150, 104, 34, 104, 150].map(o => Math.round(o * sk));
   const lvN = buddyLevel(bloomCount()) + 1;
-  let h = '<header class="top today-top"><div class="brand"><button class="lv-badge" data-act="buddy" aria-label="' + esc(t('lvBadge', { n: lvN })) + '">' + lvN + '</button><div class="col"><span class="small muted b">' + esc(pISO(date).toLocaleDateString(LOC(), { weekday: 'long', day: 'numeric', month: 'short' })) + '</span><h1 class="today-h">' + esc(t('tabToday')) + '</h1></div></div><div class="pills">' +
-    '<span class="pill saff" title="' + esc(t('streakDays')) + '">' + UI.flame + streak() + '</span><button class="pill sky" data-act="shieldInfo" aria-label="' + esc(t('shieldsHeld', { n: K.n })) + '">' + UI.shield + K.n + '</button><button class="pill gear" data-act="tab" data-v="setup" aria-label="' + esc(t('tabSettings')) + '">' + UI.navSet + '</button></div></header>';
+  const hr = new Date().getHours(), sN = streak();
+  let h = '<header class="top today-top"><div class="col"><span class="small muted">' + esc(pISO(date).toLocaleDateString(LOC(), { weekday: 'long', day: 'numeric', month: 'long' })) + '</span><h1 class="today-h">' + esc(t(hr < 12 ? 'gMorning' : hr < 18 ? 'gAfternoon' : 'gEvening', { n: S.settings.name || t('friend') }).replace(/!$/, '')) + '</h1></div><div class="pills">' +
+    '<span class="tag streak" title="' + esc(t('streakDays')) + '">' + UI.flame + esc(daysTxt(sN)) + '</span><button class="pill gear" data-act="tab" data-v="setup" aria-label="' + esc(t('tabSettings')) + '">' + UI.navSet + '</button></div></header>';
   const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
   if (!standalone && !inFrame && !S.settings.a2hsDone) { const ios = /iphone|ipad|ipod/i.test(navigator.userAgent); h += '<section class="card a2hs"><div class="row between"><span class="h3">' + esc(t('a2hsTitle')) + '</span><button class="iconbtn" data-act="a2hsHide" aria-label="' + esc(t('close')) + '">' + UI.x + '</button></div><p class="small b" style="margin:6px 0 0">' + esc(ios ? t('a2hsIos') : t('a2hsAndroid')) + '</p>' + (installEvt ? '<button class="btn pri sm" style="margin-top:10px" data-act="a2hsInstall">' + esc(t('a2hsBtn')) + '</button>' : '') + '</section>'; }
-  h += gardenHTML(m);
-  h += '<section class="card" style="margin:6px 16px 0"><div class="row between"><span class="h3">' + esc(m.info.preview ? t('previewDay') : t('dayWeek', { d: m.info.d + 1, w: m.info.week })) + '</span><span class="h3 terra">' + fmt(Math.abs(m.left)) + ' <small>' + esc(t(m.left >= 0 ? 'kcalLeft' : 'kcalOver')) + '</small></span></div>' +
-    '<div class="row" style="margin-top:10px"><div class="bar saff"><i style="width:' + (n ? Math.round(doneN / n * 100) : 0) + '%"></i></div><span class="small muted b">' + esc(t('mealsOf', { a: doneN, b: n })) + '</span></div>' +
-    (m.info.preview ? '<p class="small muted" style="margin:8px 0 0">' + esc(m.info.idx === -1 ? t('startsTomorrow') : t('startsIn', { n: -m.info.idx })) + '</p>' : '') +
-    '<button class="link" data-act="switchDay">' + esc(t('changeDay')) + '</button></section>';
+  { const eaten = Math.round(m.eaten), tg = target(), pct = Math.max(0, Math.min(1, eaten / tg)), C = 2 * Math.PI * 30;
+    h += '<section class="card sum"><span class="ring-k"><svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="' + esc(t('kcalOfT', { a: fmt(eaten), b: fmt(tg) })) + '"><circle cx="38" cy="38" r="30" fill="none" stroke="var(--line2)" stroke-width="9"/><circle cx="38" cy="38" r="30" fill="none" stroke="var(--saff)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (C * pct).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 38 38)"/></svg><b>' + fmt(eaten) + '</b></span>' +
+      '<span class="flex1 col" style="gap:4px"><span class="h3">' + esc(t('kcalOfT', { a: fmt(eaten), b: fmt(tg) })) + '</span><span class="small muted">' + esc(t('mealsOf', { a: doneN, b: n })) + (m.info.preview ? '' : ' · ' + esc(t('dayWeek', { d: m.info.d + 1, w: m.info.week }))) + '</span>' +
+      '<span class="sum-row"><button class="sum-w" data-act="water" data-i="' + Math.min(gGoal, water + 1) + '">' + UI.glass + esc(t('glassesOf', { a: water, b: gGoal })) + '</button><button class="link inline" data-act="switchDay">' + esc(t('changeDay')) + '</button></span></span></section>';
+    if (m.info.preview) h += '<p class="small muted" style="margin:8px 16px 0">' + esc(m.info.idx === -1 ? t('startsTomorrow') : t('startsIn', { n: -m.info.idx })) + '</p>';
+  }
   dayWarnings(date, m.info.d).forEach(w => { h += '<p class="note warn" style="margin:10px 16px 0"><b>' + esc(w.kind === 'grp' ? t('grpMissing', { g: GRP_NAME[w.g] }) : t('dayShort', { n: w.n })) + '</b></p>'; });
-  h += '<div class="path" id="path">';
+  h += '<ol class="tl" id="path">';
   m.meals.forEach((x, i) => {
-    const off = offsets[i % offsets.length], isNext = next && next.slot === x.slot;
-    const icon = mealIcon(x.r.opt);
+    const isNext = next && next.slot === x.slot, icon = mealIcon(x.r.opt), last = i === m.meals.length - 1;
+    h += '<li class="tl-row' + (x.done ? ' done' : isNext ? ' now' : '') + (last ? ' last' : '') + '"><span class="tl-time">' + fmtTime(x.time) + '</span><span class="tl-dot" aria-hidden="true">' + (x.done ? UI.check : '') + '</span><div class="tl-body">';
     if (isNext) {
-      h += '<div class="node-row" style="margin-inline-start:' + off + 'px"><span class="ring"><button class="node next" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot)) + '">' + foodIcon(icon, 42) + '</button></span><span class="node-lbl"><b class="saff-ink">' + esc(t('upNext')) + '</b></span></div>';
       const after = target() - m.eaten - x.k;
-      h += '<div class="callout"><span class="tail" style="inset-inline-start:' + (off + 30) + 'px"></span><div class="small muted b">' + esc(slotName(x.slot)) + ' · ' + fmtTime(x.time) + ' · ' + fmt(x.k) + ' ' + esc(t('kcal')) + '</div>' +
-        '<div class="h2">' + esc(dispTitle(x)) + '</div><div class="small muted b">' + esc(after >= 0 ? t('afterLeft', { n: fmt(after) }) : t('afterOver', { n: fmt(-after) })) + '</div>' +
+      h += '<div class="tl-card"><button class="tl-head" data-act="mealSheet" data-slot="' + x.slot + '"><span class="arch lg">' + foodIcon(icon, 54) + '</span><span class="flex1 col"><span class="tl-now">' + esc(t('tlNow', { m: slotName(x.slot) })) + '</span><span class="tl-t">' + esc(dispTitle(x)) + '</span><span class="small muted">' + fmt(x.k) + ' ' + esc(t('kcal')) + ' · ' + esc(after >= 0 ? t('afterLeft', { n: fmt(after) }) : t('afterOver', { n: fmt(-after) })) + '</span></span></button>' +
         (x.r.hits.length ? '<p class="note warn">' + esc(t('contains', { f: x.r.hits.map(nm).join(lang() === 'ar' ? '، ' : ', ') })) + '</p>' : '') +
-        '<button class="btn pri block ate" style="margin-top:12px" data-act="toggle" data-slot="' + x.slot + '">' + UI.check + esc(t('ateAsPlanned')) + '</button><div class="ate-more">' + ((((S.logs[date] || {}).locks || {})[x.slot]) ? '' : '<button class="link" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + esc(t('swapFood')) + '</button>') + '<button class="link muted" data-act="ateSome" data-slot="' + x.slot + '">' + esc(t('ateSome')) + '</button></div></div>';
+        '<button class="btn pri block ate" data-act="toggle" data-slot="' + x.slot + '">' + UI.check + esc(t('ateAsPlanned')) + '</button><div class="ate-more">' + ((((S.logs[date] || {}).locks || {})[x.slot]) ? '' : '<button class="link" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + UI.swap + esc(t('swapFood')) + '</button>') + '<button class="link muted" data-act="ateSome" data-slot="' + x.slot + '">' + esc(t('ateSome')) + '</button></div></div>';
     } else {
-      h += '<div class="node-row" style="margin-inline-start:' + off + 'px"><span class="nwrap"><button class="node ' + (x.done ? 'done' : 'todo') + '" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot) + (x.done ? ', ' + t('eaten') : '')) + '">' + foodIcon(icon, 40) + (x.done ? '<span class="tick">' + UI.check + '</span>' : '') + '</button>' +
-        (x.done ? '' : '<button class="qtick" data-act="toggle" data-slot="' + x.slot + '" aria-label="' + esc(t('quickTick', { m: slotName(x.slot) })) + '">' + UI.check + '</button>') + '</span>' +
-        '<span class="node-lbl flex1"><span class="small muted b">' + esc(slotName(x.slot)) + ' · <span class="nw">' + fmtTime(x.time) + '</span></span><span class="nt ' + (x.done ? 'strike' : '') + '">' + esc(dispTitle(x)) + '</span></span></div>';
+      h += '<button class="tl-line" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot) + (x.done ? ', ' + t('eaten') : '')) + '"><span class="flex1 col"><span class="tl-t">' + esc(dispTitle(x)) + '</span><span class="small muted">' + esc(slotName(x.slot)) + (lang() === 'ar' ? '، ' : ', ') + fmt(x.k) + ' ' + esc(t('kcal')) + '</span></span><span class="arch sm">' + foodIcon(icon, 34) + '</span></button>' +
+        (x.done ? '' : '<button class="qtick" data-act="toggle" data-slot="' + x.slot + '" aria-label="' + esc(t('quickTick', { m: slotName(x.slot) })) + '">' + UI.check + '</button>');
     }
+    h += '</div></li>';
   });
-  if (!next && n) h += '<div class="callout done-call"><div class="h2">' + esc(t('allDone')) + '</div><div class="small muted b">' + esc(t('allDoneSub')) + '</div></div>';
-  h += '</div>';
+  h += '</ol>';
+  if (!next && n) h += '<div class="card done-call"><div class="h2">' + esc(t('allDone')) + '</div><div class="small muted">' + esc(t('allDoneSub')) + '</div></div>';
+  h += '<button class="card bud-line" data-act="' + (BD.name ? 'tip' : 'buddy') + '"><span class="bud-mini">' + buddySvg(BD, 46, {}) + '</span><span class="flex1 small"><b class="block">' + esc(buddyName()) + '</b>' + esc(BD.name ? pickTip(m) : t('buddyHello')) + '</span></button>';
+  h += gardenHTML(m);
   // mindful eating habits
   h += '<section class="card"><div class="row between"><span class="h3">' + esc(t('habitsTitle')) + '</span><span class="small b muted">' + HABITS.filter(x => (l.habits || {})[x[0]]).length + ' / ' + HABITS.length + '</span></div><div class="small muted b">' + esc(t('habitsSub')) + '</div><div class="stack" style="margin-top:10px;gap:8px">' + HABITS.map(x => '<button class="opt' + ((l.habits || {})[x[0]] ? ' sel' : '') + '" data-act="habit" data-k="' + x[0] + '" aria-pressed="' + !!(l.habits || {})[x[0]] + '"><span class="flex1 b">' + esc(t(x[1])) + '</span>' + ((l.habits || {})[x[0]] ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div></section>';
   // move
@@ -1223,7 +1226,7 @@ function foodResults() {
 }
 
 function renderNoPlan() {
-  return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
+  return '<header class="top"><div class="brand">' + UI.logo + '<span class="wm">' + (lang() === 'ar' ? 'شوكي' : 'Shawki') + '</span></div></header><div class="page"><div class="center">' + charSvg('shawki', 150, 'Shawki') + '</div>' +
     '<div class="bubble big"><b>' + esc(t('noPlanTitle')) + '</b><p>' + esc(t('noPlanBody2')) + '</p></div>' +
     '<div class="stack" style="margin-top:16px">' + (unlocked() ? '' : '<button class="btn pri block" data-act="retryPlans">' + esc(t('retryPlans')) + '</button>') + '<label class="btn ' + (unlocked() ? 'pri' : 'sec') + ' block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="btn sec block" data-act="template">' + esc(t('template')) + '</button></div></div>';
 }
@@ -1427,12 +1430,12 @@ function drawWeight() {
     if (S.goal) g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(Number(S.goal)) + '" y2="' + Y(Number(S.goal)) + '" stroke="#F2A93B" stroke-width="2" stroke-dasharray="5 5"/>';
     if (ws.length > 1) {
       const line = ws.map((w, i) => (i ? 'L' : 'M') + X(w.d).toFixed(1) + ' ' + Y(w.kg).toFixed(1)).join(' ');
-      g += '<path d="' + line + ' L' + X(ws[ws.length - 1].d).toFixed(1) + ' ' + (H - pb) + ' L' + X(ws[0].d).toFixed(1) + ' ' + (H - pb) + ' Z" fill="#E8DDF8" opacity=".55"/><path d="' + line + '" fill="none" stroke="#6D3FC0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+      g += '<path d="' + line + ' L' + X(ws[ws.length - 1].d).toFixed(1) + ' ' + (H - pb) + ' L' + X(ws[0].d).toFixed(1) + ' ' + (H - pb) + ' Z" fill="#FADDE3" opacity=".55"/><path d="' + line + '" fill="none" stroke="#C42F4A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
     }
     const sel = ui.wSel != null && ws[ui.wSel] ? ui.wSel : ws.length - 1;
-    ws.forEach((w, i) => { g += '<circle tabindex="0" role="button" aria-label="' + esc(w.kg + ' ' + (S.settings.unit || 'kg') + ', ' + prettyDate(w.d)) + '" data-wi="' + i + '" cx="' + X(w.d) + '" cy="' + Y(w.kg) + '" r="' + (i === sel ? 8 : 5.5) + '" fill="' + (i === sel ? '#F2A93B' : '#FFF') + '" stroke="' + (i === sel ? '#FFF' : '#6D3FC0') + '" stroke-width="3" style="cursor:pointer"/>'; });
+    ws.forEach((w, i) => { g += '<circle tabindex="0" role="button" aria-label="' + esc(w.kg + ' ' + (S.settings.unit || 'kg') + ', ' + prettyDate(w.d)) + '" data-wi="' + i + '" cx="' + X(w.d) + '" cy="' + Y(w.kg) + '" r="' + (i === sel ? 8 : 5.5) + '" fill="' + (i === sel ? '#F2A93B' : '#FFF') + '" stroke="' + (i === sel ? '#FFF' : '#C42F4A') + '" stroke-width="3" style="cursor:pointer"/>'; });
     const sw = ws[sel], tx = Math.min(W - pr - 50, Math.max(pl + 50, X(sw.d))), ty = Y(sw.kg) > 50 ? Y(sw.kg) - 44 : Y(sw.kg) + 14;
-    g += '<rect x="' + (tx - 50) + '" y="' + ty + '" width="100" height="30" rx="10" fill="#2B3A31"/><text x="' + tx + '" y="' + (ty + 20) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFDF7">' + sw.kg + ' · ' + esc(prettyDate(sw.d)) + '</text>';
+    g += '<rect x="' + (tx - 50) + '" y="' + ty + '" width="100" height="30" rx="10" fill="#1D2B5B"/><text x="' + tx + '" y="' + (ty + 20) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFDF7">' + sw.kg + ' · ' + esc(prettyDate(sw.d)) + '</text>';
     s.innerHTML = g;
   };
   draw();
@@ -1529,7 +1532,7 @@ function go(tab) {
 
 /* ---------- characters ---------- */
 const CHAR_NAMES = { shawki: 'Shawki', zaytoun: 'Zaytoun', limoun: 'Limoun', mayya: 'Mayya', batata: 'Batata' };
-const CHAR_NAMES_AR = { shawki: 'شوقي', zaytoun: 'زيتون', limoun: 'ليمون', mayya: 'ميّا', batata: 'بطاطا' };
+const CHAR_NAMES_AR = { shawki: 'شوكي', zaytoun: 'زيتون', limoun: 'ليمون', mayya: 'ميّا', batata: 'بطاطا' };
 const charName = n => ((lang() === 'ar' ? CHAR_NAMES_AR[n] : 0) || CHAR_NAMES[n] || n);
 const charFig = (n, size) => '<figure class="cfig">' + charSvg(n, size, charName(n)) + '<figcaption>' + esc(charName(n)) + '</figcaption></figure>';
 function greet(force) {
