@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF6EA">
+<meta name="theme-color" content="#F5F8EA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Shawki">
 <title>Shawki</title>
@@ -12,23 +12,23 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a friendly coach that cheers small wins, in plain words.
-   IDEA: a day of meals is a path you walk, like lessons in a learning game.
-   PICTURE: round food bubbles zig-zag down the Today screen; Shawki talks from the top.
-   COLOUR and TYPE: cream ground, terracotta actions, saffron progress, espresso only for faces; Nunito heavy and round.
+   IDEA (v3): your day is a little garden. Show up, your buddy waters it, it blooms.
+   PICTURE: a morning meadow on Today; your own buddy next to today's plant; a meadow of every day on Progress.
+   COLOUR and TYPE: pale meadow ground, plum actions, sunflower progress, leaf greens for growth, sky blue for water; Fredoka headings, Nunito body.
    LAYOUT: one phone column, chunky 3D buttons, cards with a thick bottom edge, tab bar at the bottom. */
-:root{color-scheme:light;--bg:#FFF6EA;--card:#FFFFFF;--line:#F0E0CC;--line2:#F7EDE0;--ink:#4A3830;--muted:#7A604F;--muted2:#7E6553;--terra:#B8481F;--terra-d:#8F3816;--saff:#F2A93B;--saff-d:#C98415;--saff-bg:#FFF0D2;--saff-ink:#8A5A00;--blue:#5AB4E5;--blue-d:#1F6FA3;--green:#7A9A3A;--green-d:#5C7A2A;--green-bg:#EEF3E4;--coral:#B9412A;--coral-bg:#FDE3DA}
+:root{color-scheme:light;--bg:#F5F8EA;--card:#FFFFFF;--line:#E1E9CF;--line2:#EEF3E1;--ink:#2B3A31;--muted:#5D6B5F;--muted2:#66735F;--terra:#6D3FC0;--terra-d:#4F2A93;--saff:#F2A93B;--saff-d:#C98415;--saff-bg:#FFF0D2;--saff-ink:#8A5A00;--blue:#5AB4E5;--blue-d:#1F6FA3;--green:#7A9A3A;--green-d:#5C7A2A;--green-bg:#EEF3E4;--coral:#B9412A;--coral-bg:#FDE3DA}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--saff);outline-offset:2px;border-radius:12px}
-h1{margin:0;font-weight:900;font-size:30px;color:var(--terra);line-height:1.1}
-.h2{font-weight:900;font-size:20px;line-height:1.2}
-.h3{font-weight:900;font-size:17px;line-height:1.25}
+h1{margin:0;font:700 32px/1.05 Fredoka,Nunito,system-ui,sans-serif;color:var(--terra);letter-spacing:-.01em}
+.h2{font:700 21px/1.2 Fredoka,Nunito,system-ui,sans-serif}
+.h3{font:600 17px/1.25 Fredoka,Nunito,system-ui,sans-serif}
 .small{font-size:14px}.tiny{font-size:12px}.b{font-weight:800}.muted{color:var(--muted)}.muted2{color:var(--muted2)}.terra{color:var(--terra)}.block{display:block}.center{text-align:center}.end{text-align:end}
 .h3 small{font-size:13px;color:var(--muted);font-weight:800}
 .flex1{flex:1}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.stack{display:flex;flex-direction:column;gap:12px}
@@ -44,10 +44,10 @@ h1{margin:0;font-weight:900;font-size:30px;color:var(--terra);line-height:1.1}
 .sec-title{margin:22px 0 8px}
 .btn{min-height:48px;border-radius:16px;padding:10px 16px;font-weight:900;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;position:relative;transition:transform .08s}
 .btn:active{transform:translateY(3px)}
-.btn.pri{background:var(--terra);color:#FFF6EA;box-shadow:0 4px 0 var(--terra-d)}
+.btn.pri{background:var(--terra);color:#FFFDF7;box-shadow:0 4px 0 var(--terra-d)}
 .btn.sec{background:#fff;color:var(--terra);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
-.btn.saffb{background:var(--saff);color:#3A2A23;box-shadow:0 4px 0 var(--saff-d)}
-.btn.cream{background:#FFF6EA;color:var(--terra);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.btn.saffb{background:var(--saff);color:#2B3A31;box-shadow:0 4px 0 var(--saff-d)}
+.btn.cream{background:#FFFDF7;color:var(--terra);box-shadow:0 5px 0 rgba(0,0,0,.18)}
 .btn.danger{background:#C8231B;color:#fff;box-shadow:0 4px 0 #8E1812}
 .part{margin-top:10px}
 .weekbar{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
@@ -70,7 +70,7 @@ div.grow{cursor:default}
 .field{display:block;margin-top:12px}.field>span{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
 .note{border-radius:14px;padding:10px 12px;font-size:14px;font-weight:800;margin:10px 0 0}
 .note.info{background:var(--line2)}.note.warn{background:var(--saff-bg);color:var(--saff-ink)}.note.bad{background:var(--coral-bg);color:var(--coral)}.note.good{background:var(--green-bg);color:#4E6B22}
-.bar{flex:1;height:16px;border-radius:99px;background:#F5E8D6;overflow:hidden}
+.bar{flex:1;height:16px;border-radius:99px;background:#E9EEDB;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
 .bar.saff i{background:var(--saff);box-shadow:inset 0 -4px 0 #DE9122}
 .bar.green{background:#EEF3E4}.bar.green i{background:var(--green);box-shadow:inset 0 -4px 0 var(--green-d)}
@@ -80,7 +80,7 @@ div.grow{cursor:default}
 .chip[aria-pressed=true],.chip.on{background:var(--saff-bg);border-color:var(--saff);color:var(--saff-ink)}
 .chip.dis{background:var(--saff-bg);border-color:var(--saff);color:var(--saff-ink)}
 .chip.all{background:var(--coral-bg);border-color:#E07A5F;color:var(--coral)}
-.seg{display:inline-flex;background:#F5E8D6;border-radius:13px;padding:3px;gap:3px}
+.seg{display:inline-flex;background:#E9EEDB;border-radius:13px;padding:3px;gap:3px}
 .seg button{min-height:38px;padding:4px 12px;border-radius:10px;font-weight:800;font-size:14px;color:var(--muted)}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
 /* top + coach */
@@ -103,7 +103,7 @@ div.grow{cursor:default}
 .node-row{display:flex;align-items:center;gap:14px}
 .node{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
 .node.done{background:var(--terra);box-shadow:0 6px 0 var(--terra-d)}
-.node.todo{background:#F0E2CF;box-shadow:0 6px 0 #DDCAB2}.node.todo svg{opacity:.6}
+.node.todo{background:#E1E9CF;box-shadow:0 6px 0 #D5DEC3}.node.todo svg{opacity:.6}
 .node.next{background:var(--saff);box-shadow:0 6px 0 var(--saff-d)}
 .ring{width:92px;height:92px;border-radius:50%;background:#FCE7BF;display:grid;place-items:center;margin:-10px;flex:none;animation:pulse 2.4s ease-in-out infinite}
 .tick{position:absolute;inset-inline-end:-4px;top:-4px;width:26px;height:26px;border-radius:50%;background:var(--saff);border:3px solid var(--bg);display:grid;place-items:center;color:#fff}
@@ -136,12 +136,12 @@ div.grow{cursor:default}
 .a2hs{margin:10px 16px 0;border-color:var(--saff)}
 @media(max-width:370px){.stk{width:46px!important;height:46px!important}.stk svg{width:24px;height:24px}}
 .stk{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 4px;border-radius:50%}
-.stk.dashed{border:2px dashed #DDCAB2;background:#fff;color:var(--muted2)}
+.stk.dashed{border:2px dashed #D5DEC3;background:#fff;color:var(--muted2)}
 /* plan */
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
 .days button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted);font-weight:800}
 .days button b{font-size:18px;color:var(--ink);line-height:1}
-.days button[aria-pressed=true]{background:var(--saff);border-color:var(--saff);box-shadow:0 4px 0 var(--saff-d);color:#3A2A23}.days button[aria-pressed=true] b{color:#3A2A23}
+.days button[aria-pressed=true]{background:var(--saff);border-color:var(--saff);box-shadow:0 4px 0 var(--saff-d);color:#2B3A31}.days button[aria-pressed=true] b{color:#2B3A31}
 .mcard{margin-top:0}
 .mhead{display:flex;gap:12px;align-items:center;text-align:start;width:100%}
 .tilewrap{position:relative;flex:none}
@@ -171,7 +171,7 @@ div.grow{cursor:default}
 .dpick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
 .dpick button{min-height:46px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:16px;color:var(--muted)}
 .dpick button:last-child{font-size:13px}
-.dpick button[aria-pressed=true]{background:var(--saff);border-color:var(--saff);box-shadow:0 4px 0 var(--saff-d);color:#3A2A23}
+.dpick button[aria-pressed=true]{background:var(--saff);border-color:var(--saff);box-shadow:0 4px 0 var(--saff-d);color:#2B3A31}
 .big{font-weight:900;font-size:24px;line-height:1.1}
 .grow{display:flex;align-items:center;gap:12px;min-height:64px;border-bottom:2px solid var(--line2);width:100%;text-align:start}
 .card.list>.grow:last-child,.card.list>.row:last-of-type .grow{border-bottom:0}
@@ -188,26 +188,29 @@ div.grow{cursor:default}
 .lost{display:flex;align-items:center;gap:10px;background:var(--saff-bg);border-radius:16px;padding:12px;margin-top:14px}
 .lostbig{font-weight:900;font-size:24px;color:var(--saff-ink);line-height:1.1}
 .fig{position:relative;height:190px;margin-top:8px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.ph{border-radius:18px;overflow:hidden;background:#F5E8D6;position:relative;aspect-ratio:3/4;display:block}
+.ph{border-radius:18px;overflow:hidden;background:#E9EEDB;position:relative;aspect-ratio:3/4;display:block}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph span{position:absolute;inset-inline-start:8px;top:8px;border-radius:10px;font-size:12px;font-weight:900;padding:3px 8px;color:#fff}
 .ph.first{border:3px solid var(--saff)}.ph.first span{background:var(--saff)}
 .ph.latest{border:3px solid var(--terra)}.ph.latest span{background:var(--terra)}
-.ph.add{border:2px dashed #DDCAB2;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);cursor:pointer}
+.ph.add{border:2px dashed #D5DEC3;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);cursor:pointer}
 .ph.add span{position:static;color:var(--muted);padding:0}
 .ph.add.wide{aspect-ratio:auto;height:auto;min-height:160px}
 .photocard{gap:12px;align-items:center;cursor:pointer;border:0;font:inherit;color:inherit}.pcam{width:44px;height:44px;border-radius:14px;background:var(--saff);display:grid;place-items:center;flex:none}
-.pview{border-radius:18px;overflow:hidden;background:#F5E8D6;margin-top:10px;touch-action:pan-y}.pview img{width:100%;max-height:62vh;object-fit:contain;display:block}
+.pview{border-radius:18px;overflow:hidden;background:#E9EEDB;margin-top:10px;touch-action:pan-y}.pview img{width:100%;max-height:62vh;object-fit:contain;display:block}
 .thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}.thumbs img{width:54px;height:70px;object-fit:cover;border-radius:12px;flex:none}
 .badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
 .badge b{display:block;font-size:13px;font-weight:900;line-height:1.2}.badge .tiny{display:block;line-height:1.25;margin-top:2px}
-.bbar{display:block;height:8px;border-radius:99px;background:#F0E4D4;margin:6px 14px 0;overflow:hidden}.bbar i{display:block;height:100%}
+.bbar{display:block;height:8px;border-radius:99px;background:#E1E9CF;margin:6px 14px 0;overflow:hidden}.bbar i{display:block;height:100%}
 /* settings */
 .stepper{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
 .calbig{font-weight:900;font-size:44px;line-height:1;color:var(--terra)}
 .srow2{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;border-bottom:2px solid var(--line2);padding:6px 0}
 .card.list>.srow2:last-child{border-bottom:0}
-.range{width:100%;margin:12px 0 6px;accent-color:var(--blue)}.range.green{accent-color:var(--green)}
+.range{width:100%;margin:14px 0 8px;-webkit-appearance:none;appearance:none;height:12px;border-radius:99px;background:var(--line2);box-shadow:inset 0 2px 0 var(--line)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--blue);border:4px solid #fff;box-shadow:0 3px 0 var(--blue-d)}
+.range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--blue);border:4px solid #fff;box-shadow:0 3px 0 var(--blue-d)}
+.range.green::-webkit-slider-thumb{background:var(--green);box-shadow:0 3px 0 var(--green-d)}.range.green::-moz-range-thumb{background:var(--green);box-shadow:0 3px 0 var(--green-d)}
 .hr{height:2px;background:var(--line2);margin:14px 0}
 details.cat{border-bottom:2px solid var(--line2)}
 details.cat summary{list-style:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
@@ -221,13 +224,13 @@ details.cat .chips{padding-bottom:14px;margin-top:0}
 .nav button{min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:800;color:var(--muted2)}
 .nav button svg{padding:4px 10px;box-sizing:content-box;border-radius:12px;border:2px solid transparent}
 .nav button[aria-current=page]{color:var(--terra)}
-.nav button[aria-current=page] svg{background:var(--saff-bg);border-color:var(--saff)}
+.nav button[aria-current=page] svg{background:#F2ECFB;border-color:#CDB8F0}
 /* overlays */
 .sheet-bg{position:fixed;inset:0;background:rgba(74,56,48,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
 .sheet{background:var(--bg);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));animation:up .25s cubic-bezier(.2,.9,.3,1)}
 .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
 .scene{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;padding:calc(24px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));animation:fade .2s;overflow-y:auto}
-.scene.cream{background:var(--bg)}.scene.terra{background:var(--terra);color:#FFF6EA}
+.scene.cream{background:var(--bg)}.scene.terra{background:var(--terra);color:#FFFDF7}
 .sc-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;max-width:480px;margin:0 auto;width:100%}
 .sc-body .bubble{align-self:stretch;flex:none}
 .halo{width:240px;height:240px;border-radius:50%;background:#FCE7BF;display:grid;place-items:center;animation:bob 3s ease-in-out infinite}
@@ -241,9 +244,10 @@ details.cat .chips{padding-bottom:14px;margin-top:0}
 .sc-big{font-weight:900;font-size:38px;line-height:1.08;text-align:center;text-shadow:0 3px 0 var(--terra-d)}
 .sc-p{margin:0;font-weight:800;font-size:18px;text-align:center;color:#FFE9DC}
 .pop{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(480px,calc(100vw - 24px));z-index:55;border-radius:20px;padding:10px 14px;display:flex;align-items:center;gap:10px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15);animation:popin .35s cubic-bezier(.3,1.4,.5,1)}
-.pop .cfig,.crew .cfig{background:#FFF6EA;color:#4A3830;border-radius:22px;padding:8px 8px 6px;box-shadow:0 3px 0 rgba(0,0,0,.12)}.crew .cfig{margin:0 5px}.pop .cfig{border-radius:18px;padding:4px 8px}
+.pop .cfig,.crew .cfig{background:#FFFDF7;color:#2B3A31;border-radius:22px;padding:8px 8px 6px;box-shadow:0 3px 0 rgba(0,0,0,.12)}.crew .cfig{margin:0 5px}.pop .cfig{border-radius:18px;padding:4px 8px}
+.pop-t{flex:1;min-width:0}.pop-bud{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#FFFDF7;box-shadow:0 3px 0 rgba(0,0,0,.12)}.pop-undo{flex:none;min-height:44px;padding:0 14px;border-radius:14px;border:2px solid currentColor;background:rgba(255,253,247,.35);color:inherit;font:inherit;font-weight:900;font-size:15px;cursor:pointer}
 .pop b{display:block;font-size:20px;font-weight:900}.pop div div{font-weight:800;font-size:14px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:800;z-index:70;max-width:90vw}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--terra-d);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:800;z-index:70;max-width:90vw}
 .remind{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(500px,calc(100vw - 20px));z-index:30;background:#fff;border:2px solid var(--saff);border-bottom-width:5px;border-radius:20px;padding:12px 14px}
 .nt,.items li span,.gname,.callout .h2,.mhead .h3,.opt .b,.res span,.xrow span,.sheet .h2{unicode-bidi:plaintext}
 .steps-list{margin:10px 0 0;padding-inline-start:20px}.steps-list li{margin:6px 0;font-weight:700;font-size:15px}
@@ -254,8 +258,70 @@ details.cat .chips{padding-bottom:14px;margin-top:0}
 @keyframes popin{from{transform:translate(-50%,30px) scale(.9);opacity:0}}
 @keyframes pulse{50%{transform:scale(1.06)}}@keyframes bob{50%{transform:translateY(-6px)}}
 @keyframes hop{from{transform:translateY(60px) scale(.6);opacity:0}}
+/* v3 GARDEN: the one bold moment on Today. A little sky-and-meadow bed where Shawki tends today's plant.
+   Quests grow it from seed to bloom; the shelf below keeps the last 7 days as pots. Kind, never shaming: a missed day is an empty pot, not a red mark. */
+.pill.sky{background:#E8F0FF;color:#2F5FA8}
+.garden{margin:4px 16px 0;background:#fff;border:2px solid #D3E6BC;border-bottom-width:5px;border-radius:26px;overflow:hidden}
+.g-scene{position:relative;display:flex;flex-direction:column;gap:6px;min-height:204px;padding:12px 12px 0;background:linear-gradient(180deg,#D8EFFB 0%,#EEF8FC 58%,#C7E39C 58%,#B4D884 100%);overflow:hidden}
+.g-sun{position:absolute;top:-26px;inset-inline-end:-18px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#FFE29A 0 38%,rgba(255,226,154,.45) 39% 58%,transparent 60%)}
+.g-hill{position:absolute;left:-10%;right:-10%;bottom:-38px;height:80px;border-radius:50%;background:#A6CF73}
+.g-bubble{position:relative;z-index:1;align-self:flex-start;max-width:86%;text-align:start;background:#fff;border:2px solid #CFE3B4;border-radius:18px;padding:8px 12px 9px;font-weight:800;font-size:14px;line-height:1.35;color:var(--ink);box-shadow:0 3px 0 #CFE3B4}
+.g-bubble::after{content:'';position:absolute;inset-inline-start:34px;bottom:-8px;width:12px;height:12px;background:#fff;border-inline-end:2px solid #CFE3B4;border-bottom:2px solid #CFE3B4;transform:rotate(45deg)}
+.g-who{display:block;font:600 12px/1.2 Fredoka,Nunito,sans-serif;color:var(--terra);margin-bottom:1px}
+.g-ground{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-top:auto}
+.g-buddy{border-radius:24px;margin-bottom:-2px}
+.g-buddy .bud-body{transform-origin:60px 120px;animation:bud-bob 3.2s ease-in-out infinite}
+.g-buddy.watering .drops{animation:drip 1s ease-in 2}
+@keyframes bud-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) scaleY(1.02)}}
+@keyframes drip{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+.g-pot{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;margin-bottom:-6px}
+.g-stage{margin-top:-4px;margin-bottom:10px;background:#fff;color:#3F6B20;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:900;box-shadow:0 2px 0 rgba(63,107,32,.25);white-space:nowrap}
+.g-pot .plant{transform-origin:40px 68px}
+.g-pot.grew .plant{animation:g-grow .9s cubic-bezier(.3,1.7,.5,1)}
+.g-pot.grew .bloom{transform-origin:40px 24px;animation:g-pop 1.1s ease-out}
+@keyframes g-grow{0%{transform:scale(.55,.4)}100%{transform:none}}
+@keyframes g-pop{0%{transform:scale(0) rotate(-60deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
+.g-week{list-style:none;margin:0;padding:8px 10px 6px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#F3F7EA;border-top:4px solid #D5DEC3}
+.g-week li{display:flex;flex-direction:column;align-items:center;gap:0}
+.g-week li b{font-size:12px;color:var(--muted);font-weight:900;border-radius:99px;padding:0 7px}
+.g-week li.is-today b{background:var(--saff);color:#2B3A31}
+.g-quests{padding:12px 12px 14px}
+.g-count{background:#EEF6E3;color:#3F6B20;border-radius:99px;padding:2px 10px}
+.g-q{display:flex;align-items:center;gap:10px;margin-top:8px;padding:9px 10px;border-radius:16px;background:#F8FBF3;border:2px solid #E4EFD6}
+.g-q.done{background:#EEF6E3;border-color:#CFE3B4}
+.g-q.done .b{color:#3F6B20}
+.g-ic{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #E4EFD6}
+.g-q.done .g-ic{background:#6FA83F;border-color:#5E9A3A;color:#fff}
+.g-meter{display:block;height:7px;border-radius:99px;background:#E4EFD6;overflow:hidden;margin:5px 0 1px;max-width:180px}
+.g-meter i{display:block;height:100%;background:#6FA83F;border-radius:99px;transition:width .4s}
+.g-go{min-height:38px;flex:none;color:#3F6B20}
+.nwrap{position:relative;flex:none;display:block}
+.qtick{position:absolute;inset-inline-end:-10px;bottom:-8px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);border-bottom-width:4px;color:#9DB37E}
+.qtick:active{transform:translateY(2px);background:#6FA83F;border-color:#5E9A3A;color:#fff}
+.qtick svg{width:18px;height:18px}
+.sheet .h2:focus,.sheet [tabindex="-1"]:focus{outline:none}
+.bud-hero{display:flex;align-items:center;gap:14px;margin:8px 0 6px;padding:10px;border-radius:20px;background:linear-gradient(180deg,#EEF8FC,#DDEFC6)}
+.g-lv{color:var(--terra)}
+.field{display:block;margin-top:14px}.field>span{display:block;font-weight:900;margin-bottom:6px}
+.bgrid{display:flex;flex-wrap:wrap;gap:8px}
+.bopt{position:relative;min-width:54px;min-height:54px;display:grid;place-items:center;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:#fff;padding:4px}
+.bopt.sel{border-color:var(--terra);background:#F2ECFB}
+.bopt.locked svg{filter:grayscale(1);opacity:.45}
+.lockt{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:900;background:var(--saff-bg);color:var(--saff-ink);border-radius:99px;padding:0 6px}
+.sw{width:30px;height:30px;border-radius:50%;display:block;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.meadow{background:linear-gradient(180deg,#fff 0,#fff 60%,#F1F7E6 100%)}
+.m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.m-stats span{background:var(--line2);border-radius:14px;padding:8px;text-align:center;font-size:12px;font-weight:800;color:var(--muted)}
+.m-stats b{display:block;font:700 22px/1.1 Fredoka,Nunito,sans-serif;color:var(--ink)}
+.m-grid{list-style:none;margin:0;padding:6px 0 0;display:grid;grid-template-columns:repeat(7,1fr);gap:6px 0;border-radius:12px}
+.m-grid li{display:grid;justify-items:center;padding-top:4px;background:linear-gradient(180deg,transparent 72%,#C7E39C 72%)}
+.tree{display:flex;gap:12px;align-items:flex-start}
+.tree-ic{width:56px;height:56px;border-radius:18px;background:#E6F2D5;display:grid;place-items:center;flex:none}
+.soon{font-size:11px;font-weight:900;color:var(--terra);background:#F2ECFB;border-radius:99px;padding:2px 8px}
+.bar.leaf i{background:#7BB548}
+.staples summary{color:var(--green-d)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.big-date{font-size:22px;font-weight:900;color:var(--terra,#B8481F)}.dots{display:flex;gap:6px;margin:12px 0 6px}.dots i{flex:1;height:10px;border-radius:99px;background:#F0E2CC}.dots i.on{background:#F2A93B}
+.big-date{font-size:22px;font-weight:900;color:var(--terra,#6D3FC0)}.dots{display:flex;gap:6px;margin:12px 0 6px}.dots i{flex:1;height:10px;border-radius:99px;background:#E1E9CF}.dots i.on{background:#F2A93B}
 .spin{display:inline-block;width:14px;height:14px;border:3px solid var(--saff);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
@@ -824,10 +890,10 @@ const FOOD_CATS = [
     ['turkey', 'Turkey', '', /\bturkey\b/]
   ] },
   { id: 'eggs', en: 'Eggs', ar: '', foods: [
-    ['eggs', 'Eggs and omelets', '', /\beggs?\b|omelet/]
+    ['eggs', 'Eggs and omelets (also cakes, pancakes, mayo)', '', /\beggs?\b|omelet|(?<!rice )\bcakes?\b|pancakes?|crepes?|\bmayo|brioche|muffins?/]
   ] },
   { id: 'dairy', en: 'Milk and yogurt', ar: '', foods: [
-    ['milk', 'Milk and laban', '', /\bmilk\b|\blaban\b/],
+    ['milk', 'Milk and laban (also pudding, milk chocolate, lattes)', '', /\bmilk\b|\blaban\b|pudding|chocolate|choco|latte|cappuccino|\bcream\b|bechamel|béchamel/],
     ['yogurt', 'Yogurt', '', /yogh?o?u?rt?\b/],
     ['labneh', 'Labneh', '', /labne/]
   ] },
@@ -846,7 +912,8 @@ const FOOD_CATS = [
     ['pasta', 'Pasta', '', /pasta|spaghetti|penne|macaroni/],
     ['quinoa', 'Quinoa', '', /quinoa/],
     ['bulgur', 'Burghul and freekeh', '', /bulgh?ur|burghul|freekeh|tabbouleh/],
-    ['potato', 'Potatoes', '', /potato|batata|wedges|\bfries\b/]
+    ['potato', 'Potatoes', '', /potato|batata|wedges|\bfries\b/],
+    ['gluten', 'Gluten (wheat, bread, pasta, cakes, oats)', '', /bread|\babaa\b|\bpita\b|toast|tannour|sourdough|tortilla|\bbuns?\b|wheat|flour|pasta|spaghetti|penne|macaroni|noodles?|bulgh?ur|burghul|freekeh|tabbouleh|couscous|(?<!rice )\bcakes?\b|biscuits?|cookies?|crackers?|ka.?ak|man.?ou?she|croissant|\boats?\b|granola|muesli|cereal|pancakes?|muffins?|wraps?/]
   ] },
   { id: 'legumes', en: 'Beans and lentils', ar: '', foods: [
     ['lentils', 'Lentils and mujadara', '', /lentils?|mjadara|mujadd?ara/],
@@ -857,7 +924,8 @@ const FOOD_CATS = [
     ['almonds', 'Almonds', '', /almonds?/],
     ['walnuts', 'Walnuts', '', /walnuts?/],
     ['peanuts', 'Peanuts and peanut butter', '', /peanuts?/],
-    ['nuts', 'Other nuts and pesto', '', /mixed nuts|cashews?|pistachios?|pesto|hazelnuts?/]
+    ['nuts', 'Other nuts and pesto', '', /mixed nuts|cashews?|pistachios?|pesto|hazelnuts?/],
+    ['sesame', 'Sesame (tahini, hummus, za’atar, halawa)', '', /sesame|tahin|tarator|za.?atar|hummus|hommos|halawa|halva|baba ?gh?an|moutabb?al|mutabb?al|falafel/]
   ] },
   { id: 'fruit', en: 'Fruit', ar: '', foods: [
     ['banana', 'Banana', '', /bananas?/],
@@ -1327,6 +1395,7 @@ function badgeSvg(color, glyph, on, size) {
 }
 
 const UI = {
+  shield: '<svg width="16" height="18" viewBox="0 0 24 26" aria-hidden="true"><path d="M12 2l9 3.5v7c0 6-4.2 10-9 12-4.8-2-9-6-9-12v-7z" fill="#5AB4E5"/><path d="M8 13l3 3 5.5-6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   check: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   x: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
   plus: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>',
@@ -1346,16 +1415,64 @@ const UI = {
   camera: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
   apple: '<svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FDE3DA"/><path d="M20 30c-4 3-10-3-10-10 0-5 4-7 7-6 1 .4 2 .9 3 .9s2-.5 3-.9c3-1 7 1 7 6 0 7-6 13-10 10z" fill="#E05A3A"/><path d="M20 14c0-3 2-5 4-5" stroke="#7A9A3A" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
   android: '<svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#EEF3E4"/><path d="M11 22a9 9 0 0 1 18 0z" fill="#7A9A3A"/><rect x="11" y="23" width="18" height="9" rx="3" fill="#7A9A3A"/><circle cx="16" cy="18" r="1.4" fill="#fff"/><circle cx="24" cy="18" r="1.4" fill="#fff"/><path d="M14 11l2 3M26 11l-2 3" stroke="#7A9A3A" stroke-width="2" stroke-linecap="round"/></svg>',
-  logo: '<svg width="34" height="34" viewBox="0 0 160 160" aria-hidden="true"><rect width="160" height="160" rx="40" fill="#D2572B"/><g transform="translate(32 22) scale(.8)"><path d="M52 104 H68 L70 134 Q70 142 60 142 Q50 142 50 134 Z" fill="#FFF6EA"/><rect x="36" y="4" width="12" height="44" rx="6" fill="#FFF6EA"/><rect x="54" y="4" width="12" height="44" rx="6" fill="#FFF6EA"/><rect x="72" y="4" width="12" height="44" rx="6" fill="#FFF6EA"/><path d="M22 46 Q22 34 34 34 H86 Q98 34 98 46 V68 Q98 100 72 110 H48 Q22 100 22 68 Z" fill="#FFF6EA"/><circle cx="47" cy="64" r="8" fill="#D2572B"/><circle cx="73" cy="64" r="8" fill="#D2572B"/><path d="M50 80 Q60 91 70 80" stroke="#D2572B" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M100 -8 L104 3 L115 7 L104 11 L100 22 L96 11 L85 7 L96 3 Z" fill="#F2A93B"/></g></svg>'
+  logo: '<svg width="34" height="34" viewBox="0 0 160 160" aria-hidden="true"><rect width="160" height="160" rx="40" fill="#6D3FC0"/><g transform="translate(32 22) scale(.8)"><path d="M52 104 H68 L70 134 Q70 142 60 142 Q50 142 50 134 Z" fill="#FFF6EA"/><rect x="36" y="4" width="12" height="44" rx="6" fill="#FFF6EA"/><rect x="54" y="4" width="12" height="44" rx="6" fill="#FFF6EA"/><rect x="72" y="4" width="12" height="44" rx="6" fill="#FFF6EA"/><path d="M22 46 Q22 34 34 34 H86 Q98 34 98 46 V68 Q98 100 72 110 H48 Q22 100 22 68 Z" fill="#FFF6EA"/><circle cx="47" cy="64" r="8" fill="#6D3FC0"/><circle cx="73" cy="64" r="8" fill="#6D3FC0"/><path d="M50 80 Q60 91 70 80" stroke="#6D3FC0" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M100 -8 L104 3 L115 7 L104 11 L100 22 L96 11 L85 7 L96 3 Z" fill="#F2A93B"/></g></svg>'
 };
 </script>
 <script>const I18N = {
   en: {
+    buddyDefault: 'Shawki', wBuddy: 'Name your buddy (you can change it later)', buddyTitle: 'Your buddy', buddyOpen: 'Dress up {n}', buddyHello: 'Hi, I\u2019m your new buddy! Tap here to give me a name and a look.',
+    buddyNameLbl: 'Name', buddyNamePh: 'Give your buddy a name', buddyColour: 'Colour', buddyShape: 'Shape', buddyHat: 'Hat',
+    hatAt: '{n} blooms', hatLocked: 'Grow more blooming days to unlock this one', lvNext: '{n} more blooming days to the next level', lvTop: 'Top level. Amazing!',
+    lv0: 'Level 1 · Little seed', lv1: 'Level 2 · Sprout', lv2: 'Level 3 · Gardener', lv3: 'Level 4 · Green thumb', lv4: 'Level 5 · Garden star',
+    cSaffron: 'Saffron', cApricot: 'Apricot', cLeaf: 'Leaf', cSky: 'Sky', cBerry: 'Berry', cLilac: 'Lilac',
+    sRound: 'Round', sBean: 'Bean', sDrop: 'Drop',
+    hNone: 'No hat', hSprout: 'Sprout', hBeanie: 'Beanie', hChef: 'Chef hat', hSunhat: 'Sun hat', hFlowers: 'Flower crown', hCrown: 'Gold crown',
+    meadowTitle: 'Your meadow', mBlooms: 'blooming days', mBest: 'best streak', mSaved: 'shield saves', meadowAria: 'Your last {n} days, one plant per day', meadowSub: 'Every day you show up plants something. Rest days just stay as soil.',
+    treeTitle: 'Plant a real tree', soon: 'Coming soon', treeBody: '{n} more blooming days and we plant a real tree for you.', treeDone: 'You earned a real tree! We\u2019ll plant it once this launches.', teamSoon: 'Buddies and team challenges are coming after launch.',
+    startFixed: 'Your plan counts from this day. To change it, start a new plan.',
+    staplesN: 'Pantry staples ({n})', staplesHint: 'Oil, spices and sauces stay off your list. Tap Running low to add one this week.', runningLow: 'Running low', lowAdded: 'Added to this week\u2019s list',
+    gardenTitle: 'Your garden',
+    gWeek: 'Your last 7 days',
+    gStage0: 'Seed planted',
+    gStage1: 'Sprouting!',
+    gStage2: 'Bud on the way',
+    gStage3: 'In full bloom!',
+    gDayShield: 'saved by a shield',
+    gDayBloom: 'bloomed',
+    gDayGrew: 'grew',
+    gDayToday: 'today',
+    gDayRest: 'rest day',
+    questsTitle: 'Today’s quests',
+    questsDone: '{a} of {b}',
+    questsHint: 'Each quest grows your plant. Finish all three and it blooms.',
+    questsAll: 'All three done. Your plant is in full bloom!',
+    qMeal2: 'Tick 2 meals',
+    qMeal3: 'Tick 3 meals',
+    qWaterHalf: 'Drink {n} glasses of water',
+    qWaterFull: 'Reach your water goal ({n} glasses)',
+    qStepsHalf: 'Walk {n} steps',
+    qHabits2: 'Tick 2 mindful eating habits',
+    qAddGlass: '+1 glass',
+    qDidIt: 'Did it',
+    qToPath: 'Meals',
+    glassAdded: 'Glass {n} of {g} added',
+    quickTick: 'Tick {m} as eaten', undo: 'Undo', undone: '{m} is back on your list.',
+    streakDays: 'Days in a row',
+    shieldsHeld: '{n} streak shields',
+    shieldInfoTitle: 'Streak shields',
+    shieldInfoBody: 'You have {n}. If you miss a day, a shield keeps your streak safe by itself. You earn one every {e} days in a row and can hold {m}.',
+    gotIt: 'Got it',
+    shieldEarnTitle: 'Shield earned!',
+    shieldEarnBody: '{n} days in a row. That earned you a streak shield.',
+    shieldSceneName: 'Mayya · keeps you safe',
+    shieldUsedTitle: 'Your streak is safe!',
+    shieldUsedBody: 'You missed a day, so a shield kept your streak going. Shields left: {left}.',
+    shieldUsedBody2: 'You missed {n} days, so shields kept your streak going. Shields left: {left}.',
     grpMissing: 'Your mixed day has no {g}. Pick a meal with some, so you don’t miss out.', dayShort: 'Your mixed day is {n} calories under your target. Add a snack or pick a bigger meal.',
     weekN: 'Week {n}', dayOf: 'Day {a} of {b} this week', changeStart: 'Change start date',
     editMeal: 'Edit this meal', editMealHint: 'Change the name or any amount. It changes everywhere this meal shows, including your grocery list.', mealName: 'Meal name', mealParts: 'What’s in it', editReset: 'Back to original',
     stepsImportTitle: 'Import from Google Fit or another app', stepsImportHint: 'Google Fit’s live link has closed, so use a file: in Google Takeout pick Fit, then choose the daily activity csv. Any csv or json with a date and a steps column also works.', stepsImportBtn: 'Choose steps file', stepsImportNone: 'No steps found in that file.', stepsImported: 'Steps imported for {n} days.',
-    done: 'Done', weekTitle: 'Your week', last7: 'Last 7 days', weekMeals: 'meals ticked', weekWater: 'days at water goal', weekSteps: 'steps a day (avg)', weekWeight: 'weight change', weekHabits: 'mindful days', habitsTitle: 'Mindful eating', habitsSub: 'Tick what you did today. All three earns a badge.', habSlow: 'I ate slowly', habPause: 'I paused between bites (knife and fork down)', habFocus: 'No screens or distractions at meals', labelBtn: 'Photo of a food label', labelHint: 'Take a clear, flat photo of the nutrition table. Shawki reads the calories for you to check.', labelTake: 'Take a photo', labelFound: 'I found these calories on the label. Check them before adding.', labelReading: 'Reading the label… the first time takes a few seconds.', labelNotFound: 'I couldn’t read the calories. Type them from the label.', labelKcal: 'Calories (for what you ate)', labelKcal100: 'Calories per 100 g', recentFoods: 'Recent', cal: 'cal', confirm: 'Confirm', mixPickFirst: 'Pick a meal above', retryPlans: 'Try again', signupTitle: "Sign up", signupSub: "Tell me your name and how many calories you eat a day, and I\u2019ll set up your plan.", namePh: "Your first name", calLabel: "Daily calories", calDiet: "dietitian plan", calEst: "estimate", calHelp: "1,300, 1,400, 1,500, 1,700, 1,900 and 2,200 come from your dietitian’s plans. 2,300 is partly estimated. Other numbers are estimates.", startBtn: "Start", checking: "Checking…", codeNet: "Couldn\u2019t load your plans. Connect to the internet and try again.", healthNote: "Shawki is not medical advice. Check with your doctor first if you are under 18, pregnant, have diabetes or another medical condition, or have had an eating disorder.", deleteAll: "Delete everything", wipeConfirm: "This deletes your meals, weights, photos and plans on this phone. It can’t be undone.", buildPlate: "Build your plate: pick one from each group", cat_protein: "Protein", cat_carbs: "Carbs", cat_vegetables: "Vegetables", cat_fat: "Fat", cat_dressing: "Dressing", cat_carb_or_fat: "Carb or fat", estMeal: "Estimate: these calories are not from your dietitian’s plan.", estimate: "estimate", planOption: "Plan option", adjustedNote: "Adjusted to 5 meals a day. Some meals and calories are estimates, not from your dietitian.", scaledNote: "Portions changed to fit {t} calories. This is an estimate, not from your dietitian.", fruitPortions: "What counts as 1 fruit", heightWhy: "Needed once to check your goal weight is healthy.", goalNeedsHeight: "Add your height so Shawki can check your goal weight is healthy.", goalTooLow: "That goal is below a healthy weight for your height. Pick {k} kg or more.", fastTitle: "You’re losing weight fast", fastBody: "That’s more than about 1 kg a week for 3 weeks. Slow and steady is safer. Check in with your dietitian, and make sure you’re eating every meal.", okThanks: "OK, thanks",
+    done: 'Done', weekTitle: 'Your week', last7: 'Last 7 days', weekMeals: 'meals ticked', weekWater: 'days at water goal', weekSteps: 'steps a day (avg)', weekWeight: 'weight change', weekHabits: 'mindful days', habitsTitle: 'Mindful eating', habitsSub: 'Tick what you did today. All three earns a badge.', habSlow: 'I ate slowly', habPause: 'I paused between bites (knife and fork down)', habFocus: 'No screens or distractions at meals', labelBtn: 'Photo of a food label', labelHint: 'Take a clear, flat photo of the nutrition table. Shawki reads the calories for you to check.', labelTake: 'Take a photo', labelFound: 'I found these calories on the label. Check them before adding.', labelReading: 'Reading the label… the first time takes a few seconds.', labelNotFound: 'I couldn’t read the calories. Type them from the label.', labelKcal: 'Calories (for what you ate)', labelKcal100: 'Calories per 100 g', recentFoods: 'Recent', cal: 'cal', confirm: 'Confirm', mixPickFirst: 'Pick a meal above', retryPlans: 'Try again', signupTitle: "Sign up", signupSub: "Tell me your name and how many calories you eat a day, and I\u2019ll set up your plan.", namePh: "Your first name", calLabel: "Daily calories", calDiet: "dietitian plan", calEst: "estimate", calHelpSign: "Pick the daily calories you want to eat. You can change it later in Settings.", startBtn: "Start", checking: "Checking…", codeNet: "Couldn\u2019t load your plans. Connect to the internet and try again.", healthNote: "Shawki is not medical advice. Check with your doctor first if you are under 18, pregnant, have diabetes or another medical condition, or have had an eating disorder.", deleteAll: "Delete everything", wipeConfirm: "This deletes your meals, weights, photos and plans on this phone. It can’t be undone.", buildPlate: "Build your plate: pick one from each group", cat_protein: "Protein", cat_carbs: "Carbs", cat_vegetables: "Vegetables", cat_fat: "Fat", cat_dressing: "Dressing", cat_carb_or_fat: "Carb or fat", estMeal: "Estimate: these calories are not from your dietitian’s plan.", estimate: "estimate", planOption: "Plan option", adjustedNote: "Adjusted to 5 meals a day. Some meals and calories are estimates, not from your dietitian.", scaledNote: "Portions changed to fit {t} calories. This is an estimate, not from your dietitian.", fruitPortions: "What counts as 1 fruit", heightWhy: "Needed once to check your goal weight is healthy.", goalNeedsHeight: "Add your height so Shawki can check your goal weight is healthy.", goalTooLow: "That goal is below a healthy weight for your height. Pick {k} kg or more.", fastTitle: "You’re losing weight fast", fastBody: "That’s more than about 1 kg a week for 3 weeks. Slow and steady is safer. Check in with your dietitian, and make sure you’re eating every meal.", okThanks: "OK, thanks",
     noPlanTitle: 'Let\u2019s add your meal plan', noPlanBody: 'Upload the spreadsheet from your dietitian (.xlsx or .csv). It stays on this phone only.',
     takePhoto: 'Take a photo', fromGallery: 'Choose from gallery', connectPhone: 'Connect phone', copyManual: 'Select the link and copy it.', stepsSynced: '{n} steps added from your phone',
     connectTitle: 'Connect your phone\u2019s steps', connectIntro: 'Your phone already counts your steps. Here\u2019s how to send them to Shawki.',
@@ -1416,10 +1533,10 @@ const UI = {
     remindTitle: '{m} time',
     gMorning: 'Good morning, {n}!', gAfternoon: 'Good afternoon, {n}!', gEvening: 'Good evening, {n}!', shawkiName: 'Shawki · your food coach', showToday: 'Show me today', anotherTip: 'Another tip',
     batataName: 'Batata · the calm coach', backTitle: 'Missed a day? No stress.', backBody: 'Even couch potatoes bounce back. One day doesn’t undo a week. Today is a fresh start.', startToday: 'Start today',
-    zesty: 'Zesty!', mealDown: '{a} done, {b} to go', leftShort: '{n} calories left', dayDoneTitle: 'All meals done!', dayDoneBody: 'The whole crew is proud of you today.', forkYeah: 'Fork yeah!',
+    zesty: 'Zesty!', mealDown: '{a} done, {b} to go', leftShort: '{n} calories left', dayDoneTitle: 'All meals done!', dayDoneBody: 'The whole crew is proud of you today.', forkYeah: 'Woohoo!',
     kgDownTitle: '{n} kg down since Day 1!', kgDownBody: 'Shawki, Limoun and Zaytoun are cheering for you.', sipTitle: 'Sip sip hooray!', waterDone: 'Water goal done for today.', waterHalf: 'Halfway there. {n} glasses to go.',
     prevWeek: "Previous week", nextWeek: "Next week", kcalOnDate: "{k} calories on {d}", planDayN: "Plan day {d}", shopNow: "Shopping now", groDates: "{a} to {b}: the same meals as in your Plan.", groAuto2: "Built from your meals. Tap × on anything you don’t need to buy.", dontNeed: "Don’t need {f}", removedN: "Removed ({n})", putBack: "Put back", unpriced2: "+ {n} items have no price yet", searchOnline: "Search online for “{q}”", needsNetShort: "Needs the internet", per100: "{k} calories per 100 g", perPortion: "{k} calories per portion", howManyGrams: "How many grams?", howMany: "How many portions?", searching: "Searching…", offSource: "From Open Food Facts. Calories are per 100 g.", offNone: "Nothing found online. Try another word, or add it with your own calories.", offFail: "Couldn’t search online. Check your internet and try again.", locked: "Not yet", nextAt: "Next level at {n}", remWeighTitle: "Morning weigh-in", remWeighBody: "Step on the scale before breakfast and log it.", remPhotoTitle: "Weekly photo", remPhotoBody: "It’s Monday: time for this week’s photo.", mondaySix: "Mondays at 6:00 AM", addToCalendar: "Add reminders to my phone’s calendar", calendarHint: "Downloads a calendar file with your meal times, the morning weigh-in and the Monday photo. Open it to add them. These reminders work even when Shawki is closed.", swapToday: "Swap for this day only", notifTurnOn: "Turn on in-app reminders", notifHint: "In-app reminders only show while Shawki is open. Use the calendar button for reminders when it’s closed.", deleteAll: "Delete everything", sameDay1: "Same as Day 1", reviewFound1: "Found 1 day, {m} meals, {r} recipes, {f} flex meals and {s} swaps.", contains: "Contains {f}", stepsMore: "{n} more steps: about a {m}-minute walk", burntNote: "Calories burnt are for your info. They don’t add to your food for the day.", ownPh: "Type an item, then tap +", firstWeigh: "Log your first weight to see your progress. Weigh in the morning, after using the toilet, before food.", backBody: "Everyone has off days. One day doesn’t undo a week. Today is a fresh start.", forkYeah: "Yalla!", mainMenu: "Main menu", photoAltFirst: "Your Day 1 photo", photoAltLatest: "Your latest photo", heightRange: "Height must be between 120 and 230 cm.", chartLabel: "Weight chart. Use Tab to move between weigh-ins.", chartSum: "From {a} {u} on {d} to {b} {u} now, over {n} weigh-ins.", scanBarcode: "Scan a barcode", scanHint: "Point the camera at the barcode on the pack. Needs the internet to find the calories.", typeBarcode: "Or type the barcode number", scanLoading: "Getting the scanner ready…", scanNoCam: "Couldn’t open the camera. Allow camera access, or type the barcode number below.", scanNotFound: "Product not found", scanNotFoundBody: "Type the name and the calories from the label once. Shawki will remember this barcode next time.", favOn: "☆ Save as a favourite", favOff: "★ Remove from favourites", ciTitle: "Your week with Shawki", ciMeals: "{n} meals ticked", ciWater: "{n} days at your water goal", ciSteps: "{n} steps a day on average", ciWeight: "{n} kg change this week", ciWeighIn: "Weigh in this week to see your trend", ciGreat: "Brilliant week. Keep the rhythm going.", ciKeep: "Every week is a fresh start. Pick one small thing to do better this week.", a2hsTitle: "Add Shawki to your home screen", a2hsIos: "In Safari, tap Share, then “Add to Home Screen”. Shawki then opens like an app, full screen.", a2hsAndroid: "In Chrome, tap ⋮, then “Install app” or “Add to Home screen”. Shawki then opens like an app, full screen.", a2hsBtn: "Install Shawki", photoAltWeek: "Your photo from {d}",
-    balTitle: 'Keep the day at {t} calories?', overTitle: 'This takes the day over {t} calories', underTitle: 'This leaves the day under {t} calories', balMore: 'The new {m} has {n} more calories.', balLess: 'The new {m} has {n} fewer calories.', balSuggest: 'Shawki suggests changing meals you haven’t eaten yet:', balPartial: 'Shawki can make up part of it by changing:', balAfter: 'The day will add up to {k} calories.', overNote: 'The day would come to about {k} calories: {n} over your {t}.', underNote: 'The day would come to about {k} calories: {n} under your {t}.', balYes: 'Swap and use these', balYesPart: 'Swap and change these', balJust: 'Only swap the {m}', balAnyway: 'Swap anyway', balDone: 'Swapped. The day still adds up.', insteadOf: 'instead of {a}', estShare: '{n} of these calories are estimates', levelName: '{k} calories a day', topUp: '(added to reach {t})', meals1: 'used in 1 meal', nPieces1: '1 piece', oops: 'Something went wrong', oopsBody: 'Shawki hit a problem showing this screen. Your meals, weight and photos are safe.', oopsBtn: 'Fix it and go to Today', calPendDiet: 'Your dietitian has a {k}-calorie plan. Tap Confirm to switch to it.', calPendEst: 'There’s no {k}-calorie plan from your dietitian, so Shawki will resize the closest plan. Those portions are estimates.', calConfirm: 'Confirm {k}', calSaved: 'Daily calories set to {k}', kcalExplain: 'Food labels often say kcal. It means the same as calories.', startedOn: 'Started on {d}', dayOfPlan: 'Day {n} of your plan', notStarted: 'Starts soon', restartPlan: 'Start again from today', restartBody: 'Your plan goes back to Day 1 today. Your meals, weight, photos and badges stay as they are.', restartYes: 'Start again', restarted: 'Your plan starts again today', hideNums: 'Hide my weight numbers', hideNumsHint: 'Progress shows habits instead of kilos. You can still log your weight.', hiddenTitle: 'Weigh-ins logged: {n}', hiddenBody: 'Last one on {d}. Numbers are hidden in Settings.', remindersHint: 'These show while Shawki is open. To get them when it’s closed, add them to your phone’s calendar below.', remLogTitle: 'Log your meals', remLogBody: 'Good morning! Tick each meal in Shawki when you eat it.', openToday: 'Open Today', noneOfThese: 'I don’t eat any of these', eatAllAgain: 'I eat these again', yourPlanSec: 'Your meal plan', planFromCal: 'Set by your daily calories above: a 7-day menu you can mix and match.', planOwn: 'Your own plan · {n} days', backToLevel: 'Go back to my calories plan', ownPlanQ: 'Have your own plan from a dietitian?', ownPlanHint: 'Upload it as a spreadsheet. It stays on this phone only.', pricesLine2: 'Average prices from {s}, checked every Sunday. Last update: {d}.', pricesHint: 'Updating prices needs the internet. They’re a guide: the shop’s price can differ.', soFar: 'so far', unpriced1: '1 item has no price yet', unpriced2: '{n} items have no price yet', rerollDay: 'Shuffle meals', rerollHint: 'Pick new meals for everything you haven’t locked', rerollNone: 'All meals are locked or eaten', rerolled: 'New meals picked. The day still adds up.', lockMeal: 'Lock', lockedMeal: 'Locked', noPlanBody2: 'Your meal plans didn’t load. Check your internet and tap Try again, or upload a plan from your dietitian (.xlsx or .csv).', matchesPlan: 'You’re on the {t}-calorie plan.', reminders: 'In-app reminders', groFromToday: 'Shop from today instead', calDietPart: 'dietitian plan, partly estimated', calPendPart: 'Your dietitian has a {k}-calorie plan, but some of its meals have no calories listed, so about 640 calories a day are estimates. Tap Confirm to switch to it.', partEstNote: 'About 640 of these calories a day are estimates.', }
+    balTitle: 'Keep the day at {t} calories?', overTitle: 'This takes the day over {t} calories', underTitle: 'This leaves the day under {t} calories', balMore: 'The new {m} has {n} more calories.', balLess: 'The new {m} has {n} fewer calories.', balSuggest: 'Shawki suggests changing meals you haven’t eaten yet:', balPartial: 'Shawki can make up part of it by changing:', balAfter: 'The day will add up to {k} calories.', overNote: 'The day would come to about {k} calories: {n} over your {t}.', underNote: 'The day would come to about {k} calories: {n} under your {t}.', balYes: 'Swap and use these', balYesPart: 'Swap and change these', balJust: 'Only swap the {m}', balAnyway: 'Swap anyway', balDone: 'Swapped. The day still adds up.', insteadOf: 'instead of {a}', estShare: '{n} of these calories are estimates', levelName: '{k} calories a day', topUp: '(added to reach {t})', meals1: 'used in 1 meal', nPieces1: '1 piece', oops: 'Something went wrong', oopsBody: 'Shawki hit a problem showing this screen. Your meals, weight and photos are safe.', oopsBtn: 'Fix it and go to Today', calPendDiet: 'Your dietitian has a {k}-calorie plan. Tap Confirm to switch to it.', calPendAny: 'Your meals will change to fit {k} calories a day. Tap Confirm to switch.', resizedNote: 'Your portions are sized for {t} calories a day.', calPendEst: 'There’s no {k}-calorie plan from your dietitian, so Shawki will resize the closest plan. Those portions are estimates.', calConfirm: 'Confirm {k}', calSaved: 'Daily calories set to {k}', kcalExplain: 'Food labels often say kcal. It means the same as calories.', startedOn: 'Started on {d}', dayOfPlan: 'Day {n} of your plan', notStarted: 'Starts soon', restartPlan: 'Start a new plan', restartBody: 'Your plan goes back to Day 1 today. Your garden, meals, weight, photos and badges stay as they are.', restartYes: 'Yes, start a new plan', restarted: 'Your plan starts again today', hideNums: 'Hide my weight numbers', hideNumsHint: 'Progress shows habits instead of kilos. You can still log your weight.', hiddenTitle: 'Weigh-ins logged: {n}', hiddenBody: 'Last one on {d}. Numbers are hidden in Settings.', remindersHint: 'These show while Shawki is open. To get them when it’s closed, add them to your phone’s calendar below.', remLogTitle: 'Log your meals', remLogBody: 'Good morning! Tick each meal in Shawki when you eat it.', openToday: 'Open Today', noneOfThese: 'I don’t eat any of these', eatAllAgain: 'I eat these again', yourPlanSec: 'Your meal plan', planFromCal: 'Set by your daily calories above: a 7-day menu you can mix and match.', planOwn: 'Your own plan · {n} days', backToLevel: 'Go back to my calories plan', ownPlanQ: 'Have your own plan from a dietitian?', ownPlanHint: 'Upload it as a spreadsheet. It stays on this phone only.', pricesLine2: 'Average prices from {s}, checked every Sunday. Last update: {d}.', pricesHint: 'Updating prices needs the internet. They’re a guide: the shop’s price can differ.', soFar: 'so far', unpriced1: '1 item has no price yet', unpriced2: '{n} items have no price yet', rerollDay: 'Shuffle meals', rerollHint: 'Pick new meals for everything you haven’t locked', rerollNone: 'All meals are locked or eaten', rerolled: 'New meals picked. The day still adds up.', lockMeal: 'Lock', lockedMeal: 'Locked', noPlanBody2: 'Your meal plans didn’t load. Check your internet and tap Try again, or upload a plan from your dietitian (.xlsx or .csv).', matchesPlan: 'You’re on the {t}-calorie plan.', reminders: 'In-app reminders', groFromToday: 'Shop from today instead', calDietPart: 'dietitian plan, partly estimated', calPendPart: 'Your dietitian has a {k}-calorie plan, but some of its meals have no calories listed, so about 640 calories a day are estimates. Tap Confirm to switch to it.', partEstNote: 'About 640 of these calories a day are estimates.', }
 };
 </script>
 <script>const DEFAULT_PLAN = null;</script>
@@ -1473,7 +1590,7 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const BUNDLE_V = 3; // plans built on 2 Dec; phones with older plans download the new ones
+const BUNDLE_V = 4; // plans + Lebanese favourites (15 Dec); phones with older plans download the new ones
 const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;  // true once the plans are loaded
 const planById = id => S.plans.find(p => p.id === id);
 const MIN_KCAL = 1200, MAX_KCAL = 3000;
@@ -1737,8 +1854,11 @@ function sheet(html, cls) {
   if (h) { if (!h.id) h.id = 'sheetH'; h.setAttribute('tabindex', '-1'); sh.setAttribute('aria-labelledby', h.id); }
   const f = bg.querySelector('input[data-autofocus]');
   setTimeout(() => { (f || h || sh).focus({ preventScroll: true }); }, f ? 250 : 30);
-  if (!had) { try { history.pushState({ sheet: 1 }, '', location.href); } catch (e) { } }
+  if (!had) afterBack(() => { try { history.pushState({ sheet: 1 }, '', location.href); } catch (e) { } });
 }
+// A Back started by closeSheet is still on its way: push new history only after it lands, so Back never jumps tabs.
+let afterPop = null;
+function afterBack(f) { if (ignorePop) { const prev = afterPop; afterPop = () => { if (prev) prev(); f(); }; } else f(); }
 function removeSheet() { stopScan(); const s = $('.sheet-bg'); if (s) s.remove(); document.body.style.overflow = ''; }
 function closeSheet() {
   if (!$('.sheet-bg')) return;
@@ -1766,15 +1886,17 @@ function inkOn(hex) {
   const L = 0.2126 * lum[0] + 0.7152 * lum[1] + 0.0722 * lum[2];
   return (L + 0.05) / (0.0145 + 0.05) >= (1.05 / (L + 0.05)) ? '#2A1D14' : '#fff';
 }
-function pop(charName, title, body, color) {
+function pop(charName, title, body, color, undo) {
   const old = $('.pop'); if (old) old.remove();
   const el = document.createElement('div');
   el.className = 'pop'; el.setAttribute('role', 'status');
   el.style.background = color || '#F2A93B'; el.style.color = inkOn(color || '#F2A93B');
-  el.innerHTML = charFig(charName, 64) + '<div><b>' + esc(title) + '</b><div>' + esc(body) + '</div></div>';
+  el.innerHTML = (charName === 'buddy' ? '<span class="pop-bud">' + buddySvg(BD, 60) + '</span>' : charFig(charName, 64)) + '<div class="pop-t"><b>' + esc(title) + '</b><div>' + esc(body) + '</div></div>' +
+    (undo ? '<button class="pop-undo" type="button">' + esc(t('undo')) + '</button>' : '');
   el.addEventListener('click', () => el.remove());
+  if (undo) el.querySelector('.pop-undo').addEventListener('click', e => { e.stopPropagation(); el.remove(); undo(); });
   document.body.appendChild(el);
-  setTimeout(() => el.remove(), 2800);
+  setTimeout(() => el.remove(), undo ? 4500 : 2800);
 }
 async function saveFile(name, data, mime) {
   if (inFrame) {
@@ -1840,14 +1962,15 @@ function shrinkImage(file) {
 
 /* ---------- streaks, tips, badges ---------- */
 const active = date => { const l = S.logs[date]; return !!(l && (Object.values(l.done || {}).some(Boolean) || (l.extras || []).length)); };
+// A day saved by a shield keeps the streak going but doesn't add to it.
 function streak() {
-  let n = 0, d = today();
+  let n = 0, d = today(), guard = 0;
   if (!active(d)) d = addDays(d, -1);
-  while (active(d)) { n++; d = addDays(d, -1); }
+  while (guard++ < 5000) { if (active(d)) n++; else if (!K.used.includes(d)) break; d = addDays(d, -1); }
   return n;
 }
 const daysShowed = () => Object.keys(S.logs).filter(active).length;
-const missedYesterday = () => Object.keys(S.logs).some(active) && !active(today()) && !active(addDays(today(), -1));
+const missedYesterday = () => Object.keys(S.logs).some(active) && !active(today()) && !active(addDays(today(), -1)) && !K.used.includes(addDays(today(), -1));
 let tipSeed = 0;
 function pickTip(m) {
   const hr = new Date().getHours(), L2 = 0;
@@ -1895,7 +2018,200 @@ function checkBadges() {
   const c = badgeCounts(); let fresh = null;
   BADGES.forEach(b => { const lv = badgeLevel(b, c[b[0]]); const was = typeof S.badges[b[0]] === 'number' ? S.badges[b[0]] : 0; if (lv > was) { S.badges[b[0]] = lv; fresh = [b, lv]; } });
   if (fresh) { save('badges'); const [b, lv] = fresh; setTimeout(() => toast(t('badgeNew', { b: b[1] + ' · ' + TIER_NAMES[lv - 1][0] })), 900); }
+  earnShield();
 }
+/* ---------- v3: garden, daily quests and streak shields ----------
+   Research: logging most days is what drives results; a kind streak (with a freeze) keeps people going;
+   caring for something that grows (Finch) motivates without shame; small daily quests (Habitica) give clear goals.
+   New saved data: 'kind' = { n: shields held, used: [dates a shield saved], earned: [dates a shield was earned] }.
+   Everything else is worked out from the logs you already have, so old data keeps working. */
+const K = Object.assign({ n: 1, used: [], earned: [] }, store.get('kind', {}));
+const saveKind = () => store.set('kind', K);
+const MAX_SHIELDS = 2, SHIELD_EVERY = 7;
+const PETALS = ['#F2A93B', '#E0546A', '#5AB4E5', '#A07FD8', '#F07A3E', '#E36FA6', '#F6C445'];
+const dSeed = date => { let h = 7; for (const c of String(date)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const petalFor = date => PETALS[dSeed(date) % PETALS.length];
+const QUESTS = {
+  meal: [
+    ['m2', 'qMeal2', l => Object.values(l.done || {}).filter(Boolean).length, () => 2],
+    ['m3', 'qMeal3', l => Object.values(l.done || {}).filter(Boolean).length, () => 3]
+  ],
+  body: [
+    ['wh', 'qWaterHalf', l => l.water || 0, () => Math.max(2, Math.ceil(glassesGoal() / 2))],
+    ['wf', 'qWaterFull', l => l.water || 0, () => glassesGoal()],
+    ['st', 'qStepsHalf', l => l.steps || 0, () => Math.round(S.settings.stepsGoal / 2 / 500) * 500 || 2000]
+  ],
+  mind: [
+    ['slow', 'habSlow', l => (l.habits || {}).slow ? 1 : 0, () => 1],
+    ['pause', 'habPause', l => (l.habits || {}).pause ? 1 : 0, () => 1],
+    ['focus', 'habFocus', l => (l.habits || {}).focus ? 1 : 0, () => 1],
+    ['h2', 'qHabits2', l => HABITS.filter(h => (l.habits || {})[h[0]]).length, () => 2]
+  ]
+};
+function questsFor(date) {
+  const sd = dSeed(date), l = S.logs[date] || {};
+  return ['meal', 'body', 'mind'].map((g, i) => {
+    const pool = QUESTS[g], q = pool[(sd >> (i * 3)) % pool.length];
+    const goal = q[3](), have = Math.min(goal, q[2](l));
+    return { g, id: q[0], key: q[1], goal, have, done: have >= goal };
+  });
+}
+const stageOf = date => questsFor(date).filter(q => q.done).length; // 0 seed, 1 sprout, 2 bud, 3 bloom
+function useShields() {
+  if (!Object.keys(S.logs).some(active)) return 0;
+  const gap = []; let d = addDays(today(), -1);
+  while (!active(d) && !K.used.includes(d) && gap.length < 3) { gap.push(d); d = addDays(d, -1); }
+  if (!gap.length || gap.length > K.n) return 0;
+  if (!active(d) && !K.used.includes(d)) return 0; // nothing to protect
+  if (diffDays(S.settings.start || d, d) < 0) return 0;
+  K.n -= gap.length; K.used.push(...gap); saveKind();
+  return gap.length;
+}
+function earnShield() {
+  const st = streak();
+  if (!st || st % SHIELD_EVERY || K.n >= MAX_SHIELDS || K.earned.includes(today()) || !active(today())) return;
+  K.n++; K.earned.push(today()); saveKind();
+  setTimeout(() => pop('zaytoun', t('shieldEarnTitle'), t('shieldEarnBody', { n: st }), '#7A9A3A'), 1200);
+}
+
+/* plant drawings: one pot, four growth stages */
+function plantSvg(stage, petal, size, opts) {
+  const o = opts || {};
+  const pot = o.empty ? '<path d="M20 70h40l-5 26H25z" fill="none" stroke="#D9C2A6" stroke-width="2.5" stroke-dasharray="4 3"/>'
+    : '<path d="M22 72h36l-4.5 24h-27z" fill="#C2552C"/><rect x="18" y="66" width="44" height="9" rx="3" fill="#D86A3D"/><path d="M27 80h26" stroke="#A8441F" stroke-width="2" stroke-linecap="round" opacity=".5"/>';
+  const soil = o.empty ? '' : '<ellipse cx="40" cy="67" rx="19" ry="3.5" fill="#6B4A33"/>';
+  const leaf = (x, y, r, s) => '<path d="M0 0c4-7 13-9 18-6-3 6-11 10-18 6z" fill="' + (s ? '#7BB548' : '#5E9A3A') + '" transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"/>';
+  let p = '';
+  if (o.shield) p = '<path d="M40 30l13 5v10c0 9-6 15-13 18-7-3-13-9-13-18V35z" fill="#5AB4E5"/><path d="M34 46l4 4 8-9" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  else if (o.empty || o.future) p = '';
+  else if (stage === 0) p = '<ellipse cx="40" cy="64" rx="5" ry="3.5" fill="#9C6B3E"/><path d="M40 61c0-3 1-5 3-6" stroke="#7BB548" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+  else if (stage === 1) p = '<path d="M40 66V50" stroke="#5E9A3A" stroke-width="4" stroke-linecap="round"/>' + leaf(40, 52, -150, 1) + leaf(40, 52, -30, 0);
+  else if (stage === 2) p = '<path d="M40 66V30" stroke="#5E9A3A" stroke-width="4" stroke-linecap="round"/>' + leaf(40, 58, -155, 0) + leaf(40, 50, -25, 1) + leaf(40, 42, -150, 1) +
+    '<path d="M40 20c6 4 7 11 0 14-7-3-6-10 0-14z" fill="' + petal + '"/><path d="M36 31c2 3 6 3 8 0" stroke="#5E9A3A" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+  else {
+    let pt = ''; for (let i = 0; i < 6; i++) pt += '<ellipse cx="40" cy="12" rx="6.5" ry="10" fill="' + petal + '" transform="rotate(' + (i * 60) + ' 40 24)"/>';
+    p = '<path d="M40 66V30" stroke="#5E9A3A" stroke-width="4" stroke-linecap="round"/>' + leaf(40, 58, -155, 0) + leaf(40, 50, -25, 1) + leaf(40, 42, -150, 1) + leaf(40, 38, -28, 0) +
+      '<g class="bloom">' + pt + '<circle cx="40" cy="24" r="7" fill="#FFE7A8"/><circle cx="40" cy="24" r="7" fill="none" stroke="#F2A93B" stroke-width="2"/></g>';
+  }
+  return '<svg viewBox="0 0 80 100" width="' + size + '" height="' + Math.round(size * 1.25) + '" aria-hidden="true"' + (o.future ? ' opacity=".35"' : '') + '><g class="plant">' + p + '</g>' + soil + pot + '</svg>';
+}
+const QICON = { meal: 'plate', body: 'drop', mind: 'leaf' };
+const QGLYPH = {
+  plate: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#FFFDF7" stroke="#B8481F" stroke-width="2.4"/><circle cx="12" cy="12" r="4.5" fill="#F2A93B"/></svg>',
+  drop: '<svg viewBox="0 0 24 28" width="20" height="22" aria-hidden="true"><path d="M12 2S3 13 3 19a9 9 0 0 0 18 0C21 13 12 2 12 2z" fill="#5AB4E5"/></svg>',
+  leaf: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20C4 9 11 4 21 3c0 10-6 17-17 17z" fill="#7BB548"/><path d="M5 19c4-5 8-8 12-11" stroke="#4E7F2C" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+};
+let lastStage = null;
+function gardenHTML(m) {
+  const date = today(), qs = questsFor(date), stage = qs.filter(q => q.done).length, petal = petalFor(date);
+  const grew = lastStage != null && stage > lastStage; lastStage = stage;
+  const stageTxt = t(['gStage0', 'gStage1', 'gStage2', 'gStage3'][stage]);
+  let h = '<section class="garden" aria-label="' + esc(t('gardenTitle')) + '">' +
+    '<div class="g-scene"><div class="g-sun" aria-hidden="true"></div><div class="g-hill" aria-hidden="true"></div>' +
+    '<button class="g-bubble" data-act="' + (BD.name ? 'tip' : 'buddy') + '"><span class="g-who">' + esc(buddyName()) + '</span>' + esc(BD.name ? pickTip(m) : t('buddyHello')) + '</button>' +
+    '<div class="g-ground"><button class="g-buddy' + (grew ? ' watering' : '') + '" data-act="buddy" aria-label="' + esc(t('buddyOpen', { n: buddyName() })) + '">' + buddySvg(BD, 96, { water: grew || stage > 0 }) + '</button>' +
+    '<div class="g-pot' + (grew ? ' grew' : '') + '">' + plantSvg(stage, petal, 104) + '<span class="g-stage">' + esc(stageTxt) + '</span></div></div></div>';
+  // the week: one pot per day
+  h += '<ol class="g-week" aria-label="' + esc(t('gWeek')) + '">';
+  for (let i = 6; i >= 0; i--) {
+    const d = addDays(date, -i), isT = i === 0, act = active(d), shield = K.used.includes(d);
+    const st = act ? stageOf(d) : 0;
+    const lbl = shield ? t('gDayShield') : act ? t(st === 3 ? 'gDayBloom' : 'gDayGrew') : isT ? t('gDayToday') : t('gDayRest');
+    h += '<li class="' + (isT ? 'is-today' : '') + '"><span class="sr">' + esc(prettyDate(d) + ': ' + lbl) + '</span>' +
+      plantSvg(isT ? stage : st, petalFor(d), 34, { shield, empty: !act && !shield && !isT }) +
+      '<b aria-hidden="true">' + esc(pISO(d).toLocaleDateString('en-GB', { weekday: 'narrow' })) + '</b></li>';
+  }
+  h += '</ol>';
+  // quests
+  h += '<div class="g-quests"><div class="row between"><span class="h3">' + esc(t('questsTitle')) + '</span><span class="small b g-count">' + esc(t('questsDone', { a: stage, b: 3 })) + '</span></div>';
+  qs.forEach(q => {
+    const lbl = t(q.key, { n: fmt(q.goal) });
+    let act = '';
+    if (!q.done && q.g === 'body' && q.id !== 'st') act = '<button class="btn sec sm g-go" data-act="qWater">' + esc(t('qAddGlass')) + '</button>';
+    else if (!q.done && q.g === 'mind' && q.id !== 'h2') act = '<button class="btn sec sm g-go" data-act="habit" data-k="' + q.id + '">' + esc(t('qDidIt')) + '</button>';
+    else if (!q.done && q.g === 'meal') act = '<button class="btn sec sm g-go" data-act="qPath">' + esc(t('qToPath')) + '</button>';
+    else if (!q.done && q.id === 'st') act = '<button class="btn sec sm g-go" data-act="steps">' + esc(t('addSteps')) + '</button>';
+    h += '<div class="g-q' + (q.done ? ' done' : '') + '"><span class="g-ic">' + (q.done ? UI.check : QGLYPH[QICON[q.g]]) + '</span><span class="flex1"><span class="b block">' + esc(lbl) + '</span>' +
+      (q.goal > 1 ? '<span class="g-meter"><i style="width:' + Math.round(q.have / q.goal * 100) + '%"></i></span><span class="tiny muted b">' + fmt(q.have) + ' / ' + fmt(q.goal) + '</span>' : '') + '</span>' + act + '</div>';
+  });
+  h += '<p class="tiny muted b" style="margin:8px 2px 0">' + esc(stage === 3 ? t('questsAll') : t('questsHint')) + '</p></div></section>';
+  return h;
+}
+function shieldScene(n) {
+  scene('<div class="sc-body">' + charFig('mayya', 190) + '<div class="sc-name">' + esc(t('shieldSceneName')) + '</div><div class="bubble big"><b>' + esc(t('shieldUsedTitle', { s: streak() })) + '</b><p>' + esc(t(n > 1 ? 'shieldUsedBody2' : 'shieldUsedBody', { n, left: K.n })) + '</p></div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('startToday')) + '</button></div>', 'cream');
+}
+
+/* ---------- v3: your buddy (named, dressed up, unlocks hats as your garden blooms) ----------
+   New saved data: 'buddy' = { name, color, shape, hat }. */
+const BUDDY_DEF = { name: '', color: '#F2A93B', shape: 'round', hat: 'sprout' };
+const BD = Object.assign({}, BUDDY_DEF, store.get('buddy', {}));
+const saveBuddy = () => store.set('buddy', BD);
+const BUDDY_COLORS = [['#F2A93B', 'cSaffron'], ['#E07A4F', 'cApricot'], ['#7BB548', 'cLeaf'], ['#5AB4E5', 'cSky'], ['#E0546A', 'cBerry'], ['#A07FD8', 'cLilac']];
+const BUDDY_SHAPES = [['round', 'sRound'], ['bean', 'sBean'], ['drop', 'sDrop']];
+const HATS = [['none', 'hNone', 0], ['sprout', 'hSprout', 0], ['beanie', 'hBeanie', 0], ['chef', 'hChef', 3], ['sunhat', 'hSunhat', 7], ['flowers', 'hFlowers', 14], ['crown', 'hCrown', 30]];
+const LEVELS = [[0, 'lv0'], [3, 'lv1'], [7, 'lv2'], [14, 'lv3'], [30, 'lv4']];
+function bloomCount() { return Object.keys(S.logs).filter(d => d <= today() && active(d) && stageOf(d) === 3).length; }
+const buddyLevel = n => LEVELS.filter(l => n >= l[0]).length - 1;
+const buddyName = () => BD.name || t('buddyDefault');
+function buddySvg(b, size, opts) {
+  const o = opts || {}, c = b.color, d = shade(c, 0.78), ink = '#2B3A31';
+  const top = { round: 44, bean: 36, drop: 30 }[b.shape] || 44;
+  const body = b.shape === 'bean' ? '<rect x="28" y="36" width="64" height="84" rx="32" fill="' + c + '"/>'
+    : b.shape === 'drop' ? '<path d="M60 28C60 28 22 66 22 88a38 34 0 0 0 76 0C98 66 60 28 60 28Z" fill="' + c + '"/>'
+    : '<ellipse cx="60" cy="82" rx="40" ry="38" fill="' + c + '"/>';
+  const feet = '<ellipse cx="46" cy="121" rx="11" ry="6" fill="' + d + '"/><ellipse cx="74" cy="121" rx="11" ry="6" fill="' + d + '"/>';
+  const belly = '<ellipse cx="60" cy="98" rx="22" ry="15" fill="#fff" opacity=".3"/>';
+  const face = '<circle cx="47" cy="76" r="8.5" fill="#fff"/><circle cx="73" cy="76" r="8.5" fill="#fff"/><circle cx="48.5" cy="77.5" r="4.6" fill="' + ink + '"/><circle cx="74.5" cy="77.5" r="4.6" fill="' + ink + '"/><circle cx="50" cy="75.5" r="1.6" fill="#fff"/><circle cx="76" cy="75.5" r="1.6" fill="#fff"/>' +
+    '<ellipse cx="37" cy="89" rx="6" ry="3.6" fill="#F28C8C" opacity=".75"/><ellipse cx="83" cy="89" rx="6" ry="3.6" fill="#F28C8C" opacity=".75"/><path d="M52 90q8 8 16 0" stroke="' + ink + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+  const armL = '<path d="M24 88q-10 4-8 14" stroke="' + d + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
+  const armR = o.water ? '<path d="M94 86q10-2 14-8" stroke="' + d + '" stroke-width="8" fill="none" stroke-linecap="round"/><g transform="translate(100 60) rotate(18)"><rect x="0" y="6" width="22" height="18" rx="5" fill="#8FB7CF"/><path d="M22 10l14-8" stroke="#8FB7CF" stroke-width="5" stroke-linecap="round"/><path d="M4 6q7-10 14 0" stroke="#6E98B2" stroke-width="3" fill="none"/></g>'
+    : '<path d="M96 88q10 4 8 14" stroke="' + d + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
+  const y = top;
+  const HAT = {
+    none: '',
+    sprout: '<path d="M60 ' + y + 'v-14" stroke="#5E9A3A" stroke-width="4" stroke-linecap="round"/><path d="M60 ' + (y - 12) + 'c-4-9-14-10-18-6 3 7 11 9 18 6z" fill="#7BB548"/><path d="M60 ' + (y - 14) + 'c4-9 14-10 18-6-3 7-11 9-18 6z" fill="#5E9A3A"/>',
+    beanie: '<path d="M32 ' + (y + 10) + 'a28 24 0 0 1 56 0z" fill="#E0546A"/><rect x="30" y="' + (y + 6) + '" width="60" height="9" rx="4.5" fill="#B83A50"/><circle cx="60" cy="' + (y - 16) + '" r="7" fill="#FFE7A8"/>',
+    chef: '<rect x="42" y="' + (y - 4) + '" width="36" height="14" rx="3" fill="#fff" stroke="#E2D2BE" stroke-width="2"/><path d="M40 ' + (y - 2) + 'c-10-4-6-20 6-16 2-10 22-10 26 0 12-4 16 12 6 16z" fill="#fff" stroke="#E2D2BE" stroke-width="2"/>',
+    sunhat: '<ellipse cx="60" cy="' + (y + 8) + '" rx="42" ry="9" fill="#E9C77B"/><path d="M38 ' + (y + 8) + 'a22 20 0 0 1 44 0z" fill="#F3D88F"/><rect x="38" y="' + (y + 1) + '" width="44" height="6" fill="#E0546A"/>',
+    flowers: [36, 60, 84].map((x, i) => { const yy = y + (i === 1 ? -2 : 6); return [0, 72, 144, 216, 288].map(r => '<ellipse cx="' + x + '" cy="' + (yy - 5) + '" rx="3.6" ry="5.5" fill="' + ['#F6C445', '#E36FA6', '#5AB4E5'][i] + '" transform="rotate(' + r + ' ' + x + ' ' + yy + ')"/>').join('') + '<circle cx="' + x + '" cy="' + yy + '" r="3" fill="#fff"/>'; }).join(''),
+    crown: '<path d="M38 ' + (y + 6) + 'l-2-24 12 10 12-16 12 16 12-10-2 24z" fill="#F6C445" stroke="#D9A21E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="' + (y - 6) + '" r="3.5" fill="#E0546A"/>'
+  };
+  const drops = o.water ? '<g class="drops"><circle cx="138" cy="72" r="2.6" fill="#5AB4E5"/><circle cx="144" cy="80" r="2.2" fill="#5AB4E5"/><circle cx="140" cy="90" r="2.4" fill="#5AB4E5"/></g>' : '';
+  const vbw = o.water ? 156 : 120;
+  return '<svg viewBox="0 0 ' + vbw + ' 130" width="' + Math.round(size * vbw / 120) + '" height="' + size + '" ' + (o.label ? 'role="img" aria-label="' + esc(o.label) + '"' : 'aria-hidden="true"') + '><g class="bud-body">' + armL + feet + body + belly + face + armR + (HAT[b.hat] || '') + '</g>' + drops + '</svg>';
+}
+function openBuddy() {
+  const n = bloomCount(), lv = buddyLevel(n), next = LEVELS[lv + 1];
+  const opt = (act, v, on, inner, lbl, locked) => '<button class="bopt' + (on ? ' sel' : '') + (locked ? ' locked' : '') + '" data-act="' + act + '" data-v="' + v + '" aria-pressed="' + on + '"' + (locked ? ' aria-disabled="true"' : '') + ' aria-label="' + esc(lbl) + '">' + inner + '</button>';
+  sheet('<div class="h2">' + esc(t('buddyTitle')) + '</div>' +
+    '<div class="bud-hero">' + buddySvg(BD, 130, { label: buddyName() }) + '<div><div class="h3">' + esc(buddyName()) + '</div><div class="small b g-lv">' + esc(t(LEVELS[lv][1])) + '</div>' +
+    '<div class="tiny muted b" style="margin-top:4px">' + esc(next ? t('lvNext', { n: next[0] - n }) : t('lvTop')) + '</div></div></div>' +
+    '<label class="field"><span>' + esc(t('buddyNameLbl')) + '</span><input class="inp" id="budName" maxlength="20" placeholder="' + esc(t('buddyNamePh')) + '" value="' + esc(BD.name) + '"></label>' +
+    '<div class="field"><span>' + esc(t('buddyColour')) + '</span><div class="bgrid">' + BUDDY_COLORS.map(x => opt('budColor', x[0], BD.color === x[0], '<span class="sw" style="background:' + x[0] + '"></span>', t(x[1]))).join('') + '</div></div>' +
+    '<div class="field"><span>' + esc(t('buddyShape')) + '</span><div class="bgrid">' + BUDDY_SHAPES.map(x => opt('budShape', x[0], BD.shape === x[0], buddySvg(Object.assign({}, BD, { shape: x[0], hat: 'none' }), 46), t(x[1]))).join('') + '</div></div>' +
+    '<div class="field"><span>' + esc(t('buddyHat')) + '</span><div class="bgrid">' + HATS.map(x => { const locked = n < x[2]; return opt('budHat', x[0], BD.hat === x[0], buddySvg(Object.assign({}, BD, { hat: x[0] }), 46) + (locked ? '<span class="lockt">' + esc(t('hatAt', { n: x[2] })) + '</span>' : ''), t(x[1]) + (locked ? ', ' + t('hatAt', { n: x[2] }) : ''), locked); }).join('') + '</div></div>' +
+    '<button class="btn pri block" style="margin-top:16px" data-act="budDone">' + esc(t('done')) + '</button>');
+}
+// Concept only: a real tree planted for 30 blooming days. Nothing is sent anywhere.
+function treeCard() {
+  const n = bloomCount(), goal = 30, pct = Math.min(100, Math.round(n / goal * 100));
+  return '<section class="card tree"><div class="tree-ic" aria-hidden="true">' + plantSvg(3, '#7BB548', 46) + '</div><div class="flex1"><div class="row between"><span class="h3">' + esc(t('treeTitle')) + '</span><span class="soon">' + esc(t('soon')) + '</span></div>' +
+    '<p class="small b" style="margin:4px 0 8px">' + esc(n >= goal ? t('treeDone') : t('treeBody', { n: goal - n })) + '</p><div class="bar leaf"><i style="width:' + pct + '%"></i></div>' +
+    '<p class="tiny muted b" style="margin:8px 0 0">' + esc(t('teamSoon')) + '</p></div></section>';
+}
+function meadowHTML() {
+  const start = S.settings.start || today(), days = Math.max(1, diffDays(start, today()) + 1), from = days > 84 ? addDays(today(), -83) : start;
+  const n = Math.min(days, 84), blooms = bloomCount(), saved = K.used.length;
+  let cells = '';
+  for (let i = 0; i < n; i++) {
+    const d = addDays(from, i), act = active(d), shield = K.used.includes(d);
+    cells += '<li title="' + esc(prettyDate(d)) + '">' + plantSvg(act ? stageOf(d) : 0, petalFor(d), 30, { shield, empty: !act && !shield && d !== today() }) + '</li>';
+  }
+  return '<section class="card meadow"><div class="row between"><span class="h3">' + esc(t('meadowTitle')) + '</span>' + buddySvg(BD, 40) + '</div>' +
+    '<div class="m-stats"><span><b>' + fmt(blooms) + '</b>' + esc(t('mBlooms')) + '</span><span><b>' + fmt(bestStreak()) + '</b>' + esc(t('mBest')) + '</span><span><b>' + fmt(saved) + '</b>' + esc(t('mSaved')) + '</span></div>' +
+    '<ol class="m-grid" aria-label="' + esc(t('meadowAria', { n })) + '">' + cells + '</ol><p class="tiny muted b" style="margin:8px 0 0">' + esc(t('meadowSub')) + '</p></section>';
+}
+
 // More than about 1 kg a week, sustained over 3+ weeks
 function tooFast() {
   const ws = S.weights.slice().sort((a, b) => a.d < b.d ? -1 : 1); if (ws.length < 2) return false;
@@ -2001,14 +2317,15 @@ const DIET_TIERS = [1300, 1400, 1500, 1700, 1900, 2200, 2300], PARTLY_EST = 2300
 function renderWelcome() {
   const st = S.settings;
   let opts = '';
-  for (let k = MIN_KCAL; k <= MAX_KCAL; k += 100) opts += '<option value="' + k + '"' + (k === (Number(st.target) || 1500) ? ' selected' : '') + '>' + esc(fmt(k) + ' ' + t('kcal') + ' · ' + (k === PARTLY_EST ? t('calDietPart') : DIET_TIERS.includes(k) ? t('calDiet') : t('calEst'))) + '</option>';
+  for (let k = MIN_KCAL; k <= MAX_KCAL; k += 100) opts += '<option value="' + k + '"' + (k === (Number(st.target) || 1500) ? ' selected' : '') + '>' + esc(fmt(k) + ' ' + t('kcal')) + '</option>';
   $('#root').innerHTML = '<main class="welcome"><h1 class="sr">' + esc(t('signupTitle')) + '</h1>' +
     '<div class="row">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div>' +
-    '<div class="center">' + charSvg('shawki', 140, 'Shawki') + '</div>' +
+    '<div class="center welcome-bud">' + buddySvg(BD, 140, { label: buddyName() }) + '</div>' +
     '<div class="bubble big"><b>' + esc(t('welcomeHi')) + '</b><p>' + esc(t('signupSub')) + '</p></div>' +
     '<form data-form="signup" class="stack" style="gap:2px">' +
     '<label class="field"><span>' + esc(t('welcomeName')) + '</span><input class="inp" id="wName" autocomplete="given-name" placeholder="' + esc(t('namePh')) + '" value="' + esc(st.name) + '" required maxlength="40"></label>' +
-    '<label class="field"><span>' + esc(t('calLabel')) + '</span><select class="inp" id="wCal">' + opts + '</select></label><p class="tiny muted b" style="margin:4px 0 0">' + esc(t('calHelp')) + '</p>' +
+    '<label class="field"><span>' + esc(t('wBuddy')) + '</span><input class="inp" id="wBuddy" maxlength="20" placeholder="' + esc(t('buddyDefault')) + '" value="' + esc(BD.name) + '"></label>' +
+    '<label class="field"><span>' + esc(t('calLabel')) + '</span><select class="inp" id="wCal">' + opts + '</select></label><p class="tiny muted b" style="margin:4px 0 0">' + esc(t('calHelpSign')) + '</p>' +
     '<p class="note info">' + esc(t('healthNote')) + '</p>' +
     '<button class="btn pri block" type="submit" id="wGo" style="margin-top:10px">' + esc(t('startBtn')) + '</button></form>' +
     (!storageOK ? '<p class="note bad">' + esc(t('storageOff')) + '</p>' : '') + '</main>';
@@ -2018,6 +2335,7 @@ function submitSignup() {
   st.name = ($('#wName').value || '').trim().slice(0, 40);
   st.target = Number($('#wCal').value) || 1500;
   st.start = today(); st.onboarded = true; st.activePlan = null;
+  const bn = $('#wBuddy'); if (bn && bn.value.trim()) { BD.name = bn.value.trim().slice(0, 20); saveBuddy(); }
   save('settings'); render();
 }
 // Plans ship with the app (data/plans.json). Fetched once, then kept on the phone.
@@ -2091,16 +2409,16 @@ function renderToday() {
   const sk = Math.max(0.3, Math.min(1, (Math.min(window.innerWidth || 390, 520) - 210) / 180));
   const offsets = [34, 104, 150, 104, 34, 104, 150].map(o => Math.round(o * sk));
   let h = '<h1 class="sr">' + esc(t('tabToday')) + '</h1><header class="top"><div class="brand">' + UI.logo + '<span class="wm" dir="ltr">shawki<b>.</b></span></div><div class="pills">' +
-    '<span class="pill saff">' + UI.flame + streak() + '</span><span class="pill blue">' + UI.drop + '<bdi dir="ltr">' + fmtL(water * 0.25) + ' L</bdi></span></div></header>';
+    '<span class="pill saff" title="' + esc(t('streakDays')) + '">' + UI.flame + streak() + '</span><button class="pill sky" data-act="shieldInfo" aria-label="' + esc(t('shieldsHeld', { n: K.n })) + '">' + UI.shield + K.n + '</button><span class="pill blue">' + UI.drop + '<bdi dir="ltr">' + fmtL(water * 0.25) + ' L</bdi></span></div></header>';
   const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
   if (!standalone && !inFrame && !S.settings.a2hsDone) { const ios = /iphone|ipad|ipod/i.test(navigator.userAgent); h += '<section class="card a2hs"><div class="row between"><span class="h3">' + esc(t('a2hsTitle')) + '</span><button class="iconbtn" data-act="a2hsHide" aria-label="' + esc(t('close')) + '">' + UI.x + '</button></div><p class="small b" style="margin:6px 0 0">' + esc(ios ? t('a2hsIos') : t('a2hsAndroid')) + '</p>' + (installEvt ? '<button class="btn pri sm" style="margin-top:10px" data-act="a2hsInstall">' + esc(t('a2hsBtn')) + '</button>' : '') + '</section>'; }
-  h += '<div class="coach"><button class="coach-btn" data-act="greet" aria-label="' + esc(t('askShawki')) + '">' + charSvg('shawki', 84) + '</button><div class="bubble">' + esc(pickTip(m)) + '</div></div>';
+  h += gardenHTML(m);
   h += '<section class="card" style="margin:6px 16px 0"><div class="row between"><span class="h3">' + esc(m.info.preview ? t('previewDay') : t('dayWeek', { d: m.info.d + 1, w: m.info.week })) + '</span><span class="h3 terra">' + fmt(Math.abs(m.left)) + ' <small>' + esc(t(m.left >= 0 ? 'kcalLeft' : 'kcalOver')) + '</small></span></div>' +
     '<div class="row" style="margin-top:10px"><div class="bar saff"><i style="width:' + (n ? Math.round(doneN / n * 100) : 0) + '%"></i></div><span class="small muted b">' + esc(t('mealsOf', { a: doneN, b: n })) + '</span></div>' +
     (m.info.preview ? '<p class="small muted" style="margin:8px 0 0">' + esc(m.info.idx === -1 ? t('startsTomorrow') : t('startsIn', { n: -m.info.idx })) + '</p>' : '') +
     '<button class="link" data-act="switchDay">' + esc(t('changeDay')) + '</button></section>';
   dayWarnings(date, m.info.d).forEach(w => { h += '<p class="note warn" style="margin:10px 16px 0"><b>' + esc(w.kind === 'grp' ? t('grpMissing', { g: GRP_NAME[w.g] }) : t('dayShort', { n: w.n })) + '</b></p>'; });
-  h += '<div class="path">';
+  h += '<div class="path" id="path">';
   m.meals.forEach((x, i) => {
     const off = offsets[i % offsets.length], isNext = next && next.slot === x.slot;
     const icon = mealIcon(x.r.opt);
@@ -2112,8 +2430,9 @@ function renderToday() {
         (x.r.hits.length ? '<p class="note warn">' + esc(t('contains', { f: x.r.hits.map(nm).join(', ') })) + '</p>' : '') +
         '<div class="row" style="margin-top:12px"><button class="btn pri flex1" data-act="toggle" data-slot="' + x.slot + '">' + esc(t('iAteIt')) + '</button>' + ((((S.logs[date] || {}).locks || {})[x.slot]) ? '' : '<button class="btn sec flex1" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + esc(t('mixMatch')) + '</button>') + '</div></div>';
     } else {
-      h += '<div class="node-row" style="margin-inline-start:' + off + 'px"><button class="node ' + (x.done ? 'done' : 'todo') + '" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot) + (x.done ? ', ' + t('eaten') : '')) + '">' + foodIcon(icon, 40) + (x.done ? '<span class="tick">' + UI.check + '</span>' : '') + '</button>' +
-        '<span class="node-lbl"><span class="small muted b">' + esc(slotName(x.slot)) + ' · <span class="nw">' + fmtTime(x.time) + '</span></span><span class="nt ' + (x.done ? 'strike' : '') + '">' + esc(dispTitle(x)) + '</span></span></div>';
+      h += '<div class="node-row" style="margin-inline-start:' + off + 'px"><span class="nwrap"><button class="node ' + (x.done ? 'done' : 'todo') + '" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot) + (x.done ? ', ' + t('eaten') : '')) + '">' + foodIcon(icon, 40) + (x.done ? '<span class="tick">' + UI.check + '</span>' : '') + '</button>' +
+        (x.done ? '' : '<button class="qtick" data-act="toggle" data-slot="' + x.slot + '" aria-label="' + esc(t('quickTick', { m: slotName(x.slot) })) + '">' + UI.check + '</button>') + '</span>' +
+        '<span class="node-lbl flex1"><span class="small muted b">' + esc(slotName(x.slot)) + ' · <span class="nw">' + fmtTime(x.time) + '</span></span><span class="nt ' + (x.done ? 'strike' : '') + '">' + esc(dispTitle(x)) + '</span></span></div>';
     }
   });
   if (!next && n) h += '<div class="callout done-call"><div class="h2">' + esc(t('allDone')) + '</div><div class="small muted b">' + esc(t('allDoneSub')) + '</div></div>';
@@ -2180,12 +2499,12 @@ function renderPlan() {
   const t0 = pISO(today()), mon = addDays(today(), -((t0.getDay() + 6) % 7) + 7 * ui.planWeek);
   const days7 = []; for (let i = 0; i < 7; i++) days7.push(addDays(mon, i));
   const wd = s2 => pISO(s2).toLocaleDateString('en-GB', { weekday: 'short' });
-  let h = '<div class="page"><h1>' + esc(t('yourPlan')) + '</h1><p class="small muted b">' + esc(planName(p) + (p.source ? ' · ' + t('planBy', { s: p.source }) : '')) + '</p>' + (isEstimate() ? '<p class="note warn">' + esc(Math.abs(scaleF() - 1) > 0.01 ? t('scaledNote', { t: fmt(target()) }) : t('adjustedNote')) + '</p>' : '');
+  let h = '<div class="page"><h1>' + esc(t('yourPlan')) + '</h1><p class="small muted b">' + esc(planName(p)) + '</p>';
   h += '<div class="weekbar"><button class="iconbtn" data-act="planWeek" data-v="-1" aria-label="' + esc(t('prevWeek')) + '"><span style="display:inline-flex;transform:scaleX(-1)">' + UI.chev + '</span></button><span class="b">' + esc(prettyDate(days7[0]) + ' – ' + prettyDate(days7[6])) + '</span><button class="iconbtn" data-act="planWeek" data-v="1" aria-label="' + esc(t('nextWeek')) + '">' + UI.chev + '</button></div>';
   h += '<div class="days">' + days7.map(x => '<button data-act="planDate" data-v="' + x + '" aria-pressed="' + (x === date) + '"' + (x === today() ? ' class="is-today"' : '') + ' aria-label="' + esc(pISO(x).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '"><span>' + esc(wd(x)) + '</span><b>' + pISO(x).getDate() + '</b></button>').join('') + '</div>';
   const near = Math.abs(total - target()) <= 70;
   h += '<div class="card row" style="margin-top:14px">' + (near ? '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#7A9A3A"/><path d="M7 12.5l3.5 3.5L17 9" stroke="#FFF" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
-    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + (estOf(ms) ? '<div class="small b saff-ink2">' + esc(t('estShare', { n: fmt(estOf(ms)) })) + '</div>' : '') + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div><button class="btn sec sm" data-act="reroll" data-date="' + date + '" aria-label="' + esc(t('rerollHint')) + '">' + esc(t('rerollDay')) + '</button></div>';
+    '<div class="flex1"><div class="h3">' + esc(t('kcalOnDate', { k: fmt(total), d: pISO(date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) })) + '</div>' + '<div class="small muted b">' + esc(t('yourTarget', { t: fmt(target()) }) + ' · ' + t('planDayN', { d: d + 1 })) + '</div></div><button class="btn sec sm" data-act="reroll" data-date="' + date + '" aria-label="' + esc(t('rerollHint')) + '">' + esc(t('rerollDay')) + '</button></div>';
   try { dayWarnings(date, d).forEach(w => { h += '<p class="note warn" style="margin:10px 0 0"><b>' + esc(w.kind === 'grp' ? t('grpMissing', { g: GRP_NAME[w.g] }) : t('dayShort', { n: w.n })) + '</b></p>'; }); } catch (e) { }
   h += '<div class="stack" style="margin-top:14px">';
   ms.forEach(x => {
@@ -2206,7 +2525,6 @@ function renderPlan() {
 function mealDetail(x, d, date) {
   const ex = excluded(), o = x.r.opt, f = (x.dbl ? 2 : 1) * scaleF();
   let h = '<div class="detail">';
-  if (o.est || Math.abs(scaleF() - 1) > 0.01) h += '<p class="note warn tiny">' + esc(o.estNote && Math.abs(scaleF() - 1) <= 0.01 ? o.estNote : t('estMeal')) + '</p>';
   if (x.r.auto) h += '<p class="note info">' + esc(t('autoSwitched', { f: nm(x.r.autoFood) })) + '</p>';
   x.r.hits.forEach(fd => {
     if (fd.mode === 'allergy') h += '<p class="note bad">' + esc(t('allergyWarn', { f: nm(fd) })) + '</p>';
@@ -2231,14 +2549,20 @@ function mealDetail(x, d, date) {
 }
 
 /* ---------- render: groceries ---------- */
+// Pantry staples (oil, spices, sauces) stay off the list until you say you're running low.
+const STAPLE_IDS = new Set(['oil', 'zaatar', 'sumac', 'mustard', 'ketchup', 'balsamic']);
+const STAPLE_RX = /\b(salt|pepper|spices?|cumin|cinnamon|paprika|oregano|thyme|turmeric|vinegar|seven spices|baking|stock|bouillon|garlic powder|sweetener|cooking spray)\b/i;
+const isStaple = e => STAPLE_IDS.has(e.id) || (e.cat === 'other' && STAPLE_RX.test(e.en || ''));
 function groItems() {
-  const { g } = groState(), rg = groRange(), items = buildGrocery(rg.dates);
+  const { g, wk } = groState(), rg = groRange(), items = buildGrocery(rg.dates);
   g.hidden = g.hidden || {};
-  const shown = items.filter(e => !g.hidden[e.id]), hidden = items.filter(e => g.hidden[e.id]);
-  return { g, rg, items, shown, hidden };
+  const low = S.settings.lowStaples || {};
+  const staples = items.filter(e => isStaple(e) && low[e.id] !== wk && !g.hidden[e.id]);
+  const shown = items.filter(e => !g.hidden[e.id] && !staples.includes(e)), hidden = items.filter(e => g.hidden[e.id]);
+  return { g, rg, items, shown, hidden, staples };
 }
 function renderGroceries() {
-  const { g, rg, shown, hidden } = groItems();
+  const { g, rg, shown, hidden, staples } = groItems();
   const total = shown.reduce((s, e) => s + (e.alt ? 0 : (e.price || 0)), 0), unpriced = shown.filter(e => e.price == null && !e.alt).length, altN = shown.filter(e => e.alt && e.price != null).length;
   const wd = x => pISO(x).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   let h = '<div class="page has-bar"><h1>' + esc(t('tabGroceries')) + '</h1>' +
@@ -2254,6 +2578,7 @@ function renderGroceries() {
   });
   h += '<div class="h3 sec-title">' + esc(t('ownItems')) + '</div><div class="card list dashed">' + g.extra.map(e => '<div class="grow"><span class="flex1 gname">' + esc(e.name) + '</span><button class="iconbtn" data-act="delGro" data-id="' + esc(e.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') +
     '<form class="row" data-form="addGro" style="padding:10px 0"><label class="flex1"><span class="sr">' + esc(t('ownItems')) + '</span><input class="inp" id="groNew" placeholder="' + esc(t('ownPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
+  if (staples.length) h += '<details class="card fold staples"><summary class="h3">' + esc(t('staplesN', { n: staples.length })) + UI.chev + '</summary><p class="tiny muted b" style="margin:0 0 6px">' + esc(t('staplesHint')) + '</p>' + staples.map(e => '<div class="grow">' + foodTile(e.icon, 22, 34) + '<span class="flex1 gname">' + esc(nm(e)) + '</span><button class="btn sec sm" data-act="groLow" data-id="' + esc(e.id) + '">' + esc(t('runningLow')) + '</button></div>').join('') + '</details>';
   if (hidden.length) h += '<details class="card fold"><summary class="h3">' + esc(t('removedN', { n: hidden.length })) + UI.chev + '</summary>' + hidden.map(e => '<div class="grow"><span class="flex1 muted">' + esc(nm(e)) + '</span><button class="btn sec sm" data-act="groShow" data-id="' + esc(e.id) + '">' + esc(t('putBack')) + '</button></div>').join('') + '</details>';
   h += '</div><div class="totalbar"><div class="flex1"><div class="tiny muted b">' + esc(t('avgFor', { n: rg.n })) + '</div><div class="big">' + money(total) + (unpriced ? ' <small class="muted">' + esc(t('soFar')) + '</small>' : '') + '</div>' + (unpriced ? '<div class="tiny muted b">' + esc(unpriced === 1 ? t('unpriced1') : t('unpriced2', { n: unpriced })) + '</div>' : '') + '</div><button class="btn sec sm" data-act="copyList">' + esc(t('copyList')) + '</button></div>';
   return h;
@@ -2290,7 +2615,7 @@ function weekCard() {
 function renderProgress() {
   const u = S.settings.unit || 'kg';
   const ws = S.weights.slice().sort((a, b) => a.d < b.d ? -1 : 1);
-  let h = '<div class="page"><h1>' + esc(t('tabProgress')) + '</h1>' + weekCard();
+  let h = '<div class="page"><h1>' + esc(t('tabProgress')) + '</h1>' + meadowHTML() + treeCard() + weekCard();
   if (ws.length && S.settings.hideNums) {
     h += '<div class="card" style="margin-top:12px"><div class="lost">' + charSvg('zaytoun', 60) + '<div><div class="lostbig">' + esc(t('hiddenTitle', { n: ws.length })) + '</div><div class="small b">' + esc(t('hiddenBody', { d: prettyDate(ws[ws.length - 1].d) })) + '</div></div></div></div>';
   } else if (ws.length) {
@@ -2359,16 +2684,16 @@ function drawWeight() {
     const X = d => pl + (ws.length === 1 ? 0.5 : (pISO(d).getTime() - t0) / (t1 - t0)) * (W - pl - pr);
     const Y = v => pt + (hi - v) / (hi - lo) * (H - pt - pb);
     let g = '';
-    [hi, (hi + lo) / 2, lo].forEach(v => { g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#F3E7D8" stroke-width="1.5"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" font-weight="800" fill="#5E4636">' + Math.round(v * 10) / 10 + '</text>'; });
+    [hi, (hi + lo) / 2, lo].forEach(v => { g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#E7EDDA" stroke-width="1.5"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" font-weight="800" fill="#5D6B5F">' + Math.round(v * 10) / 10 + '</text>'; });
     if (S.goal) g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(Number(S.goal)) + '" y2="' + Y(Number(S.goal)) + '" stroke="#F2A93B" stroke-width="2" stroke-dasharray="5 5"/>';
     if (ws.length > 1) {
       const line = ws.map((w, i) => (i ? 'L' : 'M') + X(w.d).toFixed(1) + ' ' + Y(w.kg).toFixed(1)).join(' ');
-      g += '<path d="' + line + ' L' + X(ws[ws.length - 1].d).toFixed(1) + ' ' + (H - pb) + ' L' + X(ws[0].d).toFixed(1) + ' ' + (H - pb) + ' Z" fill="#FCE7BF" opacity=".55"/><path d="' + line + '" fill="none" stroke="#D2572B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+      g += '<path d="' + line + ' L' + X(ws[ws.length - 1].d).toFixed(1) + ' ' + (H - pb) + ' L' + X(ws[0].d).toFixed(1) + ' ' + (H - pb) + ' Z" fill="#E8DDF8" opacity=".55"/><path d="' + line + '" fill="none" stroke="#6D3FC0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
     }
     const sel = ui.wSel != null && ws[ui.wSel] ? ui.wSel : ws.length - 1;
-    ws.forEach((w, i) => { g += '<circle tabindex="0" role="button" aria-label="' + esc(w.kg + ' ' + (S.settings.unit || 'kg') + ', ' + prettyDate(w.d)) + '" data-wi="' + i + '" cx="' + X(w.d) + '" cy="' + Y(w.kg) + '" r="' + (i === sel ? 8 : 5.5) + '" fill="' + (i === sel ? '#F2A93B' : '#FFF') + '" stroke="' + (i === sel ? '#FFF' : '#D2572B') + '" stroke-width="3" style="cursor:pointer"/>'; });
+    ws.forEach((w, i) => { g += '<circle tabindex="0" role="button" aria-label="' + esc(w.kg + ' ' + (S.settings.unit || 'kg') + ', ' + prettyDate(w.d)) + '" data-wi="' + i + '" cx="' + X(w.d) + '" cy="' + Y(w.kg) + '" r="' + (i === sel ? 8 : 5.5) + '" fill="' + (i === sel ? '#F2A93B' : '#FFF') + '" stroke="' + (i === sel ? '#FFF' : '#6D3FC0') + '" stroke-width="3" style="cursor:pointer"/>'; });
     const sw = ws[sel], tx = Math.min(W - pr - 50, Math.max(pl + 50, X(sw.d))), ty = Y(sw.kg) > 50 ? Y(sw.kg) - 44 : Y(sw.kg) + 14;
-    g += '<rect x="' + (tx - 50) + '" y="' + ty + '" width="100" height="30" rx="10" fill="#4A3830"/><text x="' + tx + '" y="' + (ty + 20) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#FFF6EA">' + sw.kg + ' · ' + esc(prettyDate(sw.d)) + '</text>';
+    g += '<rect x="' + (tx - 50) + '" y="' + ty + '" width="100" height="30" rx="10" fill="#2B3A31"/><text x="' + tx + '" y="' + (ty + 20) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFDF7">' + sw.kg + ' · ' + esc(prettyDate(sw.d)) + '</text>';
     s.innerHTML = g;
   };
   draw();
@@ -2393,8 +2718,8 @@ function renderSettings() {
   h += '<div class="card saff-border" style="margin-top:14px"><div class="h3">' + esc(t('dailyCal')) + '</div><div class="stepper"><button class="btn sec sq" data-act="cal" data-v="-100" aria-label="' + esc(t('less')) + '">' + UI.minus + '</button><div class="center"><div class="calbig" aria-live="polite">' + fmt(shown) + '</div><div class="small b muted">' + esc(t('kcalDay')) + '</div></div><button class="btn sec sq" data-act="cal" data-v="100" aria-label="' + esc(t('more')) + '">' + UI.plus + '</button></div>';
   if (pend != null) {
     const diet = DIET_TIERS.includes(pend);
-    h += '<p class="note ' + (diet ? 'good' : 'warn') + '">' + esc(t(diet ? (pend === PARTLY_EST ? 'calPendPart' : 'calPendDiet') : 'calPendEst', { k: fmt(pend) })) + '</p><div class="row" style="margin-top:10px"><button class="btn sec flex1" data-act="calCancel">' + esc(t('cancel')) + '</button><button class="btn pri flex1" data-act="calOk">' + esc(t('calConfirm', { k: fmt(pend) })) + '</button></div>';
-  } else h += Math.abs(f - 1) < 0.01 ? '<p class="note good">' + esc(t('matchesPlan', { t: fmt(planBase()) }) + (planBase() === PARTLY_EST ? ' ' + t('partEstNote') : '')) + '</p>' : '<p class="note warn">' + esc(t('scaledNote', { t: fmt(tg) })) + '</p><button class="link" data-act="calReset">' + esc(t('backToPlan', { t: fmt(planBase()) })) + '</button>';
+    h += '<p class="note good">' + esc(t('calPendAny', { k: fmt(pend) })) + '</p><div class="row" style="margin-top:10px"><button class="btn sec flex1" data-act="calCancel">' + esc(t('cancel')) + '</button><button class="btn pri flex1" data-act="calOk">' + esc(t('calConfirm', { k: fmt(pend) })) + '</button></div>';
+  } else h += Math.abs(f - 1) < 0.01 ? '<p class="note good">' + esc(t('matchesPlan', { t: fmt(planBase()) })) + '</p>' : '<p class="note good">' + esc(t('resizedNote', { t: fmt(tg) })) + '</p><button class="link" data-act="calReset">' + esc(t('backToPlan', { t: fmt(planBase()) })) + '</button>';
   h += '<p class="small muted b">' + esc(t('calHint')) + '</p><p class="tiny muted b" style="margin:0">' + esc(t('kcalExplain')) + '</p></div>';
   h += '<div class="h3 sec-title">' + esc(t('you')) + '</div><div class="card list">' +
     '<label class="srow2"><span class="b">' + esc(t('name')) + '</span><input class="inp sm" data-set="name" value="' + esc(st.name) + '" autocomplete="given-name"></label>' +
@@ -2404,7 +2729,7 @@ function renderSettings() {
     h += '<div class="h3 sec-title">' + esc(t('planStarted')) + '</div><div class="card startcard"><div class="row between"><div><div class="big-date">' + esc(longDate(st.start)) + '</div><div class="tiny muted b">' + esc(dn >= 0 ? t('dayOfPlan', { n: dn + 1 }) : t('notStarted')) + '</div></div>' +
       (dn >= 0 ? '<span class="pill saff">' + esc(t('weekN', { n: wk })) + '</span>' : '') + '</div>' +
       (dn >= 0 ? '<div class="dots" aria-hidden="true">' + Array.from({ length: pl }, (_, q) => '<i class="' + (q < cur ? 'on' : '') + '"></i>').join('') + '</div><div class="tiny muted b">' + esc(t('dayOf', { a: cur, b: pl })) + '</div>' : '') +
-      '<label class="srow2" style="margin-top:8px"><span class="b">' + esc(t('changeStart')) + '</span><input class="inp sm" type="date" data-set="start" max="' + today() + '" value="' + esc(st.start) + '"></label>' +
+      '<p class="tiny muted b" style="margin:8px 0 0">' + esc(t('startFixed')) + '</p>' +
       '<button class="btn sec block" data-act="restart" style="margin-top:8px">' + esc(t('restartPlan')) + '</button></div>';
   }
   h += '<div class="h3 sec-title">' + esc(t('waterSteps')) + '</div><div class="card">' +
@@ -2421,16 +2746,17 @@ function renderSettings() {
   });
   h += '<div class="chips" style="margin-top:12px">' + (st.custom || []).map(c => foodChip(c.id, c.label, c.mode, 'cfood') + '<button class="chip" data-act="cdel" data-id="' + esc(c.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button>').join('') + '</div>' +
     '<form class="row" data-form="addFood" style="margin-top:10px"><label class="flex1"><span class="sr">' + esc(t('otherFood')) + '</span><input class="inp" id="foodNew" placeholder="' + esc(t('otherFoodPh')) + '"></label><button class="btn saffb sq" type="submit" aria-label="' + esc(t('add')) + '">' + UI.plus + '</button></form></div>';
-  const own = S.plans.filter(x => !x.builtin && !x.empty && x.days && x.days.length);
-  let wkCost = 0; try { const ds = []; for (let q = 0; q < 7; q++) ds.push(addDays(today(), q)); wkCost = buildGrocery(ds).reduce((s, e) => s + (e.price || 0), 0); } catch (e) { }
-  h += '<div class="h3 sec-title">' + esc(t('planPrices')) + '</div><div class="card"><div class="h3">' + esc(p.builtin ? planName(p) : p.name) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(p.builtin ? t('planFromCal') : t('planOwn', { n: p.days.length })) + '</p>' +
-    (own.length ? '<div class="list" style="margin-top:10px">' + own.map(x => '<div class="srow2"><span class="b">' + esc(x.name) + '</span>' + (x.id === p.id ? '<button class="btn sec sm" data-act="useLevel">' + esc(t('backToLevel')) + '</button>' : '<span class="row"><button class="btn sec sm" data-act="usePlan" data-id="' + esc(x.id) + '">' + esc(t('use')) + '</button><button class="iconbtn" data-act="delPlan" data-id="' + esc(x.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></span>') + '</div>').join('') + '</div>' : '') +
-    '<div class="hr"></div><div class="row between"><span class="b">' + esc(t('groPrices')) + '</span>' + (wkCost ? '<span class="pill saff">≈ $' + wkCost.toFixed(0) + ' / ' + esc(t('week').toLowerCase()) + '</span>' : '') + '</div><p class="small b" style="margin:6px 0 0">' + esc(t('pricesLine2', { s: PRICE_SOURCE.store, d: prettyDate(PRICE_SOURCE.date) })) + '</p><p class="tiny muted b" style="margin:6px 0 0">' + esc(t('pricesHint')) + '</p>' +
-    '<details class="fold2" style="margin-top:12px"><summary class="small b">' + esc(t('ownPlanQ')) + '</summary><p class="tiny muted b">' + esc(t('ownPlanHint')) + '</p><label class="btn sec block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="link" data-act="template">' + esc(t('template')) + '</button></details></div>';
   h += '<p class="note info" style="margin-top:18px">' + esc(t('healthNote')) + '</p>';
-  h += '<div class="h3 sec-title">' + esc(t('yourData')) + '</div><div class="card"><p class="small muted b" style="margin:0 0 12px">' + esc(t('dataHint')) + '</p><div class="stack"><button class="btn sec block" data-act="backup">' + esc(t('backup')) + '</button><label class="btn sec block">' + esc(t('restore')) + '<input type="file" class="sr" id="restoreIn" accept=".json,application/json"></label><button class="btn ghost block coral" data-act="wipe">' + esc(t('startOver')) + '</button></div></div>';
-  h += '<p class="tiny muted b center" style="margin:24px 0 8px">shawki. · ' + esc(p.source ? t('planBy', { s: p.source }) : '') + '</p>';
+  h += '<div class="h3 sec-title">' + esc(t('yourData')) + '</div><div class="card"><p class="small muted b" style="margin:0 0 12px">' + esc(t('dataHint')) + '</p><div class="stack">' + ownPlanFold(p) + '<button class="btn sec block" data-act="backup">' + esc(t('backup')) + '</button><label class="btn sec block">' + esc(t('restore')) + '<input type="file" class="sr" id="restoreIn" accept=".json,application/json"></label><button class="btn ghost block coral" data-act="wipe">' + esc(t('startOver')) + '</button></div></div>';
+  h += '<p class="tiny muted b center" style="margin:24px 0 8px">shawki.' + (p.source ? ' · ' + esc(t('planBy', { s: p.source })) : '') + '</p>';
   return h + '</div>';
+}
+// Your own plan file lives quietly under Your data (no 'Plan and prices' section any more).
+function ownPlanFold(p) {
+  const own = S.plans.filter(x => !x.builtin && !x.empty && x.days && x.days.length);
+  return '<details class="fold2"><summary class="small b">' + esc(t('ownPlanQ')) + '</summary><p class="tiny muted b">' + esc(t('ownPlanHint')) + '</p>' +
+    (own.length ? '<div class="list">' + own.map(x => '<div class="srow2"><span class="b">' + esc(x.name) + '</span>' + (x.id === p.id ? '<button class="btn sec sm" data-act="useLevel">' + esc(t('backToLevel')) + '</button>' : '<span class="row"><button class="btn sec sm" data-act="usePlan" data-id="' + esc(x.id) + '">' + esc(t('use')) + '</button><button class="iconbtn" data-act="delPlan" data-id="' + esc(x.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></span>') + '</div>').join('') + '</div>' : '') +
+    '<label class="btn sec block">' + esc(t('uploadPlan')) + '<input type="file" class="sr" id="planIn" accept=".xlsx,.csv,.tsv"></label><button class="link" data-act="template">' + esc(t('template')) + '</button></details>';
 }
 function foodChip(id, label, mode, act) {
   return '<button class="chip ' + (mode === 'allergy' ? 'all' : mode === 'dislike' ? 'dis' : '') + '" data-act="' + act + '" data-id="' + esc(id) + '">' + esc(label) + (mode ? ' · ' + esc(t(mode === 'allergy' ? 'allergy' : 'dislike')) : '') + '</button>';
@@ -2456,7 +2782,7 @@ function renderInner() {
 }
 function go(tab) {
   ui.tab = tab;
-  try { if (location.hash !== '#' + tab) history.pushState(null, '', '#' + tab); } catch (e) { }
+  afterBack(() => { try { if (location.hash !== '#' + tab) history.pushState(null, '', '#' + tab); } catch (e) { } });
   render(); window.scrollTo(0, 0);
 }
 
@@ -2467,6 +2793,10 @@ const charFig = (n, size) => '<figure class="cfig">' + charSvg(n, size, charName
 function greet(force) {
   if (!S.settings.onboarded || !unlocked() || noPlan()) return;
   const m = dayModel(today());
+  if (ui.shieldsUsed && !force) { const n = ui.shieldsUsed; ui.shieldsUsed = 0; shieldScene(n); return; }
+  // the big hello shows once a day; tap Shawki any time for another tip
+  if (!force && S.settings.greetedOn === today()) return;
+  if (!force) { S.settings.greetedOn = today(); save('settings'); }
   const back = missedYesterday();
   const name = S.settings.name || t('friend');
   if (back && !force) {
@@ -2475,7 +2805,7 @@ function greet(force) {
   }
   if (!force && weeklyCheckin()) return;
   const hr = new Date().getHours();
-  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t(hr < 12 ? 'gMorning' : hr < 18 ? 'gAfternoon' : 'gEvening', { n: name })) + '</b><p>' + esc(pickTip(m)) + '</p></div><div class="halo">' + charFig('shawki', 200) + '</div><div class="sc-name terra">' + esc(t('shawkiName')) + '</div></div>' +
+  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t(hr < 12 ? 'gMorning' : hr < 18 ? 'gAfternoon' : 'gEvening', { n: name })) + '</b><p>' + esc(pickTip(m)) + '</p></div><div class="halo">' + buddySvg(BD, 190, { label: buddyName() }) + '</div><div class="sc-name terra">' + esc(buddyName()) + '</div></div>' +
     '<div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button></div>', 'cream');
 }
 function weeklyCheckin() {
@@ -2490,19 +2820,20 @@ function weeklyCheckin() {
   const ws = S.weights.filter(w => w.d >= days[6]).sort((a, b) => a.d < b.d ? -1 : 1);
   const wtxt = ws.length >= 2 ? t('ciWeight', { n: Math.round((ws[0].kg - ws[ws.length - 1].kg) * 10) / 10 }) : t('ciWeighIn');
   st.lastCheckin = today(); save('settings');
-  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t('ciTitle')) + '</b><ul class="tips">' + [t('ciMeals', { n: meals }), t('ciWater', { n: water }), t('ciSteps', { n: fmt(steps) }), wtxt].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p>' + esc(meals >= 25 ? t('ciGreat') : t('ciKeep')) + '</p></div><div class="halo">' + charFig('shawki', 170) + '</div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button></div>', 'cream');
+  scene('<div class="sc-body"><div class="bubble big"><b>' + esc(t('ciTitle')) + '</b><ul class="tips">' + [t('ciMeals', { n: meals }), t('ciWater', { n: water }), t('ciSteps', { n: fmt(steps) }), wtxt].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p>' + esc(meals >= 25 ? t('ciGreat') : t('ciKeep')) + '</p></div><div class="halo">' + buddySvg(BD, 170, { label: buddyName() }) + '</div></div><div class="sc-foot"><button class="btn pri block" data-act="closeScene">' + esc(t('showToday')) + '</button></div>', 'cream');
   return true;
 }
-function celebrateMeal(m) {
+function celebrateMeal(m, slot) {
   const left = m.meals.filter(x => !x.done).length;
-  pop('limoun', t('zesty'), t('mealDown', { a: m.meals.length - left, b: left }) + ' · ' + t('leftShort', { n: fmt(Math.max(0, m.left)) }), '#F2A93B');
+  pop('buddy', t('zesty'), t('mealDown', { a: m.meals.length - left, b: left }) + ' · ' + t('leftShort', { n: fmt(Math.max(0, m.left)) }), '#F2A93B',
+    slot ? () => { const l = lg(today()); if (l.done[slot]) { l.done[slot] = false; save('logs'); render(); toast(t('undone', { m: slotName(slot) })); } } : null);
 }
 function celebrateDay() {
   scene('<div class="sc-body"><div class="crew">' + charFig('limoun', 88) + charFig('zaytoun', 88) + charFig('mayya', 88) + '</div><div class="sc-big">' + esc(t('dayDoneTitle')) + '</div><p class="sc-p">' + esc(t('dayDoneBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra', 6000);
 }
 function celebrateKg(kg) {
   if (S.settings.hideNums) return;
-  scene('<div class="sc-body"><div class="crew">' + charFig('shawki', 88) + charFig('zaytoun', 88) + charFig('limoun', 88) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
+  scene('<div class="sc-body"><div class="crew">' + buddySvg(BD, 92) + charFig('zaytoun', 88) + charFig('limoun', 88) + '</div><div class="sc-big">' + esc(t('kgDownTitle', { n: kg })) + '</div><p class="sc-p">' + esc(t('kgDownBody')) + '</p></div><div class="sc-foot"><button class="btn cream block" data-act="closeScene">' + esc(t('forkYeah')) + '</button></div>', 'terra');
 }
 
 /* ---------- actions ---------- */
@@ -2513,7 +2844,7 @@ function toggleMeal(slot) {
   save('logs');
   if (l.done[slot]) {
     if (m.meals.length && m.meals.every(x => x.done)) { if (!l.full) { l.full = true; save('logs'); celebrateDay(); } }
-    else celebrateMeal(m);
+    else celebrateMeal(m, slot);
   }
   checkBadges(); render();
 }
@@ -2723,7 +3054,7 @@ function candsFor(slot, date, dd) {
   const otherM = otherSlot && mealsFor(date, dd).find(z => z.slot === otherSlot), otherFam = otherM ? protFam(otherM.r.opt) : null;
   const isCur = src => !src.p && !src.alt && cur.r.src.d === src.d && cur.r.src.s === src.s && cur.r.src.o === src.o && !cur.r.src.p;
   const push = (o, src, k, from) => {
-    if (!o || o.flex) return;
+    if (!o || o.flex || (src.p && o.from === 'lb')) return; // Lebanese favourites: use the ones sized for this plan
     const w = withParts(o, null, src.d || 0, src.s || slot, ex).o;
     if (hitsIn(optText(w), ex).length && !isCur(src)) return;
     if (otherFam && protFam(w) === otherFam && !isCur(src)) return;
@@ -2762,7 +3093,7 @@ function drawMix(keepTop) {
   const old = $('.sheet'), top = old && keepTop ? old.scrollTop : 0;
   sheet('<div class="h2">' + esc(t('mixTitle', { m: slotName(mx.slot).toLowerCase() })) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(t('mixSub', { k: fmt(mx.list.find(c => c.cur) ? mx.list.find(c => c.cur).k : 0) })) + '</p>' +
     '<div class="row" style="margin-top:10px"><button class="chip" data-act="mixAll" data-v="0" aria-pressed="' + !mx.all + '">' + esc(t('within50')) + '</button><button class="chip" data-act="mixAll" data-v="1" aria-pressed="' + mx.all + '">' + esc(t('allMeals', { m: slotName(slotGroup(mx.slot) === 'snack' ? 'snack1' : mx.slot).toLowerCase() })) + '</button></div>' +
-    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '" aria-pressed="' + (mx.sel === c.i) + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(ttl(c.o)) + '</span>' + ((c.o.est || c.cur) ? '<span class="small muted b">' + esc((c.cur ? t('current') : '') + (c.o.est ? (c.cur ? ' · ' : '') + t('estimate') : '')) + '</span>' : '') + '</span><span class="end"><b class="block">' + fmt(c.k) + ' ' + esc(t('cal')) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff) + ' ' + esc(t('cal'))) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
+    '<div class="stack" style="margin-top:12px;gap:10px">' + shown.map(c => '<button class="opt' + (mx.sel === c.i ? ' sel' : '') + '" data-act="mixPick" data-i="' + c.i + '" aria-pressed="' + (mx.sel === c.i) + '">' + foodTile(mealIcon(c.o), 32, 50) + '<span class="flex1"><span class="b block">' + ((store.get('favs', []) || []).includes((c.o.title || '').toLowerCase()) ? '★ ' : '') + esc(ttl(c.o)) + '</span>' + (c.cur ? '<span class="small muted b">' + esc(t('current')) + '</span>' : '') + '</span><span class="end"><b class="block">' + fmt(c.k) + ' ' + esc(t('cal')) + '</b><span class="tiny b ' + (Math.abs(c.diff) < 1 ? 'green-ink' : 'saff-ink2') + '">' + (Math.abs(c.diff) < 1 ? esc(t('same')) : (c.diff > 0 ? '+' : '') + fmt(c.diff) + ' ' + esc(t('cal'))) + '</span></span>' + (mx.sel === c.i ? '<span class="seltick">' + UI.check + '</span>' : '') + '</button>').join('') + '</div>' +
     '<div class="mixfoot" id="mixFoot">' + mixFootHTML() + '</div>');
   if (top) { const sh = $('.sheet'); if (sh) sh.scrollTop = top; }
 }
@@ -2898,7 +3229,7 @@ function templateCSV() {
     'Day 1,Snack 2,1,Carrots and hummus,"1 medium carrot; 2 tbsp hummus",120\n' +
     'Day 1,Dinner,1,Lentils and halloumi,"½ cup cooked lentils; 70 g light halloumi; 2 cups salad",370\n';
 }
-function backupJSON() { return JSON.stringify({ app: 'forkyeah', v: 2, saved: new Date().toISOString(), settings: S.settings, plans: S.plans.filter(p => !p.builtin), choices: S.choices, kover: S.kover, medits: S.medits, logs: S.logs, weights: S.weights, goal: S.goal, gro: S.gro, badges: S.badges }); }
+function backupJSON() { return JSON.stringify({ app: 'forkyeah', v: 2, saved: new Date().toISOString(), settings: S.settings, plans: S.plans.filter(p => !p.builtin), choices: S.choices, kover: S.kover, medits: S.medits, logs: S.logs, weights: S.weights, goal: S.goal, gro: S.gro, badges: S.badges, kind: K, buddy: BD }); }
 function restoreJSON(txt) {
   let o; try { o = JSON.parse(txt); } catch (e) { o = null; }
   if (!o || o.app !== 'forkyeah') { toast(t('restoreBad')); return; }
@@ -2906,6 +3237,8 @@ function restoreJSON(txt) {
   S.plans = BPLANS.concat((o.plans || []).filter(p => p && p.days && !p.builtin));
   ['choices', 'kover', 'medits', 'logs', 'gro', 'badges'].forEach(k => { S[k] = o[k] || {}; });
   S.weights = o.weights || []; S.goal = o.goal || null;
+  if (o.kind) { Object.assign(K, { n: 1, used: [], earned: [] }, o.kind); saveKind(); }
+  if (o.buddy) { Object.assign(BD, BUDDY_DEF, o.buddy); saveBuddy(); }
   save('settings', 'plans', 'choices', 'kover', 'medits', 'logs', 'weights', 'goal', 'gro', 'badges');
   toast(t('restoreOk')); render();
 }
@@ -2975,7 +3308,7 @@ function checkReminders() {
       try { if (notifState() === 'granted') new Notification(title, { body, tag: 'fy-' + x.slot }); } catch (e) { }
       const el = document.createElement('div');
       el.className = 'remind'; el.setAttribute('role', 'alert'); el.style.top = 'calc(' + Math.round(window.scrollY || 0) + 'px + 10px + env(safe-area-inset-top))';
-      el.innerHTML = '<div class="row">' + charSvg('shawki', 48) + '<div class="flex1"><b>' + esc(title) + '</b><div class="small">' + esc(body) + '</div></div></div><div class="row" style="margin-top:10px"><button class="btn sec sm flex1" data-act="remLater">' + esc(t('later')) + '</button><button class="btn pri sm flex1" data-act="remDone" data-slot="' + x.slot + '">' + esc(t('iAteIt')) + '</button></div>';
+      el.innerHTML = '<div class="row">' + buddySvg(BD, 48) + '<div class="flex1"><b>' + esc(title) + '</b><div class="small">' + esc(body) + '</div></div></div><div class="row" style="margin-top:10px"><button class="btn sec sm flex1" data-act="remLater">' + esc(t('later')) + '</button><button class="btn pri sm flex1" data-act="remDone" data-slot="' + x.slot + '">' + esc(t('iAteIt')) + '</button></div>';
       document.body.appendChild(el);
       return;
     }
@@ -2985,7 +3318,7 @@ function checkReminders() {
     l.notified[key] = true; save('logs');
     try { if (notifState() === 'granted') new Notification(title, { body, tag: 'fy-' + key }); } catch (e) { }
     const el = document.createElement('div'); el.className = 'remind'; el.setAttribute('role', 'alert'); el.style.top = 'calc(' + Math.round(window.scrollY || 0) + 'px + 10px + env(safe-area-inset-top))';
-    el.innerHTML = '<div class="row">' + charSvg('shawki', 48) + '<div class="flex1"><b>' + esc(title) + '</b><div class="small">' + esc(body) + '</div></div></div><div class="row" style="margin-top:10px"><button class="btn sec sm flex1" data-act="remLater">' + esc(t('later')) + '</button><button class="btn pri sm flex1" data-act="' + act + '">' + esc(btn) + '</button></div>';
+    el.innerHTML = '<div class="row">' + buddySvg(BD, 48) + '<div class="flex1"><b>' + esc(title) + '</b><div class="small">' + esc(body) + '</div></div></div><div class="row" style="margin-top:10px"><button class="btn sec sm flex1" data-act="remLater">' + esc(t('later')) + '</button><button class="btn pri sm flex1" data-act="' + act + '">' + esc(btn) + '</button></div>';
     document.body.appendChild(el); return true;
   };
   const wt = toMin(S.settings.weighTime || '07:30');
@@ -3015,7 +3348,14 @@ document.addEventListener('click', async e => {
   const a = b.dataset.act, st = S.settings;
   switch (a) {
     case 'tab': closeSheet(); go(b.dataset.v); break;
-        case 'greet': tipSeed++; greet(true); break;
+    case 'greet': tipSeed++; greet(true); break;
+    case 'tip': tipSeed++; render(); break;
+    case 'buddy': openBuddy(); break;
+    case 'budColor': case 'budShape': case 'budHat': {
+      if (b.getAttribute('aria-disabled') === 'true') { toast(t('hatLocked')); break; }
+      const ni = $('#budName'); if (ni) BD.name = ni.value.trim().slice(0, 20);
+      BD[{ budColor: 'color', budShape: 'shape', budHat: 'hat' }[a]] = b.dataset.v; saveBuddy(); openBuddy(); break; }
+    case 'budDone': { const ni = $('#budName'); if (ni) BD.name = ni.value.trim().slice(0, 20); saveBuddy(); closeSheet(); render(); break; }
     case 'anotherTip': tipSeed++; greet(true); break;
     case 'closeScene': { const s = b.closest('.scene'); if (s) s.remove(); render(); break; }
     case 'toggle': if (b.dataset.close) closeSheet(); toggleMeal(b.dataset.slot); break;
@@ -3056,6 +3396,9 @@ document.addEventListener('click', async e => {
       else if (before < goal / 2 && l.water >= goal / 2 && l.water < goal) pop('mayya', t('sipTitle'), t('waterHalf', { n: goal - l.water }), '#5AB4E5');
       checkBadges(); render(); break;
     }
+    case 'qWater': { const l = lg(today()), goal = glassesGoal(), before = l.water || 0; l.water = before + 1; save('logs'); if (before < goal && l.water >= goal) pop('mayya', t('sipTitle'), t('waterDone'), '#5AB4E5'); else toast(t('glassAdded', { n: l.water, g: goal })); checkBadges(); render(); break; }
+    case 'qPath': { const p = $('#path'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
+    case 'shieldInfo': sheet('<div class="h2">' + esc(t('shieldInfoTitle')) + '</div><div class="row" style="margin:12px 0">' + plantSvg(0, '#5AB4E5', 54, { shield: true }) + '<p class="b" style="margin:0">' + esc(t('shieldInfoBody', { n: K.n, e: SHIELD_EVERY, m: MAX_SHIELDS })) + '</p></div><button class="btn pri block" data-act="closeSheet">' + esc(t('gotIt')) + '</button>'); break;
     case 'connect': openConnect(); break;
     case 'copyLink': { const link = stepsLink(); try { await navigator.clipboard.writeText(link); toast(t('copied')); } catch (err) { const i = $('#linkBox'); if (i) { i.select(); } toast(t('copyManual')); } break; }
     case 'steps': {
@@ -3101,6 +3444,7 @@ document.addEventListener('click', async e => {
     case 'gro': { const { g } = groState(); g.checked[b.dataset.id] = !g.checked[b.dataset.id]; const { shown } = groItems(); const all = shown.map(e => e.id).concat(g.extra.map(e => e.id)); g.complete = all.length > 0 && all.every(id => g.checked[id]); save('gro'); if (g.complete) checkBadges(); const y = ($('.sheet') || {}).scrollTop || 0; openShop(); const sh = $('.sheet'); if (sh) sh.scrollTop = y; break; }
     case 'shopNow': openShop(); break;
     case 'groHide': { const { g } = groState(); g.hidden = g.hidden || {}; g.hidden[b.dataset.id] = true; save('gro'); render(); break; }
+    case 'groLow': { st.lowStaples = Object.assign({}, st.lowStaples, { [b.dataset.id]: groState().wk }); save('settings'); toast(t('lowAdded')); render(); break; }
     case 'groShow': { const { g } = groState(); if (g.hidden) delete g.hidden[b.dataset.id]; save('gro'); render(); break; }
     case 'delGro': { const { g } = groState(); g.extra = g.extra.filter(x => x.id !== b.dataset.id); save('gro'); render(); break; }
     case 'copyList': { const txt = groceryText(); try { await navigator.clipboard.writeText(txt); toast(t('copied')); } catch (err) { sheet('<div class="h2">' + esc(t('copyList')) + '</div><textarea class="inp" rows="14" readonly>' + esc(txt) + '</textarea>'); } break; }
@@ -3239,7 +3583,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.cat')) { const k = 'cat:' + d.dataset.cat; d.open ? ui.open.add(k) : ui.open.delete(k); } }, true);
 window.addEventListener('popstate', () => {
-  if (ignorePop) { ignorePop = false; return; }
+  if (ignorePop) { ignorePop = false; const f = afterPop; afterPop = null; if (f) f(); return; }
   if ($('.sheet-bg')) { removeSheet(); if (lastFocus && lastFocus.isConnected) try { lastFocus.focus({ preventScroll: true }); } catch (e) { } return; }
   const sc = $('.scene'); if (sc) sc.remove();
   const h = location.hash.slice(1) || 'today'; if (TABS.some(x => x[0] === h) && h !== ui.tab) { ui.tab = h; render(); window.scrollTo(0, 0); }
@@ -3260,6 +3604,7 @@ loadBundle().then(() => {
 const synced = readStepsHash();
 const h0 = location.hash.slice(1);
 if (TABS.some(x => x[0] === h0)) ui.tab = h0;
+ui.shieldsUsed = useShields();
 render();
 if (S.settings.onboarded && ui.tab === 'today' && !synced) greet();
 loadPhotos().then(checkBadges);
@@ -3267,7 +3612,7 @@ setInterval(checkReminders, 20000);
 setTimeout(checkReminders, 3000);
 });
 let lastDay = today();
-setInterval(() => { if (today() !== lastDay) { lastDay = today(); render(); } }, 60000);
+setInterval(() => { if (today() !== lastDay) { lastDay = today(); lastStage = null; useShields(); render(); } }, 60000);
 window.__fy.fn = { candsFor, setChoice, protFam, plan, resolve, excluded, hitsIn, optText, dayWarnings, mealsFor, dayInfo, inkOn, lg, today, render, CANON, openLabel, parseLabel };
 }
 </script>

@@ -20,10 +20,10 @@ const FOOD_CATS = [
     ['turkey', 'Turkey', '', /\bturkey\b/]
   ] },
   { id: 'eggs', en: 'Eggs', ar: '', foods: [
-    ['eggs', 'Eggs and omelets', '', /\beggs?\b|omelet/]
+    ['eggs', 'Eggs and omelets (also cakes, pancakes, mayo)', '', /\beggs?\b|omelet|(?<!rice )\bcakes?\b|pancakes?|crepes?|\bmayo|brioche|muffins?/]
   ] },
   { id: 'dairy', en: 'Milk and yogurt', ar: '', foods: [
-    ['milk', 'Milk and laban', '', /\bmilk\b|\blaban\b/],
+    ['milk', 'Milk and laban (also pudding, milk chocolate, lattes)', '', /\bmilk\b|\blaban\b|pudding|chocolate|choco|latte|cappuccino|\bcream\b|bechamel|béchamel/],
     ['yogurt', 'Yogurt', '', /yogh?o?u?rt?\b/],
     ['labneh', 'Labneh', '', /labne/]
   ] },
@@ -42,7 +42,8 @@ const FOOD_CATS = [
     ['pasta', 'Pasta', '', /pasta|spaghetti|penne|macaroni/],
     ['quinoa', 'Quinoa', '', /quinoa/],
     ['bulgur', 'Burghul and freekeh', '', /bulgh?ur|burghul|freekeh|tabbouleh/],
-    ['potato', 'Potatoes', '', /potato|batata|wedges|\bfries\b/]
+    ['potato', 'Potatoes', '', /potato|batata|wedges|\bfries\b/],
+    ['gluten', 'Gluten (wheat, bread, pasta, cakes, oats)', '', /bread|\babaa\b|\bpita\b|toast|tannour|sourdough|tortilla|\bbuns?\b|wheat|flour|pasta|spaghetti|penne|macaroni|noodles?|bulgh?ur|burghul|freekeh|tabbouleh|couscous|(?<!rice )\bcakes?\b|biscuits?|cookies?|crackers?|ka.?ak|man.?ou?she|croissant|\boats?\b|granola|muesli|cereal|pancakes?|muffins?|wraps?/]
   ] },
   { id: 'legumes', en: 'Beans and lentils', ar: '', foods: [
     ['lentils', 'Lentils and mujadara', '', /lentils?|mjadara|mujadd?ara/],
@@ -53,7 +54,8 @@ const FOOD_CATS = [
     ['almonds', 'Almonds', '', /almonds?/],
     ['walnuts', 'Walnuts', '', /walnuts?/],
     ['peanuts', 'Peanuts and peanut butter', '', /peanuts?/],
-    ['nuts', 'Other nuts and pesto', '', /mixed nuts|cashews?|pistachios?|pesto|hazelnuts?/]
+    ['nuts', 'Other nuts and pesto', '', /mixed nuts|cashews?|pistachios?|pesto|hazelnuts?/],
+    ['sesame', 'Sesame (tahini, hummus, za’atar, halawa)', '', /sesame|tahin|tarator|za.?atar|hummus|hommos|halawa|halva|baba ?gh?an|moutabb?al|mutabb?al|falafel/]
   ] },
   { id: 'fruit', en: 'Fruit', ar: '', foods: [
     ['banana', 'Banana', '', /bananas?/],
