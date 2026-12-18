@@ -48,7 +48,7 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const BUNDLE_V = 8; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
+const BUNDLE_V = 9; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
 const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;  // true once the plans are loaded
 const planById = id => S.plans.find(p => p.id === id);
 const MIN_KCAL = 1200, MAX_KCAL = 2600;
@@ -1650,7 +1650,7 @@ function openLabel() {
   ocrWorker().catch(() => { }); // start getting the reader ready while the camera opens
 }
 // Offline text reader (Tesseract.js, bundled in vendor/tesseract). Loaded only when a label photo is used.
-let ocrP = null;
+let ocrP = null, ocrNoCache = false;
 function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 // The English reading data goes into the reader's own cache first. Hosts that can't serve a .traineddata file get a text copy instead.
 function idbKV(mode, key, val) {
@@ -1663,18 +1663,19 @@ function idbKV(mode, key, val) {
 }
 async function ocrLangReady(base) {
   const key = 'shawki-ocr/eng.traineddata';
-  try { if (await idbKV('get', key)) return; } catch (e) { return; }
+  try { if (await idbKV('get', key)) return null; } catch (e) { ocrNoCache = true; }
   let res = await fetch(base + 'lang-data/eng.traineddata').catch(() => null), bytes = null;
   if (res && res.ok) bytes = new Uint8Array(await res.arrayBuffer());
-  else { res = await fetch(base + 'lang-data/eng.traineddata.b64.txt').catch(() => null); if (res && res.ok) { const bin = atob((await res.text()).trim()); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); } }
-  if (bytes && bytes.length > 100000) try { await idbKV('put', key, bytes); } catch (e) { }
+  if (!bytes || bytes.length < 100000) { bytes = null; res = await fetch(base + 'lang-data/eng.traineddata.b64.txt').catch(() => null); if (res && res.ok) { const bin = atob((await res.text()).trim()); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); } }
+  if (bytes && bytes.length > 100000 && !ocrNoCache) try { await idbKV('put', key, bytes); } catch (e) { ocrNoCache = true; }
+  return bytes;
 }
 function ocrWorker() {
   if (ocrP) return ocrP;
   const base = new URL('vendor/tesseract/', location.href).href;
   ocrP = (window.Tesseract ? Promise.resolve() : loadScript(base + 'dist/tesseract.min.js'))
     .then(() => ocrLangReady(base))
-    .then(() => window.Tesseract.createWorker('eng', 1, { workerPath: base + 'dist/worker.min.js', corePath: base + 'core/', langPath: base + 'lang-data/', cachePath: 'shawki-ocr', gzip: false }))
+    .then(bytes => window.Tesseract.createWorker(ocrNoCache && bytes ? [{ code: 'eng', data: bytes }] : 'eng', 1, { workerPath: base + 'dist/worker.min.js', corePath: base + 'core/', langPath: base + 'lang-data/', cachePath: 'shawki-ocr', gzip: false, cacheMethod: ocrNoCache ? 'none' : 'write' }))
     .catch(e => { ocrP = null; throw e; });
   return ocrP;
 }

@@ -44,7 +44,7 @@ FR = {0.25: '¼', 0.5: '½', 0.75: '¾'}
 def rq(v, u, q0):
     if u == 'g': return max(5, round(v / 5) * 5)
     if u in ('egg', 'nuts', 'slices', 'slice'): return max(1, round(v))
-    if u == '': return max(0.5, round(v * 2) / 2) if q0 % 1 else max(1, round(v))
+    if u == '': return (max(0.25, round(v * 4) / 4) if q0 < 0.5 else max(0.5, round(v * 2) / 2)) if q0 % 1 else max(1, round(v))
     return max(0.25, round(v * 4) / 4)
 def fmtq(q, u):
     if u == 'g': return str(int(q))
@@ -108,7 +108,7 @@ def build():
                 # Hala's kitchen library: each dish sized to this meal's calories (George, Dec 18: kitchens must change the meals)
                 grp = SLOTGRP[m[0]]; seen = set()
                 for d in LIB:
-                    if d[0] != grp or d[1] in seen or any(x['title'] == d[1] for x in opts): continue
+                    if not (d[0] == grp or (grp in ('lunch', 'dinner') and d[0] in ('lunch', 'dinner'))) or d[1] in seen or any(x['title'] == d[1] for x in opts): continue
                     seen.add(d[1]); bk = sum(g['k'] for g in d[5]); f = want_k / bk
                     if not (0.5 <= f <= 2.2): continue
                     o, tr = meal_opt((m[0], d[1], d[2], 'bowl', d[5]), f, L)

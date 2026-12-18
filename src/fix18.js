@@ -40,6 +40,7 @@ const FX_MAIN = { breakfast: 1, lunch: 1, dinner: 1 };
 const fxHash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
 const _fxResolve = resolve;
 let fxBusy = false;
+const fxMemo = new Map();
 resolve = function (date, d, meal, ex) {
   if (fxBusy || !meal || !FX_MAIN[slotGroup(meal.slot)] || !meal.options || meal.options.length < 2) return _fxResolve(date, d, meal, ex);
   const pid = plan().id;
@@ -48,6 +49,8 @@ resolve = function (date, d, meal, ex) {
   if (sw || ch != null) return _fxResolve(date, d, meal, ex);
   ex = ex || excluded();
   const kits = S.settings.kitchens || [];
+  const mk = date ? [pid, d, meal.slot, date, S.settings.start, kits.join(), JSON.stringify(ex), meal.options.length].join('|') : null;
+  if (mk && fxMemo.has(mk)) return fxApply(date, d, meal, ex, pid, fxMemo.get(mk));
   const pool = meal.options.map((o, j) => ({ o, j })).filter(x => !x.o.flex && !hitsIn(optText(x.o), ex).length);
   if (!pool.length) return _fxResolve(date, d, meal, ex);
   let pref = kits.length ? pool.filter(x => kits.includes(x.o.kt || 'levant')) : pool.filter(x => /^hala-\d/.test(x.o.from || ''));
@@ -56,26 +59,51 @@ resolve = function (date, d, meal, ex) {
   // the same dish not every day: a different one for each day of the week, steady for that day
   const dayNo = date ? Math.max(0, diffDays(S.settings.start || date, date)) : d;
   const byH = L => L.slice().sort((a, b) => fxHash(a.o.title + kits.join()) - fxHash(b.o.title + kits.join()));
-  let order = byH(pref);
-  if (kits.length && order.length < 3) {
-    // only one or two dishes from the loved kitchens for this meal: mix them with Hala's everyday meals so a week is not the same plate
-    const more = byH(pool.filter(x => !order.includes(x) && /^hala-\d/.test(x.o.from || ''))).slice(0, 3), mix = [];
-    for (let i = 0; i < Math.max(order.length, more.length); i++) { if (order[i % order.length]) mix.push(order[i % order.length]); if (more[i]) mix.push(more[i]); }
-    order = mix.filter((x, i) => mix.indexOf(x) === i || order.includes(x));
+  // Nour, Dec 18: one kitchen still brought the same lunch and dinner back every other day.
+  // Now each slot runs through a cycle where no dish comes back before the others have had their turn:
+  // the loved kitchens' dishes, topped up with Hala's everyday meals until the cycle is at least 7 days long.
+  const grp = slotGroup(meal.slot), MIN = 7;
+  const seenT = new Set(), uniq = L => L.filter(x => { const k = x.o.title.toLowerCase(); if (seenT.has(k)) return false; seenT.add(k); return true; });
+  const loved = uniq(byH(pref));
+  let fill = [];
+  if (loved.length < MIN) {
+    const rest = byH(pool.filter(x => !loved.includes(x)));
+    const hala = rest.filter(x => /^hala-\d/.test(x.o.from || '') || (x.o.kt || '') === 'every');
+    fill = uniq(hala.concat(rest.filter(x => !hala.includes(x)))).slice(0, MIN - loved.length);
   }
-  let pick = order[dayNo % order.length];
-  if (slotGroup(meal.slot) === 'dinner') {
-    // lunch and dinner never share the same main protein
+  // spread the top-up dishes between the loved ones, so the loved kitchen shows up most days
+  const order = [], step = fill.length ? Math.max(1, loved.length / fill.length) : 0;
+  let fi = 0;
+  loved.forEach((x, i) => { order.push(x); while (fill[fi] && (i + 1) >= (fi + 1) * step) order.push(fill[fi++]); });
+  while (fill[fi]) order.push(fill[fi++]);
+  // dinner starts half a cycle later than lunch, so a dish shared by both never lands on the same or the next day
+  const off = grp === 'dinner' ? Math.floor(order.length / 2) : 0;
+  let k0 = (dayNo + off) % order.length, pick = order[k0];
+  if (grp === 'dinner') {
+    // lunch and dinner never share the same dish or main protein
     const day = plan().days[d], lm = day && day.meals.find(m => m.slot === 'lunch');
-    const lf = lm ? protFam(resolve(date, d, lm, ex).opt) : null;
-    if (lf && protFam(pick.o) === lf) { let alt = order.find((x, i) => protFam(x.o) !== lf && i >= dayNo % order.length) || order.find(x => protFam(x.o) !== lf); if (!alt) alt = byH(pool).find(x => protFam(x.o) !== lf); if (alt) pick = alt; }
+    const lr = lm ? resolve(date, d, lm, ex).opt : null, lf = lr ? protFam(lr) : null;
+    // and the dinner of the last 3 days does not come back
+    const recent = [];
+    if (date) for (let back = 1; back <= 3; back++) {
+      const dt = addDays(date, -back); if (diffDays(S.settings.start || date, dt) < 0) break;
+      const inf = dayInfo(dt), dd = plan().days[inf.d], dm = dd && dd.meals.find(m => m.slot === meal.slot);
+      if (dm) { const r = resolve(dt, inf.d, dm, ex); if (r && r.opt) recent.push(r.opt.title); }
+    }
+    const ok = x => !(lr && x.o.title === lr.title) && !(lf && protFam(x.o) === lf) && !recent.includes(x.o.title);
+    if (!ok(pick)) { for (let s = 1; s < order.length; s++) { const c = order[(k0 + s) % order.length]; if (ok(c)) { pick = c; break; } } }
+    if (!ok(pick)) { const alt = byH(pool).find(ok) || order.find(x => !(lr && x.o.title === lr.title) && !recent.includes(x.o.title)); if (alt) pick = alt; }
   }
-  if (pick.j === 0) return _fxResolve(date, d, meal, ex);
+  if (mk) { if (fxMemo.size > 3000) fxMemo.clear(); fxMemo.set(mk, pick.j); }
+  return fxApply(date, d, meal, ex, pid, pick.j);
+};
+function fxApply(date, d, meal, ex, pid, j) {
+  if (j === 0) return _fxResolve(date, d, meal, ex);
   const C = S.choices, hadP = !!C[pid], P = C[pid] = C[pid] || {}, hadD = !!P[d], D = P[d] = P[d] || {};
-  D[meal.slot] = pick.j; fxBusy = true;
+  D[meal.slot] = j; fxBusy = true;
   try { return _fxResolve(date, d, meal, ex); }
   finally { fxBusy = false; delete D[meal.slot]; if (!hadD) delete P[d]; if (!hadP) delete C[pid]; }
-};
+}
 // swap list: one line per dish (the same dish was showing many times)
 const _fxCands = candsFor;
 candsFor = function (slot, date, dd) {
