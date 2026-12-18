@@ -65,7 +65,7 @@ def build(plan_json, pwa):
     h = rd(os.path.join(SRC, 'shell.html'))
     h = h.replace('/*ICON_SVG*/', svgu).replace('/*FONTS*/', fonts_css())
     h = h.replace('/*ICON_PNG*/', 'icons/apple-touch-icon.png' if pwa else 'data:image/png;base64,' + base64.b64encode(png_bytes(logo_png(180))).decode())
-    for ph, f in [('/*PARSER*/', 'parser.js'), ('/*DATA*/', 'data.js'), ('/*ICONS*/', 'icons.js'), ('/*I18N*/', 'i18n.js'), ('/*APP*/', ['app.js', 'v3.js', 'lina_art.js', 'rig.js', 'look.js'])]:
+    for ph, f in [('/*PARSER*/', 'parser.js'), ('/*DATA*/', 'data.js'), ('/*ICONS*/', 'icons.js'), ('/*I18N*/', 'i18n.js'), ('/*APP*/', ['app.js', 'v3.js', 'lina_art.js', 'rig.js', 'look.js', 'fix18.js'])]:
         src = rd(os.path.join(SRC, f[0])) if isinstance(f, list) else rd(os.path.join(SRC, f))
         if isinstance(f, list):  # v3.js goes inside app.js's strict block, just before its closing brace
             k = src.rstrip().rfind('}'); src = src[:k] + '\n' + '\n'.join(rd(os.path.join(SRC, x)) for x in f[1:]) + '\n' + src[k:]

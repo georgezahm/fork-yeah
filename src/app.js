@@ -48,7 +48,7 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const BUNDLE_V = 7; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
+const BUNDLE_V = 8; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
 const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;  // true once the plans are loaded
 const planById = id => S.plans.find(p => p.id === id);
 const MIN_KCAL = 1200, MAX_KCAL = 2600;
