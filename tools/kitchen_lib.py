@@ -163,6 +163,7 @@ PITA = lambda g: I(g, 'g', 'whole-wheat pita', 'خبز عربي قمح كامل'
 WWB = lambda n: I(n, 'slice', 'whole-wheat bread', 'خبز قمح كامل', 81 * n, 4 * n)
 YOG = lambda c: I(c, 'cup', 'low-fat yogurt', 'زبادي قليل الدسم', round(152 * c), round(12 * c))
 FISH = lambda g: I(g, 'g', 'white fish', 'سمك أبيض', round(1.3 * g), round(0.23 * g))
+NEW_FROM = len(LIB)  # dishes below were added by Karim on Dec 18 and still need Hala's check
 LIB += [
  # breakfasts
  ('breakfast', "Labneh and za'atar plate", 'صحن لبنة وزعتر', 'levant', 'k_levant', [I(3, 'tbsp', 'light labneh', 'لبنة خفيفة', 60, 6), I(1, 'tbsp', "za'atar", 'زعتر', 20, 1), OIL(1), VEG(1), EGG(1), PITA(60)],
@@ -216,6 +217,9 @@ LIB += [
  ('breakfast', 'Huevos rancheros, light', 'بيض رانشيروس خفيف', 'mexican', 'k_mexican', [EGG(2), I(1, '', 'corn tortilla', 'تورتيلا ذرة', 57, 1), I(0.25, 'cup', 'black beans', 'فاصوليا سوداء', 57, 4), I(0.25, 'cup', 'salsa', 'صلصة طماطم حارة', 20, 1), I(25, 'g', 'avocado', 'أفوكادو', 40, 0)],
   ['Warm the tortilla and the beans.', 'Fry the eggs in a non-stick pan.', 'Top the tortilla with beans, eggs, salsa and avocado.'],
   ['سخّن التورتيلا والفاصوليا.', 'اقلِ البيض في مقلاة غير لاصقة.', 'ضع الفاصوليا والبيض والصلصة والأفوكادو فوق التورتيلا.'], 10),
+ ('breakfast', 'Huevos a la mexicana with tortillas', 'بيض على الطريقة المكسيكية مع تورتيلا', 'mexican', 'k_mexican', [EGG(2), OIL(1), I(0.5, 'cup', 'tomato, onion and chili', 'طماطم وبصل وفلفل حار', 25, 1), I(2, '', 'corn tortillas', 'تورتيلا ذرة', 114, 3), I(0.5, 'cup', 'cantaloupe', 'شمام', 27, 1)],
+  ['Soften the tomato, onion and chili in the oil.', 'Add the eggs and stir until just set.', 'Serve with the warm tortillas and the melon on the side.'],
+  ['ليّن الطماطم والبصل والفلفل بالزيت.', 'أضف البيض وحرّكه حتى ينضج بالكاد.', 'قدّمه مع التورتيلا الساخنة والشمام على الجانب.'], 10),
  ('breakfast', 'Scrambled eggs on toast with berries', 'بيض مخفوق على توست مع فراولة', 'american', 'k_american', [EGG(2), OIL(1), WWB(1), I(1, 'cup', 'strawberries', 'فراولة', 49, 1)],
   ['Stir the eggs in the oil over low heat until soft.', 'Serve on the toast with the berries.'],
   ['حرّك البيض بالزيت على نار هادئة حتى ينضج.', 'قدّمه على التوست مع الفراولة.'], 8),

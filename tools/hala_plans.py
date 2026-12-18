@@ -1,4 +1,4 @@
-"""Builds data/plans.json (v8) from Hala's "Lighter, protein-first plans" (rules Doc, items 23-29, George's yes 15 Dec).
+"""Builds data/plans.json (v9, compact: each plan keeps its kitchen dishes once in "lib", one list per meal; the app adds them to every day when it loads) from Hala's "Lighter, protein-first plans" (rules Doc, items 23-29, George's yes 15 Dec).
 Five sample days (1,200 to 2,000 kcal). The app scales portions from the nearest day to the person's target.
 Day 1 of each level is Hala's own day for that level. Days 2 to 5 use her other days' meals, with each meal's
 portions scaled to this level's calories for that meal (so swaps stay within the same calories and keep their protein).
@@ -54,6 +54,7 @@ UNIT_EN = {'cup': ('cup', 'cups'), 'cups': ('cup', 'cups'), 'tsp': ('tsp', 'tsp'
 UNIT_AR = {'cup': 'كوب', 'cups': 'كوب', 'tsp': 'ملعقة صغيرة', 'tbsp': 'ملعقة كبيرة', 'slices': 'شريحة', 'slice': 'شريحة', 'g': 'غ'}
 def item_text(ing, f):
     v = rq(ing['q'] * f, ing['u'], ing['q']); q = fmtq(v, ing['u']); u = ing['u']; n = ing['en']
+    if u == '' and v <= 1 and n.endswith('s') and not n.endswith('ss'): n = n[:-1]  # 1 corn tortilla, not tortillas
     if u == 'egg': en = q + (' egg' if v <= 1.25 else ' eggs'); ar = q + ' ' + ('بيضة' if v <= 1.25 else 'بيضات')
     elif u == 'g': en = n + ' ' + q + ' g'; ar = ing['ar'] + ' ' + q + ' غ'
     elif u == 'nuts': en = q + ' ' + n; ar = q + ' حبات ' + ing['ar']
@@ -67,7 +68,7 @@ def meal_opt(m, f, lvl):
     slot, ten, tar, icon, ings = m
     items, tr, k, p = [], {}, 0, 0
     for g in ings:
-        en, ar, ff = item_text(g, f); items.append({'text': en, 'name': en, 'qty': ''}); tr[en] = ar
+        en, ar, ff = item_text(g, f(g) if callable(f) else f); items.append({'text': en, 'name': en, 'qty': ''}); tr[en] = ar
         k += g['k'] * ff; p += g['p'] * ff
     tr[ten] = tar
     return {'title': ten, 'kt': KT.get(ten, 'every'), 'art': ART.get(ten, 'apple'), 'items': items, 'kcal': int(round(k)), 'protein': int(round(p)), 'icon': icon, 'from': 'hala-%d' % lvl}, tr
@@ -79,13 +80,13 @@ def recipe_of(o, ar, steps_en, steps_ar, mins, trx):
 LEVELS = [1200, 1400, 1600, 1800, 2000, 2200, 2400, 2600]
 SLOTGRP = {'breakfast': 'breakfast', 'lunch': 'lunch', 'dinner': 'dinner', 'snack1': 'snack', 'snack2': 'snack'}
 def build():
-    from kitchen_lib import LIB, OWN, FRUIT_AR
+    from kitchen_lib import LIB, OWN, FRUIT_AR, NEW_FROM
     plans, tiers, trx = [], {}, {}
     lv = sorted(DAYS)
     base_of = lambda L: min(L, 2000)
     for L in LEVELS:
         B = base_of(L); grow = L / B
-        own = DAYS[B]['meals']; days = []; recipes = {}
+        own = DAYS[B]['meals']; days = []; recipes = {}; lib = {}
         order = [B] + [x for x in lv if x != B]
         for di, src in enumerate(order):
             meals = []
@@ -106,32 +107,49 @@ def build():
                 if not opts:
                     o, tr = meal_opt(own[si], grow, L); trx.update(tr); opts.append(o)
                 # Hala's kitchen library: each dish sized to this meal's calories (George, Dec 18: kitchens must change the meals)
-                grp = SLOTGRP[m[0]]; seen = set()
-                for d in LIB:
-                    if not (d[0] == grp or (grp in ('lunch', 'dinner') and d[0] in ('lunch', 'dinner'))) or d[1] in seen or any(x['title'] == d[1] for x in opts): continue
-                    seen.add(d[1]); bk = sum(g['k'] for g in d[5]); f = want_k / bk
-                    if not (0.5 <= f <= 2.2): continue
-                    o, tr = meal_opt((m[0], d[1], d[2], 'bowl', d[5]), f, L)
-                    o['kt'] = d[3]; o['art'] = d[4]; o['from'] = 'hala-lib'
-                    if abs(o['kcal'] - want_k) > want_k * 0.1: continue
-                    steps = next((x for x in LIB if x[1] == d[1] and x[6]), None)
-                    if steps:
-                        r = recipes.get(d[1]) or recipe_of(o, d[2], steps[6], steps[7], steps[8], trx)
-                        recipes.setdefault(d[1], r); o['recipe'] = r['id']
-                    trx.update(tr); opts.append(o)
+                grp = SLOTGRP[m[0]]
+                if si not in lib:
+                    lib[si] = []; seen = set()
+                    for li, d in enumerate(LIB):
+                        if not (d[0] == grp or (grp in ('lunch', 'dinner') and d[0] in ('lunch', 'dinner'))) or d[1] in seen: continue
+                        seen.add(d[1]); bk = sum(g['k'] for g in d[5]); f0 = want_k / bk
+                        if not (0.4 <= f0 <= 2.6): continue
+                        # try a few nearby sizes so whole eggs and slices still land on this meal's calories
+                        best = None
+                        DISC = ('egg', '', 'slices', 'slice', 'nuts')
+                        ck = sum(g['k'] for g in d[5] if g['u'] not in DISC)
+                        for st in (0, .05, -.05, .1, -.1, .15, -.15, .2, -.2, .3, -.3):
+                            fa = f0 * (1 + st)
+                            # whole eggs, slices and pieces first, then grams and cups fill the rest of the calories
+                            dk = sum(g['k'] * rq(g['q'] * fa, g['u'], g['q']) / g['q'] for g in d[5] if g['u'] in DISC)
+                            fb = min(2.5, max(0.5, (want_k - dk) / ck)) if ck else fa
+                            for f in (fa, (lambda fa, fb: lambda g: fa if g['u'] in DISC else fb)(fa, fb)):
+                                o, tr = meal_opt((m[0], d[1], d[2], 'bowl', d[5]), f, L)
+                                if best is None or abs(o['kcal'] - want_k) < abs(best[0]['kcal'] - want_k): best = (o, tr)
+                        o, tr = best
+                        if abs(o['kcal'] - want_k) > want_k * 0.1: continue
+                        o['kt'] = d[3]; o['art'] = d[4]; o['from'] = 'new-unchecked' if li >= NEW_FROM else 'hala-lib'
+                        steps = next((x for x in LIB if x[1] == d[1] and x[6]), None)
+                        if steps:
+                            r = recipes.get(d[1]) or recipe_of(o, d[2], steps[6], steps[7], steps[8], trx)
+                            recipes.setdefault(d[1], r); o['recipe'] = r['id']
+                        trx.update(tr); lib[si].append(o)
                 meals.append({'slot': m[0], 'options': opts})
             days.append({'label': 'Day %d' % (di + 1), 'meals': meals})
         pid = 'hp%d' % L
-        plans.append({'id': pid, 'name': '{:,} calories'.format(L), 'source': 'Hala, protein-first plans', 'target': L, 'estimated': False, 'builtin': True, 'tier': L, 'main': True, 'alts': {}, 'recipes': list(recipes.values()), 'flex': [], 'flexRules': [], 'swaps': [], 'notes': [], 'tips': ['Protein mostly at lunch and dinner.', 'Half the plate is vegetables at lunch and dinner.', 'Lentils, chickpeas or beans at least 3 times a week.'], 'days': days})
+        plans.append({'id': pid, 'name': '{:,} calories'.format(L), 'source': 'Hala, protein-first plans', 'target': L, 'estimated': False, 'builtin': True, 'tier': L, 'main': True, 'alts': {}, 'recipes': list(recipes.values()), 'flex': [], 'flexRules': [], 'swaps': [], 'notes': [], 'lib': [lib.get(i, []) for i in range(len(own))], 'tips': ['Protein mostly at lunch and dinner.', 'Half the plate is vegetables at lunch and dinner.', 'Lentils, chickpeas or beans at least 3 times a week.'], 'days': days})
         tiers[str(L)] = pid
     old = json.load(open(os.path.join(ROOT, 'data', 'plans.json'), encoding='utf-8'))
     import subprocess
     trp = json.loads(subprocess.run(['git', '-C', ROOT, 'show', '36640a8:data/plans.json'], capture_output=True, text=True).stdout)['tr']['trp']
     trx.update(FRUIT_AR)
     for t in ['Build your plate']: pass
-    out = {'v': 8, 'created': '2026-12-18', 'plans': plans, 'tiers': tiers, 'fruit': old.get('fruit', []), 'tr': {'trx': trx, 'trp': trp}}
+    for pl in plans:
+        for o in [o for day in pl['days'] for m in day['meals'] for o in m['options']] + [o for l in pl['lib'] for o in l]:
+            for it in o['items']: it.pop('name', None); it.pop('qty', None)
+    out = {'v': 9, 'compact': 1, 'created': '2026-12-18', 'plans': plans, 'tiers': tiers, 'fruit': old.get('fruit', []), 'tr': {'trx': trx, 'trp': trp}}
     json.dump(out, open(os.path.join(ROOT, 'data', 'plans.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for i, L in enumerate(LEVELS):
         d0 = plans[i]['days'][0]['meals']
-        print(L, sum(m['options'][0]['kcal'] for m in d0), 'kcal', sum(m['options'][0]['protein'] for m in d0), 'g', 'options', [len(m['options']) for m in d0], 'recipes', len(plans[i]['recipes']))
+        print(L, sum(m['options'][0]['kcal'] for m in d0), 'kcal', 'lib', [len(x) for x in plans[i]['lib']], 'recipes', len(plans[i]['recipes']))
 if __name__ == '__main__': build()

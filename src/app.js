@@ -25,7 +25,23 @@ try { localStorage.setItem('fy2:probe', '1'); localStorage.removeItem('fy2:probe
 
 /* ---------- state ---------- */
 // Plans come from data/plans.json and are kept on this phone after the first load.
-let BUNDLE = store.get('bundle', null);
+// The plan file keeps each plan's kitchen dishes once ("lib", one list per meal) to stay small on phones.
+// Here they are added to every day, after Hala's own meals, and each food line gets back its name.
+function fyExpand(b) {
+  if (!b || b._x || !b.compact) return b;
+  (b.plans || []).forEach(p => {
+    const fix = o => { (o.items || []).forEach(it => { if (it.name == null) it.name = it.text; if (it.qty == null) it.qty = ''; }); return o; };
+    (p.lib || []).forEach(l => l.forEach(fix));
+    (p.days || []).forEach(d => (d.meals || []).forEach((m, j) => {
+      m.options.forEach(fix);
+      const have = new Set(m.options.map(o => o.title));
+      ((p.lib || [])[j] || []).forEach(o => { if (!have.has(o.title)) m.options.push(Object.assign({}, o)); });
+    }));
+    delete p.lib;
+  });
+  b._x = true; return b;
+}
+let BUNDLE = fyExpand(store.get('bundle', null));
 let BPLANS = (BUNDLE && BUNDLE.plans) || [];
 let TIERS = (BUNDLE && BUNDLE.tiers) || {};
 const EMPTY_PLAN = { id: 'none', name: '', builtin: true, empty: true, days: [], recipes: [], flex: [], swaps: [], tips: [], notes: [], target: 1400 };
@@ -1078,8 +1094,7 @@ async function loadBundle() {
     const r = await fetch('data/plans.json', { cache: 'no-cache' });
     if (!r.ok) throw 0;
     const b = await r.json();
-    BUNDLE = b; BPLANS = b.plans || []; TIERS = b.tiers || {}; S.plans = BPLANS.concat(S.plans.filter(x => !x.builtin && x.days));
-    store.set('bundle', b);
+    store.set('bundle', b); BUNDLE = fyExpand(JSON.parse(JSON.stringify(b))); BPLANS = BUNDLE.plans || []; TIERS = b.tiers || {}; S.plans = BPLANS.concat(S.plans.filter(x => !x.builtin && x.days));
     return true;
   } catch (e) { return false; }
 }
