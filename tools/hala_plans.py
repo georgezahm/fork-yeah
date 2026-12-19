@@ -68,7 +68,7 @@ def meal_opt(m, f, lvl):
     slot, ten, tar, icon, ings = m
     items, tr, k, p = [], {}, 0, 0
     for g in ings:
-        en, ar, ff = item_text(g, f(g) if callable(f) else f); items.append({'text': en, 'name': en, 'qty': ''}); tr[en] = ar
+        en, ar, ff = item_text(g, f(g) if callable(f) else f); items.append({'text': en, 'name': en, 'qty': ''}); tr[en] = ar; tr.setdefault(g['en'], g['ar'])  # the food's own name, for the grocery list
         k += g['k'] * ff; p += g['p'] * ff
     tr[ten] = tar
     return {'title': ten, 'kt': KT.get(ten, 'every'), 'art': ART.get(ten, 'apple'), 'items': items, 'kcal': int(round(k)), 'protein': int(round(p)), 'icon': icon, 'from': 'hala-%d' % lvl}, tr
@@ -147,7 +147,7 @@ def build():
     for pl in plans:
         for o in [o for day in pl['days'] for m in day['meals'] for o in m['options']] + [o for l in pl['lib'] for o in l]:
             for it in o['items']: it.pop('name', None); it.pop('qty', None)
-    out = {'v': 9, 'compact': 1, 'created': '2026-12-18', 'plans': plans, 'tiers': tiers, 'fruit': old.get('fruit', []), 'tr': {'trx': trx, 'trp': trp}}
+    out = {'v': 10, 'compact': 1, 'created': '2026-12-18', 'plans': plans, 'tiers': tiers, 'fruit': old.get('fruit', []), 'tr': {'trx': trx, 'trp': trp}}
     json.dump(out, open(os.path.join(ROOT, 'data', 'plans.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for i, L in enumerate(LEVELS):
         d0 = plans[i]['days'][0]['meals']

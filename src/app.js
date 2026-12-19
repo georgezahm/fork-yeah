@@ -64,7 +64,7 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const BUNDLE_V = 9; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
+const BUNDLE_V = 10; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
 const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;  // true once the plans are loaded
 const planById = id => S.plans.find(p => p.id === id);
 const MIN_KCAL = 1200, MAX_KCAL = 2600;
@@ -975,6 +975,16 @@ function groRange() {
   const dates = []; for (let i = 0; i < n; i++) dates.push(addDays(startDate, i));
   return { dates, n, fromPlan: startDate !== base };
 }
+// Rami, Dec 19: foods the shop list doesn't know showed as recipe amounts ("1¼ tsp honey") and stayed in English.
+// Keep only the food's name ("Honey"), merge the same food across meals, and use its Arabic name from the plan file.
+function groClean(text) {
+  let en = String(text).replace(/[,:].*$/, '').replace(/\s+[\d.]+\s*g\s*$/i, '').replace(/^\s*[\d¼½¾⅛.]+\s*(?:cups?|tsp|tbsp|slices?|g)?\s+/i, '').trim();
+  const T = (BUNDLE && BUNDLE.tr && BUNDLE.tr.trx) || {};
+  let ar = T[en] || T[en.toLowerCase()] || '';
+  en = en.replace(/^(?:cooked|baked|boiled|grilled)\s+/i, '');
+  ar = ar.replace(/\s+(?:مطبوخة?|مشوية?|مسلوقة?|مخبوزة?)(?=\s|$)/g, '').trim();
+  return { en, ar };
+}
 function buildGrocery(dates) {
   const ex = excluded(), out = {}, f = scaleF();
   dates.forEach(date => {
@@ -989,9 +999,9 @@ function buildGrocery(dates) {
         for (const c of CANON) if (c.kw.test(work)) { found.push(c); work = work.replace(c.kw, ' '); }
         const alt = /\bor\b/i.test(it.text);
         if (!found.length) {
-          const name = (it.name || it.text).replace(/[,:].*$/, '').trim();
+          const cl = groClean(it.name || it.text), name = cl.en;
           if (name.length < 3) return;
-          found.push({ id: 'o_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), en: name[0].toUpperCase() + name.slice(1), cat: 'other', icon: pickIcon(name), buy: null, use: 0 });
+          found.push({ id: 'o_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), en: name[0].toUpperCase() + name.slice(1), ar: cl.ar, cat: 'other', icon: pickIcon(name), buy: null, use: 0 });
         }
         found.forEach(c => {
           const e = out[c.id] || (out[c.id] = Object.assign({}, c, { uses: 0, g: 0, n: 0, alt: true }));
@@ -1293,7 +1303,7 @@ function mealDetail(x, d, date) {
 /* ---------- render: groceries ---------- */
 // Pantry staples (oil, spices, sauces) stay off the list until you say you're running low.
 const STAPLE_IDS = new Set(['oil', 'zaatar', 'sumac', 'mustard', 'ketchup', 'balsamic']);
-const STAPLE_RX = /\b(salt|pepper|spices?|cumin|cinnamon|paprika|oregano|thyme|turmeric|vinegar|seven spices|baking|stock|bouillon|garlic powder|sweetener|cooking spray)\b/i;
+const STAPLE_RX = /\b(salt|pepper|spices?|cumin|cinnamon|paprika|oregano|thyme|turmeric|vinegar|seven spices|baking|stock|bouillon|garlic powder|sweetener|cooking spray|sugar|honey|soy sauce|ghee)\b/i;
 const isStaple = e => STAPLE_IDS.has(e.id) || (e.cat === 'other' && STAPLE_RX.test(e.en || ''));
 function groItems() {
   const { g, wk } = groState(), rg = groRange(), items = buildGrocery(rg.dates);

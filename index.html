@@ -2796,7 +2796,7 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const BUNDLE_V = 9; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
+const BUNDLE_V = 10; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
 const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;  // true once the plans are loaded
 const planById = id => S.plans.find(p => p.id === id);
 const MIN_KCAL = 1200, MAX_KCAL = 2600;
@@ -3707,6 +3707,16 @@ function groRange() {
   const dates = []; for (let i = 0; i < n; i++) dates.push(addDays(startDate, i));
   return { dates, n, fromPlan: startDate !== base };
 }
+// Rami, Dec 19: foods the shop list doesn't know showed as recipe amounts ("1¼ tsp honey") and stayed in English.
+// Keep only the food's name ("Honey"), merge the same food across meals, and use its Arabic name from the plan file.
+function groClean(text) {
+  let en = String(text).replace(/[,:].*$/, '').replace(/\s+[\d.]+\s*g\s*$/i, '').replace(/^\s*[\d¼½¾⅛.]+\s*(?:cups?|tsp|tbsp|slices?|g)?\s+/i, '').trim();
+  const T = (BUNDLE && BUNDLE.tr && BUNDLE.tr.trx) || {};
+  let ar = T[en] || T[en.toLowerCase()] || '';
+  en = en.replace(/^(?:cooked|baked|boiled|grilled)\s+/i, '');
+  ar = ar.replace(/\s+(?:مطبوخة?|مشوية?|مسلوقة?|مخبوزة?)(?=\s|$)/g, '').trim();
+  return { en, ar };
+}
 function buildGrocery(dates) {
   const ex = excluded(), out = {}, f = scaleF();
   dates.forEach(date => {
@@ -3721,9 +3731,9 @@ function buildGrocery(dates) {
         for (const c of CANON) if (c.kw.test(work)) { found.push(c); work = work.replace(c.kw, ' '); }
         const alt = /\bor\b/i.test(it.text);
         if (!found.length) {
-          const name = (it.name || it.text).replace(/[,:].*$/, '').trim();
+          const cl = groClean(it.name || it.text), name = cl.en;
           if (name.length < 3) return;
-          found.push({ id: 'o_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), en: name[0].toUpperCase() + name.slice(1), cat: 'other', icon: pickIcon(name), buy: null, use: 0 });
+          found.push({ id: 'o_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), en: name[0].toUpperCase() + name.slice(1), ar: cl.ar, cat: 'other', icon: pickIcon(name), buy: null, use: 0 });
         }
         found.forEach(c => {
           const e = out[c.id] || (out[c.id] = Object.assign({}, c, { uses: 0, g: 0, n: 0, alt: true }));
@@ -4025,7 +4035,7 @@ function mealDetail(x, d, date) {
 /* ---------- render: groceries ---------- */
 // Pantry staples (oil, spices, sauces) stay off the list until you say you're running low.
 const STAPLE_IDS = new Set(['oil', 'zaatar', 'sumac', 'mustard', 'ketchup', 'balsamic']);
-const STAPLE_RX = /\b(salt|pepper|spices?|cumin|cinnamon|paprika|oregano|thyme|turmeric|vinegar|seven spices|baking|stock|bouillon|garlic powder|sweetener|cooking spray)\b/i;
+const STAPLE_RX = /\b(salt|pepper|spices?|cumin|cinnamon|paprika|oregano|thyme|turmeric|vinegar|seven spices|baking|stock|bouillon|garlic powder|sweetener|cooking spray|sugar|honey|soy sauce|ghee)\b/i;
 const isStaple = e => STAPLE_IDS.has(e.id) || (e.cat === 'other' && STAPLE_RX.test(e.en || ''));
 function groItems() {
   const { g, wk } = groState(), rg = groRange(), items = buildGrocery(rg.dates);
@@ -6405,8 +6415,10 @@ resolve = function (date, d, meal, ex) {
   let fill = [];
   if (loved.length < MIN) {
     const rest = byH(pool.filter(x => !loved.includes(x)));
+    // Rami, Dec 19: an Italian-only user still got dal and fish with plantain. The top-up now comes only from
+    // Hala's everyday meals; other kitchens' dishes stay in the swap list.
     const hala = rest.filter(x => /^hala-\d/.test(x.o.from || '') || (x.o.kt || '') === 'every');
-    fill = uniq(hala.concat(rest.filter(x => !hala.includes(x)))).slice(0, MIN - loved.length);
+    fill = uniq(kits.length ? hala : hala.concat(rest.filter(x => !hala.includes(x)))).slice(0, MIN - loved.length);
   }
   // spread the top-up dishes between the loved ones, so the loved kitchen shows up most days
   const order = [], step = fill.length ? Math.max(1, loved.length / fill.length) : 0;
@@ -6429,7 +6441,10 @@ resolve = function (date, d, meal, ex) {
     }
     const ok = x => !(lr && x.o.title === lr.title) && !(lf && protFam(x.o) === lf) && !recent.includes(x.o.title);
     if (!ok(pick)) { for (let s = 1; s < order.length; s++) { const c = order[(k0 + s) % order.length]; if (ok(c)) { pick = c; break; } } }
-    if (!ok(pick)) { const alt = byH(pool).find(ok) || order.find(x => !(lr && x.o.title === lr.title) && !recent.includes(x.o.title)); if (alt) pick = alt; }
+    if (!ok(pick)) {
+      const home = kits.length ? pool.filter(x => order.includes(x) || /^hala-\d/.test(x.o.from || '') || kits.includes(x.o.kt || 'levant') || (x.o.kt || '') === 'every') : pool;
+      const alt = byH(home).find(ok) || order.find(x => !(lr && x.o.title === lr.title) && !recent.includes(x.o.title)); if (alt) pick = alt;
+    }
   }
   if (mk) { if (fxMemo.size > 3000) fxMemo.clear(); fxMemo.set(mk, pick.j); }
   return fxApply(date, d, meal, ex, pid, pick.j);
@@ -6501,7 +6516,13 @@ renderToday = function () {
 };
 
 /* 6. Yasmine's first minute (George: yes to Yasmine's sign-up in v3 and asking the name) */
-function fxIsFirst() { const l = S.logs[today()] || {}; return !store.get('fxFirstWin', false) && !(l.water) && !Object.keys(l.done || {}).some(k => l.done[k]); }
+// Rami, Dec 19: the first-win card stayed until tapped (still there on day 40). Now it shows on the first 3 days only,
+// and never again once any meal or glass of water has been logged on any day.
+function fxIsFirst() {
+  if (store.get('fxFirstWin', false)) return false;
+  if (S.settings.start && diffDays(S.settings.start, today()) > 2) return false;
+  return !Object.values(S.logs || {}).some(l => l && (l.water || Object.keys(l.done || {}).some(k => l.done[k])));
+}
 function fxFirstCard() {
   if (!fxIsFirst()) return '';
   const m = dayModel(today()), nx = m.meals.find(x => !x.done); if (!nx) return '';
@@ -6616,7 +6637,8 @@ renderSettings = function () {
 
 /* 9. Arabic: Western digits, شوكي بلس, plurals for moves and minutes */
 const FX_AR_DIG = /[٠-٩]/g;
-const fxArPlural = s => s.replace(/(\d+) (حركة|دقيقة)(?![\u0621-\u064A])/g, (m, n, w) => { const k = Number(n); return k >= 3 && k <= 10 ? n + ' ' + (w === 'حركة' ? 'حركات' : 'دقائق') : m; });
+const FX_AR_PL = { 'حركة': ['حركتان', 'حركات'], 'دقيقة': ['دقيقتان', 'دقائق'], 'نجمة': ['نجمتان', 'نجوم'] };
+const fxArPlural = s => s.replace(/(^|[^\d.,])(\d+) (حركة|دقيقة|نجمة)(?![\u0621-\u064A])/g, (m, pre, n, w) => { const k = Number(n); return k === 2 ? pre + FX_AR_PL[w][0] : k >= 3 && k <= 10 ? pre + n + ' ' + FX_AR_PL[w][1] : m; });
 function fxArFix(el) {
   if (!el || lang() !== 'ar') return;
   const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);

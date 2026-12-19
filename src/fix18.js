@@ -68,8 +68,10 @@ resolve = function (date, d, meal, ex) {
   let fill = [];
   if (loved.length < MIN) {
     const rest = byH(pool.filter(x => !loved.includes(x)));
+    // Rami, Dec 19: an Italian-only user still got dal and fish with plantain. The top-up now comes only from
+    // Hala's everyday meals; other kitchens' dishes stay in the swap list.
     const hala = rest.filter(x => /^hala-\d/.test(x.o.from || '') || (x.o.kt || '') === 'every');
-    fill = uniq(hala.concat(rest.filter(x => !hala.includes(x)))).slice(0, MIN - loved.length);
+    fill = uniq(kits.length ? hala : hala.concat(rest.filter(x => !hala.includes(x)))).slice(0, MIN - loved.length);
   }
   // spread the top-up dishes between the loved ones, so the loved kitchen shows up most days
   const order = [], step = fill.length ? Math.max(1, loved.length / fill.length) : 0;
@@ -92,7 +94,10 @@ resolve = function (date, d, meal, ex) {
     }
     const ok = x => !(lr && x.o.title === lr.title) && !(lf && protFam(x.o) === lf) && !recent.includes(x.o.title);
     if (!ok(pick)) { for (let s = 1; s < order.length; s++) { const c = order[(k0 + s) % order.length]; if (ok(c)) { pick = c; break; } } }
-    if (!ok(pick)) { const alt = byH(pool).find(ok) || order.find(x => !(lr && x.o.title === lr.title) && !recent.includes(x.o.title)); if (alt) pick = alt; }
+    if (!ok(pick)) {
+      const home = kits.length ? pool.filter(x => order.includes(x) || /^hala-\d/.test(x.o.from || '') || kits.includes(x.o.kt || 'levant') || (x.o.kt || '') === 'every') : pool;
+      const alt = byH(home).find(ok) || order.find(x => !(lr && x.o.title === lr.title) && !recent.includes(x.o.title)); if (alt) pick = alt;
+    }
   }
   if (mk) { if (fxMemo.size > 3000) fxMemo.clear(); fxMemo.set(mk, pick.j); }
   return fxApply(date, d, meal, ex, pid, pick.j);
@@ -164,7 +169,13 @@ renderToday = function () {
 };
 
 /* 6. Yasmine's first minute (George: yes to Yasmine's sign-up in v3 and asking the name) */
-function fxIsFirst() { const l = S.logs[today()] || {}; return !store.get('fxFirstWin', false) && !(l.water) && !Object.keys(l.done || {}).some(k => l.done[k]); }
+// Rami, Dec 19: the first-win card stayed until tapped (still there on day 40). Now it shows on the first 3 days only,
+// and never again once any meal or glass of water has been logged on any day.
+function fxIsFirst() {
+  if (store.get('fxFirstWin', false)) return false;
+  if (S.settings.start && diffDays(S.settings.start, today()) > 2) return false;
+  return !Object.values(S.logs || {}).some(l => l && (l.water || Object.keys(l.done || {}).some(k => l.done[k])));
+}
 function fxFirstCard() {
   if (!fxIsFirst()) return '';
   const m = dayModel(today()), nx = m.meals.find(x => !x.done); if (!nx) return '';
@@ -279,7 +290,8 @@ renderSettings = function () {
 
 /* 9. Arabic: Western digits, شوكي بلس, plurals for moves and minutes */
 const FX_AR_DIG = /[٠-٩]/g;
-const fxArPlural = s => s.replace(/(\d+) (حركة|دقيقة)(?![\u0621-\u064A])/g, (m, n, w) => { const k = Number(n); return k >= 3 && k <= 10 ? n + ' ' + (w === 'حركة' ? 'حركات' : 'دقائق') : m; });
+const FX_AR_PL = { 'حركة': ['حركتان', 'حركات'], 'دقيقة': ['دقيقتان', 'دقائق'], 'نجمة': ['نجمتان', 'نجوم'] };
+const fxArPlural = s => s.replace(/(^|[^\d.,])(\d+) (حركة|دقيقة|نجمة)(?![\u0621-\u064A])/g, (m, pre, n, w) => { const k = Number(n); return k === 2 ? pre + FX_AR_PL[w][0] : k >= 3 && k <= 10 ? pre + n + ' ' + FX_AR_PL[w][1] : m; });
 function fxArFix(el) {
   if (!el || lang() !== 'ar') return;
   const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
