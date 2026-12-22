@@ -249,9 +249,12 @@ const lISO = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '
 renderMove = function () {
   const p = mvPlan(), wk = mvWeekNo(p), list = p.weeks[wk - 1], todayL = S.logs[today()] || {};
   const doneIds = (todayL.moves || []).map(m => m.id);
-  const wantLv = ui.mvLv || (MOVES.find(w => w.id === list[0]) || {}).lv || 'easy';
+  // a different workout each day (George, 22 Dec): rotate through this week's plan, or through the level the person tapped
+  const dayN = Math.max(0, diffDays(S.settings.mvStart || v3Joined(), today()));
+  const planW = list.map(mvById).filter(w => w && w.where === 'home'), autoW = planW.length ? planW[dayN % planW.length] : null;
+  const wantLv = ui.mvLv || (autoW || {}).lv || 'easy';
   const lvList = MOVES.filter(w => w.lv === wantLv && w.where === 'home');
-  const heroW = MOVES.find(w => w.id === list.find(id => (MOVES.find(z => z.id === id) || {}).lv === wantLv)) || lvList[0];
+  const heroW = !ui.mvLv && autoW ? autoW : lvList.length ? lvList[dayN % lvList.length] : null;
   let h = '<div class="page L-move"><span class="L-date">' + esc(V('No equipment. Just you and the floor.', 'بدون أدوات. فقط أنت والأرض.')) + '</span><div class="L-headrow"><h1 class="L-orange">' + esc(V('Move', 'الحركة')) + '</h1><span class="L-chip yel">' + esc(V('Week ' + wk, 'الأسبوع ' + wk)) + '</span></div>';
   h += '<div class="L-tabs" role="tablist">' + ['easy', 'medium', 'harder'].map(lv => '<button role="tab" data-act="LmvLv" data-v="' + lv + '" aria-selected="' + (wantLv === lv) + '">' + esc(lvName(lv)) + '</button>').join('') + '</div>';
   if (heroW) {
@@ -261,7 +264,7 @@ renderMove = function () {
       '<button class="L-btn grn wide" data-act="mvOpen" data-v="' + heroW.id + '">' + lsvg('play', 18) + esc(doneIds.includes(heroW.id) ? V('Go again', 'مرة ثانية') : V('Start with ' + buddyName(), 'ابدأ مع ' + buddyName())) + '</button></div>';
   }
   h += '<div class="L-card L-list">' + lvList.filter(w => w !== heroW).map(w => '<button class="L-lrow" data-act="mvOpen" data-v="' + w.id + '">' + rigStage(rigFor(mvEn(w.steps.find(x => x.mv))), false, 'xs') + '<span class="flex1"><b class="block">' + esc(mvName(w)) + '</b><span class="L-sub">' + esc(V(mvMins(w) + ' min, ' + mvMoveCount(w) + ' moves', mvMins(w) + ' دقيقة، ' + mvMoveCount(w) + ' حركة')) + '</span></span>' + (doneIds.includes(w.id) ? '<span class="L-chip grn sm">' + esc(V('Done today', 'تم اليوم')) + '</span>' : lsvg('chev', 18)) + '</button>').join('') +
-    '<button class="L-lrow" data-act="LmvPlans">' + rigStage('bridge', false, 'xs') + '<span class="flex1"><b class="block">' + esc(V('All 7 plans', 'كل الخطط السبع')) + '</b><span class="L-sub">' + esc(V('You are on: ', 'خطتك: ') + V(p.en, p.ar)) + '</span></span>' + lsvg('chev', 18) + '</button></div>';
+    '<button class="L-lrow" data-act="LmvPlans">' + rigStage('bridge', false, 'xs') + '<span class="flex1"><b class="block">' + esc(V('More sports', 'رياضات أكثر')) + '</b><span class="L-sub">' + esc(V('You are on: ', 'خطتك: ') + V(p.en, p.ar)) + '</span></span>' + lsvg('chev', 18) + '</button></div>';
   // week path
   const dates = mvWeekDates(), dn = V(['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح']);
   const doneN = dates.filter(dd => ((S.logs[dd] || {}).moves || []).length).length;
@@ -274,7 +277,7 @@ renderMove = function () {
 };
 function lPlansSheet() {
   const cur = mvPlan().id;
-  sheet('<div class="h2">' + esc(V('All 7 plans', 'كل الخطط السبع')) + '</div><p class="L-sub">' + esc(V('No equipment in any of them. Pick one, change any time.', 'كلها بدون أدوات. اختر واحدة وغيّرها متى شئت.')) + '</p><div class="L-stack">' +
+  sheet('<div class="h2">' + esc(V('More sports', 'رياضات أكثر')) + '</div><p class="L-sub">' + esc(V('No equipment in any of them. Pick one, change any time.', 'كلها بدون أدوات. اختر واحدة وغيّرها متى شئت.')) + '</p><div class="L-stack">' +
     MV_PLANS.map(p => '<button class="L-card L-opt' + (p.id === cur ? ' on' : '') + '" data-act="LmvPlan" data-v="' + p.id + '" aria-pressed="' + (p.id === cur) + '"><b class="block">' + esc(V(p.en, p.ar)) + '</b><span class="L-sub">' + esc(V(p.sub[0], p.sub[1])) + '</span></button>').join('') + '</div>', 'L-sheet');
 }
 mvIntro = function (id) {

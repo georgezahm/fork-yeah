@@ -5958,9 +5958,12 @@ const lISO = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '
 renderMove = function () {
   const p = mvPlan(), wk = mvWeekNo(p), list = p.weeks[wk - 1], todayL = S.logs[today()] || {};
   const doneIds = (todayL.moves || []).map(m => m.id);
-  const wantLv = ui.mvLv || (MOVES.find(w => w.id === list[0]) || {}).lv || 'easy';
+  // a different workout each day (George, 22 Dec): rotate through this week's plan, or through the level the person tapped
+  const dayN = Math.max(0, diffDays(S.settings.mvStart || v3Joined(), today()));
+  const planW = list.map(mvById).filter(w => w && w.where === 'home'), autoW = planW.length ? planW[dayN % planW.length] : null;
+  const wantLv = ui.mvLv || (autoW || {}).lv || 'easy';
   const lvList = MOVES.filter(w => w.lv === wantLv && w.where === 'home');
-  const heroW = MOVES.find(w => w.id === list.find(id => (MOVES.find(z => z.id === id) || {}).lv === wantLv)) || lvList[0];
+  const heroW = !ui.mvLv && autoW ? autoW : lvList.length ? lvList[dayN % lvList.length] : null;
   let h = '<div class="page L-move"><span class="L-date">' + esc(V('No equipment. Just you and the floor.', 'بدون أدوات. فقط أنت والأرض.')) + '</span><div class="L-headrow"><h1 class="L-orange">' + esc(V('Move', 'الحركة')) + '</h1><span class="L-chip yel">' + esc(V('Week ' + wk, 'الأسبوع ' + wk)) + '</span></div>';
   h += '<div class="L-tabs" role="tablist">' + ['easy', 'medium', 'harder'].map(lv => '<button role="tab" data-act="LmvLv" data-v="' + lv + '" aria-selected="' + (wantLv === lv) + '">' + esc(lvName(lv)) + '</button>').join('') + '</div>';
   if (heroW) {
@@ -5970,7 +5973,7 @@ renderMove = function () {
       '<button class="L-btn grn wide" data-act="mvOpen" data-v="' + heroW.id + '">' + lsvg('play', 18) + esc(doneIds.includes(heroW.id) ? V('Go again', 'مرة ثانية') : V('Start with ' + buddyName(), 'ابدأ مع ' + buddyName())) + '</button></div>';
   }
   h += '<div class="L-card L-list">' + lvList.filter(w => w !== heroW).map(w => '<button class="L-lrow" data-act="mvOpen" data-v="' + w.id + '">' + rigStage(rigFor(mvEn(w.steps.find(x => x.mv))), false, 'xs') + '<span class="flex1"><b class="block">' + esc(mvName(w)) + '</b><span class="L-sub">' + esc(V(mvMins(w) + ' min, ' + mvMoveCount(w) + ' moves', mvMins(w) + ' دقيقة، ' + mvMoveCount(w) + ' حركة')) + '</span></span>' + (doneIds.includes(w.id) ? '<span class="L-chip grn sm">' + esc(V('Done today', 'تم اليوم')) + '</span>' : lsvg('chev', 18)) + '</button>').join('') +
-    '<button class="L-lrow" data-act="LmvPlans">' + rigStage('bridge', false, 'xs') + '<span class="flex1"><b class="block">' + esc(V('All 7 plans', 'كل الخطط السبع')) + '</b><span class="L-sub">' + esc(V('You are on: ', 'خطتك: ') + V(p.en, p.ar)) + '</span></span>' + lsvg('chev', 18) + '</button></div>';
+    '<button class="L-lrow" data-act="LmvPlans">' + rigStage('bridge', false, 'xs') + '<span class="flex1"><b class="block">' + esc(V('More sports', 'رياضات أكثر')) + '</b><span class="L-sub">' + esc(V('You are on: ', 'خطتك: ') + V(p.en, p.ar)) + '</span></span>' + lsvg('chev', 18) + '</button></div>';
   // week path
   const dates = mvWeekDates(), dn = V(['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح']);
   const doneN = dates.filter(dd => ((S.logs[dd] || {}).moves || []).length).length;
@@ -5983,7 +5986,7 @@ renderMove = function () {
 };
 function lPlansSheet() {
   const cur = mvPlan().id;
-  sheet('<div class="h2">' + esc(V('All 7 plans', 'كل الخطط السبع')) + '</div><p class="L-sub">' + esc(V('No equipment in any of them. Pick one, change any time.', 'كلها بدون أدوات. اختر واحدة وغيّرها متى شئت.')) + '</p><div class="L-stack">' +
+  sheet('<div class="h2">' + esc(V('More sports', 'رياضات أكثر')) + '</div><p class="L-sub">' + esc(V('No equipment in any of them. Pick one, change any time.', 'كلها بدون أدوات. اختر واحدة وغيّرها متى شئت.')) + '</p><div class="L-stack">' +
     MV_PLANS.map(p => '<button class="L-card L-opt' + (p.id === cur ? ' on' : '') + '" data-act="LmvPlan" data-v="' + p.id + '" aria-pressed="' + (p.id === cur) + '"><b class="block">' + esc(V(p.en, p.ar)) + '</b><span class="L-sub">' + esc(V(p.sub[0], p.sub[1])) + '</span></button>').join('') + '</div>', 'L-sheet');
 }
 mvIntro = function (id) {
@@ -7310,7 +7313,7 @@ mvTick = function () {
     mvPaint();
   }
 };
-mvStart = (function (f) { return function (id) { S3.warm(); S3_RIGMODE = 'flat'; try { f(id); } finally { S3_RIGMODE = ''; } const sv = document.querySelector('.L-play .L-stagewrap'); if (sv) { const rig = sv.querySelector('svg[data-rig]'); const st = document.createElement('div'); st.innerHTML = s3Stage('move', ' data-mv="march" data-run="1"'); const stage = st.firstChild; if (rig) rig.remove(); sv.insertBefore(stage, sv.firstChild); } mvShow(); }; })(mvStart);
+mvStart = (function (f) { return function (id) { S3.warm(); S3_RIGMODE = 'flat'; try { f(id); } finally { S3_RIGMODE = ''; } const sv = document.querySelector('.L-play .L-stagewrap'); if (sv) { const st = document.createElement('div'); st.innerHTML = s3Stage('move', ' data-mv="march" data-run="1"'); const stage = st.firstChild; sv.querySelectorAll('.L-stage, svg[data-rig]').forEach(e => e.remove()); /* the old flat stage (an orange arch) sat on top of Shawki: gone */ sv.insertBefore(stage, sv.firstChild); } mvShow(); }; })(mvStart);
 mvShow = (function (f) { return function () { f(); if (!MVP) return; const x = MVP.w.steps[MVP.i], nx = MVP.w.steps.slice(MVP.i + 1).find(s => !s.rest); const show = x.mv || (nx && nx.mv) || ''; const stg = document.querySelector('.L-play .S3stage'); if (stg) { stg.dataset.mv = show; stg.dataset.run = (MVP.run && !x.rest) ? '1' : '0'; const rig = stg.querySelector('.S3rig'); if (rig && !rig.hidden) rig.dataset.paused = (MVP.run && !x.rest) ? '0' : '1'; } S3.attach(); }; })(mvShow);
 
 /* ---------- 5. groceries: "shop for" is a simple 1 to 7 days choice (George, 22 Dec) ---------- */
@@ -7420,7 +7423,7 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'budNa
     '.L-me{display:flex;align-items:center;gap:14px}.L-mestill{flex:none;width:76px;height:120px;display:grid;place-items:end center;background:#FFF4B8;border-radius:500px 500px 14px 14px;overflow:hidden}',
     '.S3ico{background:#FFF4B8!important;overflow:hidden;display:grid;place-items:center}.S3ico.big{width:56px;height:56px;border-radius:16px;flex:none}',
     '.L-donestage{height:220px;margin:-6px auto 4px;max-width:260px}.L-donestage .S3stage{height:100%}',
-    '.L-play .L-stagewrap .S3stage{position:absolute;inset:0}.L-play .L-stagewrap{position:relative;min-height:240px}',
+    '.L-play .L-stagewrap .S3stage{position:relative;height:260px;width:100%;margin:0 auto 8px}.L-play .L-stagewrap{position:relative}',
     '.Q-ask{font-size:16px;margin-bottom:10px}.Q-nums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.Q-n{min-height:48px;border-radius:14px;border:2px solid #E2EBC2;background:#fff;font:900 20px Nunito,system-ui,sans-serif;color:#0F3B33}.Q-n.on{background:#F24E12;border-color:#F24E12;color:#fff}.Q-range{margin-top:10px;text-align:center}',
     '.px-x b{margin-inline-start:6px;font-size:16px;color:#C23C08}.px-add{display:flex;gap:8px;margin-top:10px}.px-add .inp{flex:1}',
     '.G-hero{background:linear-gradient(160deg,#FFD21F,#FF8A3D)!important;animation:gpop .5s cubic-bezier(.2,1.6,.4,1)}.G-pill{align-self:flex-start;background:#0F3B33;color:#FFD21F;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:900}.G-htitle{font-size:20px;line-height:1.15;color:#0F3B33}.G-hsub{font-size:13px;font-weight:700;color:#0F3B33}.G-hplay{min-height:48px;font-size:18px}.G-later{align-self:center;color:#0F3B33}@keyframes gpop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.G-hero{animation:none}}',
