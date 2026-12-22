@@ -96,7 +96,7 @@ const S3 = (() => {
   }
   function fallback(el) {
     if (el.dataset.fb) return; el.dataset.fb = '1';
-    const rig = el.querySelector('.S3rig'); if (rig) { rig.hidden = false; el.classList.add('flat'); return; }
+    // the dressed-up picture of Shawki stays (never the old flat buddy)
     if (el.querySelector('.S3ph')) return; // its picture of Shawki is already showing
     el.insertAdjacentHTML('beforeend', '<span class="S3fb">' + still(Math.round(el.clientHeight * 0.92) || 220, { full: true }) + '</span>');
   }
