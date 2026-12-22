@@ -1,0 +1,251 @@
+{
+ "store": "La Valeur Mazraat Yachouh",
+ "date": "2026-11-29",
+ "currency": "USD",
+ "items": {
+  "chicken": {
+   "t": "kg",
+   "perKg": 10.6
+  },
+  "turkey": {
+   "t": "pack",
+   "price": 8.99,
+   "size": 200.0
+  },
+  "minced": {
+   "t": "kg",
+   "perKg": 10.0
+  },
+  "beef": {
+   "t": "kg",
+   "perKg": 11.0
+  },
+  "eggs": {
+   "t": "count",
+   "price": 1.44,
+   "size": 6.0
+  },
+  "greek": {
+   "t": "pack",
+   "price": 1.41,
+   "size": 170.0
+  },
+  "yogurt": {
+   "t": "pack",
+   "price": 2.57,
+   "size": 1000.0
+  },
+  "labneh": {
+   "t": "pack",
+   "price": 3.16,
+   "size": 450.0
+  },
+  "halloumi": {
+   "t": "pack",
+   "price": 3.41,
+   "size": 200.0
+  },
+  "akkawi": {
+   "t": "pack",
+   "price": 3.07,
+   "size": 200.0
+  },
+  "feta": {
+   "t": "pack",
+   "price": 2.7,
+   "size": 400.0
+  },
+  "mozzarella": {
+   "t": "pack",
+   "price": 2.52,
+   "size": 200.0
+  },
+  "tortilla": {
+   "t": "pack",
+   "price": 1.84,
+   "size": 340.0
+  },
+  "bread": {
+   "t": "pack",
+   "price": 1.5,
+   "size": 450.0
+  },
+  "rice": {
+   "t": "pack",
+   "price": 1.47,
+   "size": 1000.0
+  },
+  "quinoa": {
+   "t": "pack",
+   "price": 4.63,
+   "size": 500.0
+  },
+  "pasta": {
+   "t": "pack",
+   "price": 2.32,
+   "size": 500.0
+  },
+  "bulgur": {
+   "t": "pack",
+   "price": 1.32,
+   "size": 900.0
+  },
+  "potato": {
+   "t": "kg",
+   "perKg": 1.56
+  },
+  "lentils": {
+   "t": "pack",
+   "price": 1.66,
+   "size": 900.0
+  },
+  "chickpeas": {
+   "t": "pack",
+   "price": 2.01,
+   "size": 900.0
+  },
+  "hummus": {
+   "t": "pack",
+   "price": 1.52,
+   "size": 400.0
+  },
+  "whitebeans": {
+   "t": "pack",
+   "price": 2.5,
+   "size": 1000.0
+  },
+  "peas": {
+   "t": "kg",
+   "perKg": 3.34
+  },
+  "salad": {
+   "t": "piece",
+   "price": 1.28
+  },
+  "cucumber": {
+   "t": "kg",
+   "perKg": 1.96
+  },
+  "tomato": {
+   "t": "kg",
+   "perKg": 2.38
+  },
+  "carrot": {
+   "t": "kg",
+   "perKg": 1.12
+  },
+  "onion": {
+   "t": "kg",
+   "perKg": 1.22
+  },
+  "garlic": {
+   "t": "piece",
+   "price": 2.23
+  },
+  "zucchini": {
+   "t": "kg",
+   "perKg": 2.28
+  },
+  "pepper": {
+   "t": "kg",
+   "perKg": 3.48
+  },
+  "broccoli": {
+   "t": "kg",
+   "perKg": 3.34
+  },
+  "spinach": {
+   "t": "kg",
+   "perKg": 2.22
+  },
+  "mushrooms": {
+   "t": "pack",
+   "price": 1.9,
+   "size": 200.0
+  },
+  "kale": {
+   "t": "piece",
+   "price": 1.11
+  },
+  "lemon": {
+   "t": "kg",
+   "perKg": 1.42
+  },
+  "avocado": {
+   "t": "kg",
+   "perKg": 4.88
+  },
+  "berries": {
+   "t": "pack",
+   "price": 5.3,
+   "size": 125.0
+  },
+  "banana": {
+   "t": "kg",
+   "perKg": 0.9
+  },
+  "apple": {
+   "t": "kg",
+   "perKg": 2.42
+  },
+  "orange": {
+   "t": "kg",
+   "perKg": 1.6
+  },
+  "clementine": {
+   "t": "kg",
+   "perKg": 1.68
+  },
+  "dates": {
+   "t": "kg",
+   "perKg": 1.26
+  },
+  "almonds": {
+   "t": "pack",
+   "price": 4.39,
+   "size": 100.0
+  },
+  "walnuts": {
+   "t": "pack",
+   "price": 2.69,
+   "size": 200.0
+  },
+  "mixednuts": {
+   "t": "pack",
+   "price": 0.76,
+   "size": 35.0
+  },
+  "oil": {
+   "t": "pack",
+   "price": 7.38,
+   "size": 500.0
+  },
+  "olives": {
+   "t": "pack",
+   "price": 0.56,
+   "size": 500.0
+  },
+  "sumac": {
+   "t": "pack",
+   "price": 1.84,
+   "size": 50.0
+  },
+  "darkchoc": {
+   "t": "each",
+   "price": 1.71
+  },
+  "chocoprince": {
+   "t": "count",
+   "price": 2.47,
+   "size": 6.0
+  },
+  "cadbury": {
+   "t": "each",
+   "price": 0.81
+  },
+  "pudding": {
+   "t": "each",
+   "price": 2.99
+  }
+ }
+}
