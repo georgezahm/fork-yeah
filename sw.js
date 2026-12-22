@@ -1,5 +1,5 @@
 /* Shawki offline cache. Bump VERSION when you publish a new build. */
-const VERSION = 'fy-2026-12-22-v3d11';
+const VERSION = 'fy-2026-12-22-v3d12';
 const ASSETS = 'fy-assets-' + VERSION; // a new build gets a fresh copy of the 3D, pictures, sounds and game
 // Saved copy first (fast, works offline), then quietly fetch the newest copy for next time.
 const fresh = (e, r) => e.respondWith(caches.open(ASSETS).then(c => c.match(r).then(m => { const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }); if (m) { e.waitUntil(net.catch(() => {})); return m; } return net; })));
@@ -29,7 +29,7 @@ self.addEventListener('fetch', e => {
       e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(ASSETS).then(c => c.put(r, cp)); } return res; }).catch(() => caches.open(ASSETS).then(c => c.match(r))));
       return;
     }
-    if (/\/(dress|food3d|sound|3d|draco|game)\//.test(u.pathname)) { fresh(e, r); return; } // 3D Shawki, pictures, sounds, game art and music
+    if (/\/(dress|food3d|sound|3d|draco|game|clips)\//.test(u.pathname)) { fresh(e, r); return; } // 3D Shawki, pictures, sounds, game art and music
     e.respondWith(caches.match(r).then(m => m || fetch(r)));
     return;
   }
