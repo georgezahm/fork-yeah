@@ -5993,7 +5993,7 @@ mvIntro = function (id) {
   const rounds = circ.length ? Math.round(w.steps.filter(x => x.n === circ[0].n).length) : 1;
   const ico = x => '<span class="L-mini">' + esc(t(x.n)) + '</span>';
   sheet('<div class="L-mtop"><button class="L-iconbtn" data-act="closeSheet" aria-label="' + esc(V('Back', 'رجوع')) + '">' + lsvg('back', 20) + '</button><div><span class="L-date">' + esc(lvName(w.lv) + V(', ' + mvMins(w) + ' min, no equipment', '، ' + mvMins(w) + ' دقيقة، بدون أدوات')) + '</span><div class="h2">' + esc(mvName(w)) + '</div></div></div>' +
-    rigStage(rigFor(mvEn(work[0])), false) +
+    rigStage(((circ[0] || work1 || work[0] || {}).mv) || 'march', false) + /* first real exercise, not the warm-up (22 Dec) */
     '<p class="L-sub center">' + esc(t('mvd_' + w.id)) + (work1 && rest1 ? ' ' + esc(V(work1.s + ' sec work, ' + rest1.s + ' sec rest', work1.s + ' ثانية عمل، ' + rest1.s + ' ثانية راحة')) : '') + '</p>' +
     (w.where === 'home' ? '<button class="L-card L-quiet" data-act="v3quietIntro" data-v="' + w.id + '" aria-pressed="' + !!S.settings.quiet + '"><span class="flex1"><b class="block">' + esc(V('Quiet mode', 'الوضع الهادئ')) + '</b><span class="L-sub">' + esc(V('No jumps, slow steps instead', 'بدون قفز، خطوات بطيئة بدلاً منه')) + '</span></span><span class="L-switch' + (S.settings.quiet ? ' on' : '') + '"><i></i></span></button>' : '') +
     (warm.length ? '<div class="L-sec"><b>' + esc(V('Warm-up', 'إحماء')) + '</b></div><div class="L-minis">' + warm.map(ico).join('') + '</div>' : '') +
