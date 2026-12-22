@@ -229,7 +229,7 @@ v3BuildMoves = function () {
 Object.assign(I18N.en, { mv_easy10: 'Easy 10', mvd_easy10: 'Two gentle rounds for your whole body, no jumping.', mv_cardio10: 'Cardio 10', mvd_cardio10: 'Get your heart going with no jumping at all.', mvd_power20: 'Three rounds, jumps included. Quiet mode swaps them for steps.' });
 Object.assign(I18N.ar, { mv_easy10: 'سهل ١٠', mvd_easy10: 'جولتان هادئتان لكل الجسم بدون قفز.', mv_cardio10: 'كارديو ١٠', mvd_cardio10: 'حرّك قلبك بدون أي قفز.', mvd_power20: 'ثلاث جولات مع قفز. الوضع الهادئ يبدّله بخطوات.' });
 v3BuildMoves();
-const mvMoveCount = w => w.steps.filter(x => !x.rest && x.mv).length;
+const mvMoveCount = w => new Set(w.steps.filter(x => !x.rest && x.mv).map(x => x.mv)).size;
 const mvEn = x => (x && x.mv && TM[x.mv] ? TM[x.mv][1] : '');
 const lvName = lv => ({ easy: V('Easy', 'سهل'), medium: V('Medium', 'متوسط'), harder: V('Harder', 'أصعب') }[lv]);
 // Tarek's 7 plans. Each week lists the workouts to aim for; rest days in between.
@@ -251,7 +251,7 @@ renderMove = function () {
   const doneIds = (todayL.moves || []).map(m => m.id);
   // a different workout each day (George, 22 Dec): rotate through this week's plan, or through the level the person tapped
   const dayN = Math.max(0, diffDays(S.settings.mvStart || v3Joined(), today()));
-  const planW = list.map(mvById).filter(w => w && w.where === 'home'), autoW = planW.length ? planW[dayN % planW.length] : null;
+  const planW = MOVES.filter(w => w.where === 'home'), autoW = planW.length ? planW[dayN % planW.length] : null; // Tarek's 8-day order
   const wantLv = ui.mvLv || (autoW || {}).lv || 'easy';
   const lvList = MOVES.filter(w => w.lv === wantLv && w.where === 'home');
   const heroW = !ui.mvLv && autoW ? autoW : lvList.length ? lvList[dayN % lvList.length] : null;
@@ -264,7 +264,7 @@ renderMove = function () {
       '<button class="L-btn grn wide" data-act="mvOpen" data-v="' + heroW.id + '">' + lsvg('play', 18) + esc(doneIds.includes(heroW.id) ? V('Go again', 'مرة ثانية') : V('Start with ' + buddyName(), 'ابدأ مع ' + buddyName())) + '</button></div>';
   }
   h += '<div class="L-card L-list">' + lvList.filter(w => w !== heroW).map(w => '<button class="L-lrow" data-act="mvOpen" data-v="' + w.id + '">' + rigStage(rigFor(mvEn(w.steps.find(x => x.mv))), false, 'xs') + '<span class="flex1"><b class="block">' + esc(mvName(w)) + '</b><span class="L-sub">' + esc(V(mvMins(w) + ' min, ' + mvMoveCount(w) + ' moves', mvMins(w) + ' دقيقة، ' + mvMoveCount(w) + ' حركة')) + '</span></span>' + (doneIds.includes(w.id) ? '<span class="L-chip grn sm">' + esc(V('Done today', 'تم اليوم')) + '</span>' : lsvg('chev', 18)) + '</button>').join('') +
-    '<button class="L-lrow" data-act="LmvPlans">' + rigStage('bridge', false, 'xs') + '<span class="flex1"><b class="block">' + esc(V('More sports', 'رياضات أكثر')) + '</b><span class="L-sub">' + esc(V('You are on: ', 'خطتك: ') + V(p.en, p.ar)) + '</span></span>' + lsvg('chev', 18) + '</button></div>';
+    '<button class="L-lrow" data-act="LmvPlans">' + rigStage('bridge', false, 'xs') + '<span class="flex1"><b class="block">' + esc(V('More sports', 'رياضات أكثر')) + '</b><span class="L-sub">' + esc(V('All ' + MOVES.filter(w => w.where === 'home').length + ' workouts', 'كل التمارين')) + '</span></span>' + lsvg('chev', 18) + '</button></div>';
   // week path
   const dates = mvWeekDates(), dn = V(['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح']);
   const doneN = dates.filter(dd => ((S.logs[dd] || {}).moves || []).length).length;
@@ -276,9 +276,10 @@ renderMove = function () {
   return h + LSAFE() + '</div>';
 };
 function lPlansSheet() {
-  const cur = mvPlan().id;
-  sheet('<div class="h2">' + esc(V('More sports', 'رياضات أكثر')) + '</div><p class="L-sub">' + esc(V('No equipment in any of them. Pick one, change any time.', 'كلها بدون أدوات. اختر واحدة وغيّرها متى شئت.')) + '</p><div class="L-stack">' +
-    MV_PLANS.map(p => '<button class="L-card L-opt' + (p.id === cur ? ' on' : '') + '" data-act="LmvPlan" data-v="' + p.id + '" aria-pressed="' + (p.id === cur) + '"><b class="block">' + esc(V(p.en, p.ar)) + '</b><span class="L-sub">' + esc(V(p.sub[0], p.sub[1])) + '</span></button>').join('') + '</div>', 'L-sheet');
+  // More sports (George, 22 Dec): every workout, by level; tap one to see it and start
+  const row = w => '<button class="L-lrow" data-act="mvOpen" data-v="' + w.id + '"><span class="flex1"><b class="block">' + esc(mvName(w)) + '</b><span class="L-sub">' + esc(t('mvd_' + w.id)) + '</span><span class="L-sub block">' + esc(V(mvMins(w) + ' min, ' + mvMoveCount(w) + ' moves', mvMins(w) + ' دقيقة، ' + mvMoveCount(w) + ' حركة')) + '</span></span>' + lsvg('chev', 18) + '</button>';
+  sheet('<div class="h2">' + esc(V('More sports', 'رياضات أكثر')) + '</div><p class="L-sub">' + esc(V('No equipment in any of them. Pick the one you feel like today.', 'كلها بدون أدوات. اختر ما يناسبك اليوم.')) + '</p>' +
+    ['easy', 'medium', 'harder'].map(lv => { const ws = MOVES.filter(w => w.lv === lv && w.where === 'home'); return ws.length ? '<div class="L-sec"><b>' + esc(lvName(lv)) + '</b></div><div class="L-card L-list">' + ws.map(row).join('') + '</div>' : ''; }).join(''), 'L-sheet');
 }
 mvIntro = function (id) {
   const w = mvById(id); if (!w) return;
@@ -324,7 +325,7 @@ mvShow = function () {
   const w = MVP.w, x = w.steps[MVP.i], nx = w.steps.slice(MVP.i + 1).find(s => !s.rest) || w.steps[MVP.i + 1];
   const set = (id, v) => { const el = $('#' + id); if (el) el.textContent = v; };
   const real = w.steps.filter(s => !s.rest), ri = real.indexOf(x), doneReal = w.steps.slice(0, MVP.i).filter(s => !s.rest).length;
-  set('mvCount', V((ri >= 0 ? ri + 1 : doneReal) + ' of ' + real.length, (ri >= 0 ? ri + 1 : doneReal) + ' من ' + real.length));
+  { const kinds = [...new Set(real.map(s => s.n))], ki = kinds.indexOf((x.rest ? (w.steps.slice(MVP.i).find(s => !s.rest) || x) : x).n); set('mvCount', V('Move ' + (ki + 1) + ' of ' + kinds.length, 'الحركة ' + (ki + 1) + ' من ' + kinds.length)); }
   const same = w.steps.filter(s => s.n === x.n), round = x.rest ? 0 : same.indexOf(x) + 1;
   set('mvName', t(x.n));
   set('mvHow', (round && same.length > 1 && x.s >= 30 && w.steps.some(s => s.rest && !s.ready) ? V('Round ' + round + ' of ' + same.length + '. ', 'الجولة ' + round + ' من ' + same.length + '. ') : '') + (x.ready ? t(x.how) + ' ' + V('First up: ', 'أولاً: ') + t((w.steps[1] || {}).n || '') : t(x.how)));
