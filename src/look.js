@@ -17,6 +17,7 @@ const LI = {
   nofood: '<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
   eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>',
   lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   data: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
@@ -35,6 +36,7 @@ const LI = {
   walk: '<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v4M9 12l2-4 3 2 3 1M11 8l-3 2v3"/>'
 };
 const lsvg = (k, s) => '<svg viewBox="0 0 24 24" width="' + (s || 22) + '" height="' + (s || 22) + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LI[k] + '</svg>';
+const LEYE = hid => '<button class="L-eye" data-act="LhideNums" aria-pressed="' + hid + '" aria-label="' + esc(hid ? V('Show weight and photos', 'أظهر الوزن والصور') : V('Hide weight and photos', 'إخفِ الوزن والصور')) + '">' + lsvg(hid ? 'eyeoff' : 'eye', 20) + '</button>';
 const LSTAR = '<svg class="L-star" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="currentColor"/></svg>';
 const LFLAME = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z" fill="#F24E12"/></svg>';
 const LSAFE = () => '<p class="L-safe">' + esc(V('Stop right away if you feel any pain, chest pain, dizziness, faintness or shortness of breath.', 'التوقّف فوراً عند أي ألم أو ألم في الصدر أو دوخة أو إغماء أو ضيق في التنفّس.')) + '</p>';
@@ -407,9 +409,9 @@ renderProgress = function () {
   let h = '<div class="page L-prog"><div class="L-headrow"><h1 class="L-orange">' + esc(t('tabProgress')) + '</h1><span class="L-chip yel">' + LFLAME + esc(V(v3Day() + (v3Day() === 1 ? ' day' : ' days'), v3Day() + ' ' + (v3Day() === 1 ? 'يوم' : 'أيام'))) + '</span></div>';
   h += '<button class="L-card L-budcard" data-act="buddy">' + buddySvg(BD, 64) + '<span class="flex1"><b class="block L-buddyl">' + esc(buddyName()) + '</b><span class="L-wbar yel"><i style="width:' + pct + '%"></i></span><span class="L-sub">' + esc(V('Grows with habits, never weight.', 'يكبر مع العادات، وليس مع الوزن.')) + '</span></span></button>';
   if (!st.noWeigh) {
-    h += '<div class="L-card"><div class="L-row2"><b class="L-ttl">' + esc(V('Weight', 'الوزن')) + '</b><button class="L-hide" data-act="LhideNums" aria-pressed="' + hide + '"><span>' + esc(V('Hide numbers', 'إخفاء الأرقام')) + '</span><span class="L-switch"></span></button></div>';
+    h += '<div class="L-card"><div class="L-row2"><b class="L-ttl">' + esc(V('Weight', 'الوزن')) + '</b>' + LEYE(hide) + '</div>';
     if (!ws.length) h += '<p class="L-sub">' + esc(t('firstWeigh')) + '</p>';
-    else if (hide) h += '<div class="L-hidden">' + LSTAR + '<span>' + esc(V(ws.length + (ws.length === 1 ? ' weigh-in saved' : ' weigh-ins saved') + '. The numbers stay hidden until you turn them back on.', ws.length + ' وزنات محفوظة. تبقى الأرقام مخفية حتى تعيد إظهارها.')) + '</span></div>';
+    else if (hide) h += '<div class="L-hidden">' + lsvg('eyeoff', 18) + '<span>' + esc(V(ws.length + (ws.length === 1 ? ' weigh-in saved' : ' weigh-ins saved') + '. Hidden until you tap the eye.', ws.length + ' وزنات محفوظة. تبقى الأرقام مخفية حتى تعيد إظهارها.')) + '</span></div>';
     else {
       const a = ws[0], b = ws[ws.length - 1], down = b.kg < a.kg;
       h += '<div class="fig L-fig" id="wfig"><svg role="img" aria-label="' + esc(t('chartLabel')) + '"></svg></div><div class="L-row2 L-figfoot"><span class="L-sub">' + esc(prettyDate(a.d)) + '</span><b class="L-good">' + esc(down ? V('Your habits are showing. Nice work.', 'عاداتك تظهر. عمل رائع.') : V('Keep going, the trend matters more than one day.', 'استمر، الاتجاه أهم من يوم واحد.')) + '</b><span class="L-sub">' + esc(V('Today', 'اليوم')) + '</span></div>';
@@ -417,9 +419,9 @@ renderProgress = function () {
     h += '<button class="L-link" data-act="weigh">' + lsvg('plus', 16) + esc(t('logWeight')) + '</button></div>';
   }
   const ph = S.photos.slice(-2);
-  h += '<div class="L-card"><div class="L-row2"><b class="L-ttl">' + esc(V('Progress photos', 'صور التقدّم')) + '</b><span class="L-sub">' + esc(V('Only you', 'لك وحدك')) + '</span></div><div class="L-photos">' +
-    ph.map((p, k) => '<button class="L-ph" data-act="photoView" data-i="' + (S.photos.length - ph.length + k) + '" style="background-image:url(\'' + esc(p.data) + '\')"><span>' + esc(prettyDate(p.date)) + '</span></button>').join('') +
-    (ph.length < 2 ? '<span class="L-ph empty"></span>'.repeat(2 - ph.length) : '') +
+  h += '<div class="L-card"><div class="L-row2"><b class="L-ttl">' + esc(V('Progress photos', 'صور التقدّم')) + '</b>' + LEYE(hide) + '</div>' + (hide && S.photos.length ? '<div class="L-hidden">' + lsvg('eyeoff', 18) + '<span>' + esc(V(S.photos.length + (S.photos.length === 1 ? ' photo saved' : ' photos saved') + '. Hidden until you tap the eye.', S.photos.length + ' صور محفوظة. مخفية حتى تضغط على العين.')) + '</span></div>' : '') + '<div class="L-photos">' +
+    (hide ? [] : ph).map((p, k) => '<button class="L-ph" data-act="photoView" data-i="' + (S.photos.length - ph.length + k) + '" style="background-image:url(\'' + esc(p.data) + '\')"><span>' + esc(prettyDate(p.date)) + '</span></button>').join('') +
+    (!hide && ph.length < 2 ? '<span class="L-ph empty"></span>'.repeat(2 - ph.length) : '') +
     '<label class="L-ph add">' + UI.camera + '<b>' + esc(V('Add', 'أضف')) + '</b><input type="file" accept="image/*" class="sr photo-in"></label></div></div>';
   /* badges removed 22 Dec: the reward is Slice Party now */
   return h + '</div>';
@@ -457,7 +459,7 @@ renderSettings = function () {
   h += '<button class="L-plan" data-act="LsetOpen" data-v="plan"><span class="flex1"><span class="L-planlbl">' + esc(V('My plan', 'خطتي')) + '</span><b class="L-planbig"><bdi>' + fmt(tg) + '</bdi> ' + esc(V('kcal a day', 'سعرة في اليوم')) + '</b>' + (pr ? '<span class="L-plansub">' + esc(V('Protein ' + pr + ' g a day', 'بروتين ' + pr + ' غ يومياً')) + '</span>' : '') + '<span class="L-plansub">' + esc(V('Built from your answers. Habits first, the scale follows.', 'مبنية على إجاباتك. العادات أولاً، والميزان يلحق.')) + '</span></span>' + lsvg('chev', 20) + '</button>';
   h += '<div class="L-sgl">' + esc(V('You', 'أنت')) + '</div><div class="L-sgroup">' + row('user', '#FFE0D1', V('Profile', 'الملف الشخصي'), V('Name, height', 'الاسم، الطول'), 'LsetOpen', 'you') + row('moon', '#FFE0D1', V('My meal rhythm', 'إيقاع وجباتي'), rhythmLabel(curRhythm()), 'v3rhythmOpen') + row('bowl', '#FFE0D1', V('Kitchens I love', 'مطابخ أحبها'), kName, 'LsetOpen', 'kit') + row('nofood', '#FFE0D1', V('Foods I don\'t eat', 'أطعمة لا آكلها'), '', 'LsetOpen', 'foods') + '</div>';
   h += '<div class="L-sgl">' + esc(V('Reminders', 'التذكيرات')) + '</div><div class="L-sgroup">' + row('bell', '#FFF4B8', V('Meal and weigh-in reminders', 'تذكيرات الوجبات والوزن'), '', 'LsetOpen', 'rem') + row('glass', '#D6EEFF', V('Water and steps', 'الماء والخطوات'), st.waterL + ' L', 'LsetOpen', 'water') + '</div>';
-  h += '<div class="L-sgl">' + esc(V('Privacy', 'الخصوصية')) + '</div><div class="L-sgroup">' + sw('eye', '#DDF6D4', V('Hide my weight numbers', 'إخفاء أرقام وزني'), 'LhideNums', st.hideNums) + '<div class="L-srow"><span class="L-sico" style="background:#DDF6D4">' + lsvg('lock', 20) + '</span><b class="flex1">' + esc(V('Photos stay on this phone', 'الصور تبقى على هذا الهاتف')) + '</b><span class="L-sval">' + esc(V('Always', 'دائماً')) + '</span></div></div>';
+  h += '<div class="L-sgl">' + esc(V('Privacy', 'الخصوصية')) + '</div><div class="L-sgroup">' + sw('eye', '#DDF6D4', V('Hide my weight and photos', 'إخفاء وزني وصوري'), 'LhideNums', st.hideNums) + '<div class="L-srow"><span class="L-sico" style="background:#DDF6D4">' + lsvg('lock', 20) + '</span><b class="flex1">' + esc(V('Photos stay on this phone', 'الصور تبقى على هذا الهاتف')) + '</b><span class="L-sval">' + esc(V('Always', 'دائماً')) + '</span></div></div>';
   h += '<div class="L-sgl">' + esc(V('App', 'التطبيق')) + '</div><div class="L-sgroup"><div class="L-srow"><span class="L-sico" style="background:#FFE0D1">' + lsvg('globe', 20) + '</span><b class="flex1">' + esc(V('App language', 'لغة التطبيق')) + '</b>' + langSwitch() + '</div>' + row('data', '#EEF3D6', V('My data', 'بياناتي'), V('Backup, start over', 'نسخة احتياطية، البدء من جديد'), 'LsetOpen', 'data') + '</div>';
   const pv = _lSet().match(/<div class="card v3prevtools"[\s\S]*?<\/div><\/div>/);
   if (pv) h += pv[0].replace('class="card v3prevtools" style="margin-top:10px"', 'class="L-card v3prevtools" style="margin-top:18px"');

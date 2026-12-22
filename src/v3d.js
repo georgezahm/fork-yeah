@@ -78,12 +78,14 @@ checkBadges = function () { };
 const GAME_DAYS = 30;
 const gameDay = () => Math.min(GAME_DAYS, v3Day());
 const gameOpen = () => v3Day() <= GAME_DAYS;
+const gameProg = () => { try { return JSON.parse(localStorage.getItem('sp-prog') || 'null') || {}; } catch (e) { return {}; } };
+const gamePlayedToday = () => { const P = gameProg(); return !!(P.best && P.best[gameDay()] != null) || ui.gameDone === today(); };
 const gameUnlocked = () => { const m = dayModel(today()); return m.meals.some(x => x.done) || ((S.logs[today()] || {}).moves || []).length > 0; };
 function gameCard() {
   if (!gameOpen()) return '';
   const d = gameDay(), on = gameUnlocked();
   return '<button class="L-card G-card' + (on ? ' on' : '') + '" data-act="' + (on ? 'gamePlay' : 'gameWhy') + '"><span class="G-art" aria-hidden="true">' + S3.still(64, { full: true }) + '<i class="G-fruit"></i></span><span class="flex1"><b class="block">Slice Party <span class="G-ar" lang="ar">حفلة التقطيع</span></b><span class="L-sub block">' +
-    esc(on ? V('Day ' + d + ' of 30 is open. Swipe fruit to the beat.', 'اليوم ' + d + ' من 30 مفتوح. قطّع الفواكه على الإيقاع.') : V('Log a meal or a move to open today\'s party.', 'سجّل وجبة أو حركة لتفتح حفلة اليوم.')) + '</span></span><span class="G-btn">' + (on ? esc(V('Play', 'العب')) : lsvg('lock', 18)) + '</span></button>';
+    esc(on && gamePlayedToday() ? V('Day ' + d + ' played. Tap to play again.', 'لعبت اليوم ' + d + '. اضغط لتلعب مجدداً.') : on ? V('Day ' + d + ' of 30 is open. Swipe fruit to the beat.', 'اليوم ' + d + ' من 30 مفتوح. قطّع الفواكه على الإيقاع.') : V('Log a meal or a move to open today\'s party.', 'سجّل وجبة أو حركة لتفتح حفلة اليوم.')) + '</span></span><span class="G-btn">' + (on ? esc(V('Play', 'العب')) : lsvg('lock', 18)) + '</span></button>';
 }
 function gamePlay() {
   const d = gameDay(), snd = sfxOn() ? 1 : 0;
@@ -92,7 +94,7 @@ function gamePlay() {
   document.body.appendChild(bg); document.body.style.overflow = 'hidden';
   const f = bg.querySelector('iframe'); f.addEventListener('load', () => { try { f.contentWindow.focus(); } catch (e) { } });
 }
-window.addEventListener('message', e => { if (e.data && e.data.shawki === 'sp-close') { const o = $('.G-ov'); if (o) o.remove(); document.body.style.overflow = ''; render(); } });
+window.addEventListener('message', e => { if (e.data && e.data.shawki === 'sp-close') { ui.gameDone = today(); const o = $('.G-ov'); if (o) o.remove(); document.body.style.overflow = ''; render(); } });
 
 const _d3Today = renderToday;
 renderToday = function () {
@@ -103,19 +105,56 @@ renderToday = function () {
   h = h.replace(/<button class="L-banner"[\s\S]*?<\/span><\/span><\/button>/, '<div class="L-hero3">' + s3Stage('hero') + '<div class="L-herotxt"><span class="L-bubble"><span>' + esc(tip) + '</span>' + kc + '</span><button class="L-btn sec sm L-dressbtn" data-act="buddy">' + esc(V('Dress up', 'لبّسني')) + '</button></div></div>');
   h = h.replace(/<button class="L-card L-rowcard" data-act="buddy">[\s\S]*?<\/button>/, '');
   h = h.replace(/ ?<span class="L-plus1[^"]*">[\s\S]*?<\/span>/g, '');
+  const ready = gameOpen() && gameUnlocked() && !gamePlayedToday() && ui.gameLater !== today();
+  if (ready) {
+    const d = gameDay();
+    h = h.replace(/<div class="L-hero3">[\s\S]*?L-dressbtn[^>]*>[^<]*<\/button><\/div><\/div>/, '<div class="L-hero3 G-hero" role="region" aria-label="Slice Party">' + s3Stage('hero') + '<div class="L-herotxt"><span class="G-pill">' + esc(V('Unlocked!', 'مفتوحة!')) + '</span><b class="G-htitle">' + esc(V('Slice Party is ready', 'حفلة التقطيع جاهزة')) + '</b><span class="G-hsub">' + esc(V('Day ' + d + ' of 30. Swipe fruit to the beat.', 'اليوم ' + d + ' من 30. قطّع الفواكه على الإيقاع.')) + '</span><button class="L-btn pri G-hplay" data-act="gamePlay">' + esc(V('Play', 'العب')) + '</button><button class="L-link G-later" data-act="gameLater">' + esc(V('Later', 'لاحقاً')) + '</button></div></div>');
+  }
   const mv = h.indexOf('<button class="L-card L-rowcard" data-act="tab" data-v="move">');
-  const gc = gameCard();
+  const gc = ready ? '' : gameCard();
   if (gc) h = mv >= 0 ? h.slice(0, mv) + gc + h.slice(mv) : h.replace(/<\/div>$/, gc + '</div>');
   return h;
 };
+/* Progress: more pictures of the data (George, 22 Dec): this week in four small charts, plus a 4-week calendar */
+function pgBars(vals, max, color, days, goal) {
+  const W = 280, H = 96, bw = 26, gap = (W - bw * 7) / 6, top = 8, base = H - 18, m = Math.max(max, goal || 0, 1);
+  let g = '';
+  if (goal) { const y = base - (base - top) * goal / m; g += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#0F3B33" stroke-opacity=".35" stroke-dasharray="4 4"/>'; }
+  vals.forEach((v, i) => { const x = i * (bw + gap), hgt = v == null ? 0 : Math.max(v > 0 ? 4 : 0, (base - top) * Math.min(v, m) / m);
+    g += '<rect x="' + x + '" y="' + (base - (base - top)) + '" width="' + bw + '" height="' + (base - top) + '" rx="8" fill="#0F3B33" fill-opacity=".06"/>';
+    if (hgt) g += '<rect x="' + x + '" y="' + (base - hgt) + '" width="' + bw + '" height="' + hgt + '" rx="8" fill="' + color + '"/>';
+    g += '<text x="' + (x + bw / 2) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + (i === 6 ? '#F24E12' : '#46685F') + '">' + esc(days[i]) + '</text>'; });
+  return '<svg class="PG-svg" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + g + '</svg>';
+}
+function pgCharts() {
+  const t0 = today(), start = S.settings.start || t0, ds = [];
+  for (let i = 6; i >= 0; i--) ds.push(addDays(t0, -i));
+  const days = ds.map(x => pISO(x).toLocaleDateString(LOC(), { weekday: 'narrow' }));
+  const live = x => x >= start && x <= t0;
+  const meals = ds.map(x => live(x) ? dayModel(x).meals.filter(m => m.done).length : null), mealsMax = Math.max(1, ...ds.map(x => dayModel(x).meals.length));
+  const kcal = ds.map(x => live(x) ? dayModel(x).eaten : null), tgt = target();
+  const mv = ds.map(x => live(x) ? movedMin(S.logs[x]) : null), wt = ds.map(x => live(x) ? ((S.logs[x] || {}).water || 0) : null), gg = glassesGoal();
+  const sum = a => a.reduce((n, v) => n + (v || 0), 0);
+  const card = (ttl, big, sub, svg) => '<div class="PG-c"><div class="L-row2"><b>' + esc(ttl) + '</b><span class="PG-big">' + esc(big) + '</span></div>' + svg + (sub ? '<span class="L-sub block">' + esc(sub) + '</span>' : '') + '</div>';
+  let h = '<div class="L-card PG"><b class="L-ttl block">' + esc(V('Your week', 'أسبوعك')) + '</b>';
+  h += card(V('Meals logged', 'وجبات مسجّلة'), fmt(sum(meals)), '', pgBars(meals, mealsMax, '#F24E12', days));
+  h += card(V('Calories', 'السعرات'), '', V('Dashed line: your daily target', 'الخط المتقطع: هدفك اليومي'), pgBars(kcal, tgt * 1.2, '#FFB547', days, tgt));
+  h += card(V('Move', 'الحركة'), V(fmt(sum(mv)) + ' min', fmt(sum(mv)) + ' د'), '', pgBars(mv, 30, '#3DBE3D', days, 20));
+  h += card(V('Water', 'الماء'), V(fmt(sum(wt)) + ' glasses', fmt(sum(wt)) + ' كوب'), '', pgBars(wt, gg, '#1E9BF0', days, gg));
+  // 4 weeks: one dot per day, fuller when more of the day's meals were logged
+  const cells = []; for (let i = 27; i >= 0; i--) { const x = addDays(t0, -i); let lv = -1; if (live(x)) { const m = dayModel(x), n = m.meals.length || 1; lv = m.meals.filter(z => z.done).length / n + (movedMin(S.logs[x]) > 0 ? .25 : 0); } cells.push(lv); }
+  const col = v => v < 0 ? '#F3F6E4' : v === 0 ? '#E2EBC2' : v < .5 ? '#FFD9A8' : v < 1 ? '#FFB547' : '#F24E12';
+  h += '<div class="PG-c"><div class="L-row2"><b>' + esc(V('Last 4 weeks', 'آخر 4 أسابيع')) + '</b><span class="L-sub">' + esc(V('Darker = more logged', 'أغمق = تسجيل أكثر')) + '</span></div><div class="PG-cal">' + cells.map((v, i) => '<i style="background:' + col(v) + '"' + (i === 27 ? ' class="now"' : '') + '></i>').join('') + '</div></div>';
+  return h + '</div>';
+}
 const _d3Prog = renderProgress;
 renderProgress = function () {
   let h = _d3Prog();
-  const d = gameDay(), P = (() => { try { return JSON.parse(localStorage.getItem('sp-progress') || 'null') || {}; } catch (e) { return {}; } })();
+  const d = gameDay(), P = (() => { try { return JSON.parse(localStorage.getItem('sp-prog') || 'null') || {}; } catch (e) { return {}; } })();
   const played = Object.keys(P.best || {}).length;
   const card = '<div class="L-card L-me"><div class="L-mestill">' + S3.still(120, { full: true, label: buddyName() }) + '</div><div class="flex1"><b class="block L-buddyl">' + esc(buddyName()) + '</b><span class="L-sub block">' + esc(V('Grows with habits, never weight.', 'يكبر مع العادات، وليس مع الوزن.')) + '</span>' +
     (gameOpen() ? '<span class="L-sub block">' + esc(V('Slice Party: ' + played + ' of 30 days played', 'حفلة التقطيع: ' + played + ' من 30 يوماً')) + '</span>' : '') + '<button class="L-btn sec sm" data-act="buddy" style="margin-top:8px">' + esc(V('Dress up', 'لبّسني')) + '</button></div></div>';
-  h = h.replace(/<button class="L-card L-budcard"[\s\S]*?<\/span><\/span><\/button>/, card);
+  h = h.replace(/<button class="L-card L-budcard"[\s\S]*?<\/span><\/span><\/button>/, card + pgCharts());
   h = h.replace(/<div class="h3 sec-title">[^<]*<\/div><div class="badges">[\s\S]*?<\/div><\/div>/, '');
   h = h.replace(/<span class="L-chip yel">\s*<svg class="L-star"[\s\S]*?<\/span>/g, '');
   return h;
@@ -165,25 +204,42 @@ mvTick = function () {
     mvPaint();
   }
 };
-mvStart = (function (f) { return function (id) { S3.warm(); S3_RIGMODE = 'flat'; try { f(id); } finally { S3_RIGMODE = ''; } const sv = document.querySelector('.L-play .L-stagewrap'); if (sv) { const rig = sv.querySelector('svg[data-rig]'); const st = document.createElement('div'); st.innerHTML = s3Stage('move', ' data-mv="march" data-run="1"'); const stage = st.firstChild; if (rig) { rig.classList.add('S3rig'); rig.hidden = true; stage.appendChild(rig); } sv.insertBefore(stage, sv.firstChild); } mvShow(); }; })(mvStart);
+mvStart = (function (f) { return function (id) { S3.warm(); S3_RIGMODE = 'flat'; try { f(id); } finally { S3_RIGMODE = ''; } const sv = document.querySelector('.L-play .L-stagewrap'); if (sv) { const rig = sv.querySelector('svg[data-rig]'); const st = document.createElement('div'); st.innerHTML = s3Stage('move', ' data-mv="march" data-run="1"'); const stage = st.firstChild; if (rig) { rig.classList.add('S3rig'); rig.hidden = true; stage.appendChild(rig); } sv.insertBefore(stage, sv.firstChild); setTimeout(() => { if (stage.isConnected && !stage.classList.contains('live')) { const r = stage.querySelector('.S3rig'); if (r) { r.hidden = false; stage.classList.add('flat'); } } }, 4000); } mvShow(); }; })(mvStart);
 mvShow = (function (f) { return function () { f(); if (!MVP) return; const x = MVP.w.steps[MVP.i], nx = MVP.w.steps.slice(MVP.i + 1).find(s => !s.rest); const show = x.mv || (nx && nx.mv) || ''; const stg = document.querySelector('.L-play .S3stage'); if (stg) { stg.dataset.mv = show; stg.dataset.run = (MVP.run && !x.rest) ? '1' : '0'; const rig = stg.querySelector('.S3rig'); if (rig && !rig.hidden) rig.dataset.paused = (MVP.run && !x.rest) ? '0' : '1'; } S3.attach(); }; })(mvShow);
 
-/* ---------- 5. groceries: one clear "shop for" picker ---------- */
+/* ---------- 5. groceries: "shop for" is a simple 1 to 7 days choice (George, 22 Dec) ---------- */
 const _d3Gro = renderGroceries;
 renderGroceries = function () {
+  if ((Number(S.settings.groDays) || 0) > 7) { S.settings.groDays = 7; save('settings'); }
   let h = _d3Gro();
-  const { rg } = groItems(), n = rg.n, first = rg.dates[0], last = rg.dates[rg.dates.length - 1];
-  const d0 = pISO(first), df = (x, o) => pISO(x).toLocaleDateString(LOC(), o);
-  const strip = []; for (let i = 0; i < 14; i++) { const ds = addDays(first, i); strip.push('<button class="Q-day' + (i < n ? ' in' : '') + (i === n - 1 ? ' end' : '') + '" data-act="groDays" data-v="' + (i + 1) + '" aria-label="' + esc(V('Shop until ', 'تسوّق حتى ') + df(ds, { weekday: 'long', day: 'numeric', month: 'long' })) + '" aria-pressed="' + (i < n) + '"><span>' + esc(df(ds, { weekday: 'narrow' })) + '</span><b>' + esc(df(ds, { day: 'numeric' })) + '</b></button>'); }
-  const range = n === 1 ? df(first, { weekday: 'short', day: 'numeric', month: 'short' }) : df(first, { weekday: 'short', day: 'numeric' }) + V(' to ', ' إلى ') + df(last, { weekday: 'short', day: 'numeric', month: 'short' });
-  const quick = [[3, V('3 days', '3 أيام')], [7, V('1 week', 'أسبوع')], [14, V('2 weeks', 'أسبوعان')]];
-  const picker = '<div class="L-card Q-shop"><div class="Q-top"><button class="Q-step" data-act="groDays" data-v="' + Math.max(1, n - 1) + '" aria-label="' + esc(V('One day less', 'يوم أقل')) + '"' + (n <= 1 ? ' disabled' : '') + '>−</button><div class="Q-mid"><span class="L-sub">' + esc(V('Shop for', 'تسوّق لـ')) + '</span><b class="Q-big">' + esc(n === 14 ? V('2 weeks', 'أسبوعين') : n === 7 ? V('1 week', 'أسبوع') : V(n + (n === 1 ? ' day' : ' days'), n + (n === 1 ? ' يوم' : n === 2 ? ' يومين' : ' أيام'))) + '</b><span class="L-sub">' + esc(range) + '</span></div><button class="Q-step" data-act="groDays" data-v="' + Math.min(14, n + 1) + '" aria-label="' + esc(V('One day more', 'يوم أكثر')) + '"' + (n >= 14 ? ' disabled' : '') + '>+</button></div>' +
-    '<div class="Q-strip" role="group" aria-label="' + esc(V('Days to shop for', 'أيام التسوّق')) + '">' + strip.join('') + '</div>' +
-    '<div class="Q-quick">' + quick.map(([k, l]) => '<button class="L-chip' + (n === k ? ' on' : '') + '" data-act="groDays" data-v="' + k + '" aria-pressed="' + (n === k) + '">' + esc(l) + '</button>').join('') + '</div></div>';
+  const { rg } = groItems(), n = Math.min(7, rg.n), first = rg.dates[0], last = rg.dates[rg.dates.length - 1];
+  const df = (x, o) => pISO(x).toLocaleDateString(LOC(), o);
+  const range = n === 1 ? df(first, { weekday: 'long', day: 'numeric', month: 'short' }) : df(first, { weekday: 'short', day: 'numeric' }) + V(' to ', ' إلى ') + df(last, { weekday: 'short', day: 'numeric', month: 'short' });
+  const btns = [1, 2, 3, 4, 5, 6, 7].map(k => '<button class="Q-n' + (n === k ? ' on' : '') + '" data-act="groDays" data-v="' + k + '" aria-pressed="' + (n === k) + '" aria-label="' + esc(V(k + (k === 1 ? ' day' : ' days'), k + (k === 1 ? ' يوم' : ' أيام'))) + '">' + k + '</button>').join('');
+  const picker = '<div class="L-card Q-shop"><b class="block Q-ask">' + esc(V('Shop for how many days?', 'تسوّق لكم يوم؟')) + '</b><div class="Q-nums" role="group">' + btns + '</div><span class="L-sub block Q-range">' + esc(range) + '</span></div>';
+  // pantry staples you can change: add your own, remove any, edit mode shows the remove buttons
+  h = h.replace(/<div class="L-card fx-pantry">[\s\S]*?<\/div><\/div>/, pxCard());
   h = h.replace(/<div class="L-sub b" style="margin:2px 0 6px">[^<]*<\/div><div class="L-tabs fx-days"[\s\S]*?<\/div>/, picker);
-  void d0;
   return h;
 };
+
+function pxState() { const p = S.settings.pantry = S.settings.pantry || {}; p.hide = p.hide || []; p.add = p.add || []; return p; }
+function pxCard() {
+  const p = pxState(), { g, staples } = groItems(), own = (g.extra || []).map(e => String(e.name).toLowerCase()), ed = !!ui.pxEdit;
+  const items = [];
+  staples.forEach(e => items.push({ k: 's:' + e.id, name: nm(e), act: 'groLow', attr: ' data-id="' + esc(e.id) + '"', on: false }));
+  FX_PANTRY.filter(([id, en]) => !staples.some(e => (e.en || '').toLowerCase().indexOf(en.toLowerCase().split(' ').pop()) >= 0)).forEach(([id, en, ar]) => items.push({ k: 'd:' + id, name: V(en, ar), act: 'fxPantry', attr: ' data-v="' + id + '"', on: own.includes(en.toLowerCase()) || own.includes(ar) }));
+  p.add.forEach(c => items.push({ k: 'c:' + c.id, name: c.name, act: 'pxUse', attr: ' data-v="' + esc(c.id) + '"', on: own.includes(String(c.name).toLowerCase()) }));
+  const shown = items.filter(x => !p.hide.includes(x.k)), hid = items.filter(x => p.hide.includes(x.k) && x.k[0] !== 'c');
+  const chip = x => ed
+    ? '<button class="L-chip px-x" data-act="pxHide" data-v="' + esc(x.k) + '" aria-label="' + esc(V('Remove ' + x.name, 'احذف ' + x.name)) + '">' + esc(x.name) + '<b aria-hidden="true">×</b></button>'
+    : '<button class="L-chip' + (x.on ? ' on' : '') + '" data-act="' + x.act + '"' + x.attr + ' aria-pressed="' + x.on + '">' + lsvg(x.on ? 'check' : 'plus', 14) + esc(x.name) + '</button>';
+  return '<div class="L-card fx-pantry"><div class="L-row2"><b class="L-ttl">' + esc(V('Pantry staples', 'أساسيات المطبخ')) + '</b><button class="L-link" data-act="pxEdit" aria-pressed="' + ed + '">' + esc(ed ? V('Done', 'تم') : V('Edit', 'تعديل')) + '</button></div>' +
+    '<span class="L-sub block">' + esc(ed ? V('Remove what you never keep, or add your own.', 'احذف ما لا تحتفظ به، أو أضف ما تريد.') : V('Things you already have at home, so they are not on the list. Running low on one? Tap it and it joins your list.', 'أشياء موجودة عندك في البيت، لذلك ليست في القائمة. قارب أحدها على النفاد؟ اضغط عليه ليُضاف إلى قائمتك.')) + '</span>' +
+    '<div class="L-chips">' + (shown.length ? shown.map(chip).join('') : '<span class="L-sub">' + esc(V('No staples yet.', 'لا أساسيات بعد.')) + '</span>') + '</div>' +
+    (ed ? '<div class="px-add"><input class="inp" id="pxNew" maxlength="40" placeholder="' + esc(V('Add a staple, like rice', 'أضف صنفاً، مثل الأرز')) + '" aria-label="' + esc(V('New staple', 'صنف جديد')) + '"><button class="L-btn sec sm" data-act="pxAdd">' + esc(V('Add', 'أضف')) + '</button></div>' +
+      (hid.length ? '<span class="L-sub block" style="margin-top:8px">' + esc(V('Removed, tap to bring back:', 'محذوفة، اضغط لإعادتها:')) + '</span><div class="L-chips">' + hid.map(x => '<button class="L-chip" data-act="pxShow" data-v="' + esc(x.k) + '">' + lsvg('plus', 14) + esc(x.name) + '</button>').join('') + '</div>' : '') : '') + '</div>';
+}
 
 /* ---------- 6. Lina's 3D food pictures (5 so far; the rest stay flat until she renders them) ---------- */
 const FOOD3D = [[/shakshuk|menemen/i, 'shakshuka'], [/lentil/i, 'salad_lentil'], [/\bdates?\b/i, 'dates'], [/apple/i, 'apple_nuts'], [/chicken.*salad|salad.*chicken/i, 'salad_chicken']];
@@ -212,6 +268,12 @@ document.addEventListener('click', e => {
       if (s.hair && s.hat && S3.COVER.includes(s.hat)) s.hair = null;
       dressSet(s); S3.cheer(); break; }
     case 'gamePlay': gamePlay(); break;
+    case 'gameLater': ui.gameLater = today(); render(); break;
+    case 'pxEdit': ui.pxEdit = !ui.pxEdit; render(); break;
+    case 'pxHide': { const p = pxState(); if (v.startsWith('c:')) p.add = p.add.filter(c => 'c:' + c.id !== v); else if (!p.hide.includes(v)) p.hide.push(v); save('settings'); render(); break; }
+    case 'pxShow': { const p = pxState(); p.hide = p.hide.filter(k => k !== v); save('settings'); render(); break; }
+    case 'pxAdd': { const el = $('#pxNew'), name = el ? el.value.trim() : ''; if (!name) { if (el) el.focus(); break; } const p = pxState(); if (!p.add.some(c => c.name.toLowerCase() === name.toLowerCase())) p.add.push({ id: Date.now().toString(36), name }); save('settings'); render(); setTimeout(() => { const n = $('#pxNew'); if (n) n.focus(); }, 30); break; }
+    case 'pxUse': { const p = pxState(), c = p.add.find(x => x.id === v); if (!c) break; const { g } = groState(); g.extra = g.extra || []; const i = g.extra.findIndex(x => String(x.name).toLowerCase() === c.name.toLowerCase()); if (i >= 0) g.extra.splice(i, 1); else { g.extra.push({ id: 'x' + Date.now().toString(36), name: c.name }); toast(V(c.name + ' added to your list', 'أُضيف ' + c.name + ' إلى قائمتك')); } save('gro'); render(); break; }
     case 'gameWhy': toast(V('Slice Party opens after your first meal or move today.', 'تفتح حفلة التقطيع بعد أول وجبة أو حركة اليوم.')); break;
     case 'd3Sound': store.set('mvSound', !sfxOn()); if (MVP) { MVP.sound = sfxOn(); mvSoundBtn(); } render(); break;
   }
@@ -227,7 +289,7 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'budNa
     '.S3stage{position:relative;overflow:hidden;touch-action:pan-y}.S3stage canvas.S3gl{position:absolute;inset:0;width:100%;height:100%;display:block}',
     '.S3stage .S3ph{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;animation:s3breathe 3.2s ease-in-out infinite;transform-origin:50% 96%}',
     '.S3stage .S3ph .S3still{height:96%!important;width:auto!important;aspect-ratio:320/686}.S3stage .S3ph .S3still img{}',
-    '.S3stage.live .S3ph,.S3stage .S3fb~.S3ph{display:none}.S3stage .S3fb{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;animation:s3breathe 3.2s ease-in-out infinite;transform-origin:50% 96%}',
+    '.S3stage.flat .S3ph,.S3stage.flat canvas{display:none}.S3stage.live .S3ph,.S3stage .S3fb~.S3ph{display:none}.S3stage .S3fb{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;animation:s3breathe 3.2s ease-in-out infinite;transform-origin:50% 96%}',
     '.S3stage .S3rig{position:absolute;inset:0;width:100%;height:100%}',
     '@keyframes s3breathe{50%{transform:scaleY(1.015) scaleX(.995)}}@media(prefers-reduced-motion:reduce){.S3stage .S3ph,.S3stage .S3fb{animation:none}}',
     '.L-hero3{display:flex;align-items:flex-end;gap:10px;background:#1E9BF0;border-radius:18px;margin:8px 0 4px;padding:8px 12px 0;overflow:hidden;min-height:190px}',
@@ -253,6 +315,11 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'budNa
     '.S3ico{background:#FFF4B8!important;overflow:hidden;display:grid;place-items:center}.S3ico.big{width:56px;height:56px;border-radius:16px;flex:none}',
     '.L-donestage{height:220px;margin:-6px auto 4px;max-width:260px}.L-donestage .S3stage{height:100%}',
     '.L-play .L-stagewrap .S3stage{position:absolute;inset:0}.L-play .L-stagewrap{position:relative;min-height:240px}',
+    '.Q-ask{font-size:16px;margin-bottom:10px}.Q-nums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.Q-n{min-height:48px;border-radius:14px;border:2px solid #E2EBC2;background:#fff;font:900 20px Nunito,system-ui,sans-serif;color:#0F3B33}.Q-n.on{background:#F24E12;border-color:#F24E12;color:#fff}.Q-range{margin-top:10px;text-align:center}',
+    '.px-x b{margin-inline-start:6px;font-size:16px;color:#C23C08}.px-add{display:flex;gap:8px;margin-top:10px}.px-add .inp{flex:1}',
+    '.G-hero{background:linear-gradient(160deg,#FFD21F,#FF8A3D)!important;animation:gpop .5s cubic-bezier(.2,1.6,.4,1)}.G-pill{align-self:flex-start;background:#0F3B33;color:#FFD21F;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:900}.G-htitle{font-size:20px;line-height:1.15;color:#0F3B33}.G-hsub{font-size:13px;font-weight:700;color:#0F3B33}.G-hplay{min-height:48px;font-size:18px}.G-later{align-self:center;color:#0F3B33}@keyframes gpop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.G-hero{animation:none}}',
+    '.L-eye{flex:none;width:44px;height:44px;border-radius:14px;border:2px solid #E2EBC2;background:#fff;color:#0F3B33;display:grid;place-items:center}.L-eye[aria-pressed=true]{background:#0F3B33;color:#FFD21F;border-color:#0F3B33}',
+    '.PG .PG-c{margin-top:12px;padding-top:10px;border-top:1px solid #EEF3D6}.PG .PG-c:first-of-type{border-top:0}.PG-big{font-weight:900;color:#0F3B33}.PG-svg{display:block;width:100%;height:auto;margin-top:6px}.PG-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}.PG-cal i{aspect-ratio:1;border-radius:8px}.PG-cal i.now{outline:2px solid #0F3B33;outline-offset:1px}',
     '.Q-shop{padding:14px}.Q-top{display:flex;align-items:center;gap:10px}.Q-mid{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}',
     '.Q-big{font-size:28px;line-height:1.1;font-weight:900;color:#F24E12}.Q-step{flex:none;width:52px;height:52px;border-radius:16px;border:2px solid #E2EBC2;background:#fff;font-size:28px;font-weight:900;color:#0F3B33;line-height:1}.Q-step:disabled{opacity:.35}',
     '.Q-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 10px}.Q-day{min-height:50px;border-radius:12px;border:2px solid #EEF3D6;background:#FBFDEE;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0;font-weight:800;color:#46685F}',
@@ -263,3 +330,82 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'budNa
   document.head.appendChild(st);
 })();
 S3.boot();
+
+/* ---------- 9. Tarek's workout library: 8 workouts of about 20 min (Move Doc, section 11) ---------- */
+[
+  ['sidelunge', 'Side lunge', 'الطعن الجانبي', 'Big step to the side, bend that knee, push back to the middle', 'خطوة كبيرة إلى الجانب، اثنِ تلك الركبة، ثم ادفع للعودة إلى الوسط', 'Short step, small bend', 'خطوة قصيرة وانحناء خفيف'],
+  ['goodmorning', 'Good morning', 'انحناء الورك', 'Hands on hips, soft knees, push hips back with a flat back, stand tall', 'اليدان على الورك والركبتان لينتان، ادفع وركك للخلف والظهر مستقيم، ثم قف منتصباً', 'Smaller bend', 'انحناء أصغر'],
+  ['kneeelbow', 'Standing knee-to-elbow', 'الركبة إلى المرفق وقوفاً', 'Hands behind head, lift one knee to the opposite elbow, switch', 'اليدان خلف الرأس، ارفع ركبة نحو المرفق المعاكس ثم بدّل', 'Smaller lift, one hand on wall', 'رفع أصغر ويد على الحائط'],
+  ['shoulders', 'Shoulder rolls', 'تدوير الكتفين', 'Stand tall, roll shoulders up, back and down', 'قف منتصباً، دوّر كتفيك للأعلى ثم للخلف ثم للأسفل', 'Smaller rolls', 'دوائر أصغر'],
+  ['updown', 'Plank up-down', 'البلانك صعوداً ونزولاً', 'From forearm plank, push up to hands one arm at a time, then back down', 'من البلانك على الساعدين، ارتفع إلى كفيك ذراعاً بعد ذراع، ثم انزل', 'On knees', 'على الركبتين'],
+  ['snowangel', 'Reverse snow angel', 'ملاك الثلج العكسي', 'Lie face down, lift arms just off the floor, sweep them from hips to overhead and back', 'استلقِ على بطنك، ارفع ذراعيك قليلاً عن الأرض وحرّكهما من الورك إلى فوق الرأس ثم أعدهما', 'Smaller sweep', 'حركة أصغر'],
+  ['catcow', 'Cat-cow', 'القطة والبقرة', 'On hands and knees, round the back up, then let the belly drop, slowly', 'على اليدين والركبتين، قوّس ظهرك للأعلى ثم أنزل بطنك ببطء', 'Smaller movement', 'حركة أصغر'],
+  ['hipflex', 'Kneeling hip flexor stretch', 'تمدد مقدمة الورك', 'Kneel on one knee, other foot forward, gently shift hips forward', 'اركع على ركبة واحدة والقدم الأخرى للأمام، وادفع وركك للأمام بلطف', 'Folded towel under knee', 'منشفة مطوية تحت الركبة'],
+  ['sideleg', 'Side leg raise', 'رفع الساق جانبياً', 'Lie on side, lift top leg', 'استلقِ على جنبك وارفع الساق العليا', 'Bend bottom knee, smaller lift', 'اثنِ الركبة السفلى وارفع أقل'],
+  ['wallsit', 'Wall sit', 'الجلوس على الحائط', 'Back on wall, knees bent, hold', 'ظهرك على الحائط والركبتان مثنيتان، واثبت', 'Higher position', 'وضعية أعلى'],
+  ['pike', 'Pike push-up', 'ضغط البايك', 'Hips high like a tent, bend elbows, head toward floor', 'ارفع وركك كالخيمة، اثنِ مرفقيك والرأس نحو الأرض', 'Just hold the tent shape', 'اثبت بشكل الخيمة فقط'],
+  ['crunch', 'Crunch', 'تمرين البطن (كرنش)', 'On back, lift shoulders off floor', 'على ظهرك، ارفع كتفيك عن الأرض', 'Hands slide up thighs', 'مرّر يديك على فخذيك'],
+  ['skater', 'Skaters', 'قفزة المتزلج', 'Hop side to side, land on one leg', 'اقفز من جانب لآخر وانزل على ساق واحدة', 'Step side to side', 'خطوة من جانب لآخر'],
+  ['stepskate', 'Step skaters', 'المتزلج بالخطوات', 'Step wide to the side, swing arms, switch', 'خطوة واسعة إلى الجانب مع أرجحة الذراعين، ثم بدّل', 'Smaller steps', 'خطوات أصغر'],
+  ['burpee', 'Burpee', 'البيربي', 'Squat, hands down, jump back to plank, jump up', 'انزل قرفصاء، اليدان على الأرض، اقفز للبلانك ثم اقفز للأعلى', 'Step back, no jump, no push-up', 'خطوة للخلف بدون قفز أو ضغط'],
+  ['stepburpee', 'Step-back burpee', 'البيربي بالخطوات', 'Squat, hands down, step back to plank, step in, stand up', 'انزل قرفصاء، اليدان على الأرض، خطوة للبلانك ثم عد وقف', 'Hands on a wall or chair', 'اليدان على حائط أو كرسي']
+].forEach(r => {
+  TM[r[0]] = r;
+  I18N.en['tm_' + r[0]] = r[1]; I18N.ar['tm_' + r[0]] = r[2];
+  I18N.en['tm_' + r[0] + 'How'] = r[3] + '.'; I18N.ar['tm_' + r[0] + 'How'] = r[4] + '.';
+  I18N.en['tm_' + r[0] + 'Easy'] = r[5]; I18N.ar['tm_' + r[0] + 'Easy'] = r[6];
+});
+Object.assign(QUIET_SWAP, { skater: 'stepskate', burpee: 'stepburpee' });
+v3BuildMoves = function () {
+  const q = !!S.settings.quiet, sw = k => (q && QUIET_SWAP[k]) || k;
+  const T = (k, s) => ST(k, s);
+  const WA = [T('march', 40), T('arms', 30), T('twist', 30), T('hips', 30), T('legsw', 50)];
+  const CA = [T('child', 40), T('cobra', 30), T('ham', 60), T('spinal', 50)];
+  const CB = [T('march', 40), T('shoulders', 30), T('quad', 60), T('goodmorning', 50)];
+  const C = (work, rest, list) => CIRC(2, work, rest, list.map(sw));
+  const easyRound = [].concat(...['march', 'squat', 'wallpush', 'bridge', 'stepjack', 'birddog', 'crunch', 'calf'].map(m => [T(m, 30), MV_REST(20)]));
+  const stretch = [].concat(...[['shoulders', 30], ['goodmorning', 60], ['sidelunge', 60], ['quad', 60], ['inch', 60], ['catcow', 60], ['birddog', 60], ['hipflex', 120], ['bridge', 60], ['deadbug', 60]].map(([m, s]) => [T(m, s), MV_REST(10)]));
+  const W = [
+    { id: 'easystart', lv: 'easy', color: '#3DBE3D', steps: WA.concat(easyRound, [T('march', 40)], easyRound, CA) },
+    { id: 'unwind', lv: 'easy', color: '#1E9BF0', steps: WA.concat(stretch, CA) },
+    { id: 'headtoe', lv: 'medium', color: '#FFD21F', steps: WA.concat(C(40, 20, ['squat', 'push', 'lunge', 'jacks', 'taps', 'bridge', 'climb']), CA) },
+    { id: 'armscore', lv: 'medium', color: '#9B5DE5', steps: WA.concat(C(40, 20, ['push', 'snowangel', 'updown', 'bicycle', 'pike', 'deadbug', 'plank']), CA) },
+    { id: 'quietapt', lv: 'medium', color: '#1E9BF0', steps: WA.concat(C(40, 20, ['hkmarch', 'squat', 'lunge', 'box', 'bridge', 'taps', 'stepskate']), CA) },
+    { id: 'standing', lv: 'medium', color: '#F28C28', steps: WA.concat(C(40, 20, ['squat', 'wallpush', 'lunge', 'kneeelbow', 'sidelunge', 'box', 'goodmorning']), CB) },
+    { id: 'legs', lv: 'harder', color: '#F24E12', steps: WA.concat(C(45, 15, ['squat', 'lunge', 'sidelunge', 'bridge1', 'sideleg', 'calf', 'wallsit']), CA) },
+    { id: 'jumpparty', lv: 'harder', color: '#C23C08', steps: WA.concat(C(45, 15, ['jacks', 'squat', 'skater', 'hknees', 'burpee', 'climb', 'box']), CA) },
+    { id: 'walk', lv: 'easy', where: 'out', kit: 'mvKitShoes', color: '#3DBE3D', steps: [{ n: 'mvEasyWalk', s: 180, how: 'mvEasyWalkHow' }, { n: 'mvBrisk', s: 840, how: 'mvBriskHow', easy: 'mvBriskEasy' }, { n: 'mvCool', s: 180, how: 'mvCoolHow' }] }
+  ];
+  MOVES.length = 0; W.forEach(w => { if (!w.where) w.where = 'home'; if (!w.kit) w.kit = 'mvKitNone'; MOVES.push(w); });
+};
+Object.assign(I18N.en, {
+  mv_easystart: 'Easy Start', mvd_easystart: 'For day one or a comeback. Every move is the easy version.',
+  mv_unwind: 'Stretch and Unwind', mvd_unwind: 'Slow and calm, standing first, then the floor. Good for stiff mornings.',
+  mv_headtoe: 'Head to Toe', mvd_headtoe: 'A bit of everything: legs, arms, belly and one quick burst.',
+  mv_armscore: 'Arms and Core', mvd_armscore: 'Pushing, back and belly moves, all on the floor, all quiet.',
+  mv_quietapt: 'Quiet Apartment', mvd_quietapt: 'Keeps your heart up with zero jumping. Kind to the neighbours.',
+  mv_standing: 'Standing Only', mvd_standing: 'You never lie down. Good in work clothes or a small room.',
+  mv_legs: 'Strong Legs', mvd_legs: 'Slow, strong leg work with no jumps.',
+  mv_jumpparty: 'Jump Party', mvd_jumpparty: 'The sweaty one. Quiet mode swaps every jump for a step.'
+});
+Object.assign(I18N.ar, {
+  mv_easystart: 'بداية سهلة', mvd_easystart: 'لليوم الأول أو للعودة. كل حركة بنسختها السهلة.',
+  mv_unwind: 'تمدد واسترخاء', mvd_unwind: 'هادئ وبطيء، وقوفاً أولاً ثم على الأرض. مناسب للصباح.',
+  mv_headtoe: 'من الرأس إلى القدم', mvd_headtoe: 'قليل من كل شيء: أرجل وذراعان وبطن ودفعة سريعة.',
+  mv_armscore: 'ذراعان وبطن', mvd_armscore: 'حركات للذراعين والظهر والبطن على الأرض، وكلها هادئة.',
+  mv_quietapt: 'تمرين الشقة الهادئ', mvd_quietapt: 'يرفع نبضك بدون أي قفز. لطيف مع الجيران.',
+  mv_standing: 'وقوف فقط', mvd_standing: 'لا تستلقي أبداً. مناسب بملابس العمل أو في غرفة صغيرة.',
+  mv_legs: 'أرجل قوية', mvd_legs: 'تمارين أرجل بطيئة وقوية بدون قفز.',
+  mv_jumpparty: 'حفلة القفز', mvd_jumpparty: 'التمرين المعرّق. الوضع الهادئ يبدّل كل قفزة بخطوة.'
+});
+MV_PLANS.length = 0;
+MV_PLANS.push(
+  { id: 'starter', en: 'Starter path', ar: 'مسار البداية', weeks: [['easystart', 'easystart', 'unwind'], ['easystart', 'standing', 'easystart', 'unwind'], ['headtoe', 'standing', 'headtoe', 'unwind'], ['headtoe', 'armscore', 'legs', 'unwind']], sub: ['4 weeks, from easy days to stronger ones', '٤ أسابيع، من أيام سهلة إلى أيام أقوى'] },
+  { id: 'quick', en: 'Easy going', ar: 'على مهلك', weeks: [['easystart', 'unwind', 'easystart']], sub: ['Easy workouts, 3 days a week', 'تمارين سهلة، ٣ أيام أسبوعياً'] },
+  { id: 'quiet', en: 'Quiet plan', ar: 'الخطة الهادئة', quiet: 1, weeks: [['quietapt', 'standing', 'quietapt']], sub: ['No jumps, kind to neighbours below', 'بدون قفز، لطيفة مع الجيران'] },
+  { id: 'power', en: 'Power plan', ar: 'خطة القوة', weeks: [['jumpparty', 'legs', 'jumpparty']], sub: ['Harder days with jumps', 'أيام أصعب مع قفز'] },
+  { id: 'strong', en: 'Strong at home', ar: 'قوي في البيت', weeks: [['headtoe', 'armscore', 'legs', 'unwind']], sub: ['Strength for your whole body', 'قوة لكل الجسم'] },
+  { id: 'core', en: 'Core and posture', ar: 'البطن والقوام', weeks: [['armscore', 'unwind', 'armscore'], ['armscore', 'unwind', 'standing', 'armscore']], sub: ['2 weeks for a stronger middle', 'أسبوعان لوسط أقوى'] },
+  { id: 'walking', en: 'Walk and move', ar: 'امشِ وتحرّك', weeks: [['walk', 'walk', 'unwind', 'walk']], sub: ['Brisk walks and a stretch', 'مشي سريع وتمدد'] }
+);
+v3BuildMoves();

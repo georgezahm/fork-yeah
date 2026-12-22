@@ -46,9 +46,21 @@ function s3PoseKit(THREE) {
     cobra: { dur: 3, k: [K(0, Object.assign(sym({ af: 40, ae: 60 }), { pitch: 90, floor: 1 })), K(.5, Object.assign(sym({ af: 70, ae: 10 }), { pitch: 60, floor: 1, nod: -15, lf: -25 })), K(1, Object.assign(sym({ af: 40, ae: 60 }), { pitch: 90, floor: 1 }))] },
     child: { dur: 3, k: [K(0, Object.assign(sym({ af: 165, lf: 140, lk: 150 }), { pitch: 100, floor: 1 })), K(.5, Object.assign(sym({ af: 170, lf: 140, lk: 150 }), { pitch: 104, floor: 1 })), K(1, Object.assign(sym({ af: 165, lf: 140, lk: 150 }), { pitch: 100, floor: 1 }))] },
     spinal: { dur: 3, k: [K(0, Object.assign(sym({ ao: 90 }), { pitch: -90, floor: 1, lLf: 90, lLk: 90 })), K(.5, Object.assign(sym({ ao: 90 }), { pitch: -90, floor: 1, lLf: 90, lLk: 90, lLo: -45 })), K(1, Object.assign(sym({ ao: 90 }), { pitch: -90, floor: 1, lLf: 90, lLk: 90 }))] },
+    // Tarek's 20-minute library (22 Dec)
+    sidelunge: { dur: 3, k: [K(0, {}), K(.2, { lLo: 30, plant: 0 }), K(.45, { y: -.38, lLo: 30, lRf: 40, lRk: 80, pitch: 14, aLf: 60, aRf: 60, aLe: 60, aRe: 60, plant: 0 }), K(.55, { y: -.38, lLo: 30, lRf: 40, lRk: 80, pitch: 14, aLf: 60, aRf: 60, aLe: 60, aRe: 60, plant: 0 }), K(.75, {}), K(.85, { lRo: 30, plant: 0 }), K(1, {})] },
+    goodmorning: { dur: 3, k: [K(0, sym({ ao: 30, ae: 110 })), K(.45, Object.assign(sym({ ao: 30, ae: 110, lk: 12 }), { pitch: 38, nod: -6 })), K(.6, Object.assign(sym({ ao: 30, ae: 110, lk: 12 }), { pitch: 38, nod: -6 })), K(1, sym({ ao: 30, ae: 110 }))] },
+    kneeelbow: { dur: 1.6, k: [K(0, sym({ ao: 70, ae: 130 })), K(.25, Object.assign(sym({ ao: 70, ae: 130 }), { lLf: 80, lLk: 90, roll: -10, yaw: 20, aRf: 40 })), K(.5, sym({ ao: 70, ae: 130 })), K(.75, Object.assign(sym({ ao: 70, ae: 130 }), { lRf: 80, lRk: 90, roll: 10, yaw: -20, aLf: 40 })), K(1, sym({ ao: 70, ae: 130 }))] },
+    shoulders: { dur: 2, k: [K(0, {}), K(.25, { y: .05, aLo: 8, aRo: 8 }), K(.5, { aLf: -15, aRf: -15 }), K(.75, { y: -.02 }), K(1, {})] },
+    sideleg: { dur: 1.8, k: [K(0, sym({ ao: 35 })), K(.5, Object.assign(sym({ ao: 35 }), { lLo: 42, roll: -6, plant: 0 })), K(1, sym({ ao: 35 }))] },
+    wallsit: { dur: 3, k: [K(0, Object.assign(sym({ af: 0 }), { y: -.7, pitch: 4 })), K(.5, Object.assign(sym({ af: 0 }), { y: -.72, pitch: 4, nod: 4 })), K(1, Object.assign(sym({ af: 0 }), { y: -.7, pitch: 4 }))] },
+    skater: { dur: 1.4, k: [K(0, { roll: -6, yaw: 15, lRf: -30, lRk: 50, aLf: 50, aRf: -30, y: -.12, plant: 0 }), K(.5, { y: .12, plant: 0 }), K(1, { roll: 6, yaw: -15, lLf: -30, lLk: 50, aRf: 50, aLf: -30, y: -.12, plant: 0 })] },
+    stepskate: { dur: 2, k: [K(0, { yaw: 15, lRf: -25, lRk: 40, aLf: 45, aRf: -25, y: -.08, plant: 0 }), K(.5, {}), K(1, { yaw: -15, lLf: -25, lLk: 40, aRf: 45, aLf: -25, y: -.08, plant: 0 })] },
+    burpee: { dur: 2.4, k: [K(0, {}), K(.25, Object.assign(sym({ af: 85 }), { y: -.55, pitch: 18 })), K(.45, Object.assign(sym({ af: 80 }), { pitch: 76, floor: 1 })), K(.6, Object.assign(sym({ af: 85 }), { y: -.55, pitch: 18 })), K(.8, Object.assign(sym({ af: 170 }), { y: .3, plant: 0 })), K(1, {})] },
+    catcow: { dur: 4, k: [K(0, Object.assign(sym({ af: 90, lf: 90, lk: 90 }), { pitch: 90, floor: 1 })), K(.35, Object.assign(sym({ af: 90, lf: 90, lk: 90 }), { pitch: 98, floor: 1, nod: 18 })), K(.75, Object.assign(sym({ af: 90, lf: 90, lk: 90 }), { pitch: 84, floor: 1, nod: -18 })), K(1, Object.assign(sym({ af: 90, lf: 90, lk: 90 }), { pitch: 90, floor: 1 }))] },
+    hipflex: { dur: 4, k: [K(0, { y: -.55, lLf: 70, lLk: 80, lRf: -20, lRk: 100, plant: 0, aLf: 0, aRf: 160 }), K(.5, { y: -.6, lLf: 78, lLk: 85, lRf: -30, lRk: 100, plant: 0, aRf: 170, pitch: -4 }), K(1, { y: -.55, lLf: 70, lLk: 80, lRf: -20, lRk: 100, plant: 0, aLf: 0, aRf: 160 })] },
     water: { dur: 2, k: [K(0, {}), K(.4, { aRf: 120, aRe: 120, nod: -15 }), K(.7, { aRf: 120, aRe: 120, nod: -15 }), K(1, {})] }
   };
-  const ALIAS = { hkmarch: 'march', ham: 'ham', walk: 'march', mvEasyWalk: 'march', mvBrisk: 'hknees', mvCool: 'march' };
+  const ALIAS = { updown: 'push', snowangel: 'superman', pike: 'inch', crunch: 'bicycle', stepburpee: 'squat', marchslow: 'march', gmslow: 'goodmorning', hkmarch: 'march', ham: 'ham', walk: 'march', mvEasyWalk: 'march', mvBrisk: 'hknees', mvCool: 'march' };
   function sample(name, u) {
     const m = M[name] || M[ALIAS[name]] || M.idle, k = m.k;
     let i = 1; while (i < k.length - 1 && k[i][0] < u) i++;

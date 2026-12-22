@@ -78,6 +78,7 @@ const S3 = (() => {
       S.view = { apply: applyLook };
       applyLook(look());
       wire(canvas);
+      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); giveUp('context lost'); });
       S.state = 'ready';
       attach();
     })().catch(err => { S.state = 'failed'; try { console.warn('Shawki 3D could not load', err); } catch (e) { } document.querySelectorAll('.S3stage').forEach(fallback); });
@@ -95,18 +96,20 @@ const S3 = (() => {
   }
   function fallback(el) {
     if (el.dataset.fb) return; el.dataset.fb = '1';
-    const rig = el.querySelector('.S3rig'); if (rig) { rig.hidden = false; return; }
+    const rig = el.querySelector('.S3rig'); if (rig) { rig.hidden = false; el.classList.add('flat'); return; }
+    if (el.querySelector('.S3ph')) return; // its picture of Shawki is already showing
     el.insertAdjacentHTML('beforeend', '<span class="S3fb">' + still(Math.round(el.clientHeight * 0.92) || 220, { full: true }) + '</span>');
   }
   // move the one canvas to the stage that is on screen now (a sheet's stage wins over the page's)
   function attach() {
     const all = [...document.querySelectorAll('.S3stage')];
     const el = all.reverse().find(e => e.isConnected && e.offsetParent !== null) || null;
-    if (S.state === 'failed') { all.forEach(fallback); return; }
+    if (S.state === 'failed') { all.forEach(e => { e.classList.remove('live'); fallback(e); }); return; }
     if (!el) { stop(); S.el = null; return; }
     if (S.state !== 'ready') { if (S.state === 'idle') load(); el.classList.add('loading'); return; }
     if (el !== S.el || S.canvas.parentNode !== el) {
-      S.el = el; el.classList.remove('loading'); el.appendChild(S.canvas); el.classList.add('live');
+      if (S.el && S.el !== el) S.el.classList.remove('live');
+      S.el = el; el.classList.remove('loading'); el.appendChild(S.canvas); S.needLive = true;
       S.mode = el.dataset.s3 || 'hero';
       S.spin.yaw = 0; S.spin.v = 0;
       if (S.mode !== 'move') setExercise('');
@@ -131,6 +134,14 @@ const S3 = (() => {
   function stop() { if (S.raf) cancelAnimationFrame(S.raf); S.raf = 0; }
   function tick(now) {
     S.raf = 0;
+    try { tickBody(now); } catch (err) { giveUp(err); }
+  }
+  function giveUp(err) {
+    S.state = 'failed'; stop(); try { console.warn('Shawki 3D stopped', err); } catch (e) { }
+    if (S.canvas && S.canvas.parentNode) S.canvas.parentNode.removeChild(S.canvas);
+    document.querySelectorAll('.S3stage').forEach(el => { el.classList.remove('live'); fallback(el); });
+  }
+  function tickBody(now) {
     if (!S.el || !S.el.isConnected || document.hidden) { if (S.el && !S.el.isConnected) S.el = null; return; }
     const dt = Math.min(0.05, (now - S.last) / 1000); S.last = now;
     size();
@@ -163,6 +174,7 @@ const S3 = (() => {
     S.model.rotation.y = floor ? 0 : sp.yaw;
     frameCamera(floor);
     S.renderer.render(S.scene, S.camera);
+    if (S.needLive) { S.needLive = false; S.el.classList.add('live'); }
     S.raf = requestAnimationFrame(tick);
   }
   const wrap = a => { a = (a + Math.PI) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return a - Math.PI; };
