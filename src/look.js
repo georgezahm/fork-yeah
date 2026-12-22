@@ -285,7 +285,8 @@ mvIntro = function (id) {
   const work = w.steps.filter(x => x.mv && !x.rest);
   const warm = [], cool = [], circ = []; let phase = 0;
   w.steps.forEach((x, i) => { if (x.rest) { phase = Math.max(phase, 1); return; } const nextRest = w.steps[i + 1] && w.steps[i + 1].rest; if (phase === 0 && !nextRest) warm.push(x); else if (nextRest || phase === 1 && x.s >= 30 && w.steps[i - 1] && w.steps[i - 1].rest) { phase = 1; if (!circ.some(c => c.n === x.n)) circ.push(x); } else { phase = 2; cool.push(x); } });
-  const work1 = w.steps.find(x => x.mv && w.steps[w.steps.indexOf(x) + 1] && w.steps[w.steps.indexOf(x) + 1].rest), rest1 = w.steps.find(x => x.rest);
+  if (w.steps.some(x => x.ph)) { warm.length = cool.length = circ.length = 0; w.steps.forEach(x => { if (x.rest) return; if (x.ph === 'w') warm.push(x); else if (x.ph === 'c') cool.push(x); else if (!circ.some(c => c.n === x.n)) circ.push(x); }); }
+  const mainSteps = w.steps.filter(x => !x.ph), work1 = mainSteps.find(x => x.mv && mainSteps[mainSteps.indexOf(x) + 1] && mainSteps[mainSteps.indexOf(x) + 1].rest), rest1 = work1 && mainSteps[mainSteps.indexOf(work1) + 1];
   const rounds = circ.length ? Math.round(w.steps.filter(x => x.n === circ[0].n).length) : 1;
   const ico = x => '<span class="L-mini">' + esc(t(x.n)) + '</span>';
   sheet('<div class="L-mtop"><button class="L-iconbtn" data-act="closeSheet" aria-label="' + esc(V('Back', 'رجوع')) + '">' + lsvg('back', 20) + '</button><div><span class="L-date">' + esc(lvName(w.lv) + V(', ' + mvMins(w) + ' min, no equipment', '، ' + mvMins(w) + ' دقيقة، بدون أدوات')) + '</span><div class="h2">' + esc(mvName(w)) + '</div></div></div>' +

@@ -357,23 +357,24 @@ S3.boot();
 });
 Object.assign(QUIET_SWAP, { skater: 'stepskate', burpee: 'stepburpee' });
 v3BuildMoves = function () {
+  // George, 22 Dec: about 20 min but 10 moves at most, so each move lasts longer (2 min, then 30 sec rest)
   const q = !!S.settings.quiet, sw = k => (q && QUIET_SWAP[k]) || k;
   const T = (k, s) => ST(k, s);
-  const WA = [T('march', 40), T('arms', 30), T('twist', 30), T('hips', 30), T('legsw', 50)];
-  const CA = [T('child', 40), T('cobra', 30), T('ham', 60), T('spinal', 50)];
-  const CB = [T('march', 40), T('shoulders', 30), T('quad', 60), T('goodmorning', 50)];
-  const C = (work, rest, list) => CIRC(2, work, rest, list.map(sw));
-  const easyRound = [].concat(...['march', 'squat', 'wallpush', 'bridge', 'stepjack', 'birddog', 'crunch', 'calf'].map(m => [T(m, 30), MV_REST(20)]));
-  const stretch = [].concat(...[['shoulders', 30], ['goodmorning', 60], ['sidelunge', 60], ['quad', 60], ['inch', 60], ['catcow', 60], ['birddog', 60], ['hipflex', 120], ['bridge', 60], ['deadbug', 60]].map(([m, s]) => [T(m, s), MV_REST(10)]));
+  const P = (ph, list) => list.map(x => Object.assign(x, { ph }));
+  const WA = P('w', [T('march', 90), T('arms', 90)]);
+  const CA = P('c', [T('child', 75), T('ham', 75)]);
+  const CB = P('c', [T('quad', 75), T('shoulders', 75)]);
+  const C = (list, work, rest) => [].concat(...list.map(sw).map((m, i, a) => i < a.length - 1 ? [T(m, work || 120), MV_REST(rest || 30)] : [T(m, work || 120)]));
+  const unwind = [].concat(...[['shoulders', 90], ['goodmorning', 120], ['sidelunge', 120], ['quad', 120], ['catcow', 120], ['birddog', 120], ['hipflex', 150], ['bridge', 120], ['deadbug', 120], ['child', 120]].map(([m, s], i, a) => i < a.length - 1 ? [T(m, s), MV_REST(10)] : [T(m, s)]));
   const W = [
-    { id: 'easystart', lv: 'easy', color: '#3DBE3D', steps: WA.concat(easyRound, [T('march', 40)], easyRound, CA) },
-    { id: 'unwind', lv: 'easy', color: '#1E9BF0', steps: WA.concat(stretch, CA) },
-    { id: 'headtoe', lv: 'medium', color: '#FFD21F', steps: WA.concat(C(40, 20, ['squat', 'push', 'lunge', 'jacks', 'taps', 'bridge', 'climb']), CA) },
-    { id: 'armscore', lv: 'medium', color: '#9B5DE5', steps: WA.concat(C(40, 20, ['push', 'snowangel', 'updown', 'bicycle', 'pike', 'deadbug', 'plank']), CA) },
-    { id: 'quietapt', lv: 'medium', color: '#1E9BF0', steps: WA.concat(C(40, 20, ['hkmarch', 'squat', 'lunge', 'box', 'bridge', 'taps', 'stepskate']), CA) },
-    { id: 'standing', lv: 'medium', color: '#F28C28', steps: WA.concat(C(40, 20, ['squat', 'wallpush', 'lunge', 'kneeelbow', 'sidelunge', 'box', 'goodmorning']), CB) },
-    { id: 'legs', lv: 'harder', color: '#F24E12', steps: WA.concat(C(45, 15, ['squat', 'lunge', 'sidelunge', 'bridge1', 'sideleg', 'calf', 'wallsit']), CA) },
-    { id: 'jumpparty', lv: 'harder', color: '#C23C08', steps: WA.concat(C(45, 15, ['jacks', 'squat', 'skater', 'hknees', 'burpee', 'climb', 'box']), CA) },
+    { id: 'easystart', lv: 'easy', color: '#3DBE3D', steps: WA.concat([MV_REST(20)], C(['squat', 'wallpush', 'bridge', 'stepjack', 'birddog', 'calf'], 105, 40), [MV_REST(20)], CA) },
+    { id: 'unwind', lv: 'easy', color: '#1E9BF0', steps: unwind },
+    { id: 'headtoe', lv: 'medium', color: '#FFD21F', steps: WA.concat([MV_REST(20)], C(['squat', 'push', 'lunge', 'jacks', 'taps', 'bridge']), [MV_REST(20)], CA) },
+    { id: 'armscore', lv: 'medium', color: '#9B5DE5', steps: WA.concat([MV_REST(20)], C(['push', 'snowangel', 'updown', 'bicycle', 'deadbug', 'plank']), [MV_REST(20)], CA) },
+    { id: 'quietapt', lv: 'medium', color: '#1E9BF0', steps: WA.concat([MV_REST(20)], C(['hkmarch', 'squat', 'lunge', 'box', 'bridge', 'stepskate']), [MV_REST(20)], CA) },
+    { id: 'standing', lv: 'medium', color: '#F28C28', steps: WA.concat([MV_REST(20)], C(['squat', 'wallpush', 'lunge', 'kneeelbow', 'sidelunge', 'box']), [MV_REST(20)], CB) },
+    { id: 'legs', lv: 'harder', color: '#F24E12', steps: WA.concat([MV_REST(20)], C(['squat', 'lunge', 'sidelunge', 'bridge1', 'calf', 'wallsit']), [MV_REST(20)], CA) },
+    { id: 'jumpparty', lv: 'harder', color: '#C23C08', steps: WA.concat([MV_REST(20)], C(['jacks', 'skater', 'hknees', 'burpee', 'climb', 'box']), [MV_REST(20)], CA) },
     { id: 'walk', lv: 'easy', where: 'out', kit: 'mvKitShoes', color: '#3DBE3D', steps: [{ n: 'mvEasyWalk', s: 180, how: 'mvEasyWalkHow' }, { n: 'mvBrisk', s: 840, how: 'mvBriskHow', easy: 'mvBriskEasy' }, { n: 'mvCool', s: 180, how: 'mvCoolHow' }] }
   ];
   MOVES.length = 0; W.forEach(w => { if (!w.where) w.where = 'home'; if (!w.kit) w.kit = 'mvKitNone'; MOVES.push(w); });
