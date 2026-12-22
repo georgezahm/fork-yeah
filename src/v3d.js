@@ -84,7 +84,7 @@ const gameUnlocked = () => { const m = dayModel(today()); return m.meals.some(x 
 function gameCard() {
   if (!gameOpen()) return '';
   const d = gameDay(), on = gameUnlocked();
-  return '<button class="L-card G-card' + (on ? ' on' : '') + '" data-act="' + (on ? 'gamePlay' : 'gameWhy') + '"><span class="G-art" aria-hidden="true">' + S3.still(64, { full: true }) + '<i class="G-fruit"></i></span><span class="flex1"><b class="block">Slice Party <span class="G-ar" lang="ar">حفلة التقطيع</span></b><span class="L-sub block">' +
+  return '<button class="L-card G-card' + (on ? ' on' : '') + '" data-act="' + (on ? 'gamePlay' : 'gameWhy') + '"><span class="G-art" aria-hidden="true">' + S3.still(64, { full: true }) + '<i class="G-fruit"></i></span><span class="flex1"><b class="block">' + esc(V('Slice Party', 'حفلة التقطيع')) + '</b><span class="L-sub block">' +
     esc(on && gamePlayedToday() ? V('Day ' + d + ' played. Tap to play again.', 'لعبت اليوم ' + d + '. اضغط لتلعب مجدداً.') : on ? V('Day ' + d + ' of 30 is open. Swipe fruit to the beat.', 'اليوم ' + d + ' من 30 مفتوح. قطّع الفواكه على الإيقاع.') : V('Log a meal or a move to open today\'s party.', 'سجّل وجبة أو حركة لتفتح حفلة اليوم.')) + '</span></span><span class="G-btn">' + (on ? esc(V('Play', 'العب')) : lsvg('lock', 18)) + '</span></button>';
 }
 function gamePlay() {

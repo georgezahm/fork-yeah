@@ -81,7 +81,7 @@ const S3 = (() => {
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); giveUp('context lost'); });
       S.state = 'ready';
       attach();
-    })().catch(err => { S.state = 'failed'; try { console.warn('Shawki 3D could not load', err); } catch (e) { } document.querySelectorAll('.S3stage').forEach(fallback); });
+    })().catch(err => { S.state = 'failed'; S.diag = 'could not load: ' + String(err && err.message || err).slice(0, 80); try { console.warn('Shawki 3D could not load', err); } catch (e) { } document.querySelectorAll('.S3stage').forEach(fallback); });
     return loadP;
   }
   function applyLook(st) {
@@ -137,7 +137,7 @@ const S3 = (() => {
     try { tickBody(now); } catch (err) { giveUp(err); }
   }
   function giveUp(err) {
-    S.state = 'failed'; stop(); try { console.warn('Shawki 3D stopped', err); } catch (e) { }
+    S.state = 'failed'; stop(); try { console.warn('Shawki 3D stopped', err); } catch (e) { } S.diag = 'stopped: ' + String(err && err.message || err).slice(0, 80);
     if (S.canvas && S.canvas.parentNode) S.canvas.parentNode.removeChild(S.canvas);
     document.querySelectorAll('.S3stage').forEach(el => { el.classList.remove('live'); fallback(el); });
   }
@@ -174,8 +174,23 @@ const S3 = (() => {
     S.model.rotation.y = floor ? 0 : sp.yaw;
     frameCamera(floor);
     S.renderer.render(S.scene, S.camera);
-    if (S.needLive) { S.needLive = false; S.el.classList.add('live'); }
+    // only hide the picture once Shawki is really on the canvas; if a frame comes out empty, the picture shows again
+    S.frames = (S.frames || 0) + 1;
+    const isLive = S.el.classList.contains('live');
+    if ((S.needLive && S.frames % 4 === 0) || (isLive && S.frames % 45 === 0)) {
+      if (drew()) { S.needLive = false; S.empty = 0; S.el.classList.add('live'); S.diag = 'drawing ' + (S.exercise || S.mode); }
+      else { S.empty = (S.empty || 0) + 1; S.diag = 'empty frame ' + (S.exercise || S.mode); if (isLive && S.empty >= 2) { S.el.classList.remove('live'); S.needLive = true; } }
+    }
     S.raf = requestAnimationFrame(tick);
+  }
+  function drew() {
+    try {
+      const gl = S.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
+      const x0 = Math.floor(W * .2), w = Math.max(1, Math.floor(W * .6)), px = new Uint8Array(w * H * 4);
+      gl.readPixels(x0, 0, w, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      let n = 0; for (let i = 3; i < px.length; i += 4 * 37) if (px[i] > 200 && ++n > 25) return true;
+      return false;
+    } catch (e) { return true; }
   }
   const wrap = a => { a = (a + Math.PI) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return a - Math.PI; };
   function wire(cv) {
@@ -226,5 +241,5 @@ const S3 = (() => {
   let pend = 0;
   const mo = new MutationObserver(() => { if (pend) return; pend = requestAnimationFrame(() => { pend = 0; attach(); }); });
   function boot() { mo.observe(document.body, { childList: true, subtree: true }); document.addEventListener('visibilitychange', () => { if (!document.hidden) attach(); }); window.addEventListener('resize', () => { S.cw = 0; }); attach(); }
-  return { COLS, COVER, blank, look, setLook, layers, still, load, attach, cheer, play, snd, warm, setExercise, boot, get state() { return S.state; }, get S() { return S; } };
+  return { diag: () => (S.state || '') + (S.diag ? ', ' + S.diag : ''), COLS, COVER, blank, look, setLook, layers, still, load, attach, cheer, play, snd, warm, setExercise, boot, get state() { return S.state; }, get S() { return S; } };
 })();

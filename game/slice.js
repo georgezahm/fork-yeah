@@ -638,7 +638,7 @@ function startScreen() {
   const d = G.day, n = (AR ? NEW_AR[d] : NEW[d]) || L('Faster and busier', 'أسرع وأكثر ازدحاماً');
   show(`<div class="sp-card"><div class="sp-dance"><img id="sp-me" src="${lookStill(150)}" alt="Shawki in your look"></div>
   <span class="sp-chip">${L("Unlocked: today's habits done", "مفتوحة: أنجزت عادات اليوم")}</span>
-  <h2>Slice Party <span lang="ar" dir="rtl">حفلة التقطيع</span></h2>
+  <h2>${L("Slice Party", "حفلة التقطيع")}</h2>
   <p class="sp-day">${L("Day", "اليوم")} ${d} · <b>${L("New", "جديد")}: ${n}</b></p>
   <p class="sp-tempo">${tempoLine(d)}</p>
   <ul class="sp-tips"><li><i>↗</i>${L("Swipe to slice fruit", "اسحب لتقطيع الفاكهة")}</li><li><i>♪</i>${L("Slice on the beat for x2", "قطّع على الإيقاع لتضاعف النقاط")}</li><li><i>!</i>${L("Leave phones and socks alone", "اترك الهواتف والجوارب")}</li></ul>
