@@ -63,9 +63,10 @@ function s3PoseKit(THREE) {
     updown: { dur: 3.2, k: [K(0, Object.assign(sym({ af: 35, ae: 90 }), { pitch: 86, floor: 1 })), K(.25, Object.assign(sym({ af: 35, ae: 90 }), { pitch: 82, floor: 1, aLf: 80, aLe: 0, roll: 6 })), K(.5, Object.assign(sym({ af: 80, ae: 0 }), { pitch: 76, floor: 1 })), K(.75, Object.assign(sym({ af: 80, ae: 0 }), { pitch: 82, floor: 1, aLf: 35, aLe: 90, roll: -6 })), K(1, Object.assign(sym({ af: 35, ae: 90 }), { pitch: 86, floor: 1 }))] },
     pike: { dur: 2.4, k: [K(0, Object.assign(sym({ af: 150 }), { pitch: 95 })), K(.5, Object.assign(sym({ af: 120, ae: 70 }), { pitch: 112, nod: -10 })), K(1, Object.assign(sym({ af: 150 }), { pitch: 95 }))] },
     snowangel: { dur: 3, k: [K(0, Object.assign(sym({ af: -10, ao: 10 }), { pitch: 90, floor: 1, nod: -8 })), K(.5, Object.assign(sym({ af: -10, ao: 165 }), { pitch: 90, floor: 1, nod: -8 })), K(1, Object.assign(sym({ af: -10, ao: 10 }), { pitch: 90, floor: 1, nod: -8 }))] },
+    stepburpee: { dur: 3.4, k: [K(0, {}), K(.2, Object.assign(sym({ af: 85 }), { y: -.55, pitch: 18 })), K(.32, Object.assign(sym({ af: 80 }), { pitch: 60, floor: 1, lLf: 60, lLk: 80 })), K(.42, Object.assign(sym({ af: 80 }), { pitch: 76, floor: 1 })), K(.55, Object.assign(sym({ af: 80 }), { pitch: 76, floor: 1 })), K(.67, Object.assign(sym({ af: 80 }), { pitch: 60, floor: 1, lRf: 60, lRk: 80 })), K(.78, Object.assign(sym({ af: 85 }), { y: -.55, pitch: 18 })), K(.92, sym({ af: 40 })), K(1, {})] },
     water: { dur: 2, k: [K(0, {}), K(.4, { aRf: 120, aRe: 120, nod: -15 }), K(.7, { aRf: 120, aRe: 120, nod: -15 }), K(1, {})] }
   };
-  const ALIAS = { stepburpee: 'squat', marchslow: 'march', gmslow: 'goodmorning', ham: 'ham', walk: 'march', mvEasyWalk: 'march', mvBrisk: 'hknees', mvCool: 'march' };
+  const ALIAS = { marchslow: 'march', gmslow: 'goodmorning', ham: 'ham', walk: 'march', mvEasyWalk: 'march', mvBrisk: 'hknees', mvCool: 'march' };
   function sample(name, u) {
     const m = M[name] || M[ALIAS[name]] || M.idle, k = m.k;
     let i = 1; while (i < k.length - 1 && k[i][0] < u) i++;
