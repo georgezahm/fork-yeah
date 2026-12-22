@@ -13,6 +13,7 @@ function s3PoseKit(THREE) {
   const M = {
     idle: { dur: 3, k: [K(0, {}), K(.5, { y: .02, nod: 2 }), K(1, {})] },
     march: { dur: 1.2, k: [K(0, {}), K(.25, { lLf: 60, lLk: 80, aRf: 40, aRe: 40, aLf: -25, y: .04 }), K(.5, {}), K(.75, { lRf: 60, lRk: 80, aLf: 40, aLe: 40, aRf: -25, y: .04 }), K(1, {})] },
+    kicks: { dur: .7, k: [K(0, { y: .02 }), K(.25, { lLf: -12, lLk: 125, aRf: 50, aRe: 60, aLf: -30, aLe: 40, y: .1, pitch: 6 }), K(.5, { y: .02 }), K(.75, { lRf: -12, lRk: 125, aLf: 50, aLe: 60, aRf: -30, aRe: 40, y: .1, pitch: 6 }), K(1, { y: .02 })] },
     hknees: { dur: .7, k: [K(0, {}), K(.25, { lLf: 85, lLk: 95, aRf: 55, aRe: 70, aLf: -35, aLe: 40, y: .12 }), K(.5, {}), K(.75, { lRf: 85, lRk: 95, aLf: 55, aLe: 70, aRf: -35, aRe: 40, y: .12 }), K(1, {})] },
     squat: { dur: 3, k: [K(0, sym({ af: 20 })), K(.45, Object.assign(sym({ af: 85, ae: 0 }), { y: -.55, pitch: 18 })), K(.6, Object.assign(sym({ af: 85, ae: 0 }), { y: -.55, pitch: 18 })), K(1, sym({ af: 20 }))] },
     lunge: { dur: 3, k: [K(0, {}), K(.45, { y: -.42, lLf: 55, lRf: -35, lRk: 70, aLo: 15, aRo: 15, plant: 0 }), K(.6, { y: -.42, lLf: 55, lRf: -35, lRk: 70, aLo: 15, aRo: 15, plant: 0 }), K(1, {})] },

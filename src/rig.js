@@ -140,4 +140,4 @@ function rigWake() {
   [...document.querySelectorAll('svg[data-rig]')].slice(1).forEach(svg => { if (svg.dataset.drawn) return; svg.dataset.drawn = '1'; const M = RIG_MOVES[svg.dataset.rig] || RIG_MOVES.march; rigDraw(rigMake(svg), M.pose(rigSample(M.normal, M.hold)), 0); });
   if (!RIG.raf) RIG.raf = requestAnimationFrame(rigTick);
 }
-const rigStage = (move, easy, cls) => '<div class="L-stage' + (cls ? ' ' + cls : '') + '"><svg data-rig="' + move + '" data-easy="' + (easy ? 1 : 0) + '" viewBox="-150 -240 300 255" preserveAspectRatio="xMidYMax meet" role="img" aria-label="' + esc(V('Shawki showing the move', 'شوكي يعرض الحركة')) + '"></svg></div>';
+let rigStage = (move, easy, cls) => '<div class="L-stage' + (cls ? ' ' + cls : '') + '"><svg data-rig="' + move + '" data-easy="' + (easy ? 1 : 0) + '" viewBox="-150 -240 300 255" preserveAspectRatio="xMidYMax meet" role="img" aria-label="' + esc(V('Shawki showing the move', 'شوكي يعرض الحركة')) + '"></svg></div>';

@@ -10,6 +10,15 @@
 /* ---------- 1. one Shawki everywhere ---------- */
 buddySvg = function (b, size, o) { o = o || {}; return S3.still(size || 58, { label: o.label, full: o.full }); };
 const s3Stage = (mode, extra) => '<div class="S3stage" data-s3="' + mode + '"' + (extra || '') + '><span class="S3ph">' + S3.still(220, { full: true }) + '</span></div>';
+/* Move lists, workout details and the done screen use the dressed-up Shawki too (22 Dec, Nour's check) */
+let S3_RIGMODE = '';
+const _rigFlat = rigStage;
+rigStage = (move, easy, cls) => {
+  if (S3_RIGMODE === 'flat') return _rigFlat(move, easy, cls);
+  if (S3_RIGMODE === 'done') return s3Stage('cheer');
+  if (cls === 'sm' || cls === 'xs') return '<div class="L-stage S3thumb ' + cls + '">' + S3.still(cls === 'xs' ? 64 : 110, { full: true }) + '</div>';
+  return s3Stage('move', ' data-mv="' + esc(move) + '" data-run="1"');
+};
 celebrateMeal = (function (f) { return function () { const r = f.apply(this, arguments); setTimeout(() => S3.cheer(), 60); return r; }; })(celebrateMeal);
 celebrateDay = (function (f) { return function () { S3.snd('win'); setTimeout(() => S3.cheer(), 60); return f.apply(this, arguments); }; })(celebrateDay);
 
@@ -111,7 +120,7 @@ renderProgress = function () {
   h = h.replace(/<span class="L-chip yel">\s*<svg class="L-star"[\s\S]*?<\/span>/g, '');
   return h;
 };
-mvFinishSheet = (function (f) { return function (entry) { f(entry); const sh = $('.sheet .L-done'); if (!sh) return; sh.innerHTML = sh.innerHTML.replace(/<span class="L-chip yel">[\s\S]*?<\/span><p class="L-sub">[^<]*<\/p>/, '').replace(/<svg[^>]*data-rig[\s\S]*?<\/svg>/, ''); const box = document.createElement('div'); box.className = 'L-donestage'; box.innerHTML = s3Stage('cheer'); sh.insertBefore(box, sh.firstChild); setTimeout(() => S3.cheer(), 400); S3.attach(); }; })(mvFinishSheet);
+mvFinishSheet = (function (f) { return function (entry) { S3_RIGMODE = 'done'; try { f(entry); } finally { S3_RIGMODE = ''; } const sh = $('.sheet .L-done'); if (!sh) return; sh.innerHTML = sh.innerHTML.replace(/<span class="L-chip yel">[\s\S]*?<\/span><p class="L-sub">[^<]*<\/p>/, ''); setTimeout(() => S3.cheer(), 400); S3.attach(); }; })(mvFinishSheet);
 
 /* Settings: Dress up and one sound switch; Profile sheet gets Dress up too */
 const _d3Set = renderSettings;
@@ -156,7 +165,7 @@ mvTick = function () {
     mvPaint();
   }
 };
-mvStart = (function (f) { return function (id) { S3.warm(); f(id); const sv = document.querySelector('.L-play .L-stagewrap'); if (sv) { const rig = sv.querySelector('svg[data-rig]'); const st = document.createElement('div'); st.innerHTML = s3Stage('move', ' data-mv="march" data-run="1"'); const stage = st.firstChild; if (rig) { rig.classList.add('S3rig'); rig.hidden = true; stage.appendChild(rig); } sv.insertBefore(stage, sv.firstChild); } mvShow(); }; })(mvStart);
+mvStart = (function (f) { return function (id) { S3.warm(); S3_RIGMODE = 'flat'; try { f(id); } finally { S3_RIGMODE = ''; } const sv = document.querySelector('.L-play .L-stagewrap'); if (sv) { const rig = sv.querySelector('svg[data-rig]'); const st = document.createElement('div'); st.innerHTML = s3Stage('move', ' data-mv="march" data-run="1"'); const stage = st.firstChild; if (rig) { rig.classList.add('S3rig'); rig.hidden = true; stage.appendChild(rig); } sv.insertBefore(stage, sv.firstChild); } mvShow(); }; })(mvStart);
 mvShow = (function (f) { return function () { f(); if (!MVP) return; const x = MVP.w.steps[MVP.i], nx = MVP.w.steps.slice(MVP.i + 1).find(s => !s.rest); const show = x.mv || (nx && nx.mv) || ''; const stg = document.querySelector('.L-play .S3stage'); if (stg) { stg.dataset.mv = show; stg.dataset.run = (MVP.run && !x.rest) ? '1' : '0'; const rig = stg.querySelector('.S3rig'); if (rig && !rig.hidden) rig.dataset.paused = (MVP.run && !x.rest) ? '0' : '1'; } S3.attach(); }; })(mvShow);
 
 /* ---------- 5. groceries: one clear "shop for" picker ---------- */
@@ -214,6 +223,7 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'budNa
   const st = document.createElement('style');
   st.textContent = [
     '.S3still{position:relative;display:inline-block;overflow:hidden;vertical-align:middle;flex:none}.S3still img{pointer-events:none;user-select:none}',
+    '.S3thumb{display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.S3thumb .S3still{height:100%!important;width:auto!important;aspect-ratio:320/686}.L-sheet .S3stage[data-s3=move]{height:230px}.L-done .S3stage{height:210px}',
     '.S3stage{position:relative;overflow:hidden;touch-action:pan-y}.S3stage canvas.S3gl{position:absolute;inset:0;width:100%;height:100%;display:block}',
     '.S3stage .S3ph{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;animation:s3breathe 3.2s ease-in-out infinite;transform-origin:50% 96%}',
     '.S3stage .S3ph .S3still{height:96%!important;width:auto!important;aspect-ratio:320/686}.S3stage .S3ph .S3still img{}',

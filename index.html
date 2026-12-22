@@ -5705,7 +5705,7 @@ function rigWake() {
   [...document.querySelectorAll('svg[data-rig]')].slice(1).forEach(svg => { if (svg.dataset.drawn) return; svg.dataset.drawn = '1'; const M = RIG_MOVES[svg.dataset.rig] || RIG_MOVES.march; rigDraw(rigMake(svg), M.pose(rigSample(M.normal, M.hold)), 0); });
   if (!RIG.raf) RIG.raf = requestAnimationFrame(rigTick);
 }
-const rigStage = (move, easy, cls) => '<div class="L-stage' + (cls ? ' ' + cls : '') + '"><svg data-rig="' + move + '" data-easy="' + (easy ? 1 : 0) + '" viewBox="-150 -240 300 255" preserveAspectRatio="xMidYMax meet" role="img" aria-label="' + esc(V('Shawki showing the move', 'شوكي يعرض الحركة')) + '"></svg></div>';
+let rigStage = (move, easy, cls) => '<div class="L-stage' + (cls ? ' ' + cls : '') + '"><svg data-rig="' + move + '" data-easy="' + (easy ? 1 : 0) + '" viewBox="-150 -240 300 255" preserveAspectRatio="xMidYMax meet" role="img" aria-label="' + esc(V('Shawki showing the move', 'شوكي يعرض الحركة')) + '"></svg></div>';
 
 /* ================= Lina's final look (Citrus market) =================
    Built on top of app.js and v3.js (later assignments win). Source: Lina's final design page
@@ -6702,6 +6702,7 @@ function s3PoseKit(THREE) {
   const M = {
     idle: { dur: 3, k: [K(0, {}), K(.5, { y: .02, nod: 2 }), K(1, {})] },
     march: { dur: 1.2, k: [K(0, {}), K(.25, { lLf: 60, lLk: 80, aRf: 40, aRe: 40, aLf: -25, y: .04 }), K(.5, {}), K(.75, { lRf: 60, lRk: 80, aLf: 40, aLe: 40, aRf: -25, y: .04 }), K(1, {})] },
+    kicks: { dur: .7, k: [K(0, { y: .02 }), K(.25, { lLf: -12, lLk: 125, aRf: 50, aRe: 60, aLf: -30, aLe: 40, y: .1, pitch: 6 }), K(.5, { y: .02 }), K(.75, { lRf: -12, lRk: 125, aLf: 50, aLe: 60, aRf: -30, aRe: 40, y: .1, pitch: 6 }), K(1, { y: .02 })] },
     hknees: { dur: .7, k: [K(0, {}), K(.25, { lLf: 85, lLk: 95, aRf: 55, aRe: 70, aLf: -35, aLe: 40, y: .12 }), K(.5, {}), K(.75, { lRf: 85, lRk: 95, aLf: 55, aLe: 70, aRf: -35, aRe: 40, y: .12 }), K(1, {})] },
     squat: { dur: 3, k: [K(0, sym({ af: 20 })), K(.45, Object.assign(sym({ af: 85, ae: 0 }), { y: -.55, pitch: 18 })), K(.6, Object.assign(sym({ af: 85, ae: 0 }), { y: -.55, pitch: 18 })), K(1, sym({ af: 20 }))] },
     lunge: { dur: 3, k: [K(0, {}), K(.45, { y: -.42, lLf: 55, lRf: -35, lRk: 70, aLo: 15, aRo: 15, plant: 0 }), K(.6, { y: -.42, lLf: 55, lRf: -35, lRk: 70, aLo: 15, aRo: 15, plant: 0 }), K(1, {})] },
@@ -7068,6 +7069,15 @@ const S3 = (() => {
 /* ---------- 1. one Shawki everywhere ---------- */
 buddySvg = function (b, size, o) { o = o || {}; return S3.still(size || 58, { label: o.label, full: o.full }); };
 const s3Stage = (mode, extra) => '<div class="S3stage" data-s3="' + mode + '"' + (extra || '') + '><span class="S3ph">' + S3.still(220, { full: true }) + '</span></div>';
+/* Move lists, workout details and the done screen use the dressed-up Shawki too (22 Dec, Nour's check) */
+let S3_RIGMODE = '';
+const _rigFlat = rigStage;
+rigStage = (move, easy, cls) => {
+  if (S3_RIGMODE === 'flat') return _rigFlat(move, easy, cls);
+  if (S3_RIGMODE === 'done') return s3Stage('cheer');
+  if (cls === 'sm' || cls === 'xs') return '<div class="L-stage S3thumb ' + cls + '">' + S3.still(cls === 'xs' ? 64 : 110, { full: true }) + '</div>';
+  return s3Stage('move', ' data-mv="' + esc(move) + '" data-run="1"');
+};
 celebrateMeal = (function (f) { return function () { const r = f.apply(this, arguments); setTimeout(() => S3.cheer(), 60); return r; }; })(celebrateMeal);
 celebrateDay = (function (f) { return function () { S3.snd('win'); setTimeout(() => S3.cheer(), 60); return f.apply(this, arguments); }; })(celebrateDay);
 
@@ -7169,7 +7179,7 @@ renderProgress = function () {
   h = h.replace(/<span class="L-chip yel">\s*<svg class="L-star"[\s\S]*?<\/span>/g, '');
   return h;
 };
-mvFinishSheet = (function (f) { return function (entry) { f(entry); const sh = $('.sheet .L-done'); if (!sh) return; sh.innerHTML = sh.innerHTML.replace(/<span class="L-chip yel">[\s\S]*?<\/span><p class="L-sub">[^<]*<\/p>/, '').replace(/<svg[^>]*data-rig[\s\S]*?<\/svg>/, ''); const box = document.createElement('div'); box.className = 'L-donestage'; box.innerHTML = s3Stage('cheer'); sh.insertBefore(box, sh.firstChild); setTimeout(() => S3.cheer(), 400); S3.attach(); }; })(mvFinishSheet);
+mvFinishSheet = (function (f) { return function (entry) { S3_RIGMODE = 'done'; try { f(entry); } finally { S3_RIGMODE = ''; } const sh = $('.sheet .L-done'); if (!sh) return; sh.innerHTML = sh.innerHTML.replace(/<span class="L-chip yel">[\s\S]*?<\/span><p class="L-sub">[^<]*<\/p>/, ''); setTimeout(() => S3.cheer(), 400); S3.attach(); }; })(mvFinishSheet);
 
 /* Settings: Dress up and one sound switch; Profile sheet gets Dress up too */
 const _d3Set = renderSettings;
@@ -7214,7 +7224,7 @@ mvTick = function () {
     mvPaint();
   }
 };
-mvStart = (function (f) { return function (id) { S3.warm(); f(id); const sv = document.querySelector('.L-play .L-stagewrap'); if (sv) { const rig = sv.querySelector('svg[data-rig]'); const st = document.createElement('div'); st.innerHTML = s3Stage('move', ' data-mv="march" data-run="1"'); const stage = st.firstChild; if (rig) { rig.classList.add('S3rig'); rig.hidden = true; stage.appendChild(rig); } sv.insertBefore(stage, sv.firstChild); } mvShow(); }; })(mvStart);
+mvStart = (function (f) { return function (id) { S3.warm(); S3_RIGMODE = 'flat'; try { f(id); } finally { S3_RIGMODE = ''; } const sv = document.querySelector('.L-play .L-stagewrap'); if (sv) { const rig = sv.querySelector('svg[data-rig]'); const st = document.createElement('div'); st.innerHTML = s3Stage('move', ' data-mv="march" data-run="1"'); const stage = st.firstChild; if (rig) { rig.classList.add('S3rig'); rig.hidden = true; stage.appendChild(rig); } sv.insertBefore(stage, sv.firstChild); } mvShow(); }; })(mvStart);
 mvShow = (function (f) { return function () { f(); if (!MVP) return; const x = MVP.w.steps[MVP.i], nx = MVP.w.steps.slice(MVP.i + 1).find(s => !s.rest); const show = x.mv || (nx && nx.mv) || ''; const stg = document.querySelector('.L-play .S3stage'); if (stg) { stg.dataset.mv = show; stg.dataset.run = (MVP.run && !x.rest) ? '1' : '0'; const rig = stg.querySelector('.S3rig'); if (rig && !rig.hidden) rig.dataset.paused = (MVP.run && !x.rest) ? '0' : '1'; } S3.attach(); }; })(mvShow);
 
 /* ---------- 5. groceries: one clear "shop for" picker ---------- */
@@ -7272,6 +7282,7 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'budNa
   const st = document.createElement('style');
   st.textContent = [
     '.S3still{position:relative;display:inline-block;overflow:hidden;vertical-align:middle;flex:none}.S3still img{pointer-events:none;user-select:none}',
+    '.S3thumb{display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.S3thumb .S3still{height:100%!important;width:auto!important;aspect-ratio:320/686}.L-sheet .S3stage[data-s3=move]{height:230px}.L-done .S3stage{height:210px}',
     '.S3stage{position:relative;overflow:hidden;touch-action:pan-y}.S3stage canvas.S3gl{position:absolute;inset:0;width:100%;height:100%;display:block}',
     '.S3stage .S3ph{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;animation:s3breathe 3.2s ease-in-out infinite;transform-origin:50% 96%}',
     '.S3stage .S3ph .S3still{height:96%!important;width:auto!important;aspect-ratio:320/686}.S3stage .S3ph .S3still img{}',
