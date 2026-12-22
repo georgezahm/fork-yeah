@@ -5988,14 +5988,14 @@ function lPlansSheet() {
   // More sports (George, 22 Dec): every workout, by level; tap one to see it and start
   const row = w => '<button class="L-lrow" data-act="mvOpen" data-v="' + w.id + '"><span class="flex1"><b class="block">' + esc(mvName(w)) + '</b><span class="L-sub">' + esc(t('mvd_' + w.id)) + '</span><span class="L-sub block">' + esc(V(mvMins(w) + ' min, ' + mvMoveCount(w) + ' moves', mvMins(w) + ' دقيقة، ' + mvMoveCount(w) + ' حركة')) + '</span></span>' + lsvg('chev', 18) + '</button>';
   sheet('<div class="h2">' + esc(V('More sports', 'رياضات أكثر')) + '</div><p class="L-sub">' + esc(V('No equipment in any of them. Pick the one you feel like today.', 'كلها بدون أدوات. اختر ما يناسبك اليوم.')) + '</p>' +
-    ['easy', 'medium', 'harder'].map(lv => { const ws = MOVES.filter(w => w.lv === lv && w.where === 'home'); return ws.length ? '<div class="L-sec"><b>' + esc(lvName(lv)) + '</b></div><div class="L-card L-list">' + ws.map(row).join('') + '</div>' : ''; }).join(''), 'L-sheet');
+    ['easy', 'medium', 'harder'].map(lv => { const ws = MOVES.filter(w => w.lv === lv && w.where === 'home'); return ws.length ? '<div class="L-sec"><b>' + esc(lvName(lv)) + '</b></div><div class="L-card L-list">' + ws.map(row).join('') + '</div>' : ''; }).join('') + '<div class="L-card L-list" style="margin-top:10px"><button class="L-lrow" data-act="v3walk"><span class="flex1"><b class="block">' + esc(V('Walk', 'مشي')) + '</b><span class="L-sub">' + esc(V('Log a walk of any length', 'سجّل مشياً بأي مدة')) + '</span></span>' + lsvg('chev', 18) + '</button></div>', 'L-sheet');
 }
 mvIntro = function (id) {
   const w = mvById(id); if (!w) return;
   const work = w.steps.filter(x => x.mv && !x.rest);
   const warm = [], cool = [], circ = []; let phase = 0;
   w.steps.forEach((x, i) => { if (x.rest) { phase = Math.max(phase, 1); return; } const nextRest = w.steps[i + 1] && w.steps[i + 1].rest; if (phase === 0 && !nextRest) warm.push(x); else if (nextRest || phase === 1 && x.s >= 30 && w.steps[i - 1] && w.steps[i - 1].rest) { phase = 1; if (!circ.some(c => c.n === x.n)) circ.push(x); } else { phase = 2; cool.push(x); } });
-  if (w.steps.some(x => x.ph)) { warm.length = cool.length = circ.length = 0; w.steps.forEach(x => { if (x.rest) return; if (x.ph === 'w') warm.push(x); else if (x.ph === 'c') cool.push(x); else if (!circ.some(c => c.n === x.n)) circ.push(x); }); }
+  const fin = []; if (w.steps.some(x => x.ph)) { warm.length = cool.length = circ.length = 0; w.steps.forEach(x => { if (x.rest) return; if (x.ph === 'w') { if (!warm.some(c => c.n === x.n)) warm.push(x); } else if (x.ph === 'c') cool.push(x); else if (x.ph === 'f') { if (!fin.length) fin.push(x); } else if (!circ.some(c => c.n === x.n)) circ.push(x); }); }
   const mainSteps = w.steps.filter(x => !x.ph), work1 = mainSteps.find(x => x.mv && mainSteps[mainSteps.indexOf(x) + 1] && mainSteps[mainSteps.indexOf(x) + 1].rest), rest1 = work1 && mainSteps[mainSteps.indexOf(work1) + 1];
   const rounds = circ.length ? Math.round(w.steps.filter(x => x.n === circ[0].n).length) : 1;
   const ico = x => '<span class="L-mini">' + esc(t(x.n)) + '</span>';
@@ -6005,6 +6005,7 @@ mvIntro = function (id) {
     (w.where === 'home' ? '<button class="L-card L-quiet" data-act="v3quietIntro" data-v="' + w.id + '" aria-pressed="' + !!S.settings.quiet + '"><span class="flex1"><b class="block">' + esc(V('Quiet mode', 'الوضع الهادئ')) + '</b><span class="L-sub">' + esc(V('No jumps, slow steps instead', 'بدون قفز، خطوات بطيئة بدلاً منه')) + '</span></span><span class="L-switch' + (S.settings.quiet ? ' on' : '') + '"><i></i></span></button>' : '') +
     (warm.length ? '<div class="L-sec"><b>' + esc(V('Warm-up', 'إحماء')) + '</b></div><div class="L-minis">' + warm.map(ico).join('') + '</div>' : '') +
     (circ.length ? '<div class="L-sec"><b>' + esc(V('Circuit', 'الدورة')) + '</b><span class="L-sub">' + esc(V(rounds === 1 ? '1 round' : rounds + ' rounds', rounds === 1 ? 'جولة واحدة' : rounds + ' جولات')) + '</span></div><ol class="L-card L-list L-circ">' + circ.map(x => '<li class="L-lrow"><span class="flex1"><b class="block">' + esc(t(x.n)) + '</b><span class="L-sub">' + esc(t(x.how)) + '</span></span><span class="L-sub">' + x.s + V(' s', ' ث') + '</span></li>').join('') + '</ol>' : '') +
+    (fin.length ? '<div class="L-sec"><b>' + esc(V('Finisher', 'الختام القوي')) + '</b><span class="L-sub">' + esc(V('20 sec on, 10 off, 4 times', '٢٠ ث عمل و١٠ راحة، ٤ مرات')) + '</span></div><div class="L-minis">' + fin.map(ico).join('') + '</div>' : '') +
     (cool.length ? '<div class="L-sec"><b>' + esc(V('Cool-down', 'تهدئة')) + '</b></div><div class="L-minis">' + cool.map(ico).join('') + '</div>' : '') +
     LSAFE() + '<div class="L-sticky"><button class="L-btn pri" data-act="mvGo" data-v="' + w.id + '">' + esc(V('Start', 'ابدأ')) + '</button><button class="L-link" data-act="mvDid" data-v="' + w.id + '">' + esc(t('mvDidAlready')) + '</button></div>', 'L-sheet mv-sheet');
   rigWake();
@@ -7385,6 +7386,8 @@ document.addEventListener('click', e => {
     case 'pxShow': { const p = pxState(); p.hide = p.hide.filter(k => k !== v); save('settings'); render(); break; }
     case 'pxAdd': { const el = $('#pxNew'), name = el ? el.value.trim() : ''; if (!name) { if (el) el.focus(); break; } const p = pxState(); if (!p.add.some(c => c.name.toLowerCase() === name.toLowerCase())) p.add.push({ id: Date.now().toString(36), name }); save('settings'); render(); setTimeout(() => { const n = $('#pxNew'); if (n) n.focus(); }, 30); break; }
     case 'pxUse': { const p = pxState(), c = p.add.find(x => x.id === v); if (!c) break; const { g } = groState(); g.extra = g.extra || []; const i = g.extra.findIndex(x => String(x.name).toLowerCase() === c.name.toLowerCase()); if (i >= 0) g.extra.splice(i, 1); else { g.extra.push({ id: 'x' + Date.now().toString(36), name: c.name }); toast(V(c.name + ' added to your list', 'أُضيف ' + c.name + ' إلى قائمتك')); } save('gro'); render(); break; }
+    case 'mvRestDay': { const l = lg(today()); l.mvRest = true; save('logs'); toast(V('Rest is part of the plan. See you tomorrow.', 'الراحة جزء من الخطة. نراك غداً.')); render(); break; }
+    case 'mvFeel': { const p = mvProg(); S.settings.mvStep = Math.max(-1, Math.min(2, (S.settings.mvStep || 0) + Number(v))); S.settings.mvAsk = p.cyc; save('settings'); v3BuildMoves(); render(); break; }
     case 'gameWhy': toast(V('Slice Party opens after your first meal or move today.', 'تفتح حفلة التقطيع بعد أول وجبة أو حركة اليوم.')); break;
     case 'd3Sound': store.set('mvSound', !sfxOn()); if (MVP) { MVP.sound = sfxOn(); mvSoundBtn(); } render(); break;
   }
@@ -7425,6 +7428,7 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'budNa
     '.L-me{display:flex;align-items:center;gap:14px}.L-mestill{flex:none;width:76px;height:120px;display:grid;place-items:end center;background:#FFF4B8;border-radius:500px 500px 14px 14px;overflow:hidden}',
     '.S3ico{background:#FFF4B8!important;overflow:hidden;display:grid;place-items:center}.S3ico.big{width:56px;height:56px;border-radius:16px;flex:none}',
     '.L-donestage{height:220px;margin:-6px auto 4px;max-width:260px}.L-donestage .S3stage{height:100%}',
+    '.MV-week{display:flex;justify-content:space-between;gap:4px;margin:10px 0}.MV-d{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0}.MV-d i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#F3F6E4;font-style:normal;font-weight:800;color:#5B6B4A}.MV-d.did i{background:#3DBE3D;color:#fff}.MV-d.cur i{background:#FFD21F;color:#1F2A16;box-shadow:0 0 0 3px #FFF4B8}.MV-d small{font-size:10px;line-height:1.1;text-align:center;color:#5B6B4A;overflow-wrap:anywhere}.MV-coach{font-style:italic;margin:8px 2px}.MV-ask .L-btnrow{margin-top:8px}',
     '.L-play .L-stagewrap .S3stage{position:relative;height:260px;width:100%;margin:0 auto 8px}.L-play .L-stagewrap{position:relative}',
     '.Q-ask{font-size:16px;margin-bottom:10px}.Q-nums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.Q-n{min-height:48px;border-radius:14px;border:2px solid #E2EBC2;background:#fff;font:900 20px Nunito,system-ui,sans-serif;color:#0F3B33}.Q-n.on{background:#F24E12;border-color:#F24E12;color:#fff}.Q-range{margin-top:10px;text-align:center}',
     '.px-x b{margin-inline-start:6px;font-size:16px;color:#C23C08}.px-add{display:flex;gap:8px;margin-top:10px}.px-add .inp{flex:1}',
@@ -7467,48 +7471,82 @@ S3.boot();
   I18N.en['tm_' + r[0] + 'Easy'] = r[5]; I18N.ar['tm_' + r[0] + 'Easy'] = r[6];
 });
 Object.assign(QUIET_SWAP, { skater: 'stepskate', burpee: 'stepburpee' });
+/* ---------- 10. Home program (Tarek, Move Doc section 11, 22 Dec): 8 themed days, 20 min each, one spot ----------
+   warm-up 3 min + Block A (2 moves x 3 rounds) + water + Block B + water + Finisher (20 on / 10 off x 4) + cool-down 2 min.
+   The week sets the timer: week 1 = 30/30, 2 = 40/20, 3 = 45/15, 4 = 30/30. The plan only moves on when today's day is done. */
+const MV_DAYS = [
+  { id: 'headtoe', th: ['Full Body Day', 'يوم الجسم كامل'] }, { id: 'jumpparty', th: ['Cardio Day', 'يوم الكارديو'] },
+  { id: 'armscore', th: ['Upper Body + Core Day', 'يوم الجزء العلوي والبطن'] }, { id: 'unwind', th: ['Recovery Day', 'يوم الاستشفاء'] },
+  { id: 'legs', th: ['Legs Day', 'يوم الأرجل'] }, { id: 'mix', th: ['Mix Day', 'يوم منوّع'] }, { id: 'walk', th: ['Rest or Walk', 'راحة أو مشي'] }];
+const MV_WEEKS = [['Learn', 'تعلّم'], ['Build', 'ابنِ'], ['Push', 'انطلق'], ['Recover', 'استعد']];
+const MV_THEME = { headtoe: MV_DAYS[0].th, jumpparty: MV_DAYS[1].th, armscore: MV_DAYS[2].th, unwind: MV_DAYS[3].th, legs: MV_DAYS[4].th, quietapt: ['Quiet Cardio Day', 'يوم الكارديو الهادئ'], standing: ['No-Floor Day', 'يوم بدون أرض'], easystart: ['Starter Day', 'يوم البداية'], walk: MV_DAYS[6].th };
+function mvPlanned(idx) {
+  const dw = idx % 7, wk = Math.floor(idx / 7) % 4 + 1, cyc = Math.floor(idx / 28), fresh = cyc === 0 && wk <= 2;
+  let id = MV_DAYS[dw].id;
+  if (id === 'jumpparty') id = fresh ? 'easystart' : S.settings.quiet ? 'quietapt' : 'jumpparty';
+  if (id === 'legs') id = wk === 4 ? 'unwind' : fresh ? 'easystart' : 'legs';
+  if (id === 'mix') id = wk % 2 ? 'quietapt' : 'standing';
+  return { id, dw, wk, cyc, theme: MV_DAYS[dw].id === 'mix' ? MV_DAYS[5].th : MV_THEME[id === 'easystart' ? MV_DAYS[dw].id : id] || MV_THEME[id] };
+}
+function mvProg() {
+  // count the program days already done (only the planned workout, a walk or a rest on day 7 move it on)
+  const start = S.settings.mvStart || v3Joined(); let idx = 0;
+  for (let d = start; d < today(); d = addDays(d, 1)) {
+    const l = S.logs[d] || {}, p = mvPlanned(idx), ids = (l.moves || []).map(m => m.id);
+    if (ids.includes(p.id) || (p.dw === 6 && (ids.includes('walk') || l.mvRest)) || (p.dw === 6 && ids.length)) idx++;
+    if (idx > 400) break;
+  }
+  return Object.assign(mvPlanned(idx), { idx });
+}
+function mvTimer(id) {
+  if (id === 'unwind') return [45, 15];
+  if (id === 'easystart') return [30, 30];
+  const p = mvProg(), base = [30, 40, 45, 30][p.wk - 1], step = Math.max(-1, Math.min(2, S.settings.mvStep || 0));
+  const work = Math.max(25, Math.min(50, base + (p.wk === 4 ? 0 : step * 5)));
+  return [work, 60 - work];
+}
 v3BuildMoves = function () {
-  // Tarek's reworked library (Move Doc, section 11, 22 Dec): about 20 min, 10 different moves at most, 6 main moves x 2 rounds
   const q = !!S.settings.quiet, sw = k => (q && QUIET_SWAP[k]) || k;
-  const T = (k, s) => ST(k, s);
-  const P = (ph, list) => list.map(x => Object.assign(x, { ph }));
-  const WA = () => P('w', [T('march', 120), T('arms', 60)]);
-  const CA = () => P('c', [T('child', 90), T('ham', 90)]);
-  const CB = () => P('c', [T('march', 90), T('quad', 90)]);
-  const C = (work, rest, list) => CIRC(2, work, rest, list.map(sw));
-  const unwindRound = [].concat(...[['goodmorning', 60], ['sidelunge', 60], ['catcow', 60], ['hipflex', 90], ['birddog', 60], ['bridge', 60]].map(([m, s]) => [T(m, s), MV_REST(10)]));
+  const T = (k, s, extra) => Object.assign(ST(sw(k), s), extra || {});
+  const R = (s, extra) => Object.assign(MV_REST(s), extra || {});
+  const WU = (a, b) => [].concat(...[0, 1, 2].map(() => [T(a, 30, { ph: 'w' }), T(b, 30, { ph: 'w' })]));
+  const BL = (blk, a, b, wr) => [].concat(...[0, 1, 2].map(() => [T(a, wr[0], { blk }), R(wr[1], { blk }), T(b, wr[0], { blk }), R(wr[1], { blk })]));
+  const WATER = () => ({ n: 'tm_water', s: 30, how: 'tm_waterHow', rest: 1, mv: 'water' });
+  const FIN = m => [].concat(...[0, 1, 2, 3].map(() => [T(m, 20, { ph: 'f', blk: 'F' }), R(10, { blk: 'F' })]));
+  const CD = (a, b) => [T(a, 60, { ph: 'c' }), T(b, 60, { ph: 'c' })];
+  const day = (id, wu, a1, a2, b1, b2, fin, cd) => { const wr = mvTimer(id); return wu.concat(BL('A', a1, a2, wr), [WATER()], BL('B', b1, b2, wr), [WATER()], FIN(fin), cd); };
   const W = [
-    { id: 'headtoe', lv: 'medium', color: '#FFD21F', steps: WA().concat(C(50, 20, ['squat', 'push', 'lunge', 'jacks', 'bridge', 'climb']), CA()) },
-    { id: 'armscore', lv: 'medium', color: '#9B5DE5', steps: WA().concat(C(50, 20, ['push', 'snowangel', 'updown', 'bicycle', 'deadbug', 'plank']), CA()) },
-    { id: 'legs', lv: 'harder', color: '#F24E12', steps: WA().concat(C(55, 15, ['squat', 'lunge', 'sidelunge', 'bridge1', 'calf', 'wallsit']), CA()) },
-    { id: 'unwind', lv: 'easy', color: '#1E9BF0', steps: P('w', [T('march', 120), T('shoulders', 60)]).concat(unwindRound, unwindRound, P('c', [T('child', 60), T('spinal', 60)])) },
-    { id: 'quietapt', lv: 'medium', color: '#1E9BF0', steps: WA().concat(C(50, 20, ['hkmarch', 'squat', 'lunge', 'box', 'bridge', 'stepskate']), CA()) },
-    { id: 'jumpparty', lv: 'harder', color: '#C23C08', steps: WA().concat(C(55, 15, ['jacks', 'squat', 'skater', 'hknees', 'burpee', 'box']), CA()) },
-    { id: 'easystart', lv: 'easy', color: '#3DBE3D', steps: WA().concat(C(40, 30, ['squat', 'wallpush', 'bridge', 'stepjack', 'birddog', 'calf']), CA()) },
-    { id: 'standing', lv: 'medium', color: '#F28C28', steps: WA().concat(C(40, 20, ['squat', 'wallpush', 'lunge', 'kneeelbow', 'sidelunge', 'box', 'goodmorning']), CB()) },
+    { id: 'headtoe', lv: 'medium', color: '#FFD21F', steps: day('headtoe', WU('march', 'arms'), 'squat', 'push', 'jacks', 'lunge', 'climb', CD('child', 'ham')) },
+    { id: 'jumpparty', lv: 'harder', color: '#C23C08', steps: day('jumpparty', WU('march', 'arms'), 'jacks', 'squat', 'skater', 'hknees', 'burpee', CD('child', 'ham')) },
+    { id: 'armscore', lv: 'medium', color: '#9B5DE5', steps: day('armscore', WU('march', 'arms'), 'push', 'snowangel', 'updown', 'bicycle', 'plank', CD('child', 'ham')) },
+    { id: 'unwind', lv: 'easy', color: '#1E9BF0', steps: day('unwind', WU('march', 'shoulders'), 'goodmorning', 'sidelunge', 'catcow', 'hipflex', 'birddog', CD('child', 'spinal')) },
+    { id: 'legs', lv: 'harder', color: '#F24E12', steps: day('legs', WU('march', 'arms'), 'squat', 'lunge', 'sidelunge', 'bridge1', 'wallsit', CD('child', 'ham')) },
+    { id: 'quietapt', lv: 'medium', color: '#1E9BF0', steps: day('quietapt', WU('march', 'arms'), 'hkmarch', 'squat', 'box', 'stepskate', 'taps', CD('child', 'ham')) },
+    { id: 'standing', lv: 'medium', color: '#F28C28', steps: day('standing', WU('march', 'arms'), 'squat', 'wallpush', 'kneeelbow', 'sidelunge', 'box', CD('march', 'quad')) },
+    { id: 'easystart', lv: 'easy', color: '#3DBE3D', steps: day('easystart', WU('march', 'arms'), 'squat', 'wallpush', 'bridge', 'birddog', 'stepjack', CD('child', 'ham')) },
     { id: 'walk', lv: 'easy', where: 'out', kit: 'mvKitShoes', color: '#3DBE3D', steps: [{ n: 'mvEasyWalk', s: 180, how: 'mvEasyWalkHow' }, { n: 'mvBrisk', s: 840, how: 'mvBriskHow', easy: 'mvBriskEasy' }, { n: 'mvCool', s: 180, how: 'mvCoolHow' }] }
   ];
   MOVES.length = 0; W.forEach(w => { if (!w.where) w.where = 'home'; if (!w.kit) w.kit = 'mvKitNone'; MOVES.push(w); });
 };
 Object.assign(I18N.en, {
-  mv_easystart: 'Easy Start', mvd_easystart: 'For day one or a comeback. Every move is the easy version.',
-  mv_unwind: 'Stretch and Unwind', mvd_unwind: 'Slow and calm, standing first, then the floor. Good for stiff mornings.',
-  mv_headtoe: 'Head to Toe', mvd_headtoe: 'A bit of everything: legs, arms, belly and one quick burst.',
-  mv_armscore: 'Arms and Core', mvd_armscore: 'Pushing, back and belly moves, all on the floor, all quiet.',
-  mv_quietapt: 'Quiet Apartment', mvd_quietapt: 'Keeps your heart up with zero jumping. Kind to the neighbours.',
-  mv_standing: 'Standing Only', mvd_standing: 'You never lie down. Good in work clothes or a small room.',
-  mv_legs: 'Strong Legs', mvd_legs: 'Slow, strong leg work with no jumps.',
-  mv_jumpparty: 'Jump Party', mvd_jumpparty: 'The sweaty one. Quiet mode swaps every jump for a step.'
+  mv_easystart: 'Easy Start', mvd_easystart: 'Day one is the bravest day. We go easy and we finish.',
+  mv_unwind: 'Stretch and Unwind', mvd_unwind: 'Recovery is training too. Slow breaths, long holds.',
+  mv_headtoe: 'Head to Toe', mvd_headtoe: 'Today we use everything. Legs, arms, heart.',
+  mv_armscore: 'Arms and Core', mvd_armscore: 'Push, then pull. Front, then back. Balance is everything.',
+  mv_quietapt: 'Quiet Apartment', mvd_quietapt: 'Big energy, tiny noise. The neighbours will never know.',
+  mv_standing: 'Standing Only', mvd_standing: 'No floor today. Work clothes? Small room? No problem.',
+  mv_legs: 'Strong Legs', mvd_legs: 'Slow is strong. Feel every rep.',
+  mv_jumpparty: 'Jump Party', mvd_jumpparty: 'Heart day! Jump if you can, step if you can\u2019t. Both count.'
 });
 Object.assign(I18N.ar, {
-  mv_easystart: 'بداية سهلة', mvd_easystart: 'لليوم الأول أو للعودة. كل حركة بنسختها السهلة.',
-  mv_unwind: 'تمدد واسترخاء', mvd_unwind: 'هادئ وبطيء، وقوفاً أولاً ثم على الأرض. مناسب للصباح.',
-  mv_headtoe: 'من الرأس إلى القدم', mvd_headtoe: 'قليل من كل شيء: أرجل وذراعان وبطن ودفعة سريعة.',
-  mv_armscore: 'ذراعان وبطن', mvd_armscore: 'حركات للذراعين والظهر والبطن على الأرض، وكلها هادئة.',
-  mv_quietapt: 'تمرين الشقة الهادئ', mvd_quietapt: 'يرفع نبضك بدون أي قفز. لطيف مع الجيران.',
-  mv_standing: 'وقوف فقط', mvd_standing: 'لا تستلقي أبداً. مناسب بملابس العمل أو في غرفة صغيرة.',
-  mv_legs: 'أرجل قوية', mvd_legs: 'تمارين أرجل بطيئة وقوية بدون قفز.',
-  mv_jumpparty: 'حفلة القفز', mvd_jumpparty: 'التمرين المعرّق. الوضع الهادئ يبدّل كل قفزة بخطوة.'
+  mv_easystart: 'بداية سهلة', mvd_easystart: 'اليوم الأول هو أشجع يوم. نبدأ بهدوء ونكمل للنهاية.',
+  mv_unwind: 'تمدد واسترخاء', mvd_unwind: 'الاستشفاء تمرين أيضاً. أنفاس بطيئة وثبات طويل.',
+  mv_headtoe: 'من الرأس إلى القدم', mvd_headtoe: 'اليوم نستعمل كل شيء: الأرجل والذراعين والقلب.',
+  mv_armscore: 'ذراعان وبطن', mvd_armscore: 'ادفع ثم اسحب. أمام ثم خلف. التوازن هو كل شيء.',
+  mv_quietapt: 'تمرين الشقة الهادئ', mvd_quietapt: 'طاقة كبيرة وصوت خفيف. الجيران لن يعرفوا أبداً.',
+  mv_standing: 'وقوف فقط', mvd_standing: 'لا أرض اليوم. ملابس العمل؟ غرفة صغيرة؟ لا مشكلة.',
+  mv_legs: 'أرجل قوية', mvd_legs: 'البطء قوة. اشعر بكل تكرار.',
+  mv_jumpparty: 'حفلة القفز', mvd_jumpparty: 'يوم القلب! اقفز إن استطعت، أو اخطُ إن لم تستطع. الاثنان يُحسبان.'
 });
 MV_PLANS.length = 0;
 MV_PLANS.push(
@@ -7521,6 +7559,40 @@ MV_PLANS.push(
   { id: 'walking', en: 'Walk and move', ar: 'امشِ وتحرّك', weeks: [['walk', 'walk', 'unwind', 'walk']], sub: ['Brisk walks and a stretch', 'مشي سريع وتمدد'] }
 );
 v3BuildMoves();
+// Move page for the home program: today's day first, the week, More sports, then the rest as before
+renderMove = function () {
+  v3BuildMoves();
+  const p = mvProg(), todayL = S.logs[today()] || {}, doneIds = (todayL.moves || []).map(m => m.id), wkName = MV_WEEKS[p.wk - 1];
+  const w = mvById(p.id), wr = mvTimer(p.id);
+  let h = '<div class="page L-move"><span class="L-date">' + esc(V('One spot, no equipment. ' + buddyName() + ' coaches you.', 'مكان واحد وبدون أدوات. ' + buddyName() + ' يدرّبك.')) + '</span><div class="L-headrow"><h1 class="L-orange">' + esc(V('Move', 'الحركة')) + '</h1><span class="L-chip yel">' + esc(V('Week ' + p.wk + ': ' + wkName[0], 'الأسبوع ' + p.wk + ': ' + wkName[1])) + '</span></div>';
+  if (p.cyc > 0 && p.dw === 0 && S.settings.mvAsk !== p.cyc) {
+    h += '<div class="L-card MV-ask"><b class="block">' + esc(V('4 weeks done! How did they feel?', 'أنهيت ٤ أسابيع! كيف كانت؟')) + '</b><div class="L-btnrow">' + [[-1, 'Too hard', 'صعبة جداً'], [0, 'Just right', 'مناسبة'], [1, 'Too easy', 'سهلة جداً']].map(x => '<button class="L-btn sec sm" data-act="mvFeel" data-v="' + x[0] + '">' + esc(V(x[1], x[2])) + '</button>').join('') + '</div></div>';
+  }
+  if (p.id === 'walk') {
+    const did = doneIds.length || todayL.mvRest;
+    h += '<div class="L-mvhero"><div class="L-mvtop">' + rigStage('march', false, 'sm') + '<div class="L-mvherotxt"><span class="L-lvl">' + esc(V('Day 7: Rest or Walk', 'اليوم ٧: راحة أو مشي')) + '</span><b class="L-ttl lg">' + esc(V(did ? 'Nice, the week is done' : 'Rest, or a gentle walk', did ? 'رائع، انتهى الأسبوع' : 'راحة أو مشي خفيف')) + '</b><span class="L-sub">' + esc(V('Both count as a Move win.', 'الاثنان يُحسبان إنجازاً.')) + '</span></div></div>' +
+      (did ? '' : '<button class="L-btn grn wide" data-act="v3walk">' + lsvg('walk', 18) + esc(V('Log a walk', 'سجّل مشي')) + '</button><button class="L-link" data-act="mvRestDay">' + esc(V('Rest today', 'راحة اليوم')) + '</button>') + '</div>';
+  } else if (w) {
+    h += '<div class="L-mvhero"><div class="L-mvtop">' + rigStage('march', false, 'sm') + '<div class="L-mvherotxt"><span class="L-lvl">' + esc(V('Day ' + (p.dw + 1) + ': ' + p.theme[0], 'اليوم ' + (p.dw + 1) + ': ' + p.theme[1])) + '</span><b class="L-ttl lg">' + esc(mvName(w)) + '</b><span class="L-sub">' + esc(V(mvMins(w) + ' min, ' + mvMoveCount(w) + ' moves, ' + wr[0] + ' sec on / ' + wr[1] + ' off', mvMins(w) + ' دقيقة، ' + mvMoveCount(w) + ' حركات، ' + wr[0] + ' ث عمل / ' + wr[1] + ' راحة')) + '</span></div></div>' +
+      '<p class="L-sub MV-coach">' + esc('“' + t('mvd_' + w.id) + '”') + '</p>' +
+      '<button class="L-btn grn wide" data-act="mvOpen" data-v="' + w.id + '">' + lsvg('play', 18) + esc(doneIds.includes(w.id) ? V('Go again', 'مرة ثانية') : V('Start with ' + buddyName(), 'ابدأ مع ' + buddyName())) + '</button></div>';
+  }
+  // this week: 7 days, done ones ticked
+  const base = p.idx - p.dw;
+  h += '<div class="L-card L-week"><div class="L-row2"><b>' + esc(V('This week', 'هذا الأسبوع')) + '</b><span class="L-sub">' + esc(V(p.dw + ' of 7 done', p.dw + ' من ٧')) + '</span></div><div class="MV-week">' +
+    [0, 1, 2, 3, 4, 5, 6].map(i => { const q = mvPlanned(base + i), done = i < p.dw, cur = i === p.dw; return '<span class="MV-d' + (done ? ' did' : '') + (cur ? ' cur' : '') + '"><i>' + (done ? lsvg('check', 14) : (i + 1)) + '</i><small>' + esc(V(q.theme[0].replace(' Day', '').replace('Upper Body + Core', 'Upper + Core'), q.theme[1].replace('يوم ', ''))) + '</small></span>'; }).join('') +
+    '</div><p class="L-sub">' + esc(V('Missed a day? The plan just waits for you.', 'فاتك يوم؟ الخطة تنتظرك.')) + '</p></div>';
+  h += '<div class="L-card L-list"><button class="L-lrow" data-act="LmvPlans">' + rigStage('bridge', false, 'xs') + '<span class="flex1"><b class="block">' + esc(V('More sports', 'رياضات أكثر')) + '</b><span class="L-sub">' + esc(V('All 8 days and the walk', 'كل الأيام الثمانية والمشي')) + '</span></span>' + lsvg('chev', 18) + '</button></div>';
+  h += '<div class="L-btnrow"><button class="L-btn grn" data-act="v3walk">' + lsvg('walk', 18) + esc(V('Log a walk', 'سجّل مشي')) + '</button><button class="L-btn out" data-act="mvLog">' + lsvg('plus', 18) + esc(V('Other workout', 'تمرين آخر')) + '</button></div>';
+  h += '<button class="L-card L-quiet" data-act="v3quiet" aria-pressed="' + !!S.settings.quiet + '"><span class="flex1"><b class="block">' + esc(V('Quiet mode', 'الوضع الهادئ')) + '</b><span class="L-sub">' + esc(V('Swaps every jump for a quiet step', 'يبدّل كل قفزة بخطوة هادئة')) + '</span></span><span class="L-switch' + (S.settings.quiet ? ' on' : '') + '"><i></i></span></button>';
+  const mv = todayL.moves || [];
+  if (mv.length) h += '<div class="L-sec"><b>' + esc(V('Today', 'اليوم')) + '</b></div><div class="L-card L-list">' + mv.map(x => '<div class="L-lrow"><span class="L-mvdot did">' + lsvg('check', 14) + '</span><span class="flex1"><b class="block">' + esc(mvLabel(x)) + '</b><span class="L-sub">' + esc(V(x.min + ' min', x.min + ' دقيقة')) + '</span></span></div>').join('') + '</div>';
+  return h + LSAFE() + '</div>';
+};
+// player: say which part of the session this is
+mvShow = (function (f) { return function () { f(); if (!MVP) return; const x = MVP.w.steps[MVP.i]; const how = document.getElementById('mvHow'); if (!how || !x) return;
+  const lab = x.mv === 'water' && x.rest ? '' : x.ph === 'w' ? V('Warm-up. ', 'إحماء. ') : x.ph === 'c' ? V('Cool-down. ', 'تهدئة. ') : x.blk === 'F' ? V('Finisher! ', 'الختام القوي! ') : x.blk ? V('Block ' + x.blk + '. ', 'المجموعة ' + (x.blk === 'A' ? 'أ' : 'ب') + '. ') : '';
+  if (lab && how.textContent.indexOf(lab) !== 0) how.textContent = lab + how.textContent.replace(/^(Round|الجولة) \d+ (of|من) \d+\. /, m => x.blk === 'F' ? '' : m); }; })(mvShow);
 
 }
 </script>
