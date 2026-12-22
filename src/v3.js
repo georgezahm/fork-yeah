@@ -57,7 +57,7 @@ function v3TodayMid(m, l) {
   h += '<div class="v3stars"><span class="v3star" aria-hidden="true">★</span><span class="flex1 small"><b>' + esc(V(n + ' stars', n + ' نجمة')) + '</b> · ' + esc(nh ? V((nh[2] - n) + ' more for a new hat', (nh[2] - n) + ' للقبعة الجديدة') : V('every hat unlocked', 'كل القبعات مفتوحة')) + '</span><button class="link inline" data-act="buddy">' + esc(V('Dress up', 'لبّسه')) + '</button></div>';
   if (!v3Locked('move')) {
     const mn = movedMin(l);
-    h += '<button class="card mv-row v3mv" data-act="tab" data-v="move"><span class="flex1"><span class="tiny b muted block">' + esc(V('Move', 'حركة')) + '</span><span class="b block">' + esc(mn ? V(mn + ' min moved today, nice', mn + ' دقيقة حركة اليوم، رائع') : V('Quick 7 is ready when you are', 'تمرين ٧ دقائق جاهز متى ما أردت')) + '</span></span>' + UI.chev + '</button>';
+    h += '<button class="card mv-row v3mv" data-act="tab" data-v="move"><span class="flex1"><span class="tiny b muted block">' + esc(V('Move', 'حركة')) + '</span><span class="b block">' + esc(mn ? V(mn + ' min moved today, nice', mn + ' دقيقة حركة اليوم، رائع') : mvTodayLine()) + '</span></span>' + UI.chev + '</button>';
   }
   const next = UNLOCK_LIST().find(u => u.day > v3Day());
   if (next) h += '<p class="v3next small muted">' + esc(V('Opens on day ' + next.day + ': ', 'يفتح في اليوم ' + next.day + ': ') + next.name) + '</p>';

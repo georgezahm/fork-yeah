@@ -244,12 +244,22 @@ function pxCard() {
       (hid.length ? '<span class="L-sub block" style="margin-top:8px">' + esc(V('Removed, tap to bring back:', 'محذوفة، اضغط لإعادتها:')) + '</span><div class="L-chips">' + hid.map(x => '<button class="L-chip" data-act="pxShow" data-v="' + esc(x.k) + '">' + lsvg('plus', 14) + esc(x.name) + '</button>').join('') + '</div>' : '') : '') + '</div>';
 }
 
-/* ---------- 6. Lina's 3D food pictures (5 so far; the rest stay flat until she renders them) ---------- */
-const FOOD3D = [[/shakshuk|menemen/i, 'shakshuka'], [/lentil/i, 'salad_lentil'], [/\bdates?\b/i, 'dates'], [/apple/i, 'apple_nuts'], [/chicken.*salad|salad.*chicken/i, 'salad_chicken']];
-const FOOD3D_ART = { menemen: 'shakshuka', apple: 'apple_nuts' };
-function food3d(o) { if (!o) return ''; const tt = (o.title || o.en || o.name || '') + ''; for (const [re, k] of FOOD3D) if (re.test(tt)) return k; return FOOD3D_ART[o.art] || ''; }
+/* ---------- 6. Lina's 3D pictures (Dec 22): 25 dishes/kitchens/aisles, 42 food icons, 5 friends ---------- */
+const FOOD3D = [[/shakshuk/i, 'shakshuka'], [/lentil/i, 'salad_lentil'], [/\bdates?\b/i, 'dates'], [/chicken.*salad|salad.*chicken/i, 'salad_chicken']];
+const L3D = new Set('menemen yogurt salad apple stirfry curry bluebowl k_gulf k_levant k_egypt k_med k_italian k_turkish k_persian k_indian k_eastasian k_mexican k_american k_african k_every a_veg a_fish a_dairy a_bread a_pantry'.split(' '));
+const I3D = new Set('egg omelet banana chicken meat burger fish cheese bowl yogurt bread rice ricecake pasta potato leaf salad tomato cucumber carrot onion pepper broccoli mushroom lemon avocado apple orange berries dates nuts oil olive hummus lentils choco pudding popcorn coffee jar plate flex'.split(' '));
+const C3D = new Set(['shawki', 'limoun', 'mayya', 'batata', 'zaytoun']);
+function food3d(o) { if (!o) return ''; const tt = (o.title || o.en || o.name || '') + ''; for (const [re, k] of FOOD3D) if (re.test(tt)) return k; return L3D.has(o.art) ? o.art : ''; }
 const _d3Art = lArt;
-lArt = function (o, size, bg) { const k = food3d(o); if (!k) return _d3Art(o, size, bg); return '<span class="L-arch F3" style="width:' + size + 'px;height:' + Math.round(size * 1.12) + 'px;background:' + (bg || '#FFF4B8') + '"><img src="food3d/' + k + '_ic.webp" alt="" width="' + Math.round(size * 1.02) + '" height="' + Math.round(size * 1.02) + '" loading="lazy"></span>'; };
+const f3img = (k, s) => '<img class="F3i" src="food3d/' + k + '_ic.webp" alt="" width="' + s + '" height="' + s + '" loading="lazy">';
+lArt = function (o, size, bg) { const k = food3d(o); if (!k) return _d3Art(o, size, bg); return '<span class="L-arch F3" style="width:' + size + 'px;height:' + Math.round(size * 1.12) + 'px;background:' + (bg || '#FFF4B8') + '">' + f3img(k, Math.round(size * 1.02)) + '</span>'; };
+const _d3Kit = lKitArt;
+lKitArt = function (k, size) { if (!L3D.has('k_' + k)) return _d3Kit(k, size); return '<span class="L-arch F3" style="width:' + size + 'px;height:' + Math.round(size * 1.12) + 'px;background:' + (KT_BG[k] || '#FFF4B8') + '">' + f3img('k_' + k, Math.round(size * 1.02)) + '</span>'; };
+function lAisleArt(a) { return '<span class="L-arch F3" style="width:44px;height:50px;background:#DDF6D4">' + (L3D.has(a) ? f3img(a, 44) : '<svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true">' + (LART[a] || '') + '</svg>') + '</span>'; }
+const _d3Icon = foodIcon;
+foodIcon = function (key, size) { const s = size || 32; if (!I3D.has(key)) return _d3Icon(key, size); return '<img class="I3i" src="icons3d/' + key + '.webp" alt="" width="' + s + '" height="' + s + '" loading="lazy">'; };
+const _d3Char = charSvg;
+charSvg = function (name, size, label) { if (!C3D.has(name)) return _d3Char(name, size, label); return '<img class="C3i" src="char3d/' + name + '.webp" width="' + size + '" height="' + size + '" ' + (label ? 'alt="' + label + '"' : 'alt=""') + ' loading="lazy">'; };
 
 /* ---------- actions ---------- */
 document.addEventListener('click', e => {
@@ -333,7 +343,8 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'budNa
     '.Q-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 10px}.Q-day{min-height:50px;border-radius:12px;border:2px solid #EEF3D6;background:#FBFDEE;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0;font-weight:800;color:#46685F}',
     '.Q-day span{font-size:11px;line-height:1}.Q-day b{font-size:16px;line-height:1.2}.Q-day.in{background:#FFE0D1;border-color:#FFB48A;color:#0F3B33}.Q-day.end{background:#F24E12;border-color:#F24E12;color:#fff}',
     '.Q-quick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.Q-quick .L-chip{min-height:40px;padding:0 14px;border:2px solid #E2EBC2;background:#fff;font-weight:800}.Q-quick .L-chip.on{background:#0F3B33;color:#FFD21F;border-color:#0F3B33}',
-    '.F3 img{display:block;margin-bottom:-2px;object-fit:contain}'
+    '.F3 img{display:block;margin-bottom:-2px;object-fit:contain}' +
+    '.I3i{display:block;object-fit:contain}.tile .I3i,.stk .I3i{margin:auto}.C3i{display:block;object-fit:contain;margin:0 auto}'
   ].join('');
   document.head.appendChild(st);
 })();
@@ -486,3 +497,10 @@ renderMove = function () {
 mvShow = (function (f) { return function () { f(); if (!MVP) return; const x = MVP.w.steps[MVP.i]; const how = document.getElementById('mvHow'); if (!how || !x) return;
   const lab = x.mv === 'water' && x.rest ? '' : x.ph === 'w' ? V('Warm-up. ', 'إحماء. ') : x.ph === 'c' ? V('Cool-down. ', 'تهدئة. ') : x.blk === 'F' ? V('Finisher! ', 'الختام القوي! ') : x.blk ? V('Block ' + x.blk + '. ', 'المجموعة ' + (x.blk === 'A' ? 'أ' : 'ب') + '. ') : '';
   if (lab && how.textContent.indexOf(lab) !== 0) how.textContent = lab + how.textContent.replace(/^(Round|الجولة) \d+ (of|من) \d+\. /, m => x.blk === 'F' ? '' : m); }; })(mvShow);
+
+/* ---------- 13. Today card names today's program day (was the old "Quick 7") ---------- */
+function mvTodayLine() {
+  try { const p = mvProg(); if (p.dw === 6) return V('Rest or walk today, your pick', 'راحة أو مشي اليوم، على راحتك');
+    return V(p.theme[0] + ': ' + t('mv_' + p.id) + ' is ready', p.theme[1] + ': ' + t('mv_' + p.id) + ' جاهز'); }
+  catch (e) { return V('Your 20-minute move is ready', 'تمرينك لـ٢٠ دقيقة جاهز'); }
+}

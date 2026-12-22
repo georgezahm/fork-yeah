@@ -181,7 +181,7 @@ renderToday = function () {
   const water = l.water || 0, gGoal = glassesGoal();
   h += '<div class="L-card L-water"><span class="L-wico">' + lsvg('glass', 22) + '</span><span class="flex1"><b class="block">' + esc(V('Water', 'الماء')) + '</b><span class="L-sub">' + esc(V(water + ' of ' + gGoal + ' glasses', water + ' من ' + gGoal + ' أكواب')) + '</span><span class="L-wbar"><i style="width:' + Math.min(100, Math.round(water / gGoal * 100)) + '%"></i></span></span><button class="L-round" data-act="water" data-i="' + Math.min(gGoal, water + 1) + '" aria-label="' + esc(V('Add a glass', 'أضف كوباً')) + '">' + lsvg('plus', 20) + '</button></div>';
   const mn = movedMin(l), n = v3Stars(), nh = nextHat();
-  h += '<button class="L-card L-rowcard" data-act="tab" data-v="move"><span class="L-mvico">' + lsvg('move', 22) + '</span><span class="flex1"><b class="block">' + esc(V('Move', 'الحركة')) + '</b><span class="L-sub">' + esc(mn ? V(mn + ' min moved today, nice', mn + ' دقيقة حركة اليوم، رائع') : V('Quick 7 is ready when you are', 'تمرين ٧ دقائق جاهز متى ما أردت')) + '</span></span>' + lsvg('chev', 18) + '</button>';
+  h += '<button class="L-card L-rowcard" data-act="tab" data-v="move"><span class="L-mvico">' + lsvg('move', 22) + '</span><span class="flex1"><b class="block">' + esc(V('Move', 'الحركة')) + '</b><span class="L-sub">' + esc(mn ? V(mn + ' min moved today, nice', mn + ' دقيقة حركة اليوم، رائع') : mvTodayLine()) + '</span></span>' + lsvg('chev', 18) + '</button>';
   return h + lTodayExtras() + '</div>';
 };
 
@@ -386,7 +386,7 @@ renderGroceries = function () {
   shown.forEach(e => { const AI = AISLE(), a = AI[e.cat] || AI.other; (groups[a[1]] = groups[a[1]] || { art: a[0], list: [] }).list.push(e); });
   Object.keys(groups).forEach(name => {
     const G = groups[name], list = G.list.sort((a, b) => nm(a).localeCompare(nm(b)));
-    h += '<div class="L-card L-aisle"><div class="L-aislehead"><span class="L-arch" style="width:44px;height:50px;background:#DDF6D4"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true">' + (LART[G.art] || '') + '</svg></span><b class="flex1">' + esc(name) + '</b><span class="L-sub">' + fmt(list.filter(e => got[e.id]).length) + '/' + fmt(list.length) + '</span></div>' +
+    h += '<div class="L-card L-aisle"><div class="L-aislehead">' + lAisleArt(G.art) + '<b class="flex1">' + esc(name) + '</b><span class="L-sub">' + fmt(list.filter(e => got[e.id]).length) + '/' + fmt(list.length) + '</span></div>' +
       list.map(e => '<div class="L-grow' + (got[e.id] ? ' got' : '') + '"><button class="L-check" data-act="Lgot" data-id="' + esc(e.id) + '" aria-pressed="' + !!got[e.id] + '" aria-label="' + esc(nm(e)) + '">' + lsvg('check', 14) + '</button><span class="flex1"><span class="L-gname">' + esc(nm(e)) + '</span><span class="L-sub">' + esc(e.qty) + '</span></span>' + (e.price != null ? '<span class="L-price">' + money(e.price) + '</span>' : '') + '<button class="L-x" data-act="groHide" data-id="' + esc(e.id) + '" aria-label="' + esc(t('dontNeed', { f: nm(e) })) + '">' + UI.x + '</button></div>').join('') + '</div>';
   });
   h += '<div class="L-card"><b class="block">' + esc(t('ownItems')) + '</b>' + g.extra.map(e => '<div class="L-grow"><span class="flex1 L-gname">' + esc(e.name) + '</span><button class="L-x" data-act="delGro" data-id="' + esc(e.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') +

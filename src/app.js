@@ -29,6 +29,20 @@ try { localStorage.setItem('fy2:probe', '1'); localStorage.removeItem('fy2:probe
 // Here they are added to every day, after Hala's own meals, and each food line gets back its name.
 function fyExpand(b) {
   if (!b || b._x || !b.compact) return b;
+  if (b.hala) { // Hala's v4 library (22 Dec): kept once in the file, sized here for each plan
+    const FR = { '½': .5, '¼': .25, '¾': .75, '⅓': 1 / 3, '⅔': 2 / 3 };
+    const num = (v, u) => { if (/^(g|ml|kg)$/i.test(u || '')) return String(Math.max(5, Math.round(v / 5) * 5)); if (/^(eggs?|pieces?|slices?|nuts|cakes)$/i.test(u || '')) { const hv = Math.max(.5, Math.round(v * 2) / 2); return (Math.floor(hv) || '') + (hv % 1 ? '½' : ''); } const q = Math.round(v * 4) / 4, w = Math.floor(q), fr = q - w, fs = fr === .25 ? '¼' : fr === .5 ? '½' : fr === .75 ? '¾' : ''; return (w ? String(w) : (fs ? '' : '0')) + fs; };
+    const st = (t, f) => Math.abs(f - 1) < .01 ? t : String(t).replace(/(\d+(?:\.\d+)?\s*\/\s*\d+|\d+(?:\.\d+)?|[½¼¾⅓⅔])(\s*)(g|ml|kg|cups?|tbsp|tsp|slices?|pieces?|eggs?|small|medium|large|nuts|cakes)?\b/gi, (m, n, sp, u) => { const v = /\//.test(n) ? n.split('/').reduce((a, c) => parseFloat(a) / parseFloat(c)) : (FR[n] != null ? FR[n] : parseFloat(n)); return isFinite(v) ? num(v * f, u) + sp + (u || '') : m; });
+    const H = b.hala;
+    (b.plans || []).forEach(p => {
+      const F = p.halaF || [1, 1, 1, 1, 1], lib = p.lib = p.lib || [[], [], [], [], []];
+      const sc = (o, f) => Object.assign({}, o, { items: (o.items || []).map(it => ({ text: st(it.text, f) })), kcal: Math.round(o.kcal * f), protein: Math.round((o.protein || 0) * f) });
+      [[0, H.breakfast], [1, H.snack], [2, H.main], [3, H.snack], [4, H.main]].forEach(([j, list]) => { const have = new Set(lib[j].map(o => o.title)); (list || []).forEach(o => { if (!have.has(o.title)) lib[j].push(sc(o, F[j])); }); });
+      const rf = { b: F[0], s: (F[1] + F[3]) / 2, m: (F[2] + F[4]) / 2 }, hv = new Set((p.recipes = p.recipes || []).map(r => r.id));
+      (H.recipes || []).forEach(r => { if (!hv.has(r.id)) p.recipes.push(Object.assign({}, r, { ingredients: (r.ingredients || []).map(x => st(x, rf[r.c] || 1)) })); });
+    });
+    delete b.hala;
+  }
   (b.plans || []).forEach(p => {
     const fix = o => { (o.items || []).forEach(it => { if (it.name == null) it.name = it.text; if (it.qty == null) it.qty = ''; }); return o; };
     (p.lib || []).forEach(l => l.forEach(fix));
@@ -64,7 +78,7 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const BUNDLE_V = 10; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
+const BUNDLE_V = 11; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
 const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;  // true once the plans are loaded
 const planById = id => S.plans.find(p => p.id === id);
 const MIN_KCAL = 1200, MAX_KCAL = 2600;
@@ -1861,7 +1875,7 @@ function mixFootHTML() {
     '<button class="btn pri block" data-act="mixApply">' + esc(t('confirm')) + '</button>';
 }
 function drawMix(keepTop) {
-  const mx = ui.mix, rows = mx.list.map((c, i) => Object.assign({ i }, c)), near = c => Math.abs(c.diff) <= 50 || c.cur;
+  const mx = ui.mix, rows = mx.list.map((c, i) => Object.assign({ i }, c)), top20 = new Set(rows.filter(c => Math.abs(c.diff) <= 50 && !c.cur).sort((a, b) => Math.abs(a.diff) - Math.abs(b.diff)).slice(0, 20).map(c => c.i)), near = c => c.cur || top20.has(c.i); // Hala's v4 library adds 100+ close matches: show the 20 closest, the rest under All
   const far = mx.all ? rows.filter(c => !near(c)) : [], shown = rows.filter(near).concat(far.length ? [{ fold: 1 }] : [], far);
   const old = $('.sheet'), top = old && keepTop ? old.scrollTop : 0;
   sheet('<div class="h2">' + esc(t('mixTitle', { m: slotName(mx.slot).toLowerCase() })) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(t('mixSub', { k: fmt(mx.list.find(c => c.cur) ? mx.list.find(c => c.cur).k : 0) })) + '</p>' +
@@ -1969,8 +1983,8 @@ function openRecipe(id) {
   sheet('<div class="row">' + foodTile(pickIcon(r.name), 34, 54) + '<div class="flex1"><div class="h2">' + esc(lang() === 'ar' && r.ar ? r.ar : tr(r.name)) + '</div><div class="small muted b">' + esc(lang() === 'ar' ? String(r.time || '').replace(/\bmins?\b/g, 'دقيقة').replace(/\bhours?\b|\bhrs?\b/g, 'ساعة') : r.time) + '</div></div></div>' +
     '<p class="note info">' + esc(t('recipeNote')) + '</p>' +
     (r.ingredients.length ? '<div class="h3" style="margin-top:14px">' + esc(t('ingredients')) + '</div><ul class="items">' + r.ingredients.map(i => '<li><span>' + esc(tr(i)) + '</span></li>').join('') + '</ul>' : '') +
-    (r.method ? '<div class="h3" style="margin-top:14px">' + esc(t('method')) + '</div><p>' + esc(tr(r.method)) + '</p>' : '') +
-    (r.tip ? '<p class="note good"><b>' + esc(t('tip')) + ':</b> ' + esc(tr(r.tip)) + '</p>' : '') +
+    (r.method ? '<div class="h3" style="margin-top:14px">' + esc(t('method')) + '</div><p>' + esc(lang() === 'ar' && r.ar_m ? r.ar_m : tr(r.method)) + '</p>' : '') +
+    (r.tip ? '<p class="note good"><b>' + esc(t('tip')) + ':</b> ' + esc(lang() === 'ar' && r.ar_t ? r.ar_t : tr(r.tip)) + '</p>' : '') +
     '<button class="btn sec block" style="margin-top:12px" data-act="closeSheet">' + esc(t('close')) + '</button>');
 }
 function openFlex() {

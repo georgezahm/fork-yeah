@@ -2762,6 +2762,20 @@ try { localStorage.setItem('fy2:probe', '1'); localStorage.removeItem('fy2:probe
 // Here they are added to every day, after Hala's own meals, and each food line gets back its name.
 function fyExpand(b) {
   if (!b || b._x || !b.compact) return b;
+  if (b.hala) { // Hala's v4 library (22 Dec): kept once in the file, sized here for each plan
+    const FR = { '½': .5, '¼': .25, '¾': .75, '⅓': 1 / 3, '⅔': 2 / 3 };
+    const num = (v, u) => { if (/^(g|ml|kg)$/i.test(u || '')) return String(Math.max(5, Math.round(v / 5) * 5)); if (/^(eggs?|pieces?|slices?|nuts|cakes)$/i.test(u || '')) { const hv = Math.max(.5, Math.round(v * 2) / 2); return (Math.floor(hv) || '') + (hv % 1 ? '½' : ''); } const q = Math.round(v * 4) / 4, w = Math.floor(q), fr = q - w, fs = fr === .25 ? '¼' : fr === .5 ? '½' : fr === .75 ? '¾' : ''; return (w ? String(w) : (fs ? '' : '0')) + fs; };
+    const st = (t, f) => Math.abs(f - 1) < .01 ? t : String(t).replace(/(\d+(?:\.\d+)?\s*\/\s*\d+|\d+(?:\.\d+)?|[½¼¾⅓⅔])(\s*)(g|ml|kg|cups?|tbsp|tsp|slices?|pieces?|eggs?|small|medium|large|nuts|cakes)?\b/gi, (m, n, sp, u) => { const v = /\//.test(n) ? n.split('/').reduce((a, c) => parseFloat(a) / parseFloat(c)) : (FR[n] != null ? FR[n] : parseFloat(n)); return isFinite(v) ? num(v * f, u) + sp + (u || '') : m; });
+    const H = b.hala;
+    (b.plans || []).forEach(p => {
+      const F = p.halaF || [1, 1, 1, 1, 1], lib = p.lib = p.lib || [[], [], [], [], []];
+      const sc = (o, f) => Object.assign({}, o, { items: (o.items || []).map(it => ({ text: st(it.text, f) })), kcal: Math.round(o.kcal * f), protein: Math.round((o.protein || 0) * f) });
+      [[0, H.breakfast], [1, H.snack], [2, H.main], [3, H.snack], [4, H.main]].forEach(([j, list]) => { const have = new Set(lib[j].map(o => o.title)); (list || []).forEach(o => { if (!have.has(o.title)) lib[j].push(sc(o, F[j])); }); });
+      const rf = { b: F[0], s: (F[1] + F[3]) / 2, m: (F[2] + F[4]) / 2 }, hv = new Set((p.recipes = p.recipes || []).map(r => r.id));
+      (H.recipes || []).forEach(r => { if (!hv.has(r.id)) p.recipes.push(Object.assign({}, r, { ingredients: (r.ingredients || []).map(x => st(x, rf[r.c] || 1)) })); });
+    });
+    delete b.hala;
+  }
   (b.plans || []).forEach(p => {
     const fix = o => { (o.items || []).forEach(it => { if (it.name == null) it.name = it.text; if (it.qty == null) it.qty = ''; }); return o; };
     (p.lib || []).forEach(l => l.forEach(fix));
@@ -2797,7 +2811,7 @@ S.settings.times = Object.assign({}, DEFAULT_TIMES, S.settings.times || {});
 S.plans = BPLANS.concat(S.plans.filter(p => !p.builtin && p.days));
 const save = (...keys) => keys.forEach(k => store.set(k, k === 'plans' ? S.plans.filter(p => !p.builtin) : S[k]));
 const ui = { tab: 'today', open: new Set(), planDay: null, planWeek: 0, q: '', wRange: 0, wSel: null, pending: null, greeted: false };
-const BUNDLE_V = 10; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
+const BUNDLE_V = 11; // Hala's protein-first plans, 1,200 to 2,000 (15 Dec); phones with older plans download the new ones
 const unlocked = () => !!BUNDLE && (BUNDLE.v || 1) >= BUNDLE_V;  // true once the plans are loaded
 const planById = id => S.plans.find(p => p.id === id);
 const MIN_KCAL = 1200, MAX_KCAL = 2600;
@@ -4594,7 +4608,7 @@ function mixFootHTML() {
     '<button class="btn pri block" data-act="mixApply">' + esc(t('confirm')) + '</button>';
 }
 function drawMix(keepTop) {
-  const mx = ui.mix, rows = mx.list.map((c, i) => Object.assign({ i }, c)), near = c => Math.abs(c.diff) <= 50 || c.cur;
+  const mx = ui.mix, rows = mx.list.map((c, i) => Object.assign({ i }, c)), top20 = new Set(rows.filter(c => Math.abs(c.diff) <= 50 && !c.cur).sort((a, b) => Math.abs(a.diff) - Math.abs(b.diff)).slice(0, 20).map(c => c.i)), near = c => c.cur || top20.has(c.i); // Hala's v4 library adds 100+ close matches: show the 20 closest, the rest under All
   const far = mx.all ? rows.filter(c => !near(c)) : [], shown = rows.filter(near).concat(far.length ? [{ fold: 1 }] : [], far);
   const old = $('.sheet'), top = old && keepTop ? old.scrollTop : 0;
   sheet('<div class="h2">' + esc(t('mixTitle', { m: slotName(mx.slot).toLowerCase() })) + '</div><p class="small muted b" style="margin:4px 0 0">' + esc(t('mixSub', { k: fmt(mx.list.find(c => c.cur) ? mx.list.find(c => c.cur).k : 0) })) + '</p>' +
@@ -4702,8 +4716,8 @@ function openRecipe(id) {
   sheet('<div class="row">' + foodTile(pickIcon(r.name), 34, 54) + '<div class="flex1"><div class="h2">' + esc(lang() === 'ar' && r.ar ? r.ar : tr(r.name)) + '</div><div class="small muted b">' + esc(lang() === 'ar' ? String(r.time || '').replace(/\bmins?\b/g, 'دقيقة').replace(/\bhours?\b|\bhrs?\b/g, 'ساعة') : r.time) + '</div></div></div>' +
     '<p class="note info">' + esc(t('recipeNote')) + '</p>' +
     (r.ingredients.length ? '<div class="h3" style="margin-top:14px">' + esc(t('ingredients')) + '</div><ul class="items">' + r.ingredients.map(i => '<li><span>' + esc(tr(i)) + '</span></li>').join('') + '</ul>' : '') +
-    (r.method ? '<div class="h3" style="margin-top:14px">' + esc(t('method')) + '</div><p>' + esc(tr(r.method)) + '</p>' : '') +
-    (r.tip ? '<p class="note good"><b>' + esc(t('tip')) + ':</b> ' + esc(tr(r.tip)) + '</p>' : '') +
+    (r.method ? '<div class="h3" style="margin-top:14px">' + esc(t('method')) + '</div><p>' + esc(lang() === 'ar' && r.ar_m ? r.ar_m : tr(r.method)) + '</p>' : '') +
+    (r.tip ? '<p class="note good"><b>' + esc(t('tip')) + ':</b> ' + esc(lang() === 'ar' && r.ar_t ? r.ar_t : tr(r.tip)) + '</p>' : '') +
     '<button class="btn sec block" style="margin-top:12px" data-act="closeSheet">' + esc(t('close')) + '</button>');
 }
 function openFlex() {
@@ -5207,7 +5221,7 @@ function v3TodayMid(m, l) {
   h += '<div class="v3stars"><span class="v3star" aria-hidden="true">★</span><span class="flex1 small"><b>' + esc(V(n + ' stars', n + ' نجمة')) + '</b> · ' + esc(nh ? V((nh[2] - n) + ' more for a new hat', (nh[2] - n) + ' للقبعة الجديدة') : V('every hat unlocked', 'كل القبعات مفتوحة')) + '</span><button class="link inline" data-act="buddy">' + esc(V('Dress up', 'لبّسه')) + '</button></div>';
   if (!v3Locked('move')) {
     const mn = movedMin(l);
-    h += '<button class="card mv-row v3mv" data-act="tab" data-v="move"><span class="flex1"><span class="tiny b muted block">' + esc(V('Move', 'حركة')) + '</span><span class="b block">' + esc(mn ? V(mn + ' min moved today, nice', mn + ' دقيقة حركة اليوم، رائع') : V('Quick 7 is ready when you are', 'تمرين ٧ دقائق جاهز متى ما أردت')) + '</span></span>' + UI.chev + '</button>';
+    h += '<button class="card mv-row v3mv" data-act="tab" data-v="move"><span class="flex1"><span class="tiny b muted block">' + esc(V('Move', 'حركة')) + '</span><span class="b block">' + esc(mn ? V(mn + ' min moved today, nice', mn + ' دقيقة حركة اليوم، رائع') : mvTodayLine()) + '</span></span>' + UI.chev + '</button>';
   }
   const next = UNLOCK_LIST().find(u => u.day > v3Day());
   if (next) h += '<p class="v3next small muted">' + esc(V('Opens on day ' + next.day + ': ', 'يفتح في اليوم ' + next.day + ': ') + next.name) + '</p>';
@@ -5890,7 +5904,7 @@ renderToday = function () {
   const water = l.water || 0, gGoal = glassesGoal();
   h += '<div class="L-card L-water"><span class="L-wico">' + lsvg('glass', 22) + '</span><span class="flex1"><b class="block">' + esc(V('Water', 'الماء')) + '</b><span class="L-sub">' + esc(V(water + ' of ' + gGoal + ' glasses', water + ' من ' + gGoal + ' أكواب')) + '</span><span class="L-wbar"><i style="width:' + Math.min(100, Math.round(water / gGoal * 100)) + '%"></i></span></span><button class="L-round" data-act="water" data-i="' + Math.min(gGoal, water + 1) + '" aria-label="' + esc(V('Add a glass', 'أضف كوباً')) + '">' + lsvg('plus', 20) + '</button></div>';
   const mn = movedMin(l), n = v3Stars(), nh = nextHat();
-  h += '<button class="L-card L-rowcard" data-act="tab" data-v="move"><span class="L-mvico">' + lsvg('move', 22) + '</span><span class="flex1"><b class="block">' + esc(V('Move', 'الحركة')) + '</b><span class="L-sub">' + esc(mn ? V(mn + ' min moved today, nice', mn + ' دقيقة حركة اليوم، رائع') : V('Quick 7 is ready when you are', 'تمرين ٧ دقائق جاهز متى ما أردت')) + '</span></span>' + lsvg('chev', 18) + '</button>';
+  h += '<button class="L-card L-rowcard" data-act="tab" data-v="move"><span class="L-mvico">' + lsvg('move', 22) + '</span><span class="flex1"><b class="block">' + esc(V('Move', 'الحركة')) + '</b><span class="L-sub">' + esc(mn ? V(mn + ' min moved today, nice', mn + ' دقيقة حركة اليوم، رائع') : mvTodayLine()) + '</span></span>' + lsvg('chev', 18) + '</button>';
   return h + lTodayExtras() + '</div>';
 };
 
@@ -6095,7 +6109,7 @@ renderGroceries = function () {
   shown.forEach(e => { const AI = AISLE(), a = AI[e.cat] || AI.other; (groups[a[1]] = groups[a[1]] || { art: a[0], list: [] }).list.push(e); });
   Object.keys(groups).forEach(name => {
     const G = groups[name], list = G.list.sort((a, b) => nm(a).localeCompare(nm(b)));
-    h += '<div class="L-card L-aisle"><div class="L-aislehead"><span class="L-arch" style="width:44px;height:50px;background:#DDF6D4"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true">' + (LART[G.art] || '') + '</svg></span><b class="flex1">' + esc(name) + '</b><span class="L-sub">' + fmt(list.filter(e => got[e.id]).length) + '/' + fmt(list.length) + '</span></div>' +
+    h += '<div class="L-card L-aisle"><div class="L-aislehead">' + lAisleArt(G.art) + '<b class="flex1">' + esc(name) + '</b><span class="L-sub">' + fmt(list.filter(e => got[e.id]).length) + '/' + fmt(list.length) + '</span></div>' +
       list.map(e => '<div class="L-grow' + (got[e.id] ? ' got' : '') + '"><button class="L-check" data-act="Lgot" data-id="' + esc(e.id) + '" aria-pressed="' + !!got[e.id] + '" aria-label="' + esc(nm(e)) + '">' + lsvg('check', 14) + '</button><span class="flex1"><span class="L-gname">' + esc(nm(e)) + '</span><span class="L-sub">' + esc(e.qty) + '</span></span>' + (e.price != null ? '<span class="L-price">' + money(e.price) + '</span>' : '') + '<button class="L-x" data-act="groHide" data-id="' + esc(e.id) + '" aria-label="' + esc(t('dontNeed', { f: nm(e) })) + '">' + UI.x + '</button></div>').join('') + '</div>';
   });
   h += '<div class="L-card"><b class="block">' + esc(t('ownItems')) + '</b>' + g.extra.map(e => '<div class="L-grow"><span class="flex1 L-gname">' + esc(e.name) + '</span><button class="L-x" data-act="delGro" data-id="' + esc(e.id) + '" aria-label="' + esc(t('remove')) + '">' + UI.x + '</button></div>').join('') +
@@ -7356,12 +7370,22 @@ function pxCard() {
       (hid.length ? '<span class="L-sub block" style="margin-top:8px">' + esc(V('Removed, tap to bring back:', 'محذوفة، اضغط لإعادتها:')) + '</span><div class="L-chips">' + hid.map(x => '<button class="L-chip" data-act="pxShow" data-v="' + esc(x.k) + '">' + lsvg('plus', 14) + esc(x.name) + '</button>').join('') + '</div>' : '') : '') + '</div>';
 }
 
-/* ---------- 6. Lina's 3D food pictures (5 so far; the rest stay flat until she renders them) ---------- */
-const FOOD3D = [[/shakshuk|menemen/i, 'shakshuka'], [/lentil/i, 'salad_lentil'], [/\bdates?\b/i, 'dates'], [/apple/i, 'apple_nuts'], [/chicken.*salad|salad.*chicken/i, 'salad_chicken']];
-const FOOD3D_ART = { menemen: 'shakshuka', apple: 'apple_nuts' };
-function food3d(o) { if (!o) return ''; const tt = (o.title || o.en || o.name || '') + ''; for (const [re, k] of FOOD3D) if (re.test(tt)) return k; return FOOD3D_ART[o.art] || ''; }
+/* ---------- 6. Lina's 3D pictures (Dec 22): 25 dishes/kitchens/aisles, 42 food icons, 5 friends ---------- */
+const FOOD3D = [[/shakshuk/i, 'shakshuka'], [/lentil/i, 'salad_lentil'], [/\bdates?\b/i, 'dates'], [/chicken.*salad|salad.*chicken/i, 'salad_chicken']];
+const L3D = new Set('menemen yogurt salad apple stirfry curry bluebowl k_gulf k_levant k_egypt k_med k_italian k_turkish k_persian k_indian k_eastasian k_mexican k_american k_african k_every a_veg a_fish a_dairy a_bread a_pantry'.split(' '));
+const I3D = new Set('egg omelet banana chicken meat burger fish cheese bowl yogurt bread rice ricecake pasta potato leaf salad tomato cucumber carrot onion pepper broccoli mushroom lemon avocado apple orange berries dates nuts oil olive hummus lentils choco pudding popcorn coffee jar plate flex'.split(' '));
+const C3D = new Set(['shawki', 'limoun', 'mayya', 'batata', 'zaytoun']);
+function food3d(o) { if (!o) return ''; const tt = (o.title || o.en || o.name || '') + ''; for (const [re, k] of FOOD3D) if (re.test(tt)) return k; return L3D.has(o.art) ? o.art : ''; }
 const _d3Art = lArt;
-lArt = function (o, size, bg) { const k = food3d(o); if (!k) return _d3Art(o, size, bg); return '<span class="L-arch F3" style="width:' + size + 'px;height:' + Math.round(size * 1.12) + 'px;background:' + (bg || '#FFF4B8') + '"><img src="food3d/' + k + '_ic.webp" alt="" width="' + Math.round(size * 1.02) + '" height="' + Math.round(size * 1.02) + '" loading="lazy"></span>'; };
+const f3img = (k, s) => '<img class="F3i" src="food3d/' + k + '_ic.webp" alt="" width="' + s + '" height="' + s + '" loading="lazy">';
+lArt = function (o, size, bg) { const k = food3d(o); if (!k) return _d3Art(o, size, bg); return '<span class="L-arch F3" style="width:' + size + 'px;height:' + Math.round(size * 1.12) + 'px;background:' + (bg || '#FFF4B8') + '">' + f3img(k, Math.round(size * 1.02)) + '</span>'; };
+const _d3Kit = lKitArt;
+lKitArt = function (k, size) { if (!L3D.has('k_' + k)) return _d3Kit(k, size); return '<span class="L-arch F3" style="width:' + size + 'px;height:' + Math.round(size * 1.12) + 'px;background:' + (KT_BG[k] || '#FFF4B8') + '">' + f3img('k_' + k, Math.round(size * 1.02)) + '</span>'; };
+function lAisleArt(a) { return '<span class="L-arch F3" style="width:44px;height:50px;background:#DDF6D4">' + (L3D.has(a) ? f3img(a, 44) : '<svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true">' + (LART[a] || '') + '</svg>') + '</span>'; }
+const _d3Icon = foodIcon;
+foodIcon = function (key, size) { const s = size || 32; if (!I3D.has(key)) return _d3Icon(key, size); return '<img class="I3i" src="icons3d/' + key + '.webp" alt="" width="' + s + '" height="' + s + '" loading="lazy">'; };
+const _d3Char = charSvg;
+charSvg = function (name, size, label) { if (!C3D.has(name)) return _d3Char(name, size, label); return '<img class="C3i" src="char3d/' + name + '.webp" width="' + size + '" height="' + size + '" ' + (label ? 'alt="' + label + '"' : 'alt=""') + ' loading="lazy">'; };
 
 /* ---------- actions ---------- */
 document.addEventListener('click', e => {
@@ -7445,7 +7469,8 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'budNa
     '.Q-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 10px}.Q-day{min-height:50px;border-radius:12px;border:2px solid #EEF3D6;background:#FBFDEE;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0;font-weight:800;color:#46685F}',
     '.Q-day span{font-size:11px;line-height:1}.Q-day b{font-size:16px;line-height:1.2}.Q-day.in{background:#FFE0D1;border-color:#FFB48A;color:#0F3B33}.Q-day.end{background:#F24E12;border-color:#F24E12;color:#fff}',
     '.Q-quick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.Q-quick .L-chip{min-height:40px;padding:0 14px;border:2px solid #E2EBC2;background:#fff;font-weight:800}.Q-quick .L-chip.on{background:#0F3B33;color:#FFD21F;border-color:#0F3B33}',
-    '.F3 img{display:block;margin-bottom:-2px;object-fit:contain}'
+    '.F3 img{display:block;margin-bottom:-2px;object-fit:contain}' +
+    '.I3i{display:block;object-fit:contain}.tile .I3i,.stk .I3i{margin:auto}.C3i{display:block;object-fit:contain;margin:0 auto}'
   ].join('');
   document.head.appendChild(st);
 })();
@@ -7598,6 +7623,13 @@ renderMove = function () {
 mvShow = (function (f) { return function () { f(); if (!MVP) return; const x = MVP.w.steps[MVP.i]; const how = document.getElementById('mvHow'); if (!how || !x) return;
   const lab = x.mv === 'water' && x.rest ? '' : x.ph === 'w' ? V('Warm-up. ', 'إحماء. ') : x.ph === 'c' ? V('Cool-down. ', 'تهدئة. ') : x.blk === 'F' ? V('Finisher! ', 'الختام القوي! ') : x.blk ? V('Block ' + x.blk + '. ', 'المجموعة ' + (x.blk === 'A' ? 'أ' : 'ب') + '. ') : '';
   if (lab && how.textContent.indexOf(lab) !== 0) how.textContent = lab + how.textContent.replace(/^(Round|الجولة) \d+ (of|من) \d+\. /, m => x.blk === 'F' ? '' : m); }; })(mvShow);
+
+/* ---------- 13. Today card names today's program day (was the old "Quick 7") ---------- */
+function mvTodayLine() {
+  try { const p = mvProg(); if (p.dw === 6) return V('Rest or walk today, your pick', 'راحة أو مشي اليوم، على راحتك');
+    return V(p.theme[0] + ': ' + t('mv_' + p.id) + ' is ready', p.theme[1] + ': ' + t('mv_' + p.id) + ' جاهز'); }
+  catch (e) { return V('Your 20-minute move is ready', 'تمرينك لـ٢٠ دقيقة جاهز'); }
+}
 
 }
 </script>
