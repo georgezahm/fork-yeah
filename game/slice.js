@@ -1,4 +1,4 @@
-/* Slice Party by Sami (team), copied from his final version 22 Dec. Karim's changes: dress-up pictures from ../dress/, days capped at the app day (window.SP_MAX). */
+/* Slice Party by Sami (team), copied from his final version 22 Dec (with Lina's art). Karim's changes: dress-up pictures from ../dress/, days capped at the app day (window.SP_MAX). */
 /* Slice Party: a Shawki mini-game. Original design for review. */
 (() => {
 const $ = id => document.getElementById(id);
@@ -14,6 +14,12 @@ const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pick = a =
 const IM = {};
 ['pk_drop'].forEach(n => { const i = new Image(); i.src = 'img/' + n + '.webp'; IM[n] = i; });
 const ok = i => i && i.complete && i.naturalWidth;
+/* Lina's flat 2D game art */
+const ART = {}, ARTS = ['apple', 'gold', 'kiwi', 'lemon', 'melon', 'orange', 'pine', 'tomato'].flatMap(f => ['fruit_' + f + '_whole', 'fruit_' + f + '_half_a', 'fruit_' + f + '_half_b', 'splash_' + f])
+  .concat(['fruit_grape_bunch', 'fruit_grape_whole', 'fruit_grape_half_a', 'fruit_grape_half_b', 'splash_grape', 'splash_water', 'drop_water', 'item_phone', 'item_sock', 'item_alarm', 'item_cloud', 'item_popper',
+    'boss_melon', 'boss_melon_angry', 'boss_orange', 'boss_pine', 'slash_citrus', 'slash_fever', 'slash_bonk', 'combo_burst', 'pop_ring_citrus']);
+function art(n) { let i = ART[n]; if (!i) { i = ART[n] = new Image(); i.src = 'img/art/' + n + '.webp'; } return ok(i) ? i : null; }
+const preloadArt = () => ARTS.forEach(art);
 function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 const lerp = (a, b, k) => a + (b - a) * k;
 
@@ -54,6 +60,7 @@ async function buildLook(st) {
   (st.face || []).forEach(f => want.push(['face', f]));
   const imgs = {}; await Promise.all(want.map(([c, id]) => dimg(c, id).then(i => { if (i) (imgs[c] = imgs[c] || []).push(i); })));
   if (LOOK.key !== key) return;
+  if (!imgs.base && st.base !== 'cream') { const c = await dimg('base', 'cream'); if (c) imgs.base = [c]; }
   if (!imgs.base) { LOOK.busy = false; return; }
   const P = { back: mk(IW, IH), legL: mk(IW, IH), legR: mk(IW, IH), torso: mk(IW, IH), head: mk(IW, IH), neck: mk(IW, IH) };
   const put = (cv, img, x, y, w, h) => { const g = cv.getContext('2d'); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(img, 0, 0); g.restore(); };
@@ -209,6 +216,8 @@ function songT() {
 }
 
 /* ---------- days: the game levels up ---------- */
+const AR = !!window.SP_AR, L = (en, ar) => AR ? ar : en;
+const NEW_AR = {1: 'قطّع الفاكهة على الإيقاع', 2: 'هواتف ترنّ: اتركها', 3: 'الليمونة الذهبية تشعل الحماس', 4: 'رميات مزدوجة', 5: 'جوارب طائرة متعرّجة', 6: 'مفرقعة الحفلة تنظّف الشاشة', 7: 'الزعيم: بطيخة عملاقة', 8: 'رميات أسرع', 9: 'العنب ينفجر عنباً أكثر', 10: 'قطرات ماء: ‎+3', 11: 'فاكهة من الجانبين', 12: 'غيوم ممطرة تمرّ', 13: 'رميات خارج الإيقاع', 14: 'الزعيم: أناناسة عملاقة', 15: 'أغانٍ أطول', 16: 'إطفاء الأضواء كل ٤ مقاطع', 17: 'اندفاع في آخر الأغنية', 18: 'منبّهات ترنّ', 19: 'رميات ثلاثية', 20: 'أشياء مخبأة خلف الفاكهة', 21: 'الزعيم: برتقالة عملاقة', 22: 'ليمون ذهبي أكثر', 23: 'أسرع من جديد', 24: 'أكثر ازدحاماً', 25: 'كل شيء يدور أسرع', 26: 'اندفاع أكبر', 27: 'جوارب أمكر', 28: 'الزعيم: بطيخة أكثر غضباً', 29: 'إحماء للختام', 30: 'حفلة الختام الكبرى'};
 const NEW = {1: 'Slice fruit to the beat', 2: 'Buzzing phones: leave them alone', 3: 'Golden lemon starts a FEVER', 4: 'Double tosses', 5: 'Flying socks zig-zag', 6: 'Party popper clears the screen', 7: 'BOSS: giant watermelon', 8: 'Faster tosses', 9: 'Grapes burst into more grapes', 10: 'Water drops: +3 splash', 11: 'Fruit flies in from the sides', 12: 'Rain clouds drift by', 13: 'Off-beat tosses', 14: 'BOSS: giant pineapple', 15: 'Longer songs', 16: 'Lights out on every 4th bar', 17: 'RUSH at the end of the song', 18: 'Alarm clocks ring', 19: 'Triple tosses', 20: 'Hazards hide behind fruit', 21: 'BOSS: giant orange', 22: 'Golden lemons twice as often', 23: 'Faster again', 24: 'Busier again', 25: 'Everything spins faster', 26: 'Bigger rush', 27: 'Sneakier socks', 28: 'BOSS: giant watermelon, angrier', 29: 'Warm-up for the finale', 30: 'GRAND FINALE PARTY'};
 const BOSS = {7: 'melon', 14: 'pine', 21: 'orange', 28: 'melon', 30: 'pine'};
 function cfgFor(d) {
@@ -231,12 +240,14 @@ const FR = {
   berry: { skin: '#FF2D55', lite: '#FF7A93', dark: '#E0173F', flesh: '#FF5C7A', flesh2: '#FFC2CE', rind: '#FF2D55', juice: '#FF3B62' },
   apple: { skin: '#FF3B30', lite: '#FF8178', dark: '#D9231A', flesh: '#FFF1C9', flesh2: '#FFFAE6', rind: '#E8231A', juice: '#FFF0B0' },
   peach: { skin: '#FF8A66', lite: '#FFC08A', dark: '#F2634A', flesh: '#FFB547', flesh2: '#FFD27A', rind: '#FF8A66', juice: '#FFB547' },
+  kiwi: { skin: '#9A6B3F', lite: '#C49A6C', dark: '#7A522E', flesh: '#8BD448', flesh2: '#E9F7C8', rind: '#7A522E', juice: '#9BDB4D' },
+  tomato: { skin: '#F2412F', lite: '#FF8A7A', dark: '#C9261A', flesh: '#FF6B5A', flesh2: '#FFD0C4', rind: '#F2412F', juice: '#FF4A3A' },
   grape: { skin: '#9B4DDB', lite: '#C48BF0', dark: '#7A30BD', flesh: '#D6F59B', flesh2: '#F0FFD0', rind: '#9B4DDB', juice: '#B98AF0' },
   gold: { skin: '#FFC21A', lite: '#FFE97A', dark: '#F2A200', flesh: '#FFE36B', flesh2: '#FFF3B0', rind: '#FFF7D1', juice: '#FFD84A' },
   star: { skin: '#FFD21F', lite: '#FFF0A0', dark: '#F5A800', flesh: '#FFF27A', flesh2: '#FFFBD1', rind: '#FFE14A', juice: '#FFE14A' },
   pine: { skin: '#FFB800', lite: '#FFD95C', dark: '#E89A00', flesh: '#FFE36B', flesh2: '#FFF4B8', rind: '#FFF4B8', juice: '#FFD84A' }
 };
-const FRUITS = ['orange', 'lemon', 'melon', 'berry', 'apple', 'peach'];
+const FRUITS = ['orange', 'lemon', 'melon', 'kiwi', 'apple', 'tomato'];
 /* flat shading: one darker crescent and one lighter spot, both solid colour */
 function flatShade(k, r, c) {
   cx.save(); shapePath(k, r); cx.clip();
@@ -262,7 +273,14 @@ function shapePath(k, r) {
   else cx.arc(0, 0, r, 0, TAU);
 }
 function drawWhole(k, r, t) {
-  const c = FR[k];
+  const c = FR[k] || FR.orange;
+  const im = art(k === 'grape' ? (r < 22 ? 'fruit_grape_whole' : 'fruit_grape_bunch') : k === 'star' ? 'item_popper' : 'fruit_' + k + '_whole');
+  if (im) {
+    if (k === 'gold') { cx.save(); cx.globalAlpha = .35 + .15 * Math.sin(t * 8); cx.fillStyle = '#FFF3A0'; cx.beginPath(); cx.arc(0, 0, r * 1.7, 0, TAU); cx.fill(); cx.restore(); }
+    const s = r * (k === 'grape' && r >= 22 ? 3.1 : 2.75); cx.drawImage(im, -s / 2, -s / 2, s, s);
+    if (k === 'gold') for (let i = 0; i < 4; i++) { const a = t * 3 + i * TAU / 4; sparkle(Math.cos(a) * r * 1.55, Math.sin(a) * r * 1.25, 8); }
+    return;
+  }
   if (k === 'grape') {
     stem(0, -r * .65, r * .1, -r * 1.05); leafG(r * .08, -r * .95, r * .55, -.4);
     for (const [gx, gy] of [[0, -r * .5], [-r * .45, -r * .2], [r * .45, -r * .2], [0, 0], [-r * .25, r * .4], [r * .25, r * .4], [0, r * .75]]) {
@@ -296,8 +314,10 @@ function drawWhole(k, r, t) {
   if (k === 'lemon') leafG(r * .7, -r * .62, r * .5, -.9);
   if (k === 'gold') { for (let i = 0; i < 4; i++) { const a = t * 3 + i * TAU / 4; sparkle(Math.cos(a) * r * 1.55, Math.sin(a) * r * 1.25, 8); } }
 }
-function drawHalf(k, r) {
+function drawHalf(k, r, side) {
   const c = FR[k] || FR.orange;
+  const im = art('fruit_' + k + '_half_' + (side < 0 ? 'b' : 'a'));
+  if (im) { const s = r * 2.75; cx.drawImage(im, -s / 2, -s / 2, s, s); return; }
   cx.save();
   cx.fillStyle = c.skin; cx.beginPath(); cx.arc(0, 0, r, 0, Math.PI); cx.closePath(); cx.fill();
   cx.fillStyle = c.rind; cx.beginPath(); cx.arc(0, 0, r * .86, 0, Math.PI); cx.closePath(); cx.fill();
@@ -315,7 +335,11 @@ function drawHalf(k, r) {
 function sparkle(x, y, s) { cx.fillStyle = '#FFF6B8'; cx.beginPath(); cx.moveTo(x, y - s); cx.lineTo(x + s * .25, y - s * .25); cx.lineTo(x + s, y); cx.lineTo(x + s * .25, y + s * .25); cx.lineTo(x, y + s); cx.lineTo(x - s * .25, y + s * .25); cx.lineTo(x - s, y); cx.lineTo(x - s * .25, y - s * .25); cx.fill(); }
 /* ---------- silly things to leave alone ---------- */
 function drawHaz(it, t) {
-  const r = it.r;
+  const r = it.r, im = art('item_' + it.k);
+  if (im) {
+    if (it.k === 'phone') cx.translate(Math.sin(t * 90) * 2.5, 0); else if (it.k === 'sock') cx.rotate(Math.sin(t * 6) * .3); else if (it.k === 'alarm') cx.rotate(Math.sin(t * 50) * .12);
+    const z = r * (it.k === 'cloud' ? 2.9 : 2.8); cx.drawImage(im, -z / 2, -z / 2, z, z); return;
+  }
   if (it.k === 'phone') {
     cx.translate(Math.sin(t * 90) * 2.5, 0);
     cx.fillStyle = '#0F3B33'; rr(-r * .6, -r, r * 1.2, r * 2, r * .25); cx.fill();
@@ -348,7 +372,7 @@ let G = null, raf = 0, lastFrame = 0;
 const ptr = { down: false, pts: [] };
 function newGame(day) {
   setTempo(day); const c = cfgFor(day);
-  G = { day, c, items: [], halves: [], parts: [], pops: [], splats: [], banners: [], score: 0, streak: 0, bestStreak: 0, onBeat: 0, sliced: 0, bonks: 0,
+  G = { day, c, items: [], halves: [], slashes: [], parts: [], pops: [], splats: [], banners: [], score: 0, streak: 0, bestStreak: 0, onBeat: 0, sliced: 0, bonks: 0,
     fever: -1, shake: 0, bonk: -9, cheer: -9, beat: -1, eighth: -1, endT: c.bars * BAR, bossStart: c.boss ? (c.bars - 4) * BAR : 1e9, boss: null, bossDone: false,
     over: false, started: false, t: 0, lastBar: -1, darkBar: false, hint: day === 1 };
   LAYER.keys = 0; LAYER.horns = 0; LAYER.fever = 0;
@@ -391,7 +415,7 @@ function onBeatTick(b) {
     if (G.darkBar) banner('LIGHTS OUT!', '#5EC8FF', .9);
     if (c.rush && bar === Math.floor(G.endT / BAR) - 4 && !c.boss) banner('RUSH!', '#F24E12');
   }
-  if (b < 4) { const n = 3 - b; if (n > 0) banner(String(n), '#FBFDEE', .45); else banner('GO!', '#FFD21F', .6); return; }
+  if (b < 4) { const n = 3 - b; if (n > 0) banner(String(n), '#FBFDEE', .45); else banner(L('GO!', 'يلا!'), '#FFD21F', .6); return; }
   if (G.t >= G.bossStart - .1) { if (!G.boss && !G.bossDone) startBoss(); return; }
   if (G.t >= G.endT - BEAT * 2) return;
   const rush = c.rush && G.t > G.endT - 4 * BAR ? 1.3 : 1;
@@ -435,7 +459,7 @@ function cut(it, ang) {
   it.cut = true;
   if (it.haz) {
     G.streak = 0; G.bonks++; G.bonk = G.t; G.shake = .35; CH.react = { type: 'bonk', t0: G.t, dur: .9 }; layer('horns', 0); if (G.t > G.fever) layer('fever', 0);
-    sfx('bonk'); pop(pick(['Oops!', 'Bonk!', 'Silly!', 'Hey!']), it.x, it.y - 20, '#FFD21F', 30);
+    G.slashes.push({ x: it.x, y: it.y, ang: ang || 0, t0: G.t, n: 'slash_bonk' }); sfx('bonk'); pop(pick(['Oops!', 'Bonk!', 'Silly!', 'Hey!']), it.x, it.y - 20, '#FFD21F', 30);
     for (let i = 0; i < 12; i++) { const a = rnd(0, TAU), s = rnd(60, 200); G.parts.push({ x: it.x, y: it.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: rnd(6, 12), col: 'rgba(220,230,240,.9)', life: .5, t0: G.t, g: 0 }); }
     return;
   }
@@ -447,15 +471,15 @@ function cut(it, ang) {
   if (!CH.react || CH.react.type === 'chop') CH.react = near ? { type: 'cheer', t0: G.t, dur: .45 } : { type: 'chop', side: it.x < W / 2 ? -1 : 1, t0: G.t, dur: .3 };
   if (near) { G.onBeat++; G.cheer = G.t; sfx('ding', 1 + Math.min(.5, G.streak * .02), .55); pop('ON BEAT!', it.x, it.y - 38, '#FFD21F', 22); }
   pop('+' + pts, it.x, it.y - 8, near ? '#FFD21F' : '#FBFDEE', near ? 30 : 24);
-  if (G.streak === 10 || G.streak === 20 || G.streak === 30) { banner('STREAK ' + G.streak + '!', '#3DBE3D', 1); layer('horns', 1); }
+  if (G.streak === 10 || G.streak === 20 || G.streak === 30) { G.slashes.push({ x: W / 2, y: 300, ang: 0, t0: G.t, n: 'combo_burst', burst: 1 }); banner('STREAK ' + G.streak + '!', '#3DBE3D', 1); layer('horns', 1); }
   sfx('slice', rnd(.9, 1.15), .55); sfx('splat', rnd(.85, 1.2), .6);
   const c = FR[it.k] || FR.orange;
-  if (it.k === 'drop') { juice(it.x, it.y, '#5EC8FF', 22, 320); pop('SPLASH!', it.x, it.y + 26, '#5EC8FF', 20); }
+  if (it.k === 'drop') { G.splats.push({ x: it.x, y: it.y, r: it.r, col: '#5EC8FF', t0: G.t, seed: 1, k: 'water', rot: rnd(0, TAU) }); juice(it.x, it.y, '#5EC8FF', 22, 320); pop('SPLASH!', it.x, it.y + 26, '#5EC8FF', 20); }
   else {
     const nx = -Math.sin(ang), ny = Math.cos(ang);
-    for (const s of [1, -1]) G.halves.push({ k: it.k === 'star' ? 'lemon' : it.k, x: it.x, y: it.y, vx: it.vx * .6 + nx * s * 110, vy: it.vy * .4 + ny * s * 110 - 60, rot: ang + (s < 0 ? Math.PI : 0), vr: s * rnd(2, 5), r: it.r, t0: G.t });
+    for (const s of [1, -1]) G.halves.push({ k: it.k === 'star' ? 'lemon' : it.k, x: it.x, y: it.y, vx: it.vx * .6 + nx * s * 110, vy: it.vy * .4 + ny * s * 110 - 60, rot: ang + (s < 0 ? Math.PI : 0) * 0, vr: s * rnd(2, 5), r: it.r, t0: G.t, s });
     juice(it.x, it.y, c.juice, 16);
-    G.splats.push({ x: it.x, y: it.y, r: it.r, col: c.juice, t0: G.t, seed: Math.random() * 10 }); if (G.splats.length > 20) G.splats.shift();
+    G.splats.push({ x: it.x, y: it.y, r: it.r, col: c.juice, t0: G.t, seed: Math.random() * 10, k: it.k, rot: rnd(0, TAU) }); G.slashes.push({ x: it.x, y: it.y, ang, t0: G.t, n: fever ? 'slash_fever' : 'slash_citrus' }); if (G.splats.length > 20) G.splats.shift();
   }
   if (it.k === 'grape' && !it.mini) for (let i = 0; i < 3; i++) spawn('mini', { x: it.x, y: it.y, vx2: rnd(-160, 160), vy2: rnd(-520, -380) });
   if (it.k === 'gold') { G.fever = G.t + BAR * 2; banner('FEVER!', '#FFD21F', 1.3); sfx('fever'); layer('horns', 1); layer('fever', 1); confetti(it.x, it.y, 30); }
@@ -465,7 +489,7 @@ function hitBoss(ang) {
   const B = G.boss; B.hp--; B.lastHit = G.t; B.hit = G.t; G.shake = .12; G.score += 2 * (G.t < G.fever ? 2 : 1); G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak);
   sfx('thump', rnd(.9, 1.1), .8); sfx('splat', .8, .5); juice(B.x + rnd(-40, 40), B.y + rnd(-40, 40), FR[B.k].juice, 18, 340); pop('+2', B.x + rnd(-50, 50), B.y - 60, '#FBFDEE', 26);
   if (B.hp <= 0) { G.score += 25; G.bossDone = true; sfx('pop'); sfx('cheer'); banner('BOSS DOWN! +25', '#3DBE3D', 1.6); confetti(B.x, B.y, 80); G.shake = .4; juice(B.x, B.y, FR[B.k].juice, 40, 500);
-    for (const s of [1, -1]) G.halves.push({ k: B.k === 'pine' ? 'lemon' : B.k, x: B.x, y: B.y, vx: s * 160, vy: -200, rot: ang + (s < 0 ? Math.PI : 0), vr: s * 3, r: B.r, t0: G.t }); G.boss = null; G.cheer = G.t; }
+    for (const s of [1, -1]) G.halves.push({ k: B.k === 'pine' ? 'lemon' : B.k, x: B.x, y: B.y, vx: s * 160, vy: -200, rot: 0, vr: s * 3, r: B.r * .8, t0: G.t, s }); G.boss = null; G.cheer = G.t; }
 }
 
 /* ---------- loop ---------- */
@@ -484,7 +508,7 @@ function update(dt) {
   G.halves = G.halves.filter(h => h.y < H + 120);
   for (const p of G.parts) { p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .99; }
   G.parts = G.parts.filter(p => t - p.t0 < p.life); if (G.parts.length > 400) G.parts.splice(0, G.parts.length - 400);
-  G.pops = G.pops.filter(p => t - p.t0 < .8); G.splats = G.splats.filter(q => t - q.t0 < .5); G.banners = G.banners.filter(x => t - x.t0 < x.dur);
+  G.pops = G.pops.filter(p => t - p.t0 < .8); G.splats = G.splats.filter(q => t - q.t0 < .5); G.slashes = G.slashes.filter(q => t - q.t0 < (q.burst ? .7 : .28)); G.banners = G.banners.filter(x => t - x.t0 < x.dur);
   const B = G.boss;
   if (B) { const age = t - B.t0, target = 330; B.y += (target - B.y) * Math.min(1, dt * 3); B.x = W / 2 + Math.sin(age * 1.6) * 70; if (age > 4 * BAR - BEAT) { B.y -= 900 * dt; if (B.y < -150) { G.boss = null; G.bossDone = true; banner('See you next time!', '#FBFDEE'); } } }
   G.shake = Math.max(0, G.shake - dt);
@@ -539,33 +563,38 @@ function draw() {
   cx.save();
   if (G.shake > 0) cx.translate(rnd(-1, 1) * G.shake * 26, rnd(-1, 1) * G.shake * 26);
   drawStage(t, pulse, fever);
-  for (const s of G.splats) { const a = (t - s.t0) / .45; if (a >= 1) continue; cx.globalAlpha = 1 - a; cx.strokeStyle = s.col; cx.lineWidth = 6 * (1 - a) + 1; cx.beginPath(); cx.arc(s.x, s.y, s.r * (.6 + a * 1.4), 0, TAU); cx.stroke(); for (let i = 0; i < 6; i++) { const an = s.seed + i * TAU / 6; sparkle(s.x + Math.cos(an) * s.r * (1 + a * 1.6), s.y + Math.sin(an) * s.r * (1 + a * 1.6), 6 * (1 - a)); } }
+  for (const s of G.splats) { const a = (t - s.t0) / .45; if (a >= 1) continue; const sim = s.k && art('splash_' + (FR[s.k] && s.k !== 'berry' && s.k !== 'peach' && s.k !== 'star' ? s.k : s.k === 'water' ? 'water' : 'orange')); if (sim) { const z = s.r * (1.6 + a * 1.6); cx.globalAlpha = 1 - a * a; cx.save(); cx.translate(s.x, s.y); cx.rotate(s.rot || 0); cx.drawImage(sim, -z, -z, z * 2, z * 2); cx.restore(); continue; } cx.globalAlpha = 1 - a; cx.strokeStyle = s.col; cx.lineWidth = 6 * (1 - a) + 1; cx.beginPath(); cx.arc(s.x, s.y, s.r * (.6 + a * 1.4), 0, TAU); cx.stroke(); for (let i = 0; i < 6; i++) { const an = s.seed + i * TAU / 6; sparkle(s.x + Math.cos(an) * s.r * (1 + a * 1.6), s.y + Math.sin(an) * s.r * (1 + a * 1.6), 6 * (1 - a)); } }
   cx.globalAlpha = 1;
   drawShawki(t, p);
   if (G.darkBar) { const ng = cx.createLinearGradient(0, 0, 0, H); ng.addColorStop(0, 'rgba(14,30,70,.86)'); ng.addColorStop(1, 'rgba(10,43,37,.8)'); cx.fillStyle = ng; cx.fillRect(-30, -30, W + 60, H + 60); cx.fillStyle = '#FFF6B8'; for (let i = 0; i < 24; i++) { cx.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 3 + i)); cx.fillRect((i * 97) % W, (i * 53) % 300 + 20, 2, 2); } cx.globalAlpha = 1; }
-  for (const h of G.halves) { cx.save(); cx.translate(h.x, h.y); cx.rotate(h.rot); drawHalf(h.k, h.r); cx.restore(); }
+  for (const h of G.halves) { cx.save(); cx.translate(h.x, h.y); cx.rotate(h.rot); drawHalf(h.k, h.r, h.s); cx.restore(); }
   for (const it of G.items) {
     if (!G.darkBar) { cx.fillStyle = 'rgba(15,59,51,.12)'; cx.beginPath(); cx.ellipse(it.x + 6, it.y + it.r * .95, it.r * .8, it.r * .22, 0, 0, TAU); cx.fill(); }
     cx.save(); cx.translate(it.x, it.y);
     if (G.darkBar) { cx.shadowColor = it.haz ? '#FF4D5E' : '#FFF6B8'; cx.shadowBlur = 26; }
-    if (it.haz) drawHaz(it, t); else if (it.k === 'drop') { cx.rotate(it.rot * .2); if (ok(IM.pk_drop)) cx.drawImage(IM.pk_drop, -it.r * 1.7, -it.r * 1.9, it.r * 3.4, it.r * 3.4); } else { cx.rotate(it.rot); drawWhole(it.k, it.r, t); }
+    if (it.haz) drawHaz(it, t); else if (it.k === 'drop') { cx.rotate(it.rot * .2); const dw = art('drop_water'); if (dw) { const z = it.r * 2.8; cx.drawImage(dw, -z / 2, -z / 2, z, z); } else if (ok(IM.pk_drop)) cx.drawImage(IM.pk_drop, -it.r * 1.7, -it.r * 1.9, it.r * 3.4, it.r * 3.4); } else { cx.rotate(it.rot); drawWhole(it.k, it.r, t); }
     cx.restore();
   }
   const B = G.boss;
-  if (B) { cx.save(); cx.translate(B.x, B.y); const hs = 1 + Math.max(0, .12 - (t - B.hit)) * 1.6; cx.scale(hs, hs); cx.rotate(Math.sin(t * 3) * .12); drawWhole(B.k, B.r, t);
+  if (B) { cx.save(); cx.translate(B.x, B.y); const hs = 1 + Math.max(0, .12 - (t - B.hit)) * 1.6; cx.scale(hs, hs); cx.rotate(Math.sin(t * 3) * .12); { const bi = art(B.k === 'melon' && G.day === 28 ? 'boss_melon_angry' : 'boss_' + B.k); if (bi) { const z = B.r * 2.4; cx.drawImage(bi, -z / 2, -z / 2, z, z); } else drawWhole(B.k, B.r, t); }
     cx.fillStyle = '#0F3B33'; cx.beginPath(); cx.arc(-26, -6, 9, 0, TAU); cx.arc(26, -6, 9, 0, TAU); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(-23, -9, 3.5, 0, TAU); cx.arc(29, -9, 3.5, 0, TAU); cx.fill();
     cx.strokeStyle = '#0F3B33'; cx.lineWidth = 5; cx.lineCap = 'round'; cx.beginPath(); if (G.day >= 28) { cx.moveTo(-40, -26); cx.lineTo(-16, -18); cx.moveTo(40, -26); cx.lineTo(16, -18); } cx.stroke(); cx.beginPath(); cx.arc(0, 22, 16, .2, Math.PI - .2); cx.stroke(); cx.restore();
     cx.fillStyle = 'rgba(255,255,255,.8)'; rr(W / 2 - 100, B.y - B.r - 48, 200, 16, 8); cx.fill(); cx.fillStyle = '#F24E12'; rr(W / 2 - 98, B.y - B.r - 46, 196 * B.hp / B.max, 12, 6); cx.fill(); }
   for (const pp of G.parts) { const a = 1 - (t - pp.t0) / pp.life; cx.globalAlpha = Math.max(0, a); cx.fillStyle = pp.col; if (pp.sq) { cx.save(); cx.translate(pp.x, pp.y); cx.rotate(pp.rot + t * 8); cx.fillRect(-pp.r, -pp.r * .5, pp.r * 2, pp.r); cx.restore(); } else { cx.beginPath(); cx.arc(pp.x, pp.y, pp.r * (.5 + a * .5), 0, TAU); cx.fill(); } }
   cx.globalAlpha = 1;
   /* blade trail */
+  for (const q of G.slashes) { const im = art(q.n); if (!im) continue; const u = (t - q.t0) / (q.burst ? .7 : .28); if (u >= 1) continue;
+    cx.save(); cx.translate(q.x, q.y); cx.rotate(q.ang); cx.globalAlpha = 1 - u * u;
+    if (q.burst) { const z = 130 + u * 120; cx.rotate(u * .8); cx.drawImage(im, -z / 2, -z / 2, z, z); } else { const w = 190 * (.85 + u * .3), h = w * .3; cx.drawImage(im, -w / 2, -h / 2, w, h); }
+    cx.restore(); }
+  cx.globalAlpha = 1;
   const pts = ptr.pts; if (pts.length > 1) { cx.lineCap = 'round'; cx.lineJoin = 'round';
     for (const [w0, col] of [[14, fever ? `hsla(${(t * 300) % 360},100%,60%,` : 'rgba(242,78,18,'], [5, 'rgba(255,255,255,']]) for (let i = 1; i < pts.length; i++) { const k = i / pts.length; cx.strokeStyle = col + k + ')'; cx.lineWidth = 2 + k * w0; cx.beginPath(); cx.moveTo(pts[i - 1].x, pts[i - 1].y); cx.lineTo(pts[i].x, pts[i].y); cx.stroke(); } }
   for (const q of G.pops) { const a = (t - q.t0) / .8, s = a < .15 ? .6 + a / .15 * .5 : 1.1 - (a - .15) * .15; cx.globalAlpha = 1 - Math.max(0, a - .5) * 2; cx.save(); cx.translate(q.x, q.y - a * 40); cx.scale(s, s); txt(q.text, 0, 0, q.sz, q.col, '#0F3B33'); cx.restore(); }
   cx.globalAlpha = 1;
   for (const bn of G.banners) { const a = (t - bn.t0) / bn.dur, s = a < .2 ? .4 + a / .2 * .8 : 1.2 - (a - .2) * .2; cx.globalAlpha = Math.min(1, (1 - a) * 3); cx.font = '900 56px Nunito,system-ui,sans-serif'; const fitk = Math.min(1, (W - 50) / (cx.measureText(bn.text).width * 1.2)); cx.save(); cx.translate(W / 2, H * .4); cx.rotate(-.06); cx.scale(s * fitk, s * fitk); txt(bn.text, 0, 0, 56, bn.col, '#0F3B33'); cx.restore(); }
   cx.globalAlpha = 1;
-  if (G.hint && t < BAR * 3 && t > BAR) { const k = (t * 1.2) % 1; cx.globalAlpha = .95; txt('Swipe to slice!', W / 2, H * .55, 30, '#FBFDEE', '#0F3B33'); cx.strokeStyle = '#F24E12'; cx.lineWidth = 8; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(110, H * .62); cx.lineTo(110 + 200 * k, H * .62 - 40 * k); cx.stroke(); cx.globalAlpha = 1; }
+  if (G.hint && t < BAR * 3 && t > BAR) { const k = (t * 1.2) % 1; cx.globalAlpha = .95; txt(L('Swipe to slice!', 'اسحب للتقطيع!'), W / 2, H * .55, 30, '#FBFDEE', '#0F3B33'); cx.strokeStyle = '#F24E12'; cx.lineWidth = 8; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(110, H * .62); cx.lineTo(110 + 200 * k, H * .62 - 40 * k); cx.stroke(); cx.globalAlpha = 1; }
   cx.restore();
   /* HUD */
   cx.shadowColor = 'rgba(15,59,51,.18)'; cx.shadowBlur = 10; cx.shadowOffsetY = 3;
@@ -602,19 +631,19 @@ const scr = $('sp-scr');
 function show(h) { scr.innerHTML = h; scr.hidden = false; }
 function tempoLine(d) {
   const b = TEMPO[d - 1], prev = TEMPO[d - 2];
-  if (!prev) return `<span>♪ ${b} beats a minute</span> Nice and easy to start`;
-  return b > prev ? `<span class="up">▲ ${b}</span> Faster than yesterday` : `<span class="down">▼ ${b}</span> Slower and groovier than yesterday`;
+  if (!prev) return L(`<span>♪ ${b} beats a minute</span> Nice and easy to start`, `<span>♪ ${b} نبضة في الدقيقة</span> بداية هادئة وسهلة`);
+  return b > prev ? `<span class="up">▲ ${b}</span> ` + L('Faster than yesterday', 'أسرع من أمس') : `<span class="down">▼ ${b}</span> ` + L('Slower and groovier than yesterday', 'أبطأ وأحلى من أمس');
 }
 function startScreen() {
-  const d = G.day, n = NEW[d] || 'Faster and busier';
+  const d = G.day, n = (AR ? NEW_AR[d] : NEW[d]) || L('Faster and busier', 'أسرع وأكثر ازدحاماً');
   show(`<div class="sp-card"><div class="sp-dance"><img id="sp-me" src="${lookStill(150)}" alt="Shawki in your look"></div>
-  <span class="sp-chip">Unlocked: today's habits done</span>
+  <span class="sp-chip">${L("Unlocked: today's habits done", "مفتوحة: أنجزت عادات اليوم")}</span>
   <h2>Slice Party <span lang="ar" dir="rtl">حفلة التقطيع</span></h2>
-  <p class="sp-day">Day ${d} · <b>New: ${n}</b></p>
+  <p class="sp-day">${L("Day", "اليوم")} ${d} · <b>${L("New", "جديد")}: ${n}</b></p>
   <p class="sp-tempo">${tempoLine(d)}</p>
-  <ul class="sp-tips"><li><i>↗</i>Swipe to slice fruit</li><li><i>♪</i>Slice on the beat for x2</li><li><i>!</i>Leave phones and socks alone</li></ul>
-  <div class="sp-looks"><p>Shawki's look <small>· same as in Dress up</small></p><div class="sp-lk" id="sp-lk">${LOOKS.map((l, i) => `<button data-i="${i}">${l[0]}</button>`).join('')}</div></div>
-  <button class="sp-go" id="sp-go">Let's party!</button></div>`);
+  <ul class="sp-tips"><li><i>↗</i>${L("Swipe to slice fruit", "اسحب لتقطيع الفاكهة")}</li><li><i>♪</i>${L("Slice on the beat for x2", "قطّع على الإيقاع لتضاعف النقاط")}</li><li><i>!</i>${L("Leave phones and socks alone", "اترك الهواتف والجوارب")}</li></ul>
+  <div class="sp-looks"><p>${L("Shawki's look", "لوك شوكي")} <small>· ${L("same as in Dress up", "نفس التلبيس")}</small></p><div class="sp-lk" id="sp-lk">${LOOKS.map((l, i) => `<button data-i="${i}">${l[0]}</button>`).join('')}</div></div>
+  <button class="sp-go" id="sp-go">${L("Let's party!", "يلا نحتفل!")}</button></div>`);
   $('sp-go').onclick = go; $('sp-go').focus(); markLook();
   $('sp-lk').onclick = e => { const b = e.target.closest('button'); if (!b) return; const st = Object.assign(blank(), JSON.parse(JSON.stringify(LOOKS[+b.dataset.i][1]))); saveLook(st); CH.cur = null; buildLook(st); markLook(); };
 }
@@ -629,21 +658,21 @@ function finish() {
   G.over = true; musicStop(1.2); sfx('cheer'); confetti(W / 2, H * .45, 70);
   const d = G.day, prevBest = P.best[d] || 0, isBest = G.score > prevBest;
   if (isBest) P.best[d] = G.score; if (d >= P.day && d < 30) P.day = d + 1; saveP();
-  const next = d < 30 ? (NEW[d + 1] || 'Faster and busier') : '';
+  const next = d < 30 ? ((AR ? NEW_AR[d + 1] : NEW[d + 1]) || L('Faster and busier', 'أسرع وأكثر ازدحاماً')) : '';
   setTimeout(() => {
     if (!G) return;
     show(`<div class="sp-card"><div class="sp-dance"><img id="sp-me" src="${lookStill(150)}" alt="Shawki cheering"></div>
-    <h2>Day ${d} done!</h2><p class="sp-big">${G.score}${isBest ? ' <span class="sp-new">best!</span>' : ''}</p>
-    <div class="sp-stats"><span><b>${G.sliced}</b>sliced</span><span><b>${G.onBeat}</b>on the beat</span><span><b>${G.bestStreak}</b>best streak</span></div>
-    ${next ? `<p class="sp-day">Tomorrow: <b>${next}</b></p>` : '<p class="sp-day"><b>Month complete. What a party!</b></p>'}
-    <div class="sp-row"><button class="sp-go" id="sp-next">${d < (window.SP_MAX || 30) ? 'Play day ' + (d + 1) : (window.SP_MAX ? 'Back to Shawki' : 'Play again')}</button><button class="sp-ghost" id="sp-again">Replay day ${d}</button></div>
-    <p class="sp-note">${window.SP_MAX ? "Tomorrow's party opens after you log a meal." : 'In the app, the next day opens tomorrow after your habits.'}</p></div>`);
+    <h2>${L("Day " + d + " done!", "خلصنا اليوم " + d + "!")}</h2><p class="sp-big">${G.score}${isBest ? ' <span class="sp-new">' + L('best!', 'الأفضل!') + '</span>' : ''}</p>
+    <div class="sp-stats"><span><b>${G.sliced}</b>${L("sliced", "مقطّعة")}</span><span><b>${G.onBeat}</b>${L("on the beat", "على الإيقاع")}</span><span><b>${G.bestStreak}</b>${L("best streak", "أطول سلسلة")}</span></div>
+    ${next ? `<p class="sp-day">${L('Tomorrow', 'غداً')}: <b>${next}</b></p>` : `<p class="sp-day"><b>${L('Month complete. What a party!', 'اكتمل الشهر. يا لها من حفلة!')}</b></p>`}
+    <div class="sp-row"><button class="sp-go" id="sp-next">${d < (window.SP_MAX || 30) ? L('Play day ', 'العب اليوم ') + (d + 1) : (window.SP_MAX ? L('Back to Shawki', 'رجوع إلى شوكي') : L('Play again', 'العب مرة ثانية'))}</button><button class="sp-ghost" id="sp-again">${L("Replay day", "أعد اليوم")} ${d}</button></div>
+    <p class="sp-note">${window.SP_MAX ? L("Tomorrow's party opens after you log a meal or a move.", 'حفلة الغد تُفتح بعد تسجيل وجبة أو حركة.') : 'In the app, the next day opens tomorrow after your habits.'}</p></div>`);
     $('sp-next').onclick = () => (window.SP_MAX && d >= window.SP_MAX) ? closeGame() : openGame(d < 30 ? d + 1 : 30); $('sp-again').onclick = () => openGame(d); $('sp-next').focus();
   }, 1400);
 }
 function openGame(day) {
   cancelAnimationFrame(raf); musicStop(.2);
-  newGame(Math.max(1, Math.min(window.SP_MAX || 30, day || P.day))); buildLook(readLook());
+  newGame(Math.max(1, Math.min(window.SP_MAX || 30, day || P.day))); buildLook(readLook()); preloadArt();
   ov.classList.add('on'); document.body.style.overflow = 'hidden'; fit(); startScreen(); if (!muted) preload(); lastFrame = performance.now(); raf = requestAnimationFrame(frame);
 }
 function closeGame() { cancelAnimationFrame(raf); musicStop(.3); G = null; ov.classList.remove('on'); document.body.style.overflow = ''; if (window.spRefresh) window.spRefresh(); }

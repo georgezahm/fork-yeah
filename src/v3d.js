@@ -79,7 +79,7 @@ function gameCard() {
 function gamePlay() {
   const d = gameDay(), snd = sfxOn() ? 1 : 0;
   const bg = document.createElement('div'); bg.className = 'G-ov'; bg.setAttribute('role', 'dialog'); bg.setAttribute('aria-label', 'Slice Party');
-  bg.innerHTML = '<iframe src="game/index.html?day=' + d + '&max=' + d + '&snd=' + snd + '" title="Slice Party" allow="autoplay"></iframe>';
+  bg.innerHTML = '<iframe src="game/index.html?day=' + d + '&max=' + d + '&snd=' + snd + '&lang=' + lang() + '" title="' + esc(V('Slice Party', 'حفلة التقطيع')) + '" allow="autoplay"></iframe>';
   document.body.appendChild(bg); document.body.style.overflow = 'hidden';
   const f = bg.querySelector('iframe'); f.addEventListener('load', () => { try { f.contentWindow.focus(); } catch (e) { } });
 }

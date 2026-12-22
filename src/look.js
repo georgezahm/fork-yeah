@@ -96,7 +96,7 @@ openBuddy = function () {
   const grid = tab === 'hats'
     ? HATS.map(x => { const locked = n < x[2], on = (BD.hat || 'none') === x[0]; return '<button class="L-tile' + (on ? ' on' : '') + (locked ? ' locked' : '') + '" data-act="budHat" data-v="' + x[0] + '" aria-pressed="' + on + '"' + (locked ? ' aria-disabled="true"' : '') + '>' + buddySvg(Object.assign({}, BD, { hat: x[0] }), 58) + '<span>' + esc(t(x[1])) + '</span>' + (locked ? '<i>' + LSTAR + fmt(x[2]) + '</i>' : '') + '</button>'; }).join('')
     : LBUD_COLORS.map(c => { const on = (LBUD_COLORS.some(z => z[0] === BD.color) ? BD.color : '#F24E12') === c[0]; return '<button class="L-tile' + (on ? ' on' : '') + '" data-act="budColor" data-v="' + c[0] + '" aria-pressed="' + on + '">' + buddySvg(Object.assign({}, BD, { color: c[0], hat: 'none' }), 58) + '<span>' + esc(V(c[1], c[2])) + '</span></button>'; }).join('');
-  sheet('<div class="L-budtop">' + buddySvg(BD, 120, { label: buddyName() }) + '<div class="h2">' + esc(buddyName()) + '</div><span class="L-chip yel">' + LSTAR + esc(starsTxt(n)) + '</span><p class="small muted">' + esc(nh ? V((nh[2] - n) + ' more for the next hat. Stars come from meals and moving.', (nh[2] - n) + ' للقبعة التالية. النجوم من الوجبات والحركة.') : V('Every hat unlocked', 'كل القبعات مفتوحة')) + '</p></div>' +
+  sheet('<div class="L-budtop">' + buddySvg(BD, 120, { label: buddyName() }) + '<div class="h2">' + esc(buddyName()) + '</div></div>' +
     '<label class="field"><span>' + esc(V('Name', 'الاسم')) + '</span><input class="inp" id="budName" maxlength="20" placeholder="' + esc(appName()) + '" value="' + esc(BD.name) + '"></label>' +
     tabs + '<div class="L-tiles">' + grid + '</div><button class="btn pri block" style="margin-top:16px" data-act="budDone">' + esc(t('done')) + '</button>', 'L-sheet');
 };
@@ -166,10 +166,10 @@ renderToday = function () {
       const locked = (((S.logs[date] || {}).locks || {})[x.slot]);
       h += '<div class="L-now"><button class="L-nowhead" data-act="mealSheet" data-slot="' + x.slot + '">' + lArt(x.r.opt, 62, bg) + '<span class="L-nowtxt"><span class="L-nowlbl">' + esc(t('tlNow', { m: slotName(x.slot) })) + '</span><span class="L-ttl">' + esc(dispTitle(x)) + '</span><span class="L-chip yel sm">' + fmt(x.k) + ' ' + esc(t('kcal')) + '</span></span></button>' +
         (x.r.hits.length ? '<p class="note warn">' + esc(t('contains', { f: x.r.hits.map(nm).join(lang() === 'ar' ? '، ' : ', ') })) + '</p>' : '') +
-        '<button class="L-btn pri" data-act="toggle" data-slot="' + x.slot + '">' + esc(t('ateAsPlanned')) + ' <span class="L-plus1">' + LSTAR + '+1</span></button>' +
+        '<button class="L-btn pri" data-act="toggle" data-slot="' + x.slot + '">' + esc(t('ateAsPlanned')) + '</button>' +
         '<div class="L-nowmore">' + (locked ? '' : '<button class="L-link" data-act="mix" data-slot="' + x.slot + '" data-date="' + date + '">' + lsvg('swap', 16) + esc(V('Swap', 'تبديل')) + '</button>') + '<button class="L-link" data-act="ateSome" data-slot="' + x.slot + '">' + esc(t('ateSome')) + '</button></div></div>';
     } else {
-      h += '<button class="L-line" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot) + (x.done ? ', ' + t('eaten') : '')) + '">' + lArt(x.r.opt, 44, bg) + '<span class="L-linetxt"><span class="L-ttl sm">' + esc(dispTitle(x)) + '</span><span class="L-sub">' + esc(slotName(x.slot)) + (lang() === 'ar' ? '، ' : ', ') + fmt(x.k) + ' ' + esc(t('kcal')) + '</span></span>' + (x.done ? '<span class="L-plus1 got">' + LSTAR + '+1</span>' : '') + '</button>';
+      h += '<button class="L-line" data-act="mealSheet" data-slot="' + x.slot + '" aria-label="' + esc(slotName(x.slot) + (x.done ? ', ' + t('eaten') : '')) + '">' + lArt(x.r.opt, 44, bg) + '<span class="L-linetxt"><span class="L-ttl sm">' + esc(dispTitle(x)) + '</span><span class="L-sub">' + esc(slotName(x.slot)) + (lang() === 'ar' ? '، ' : ', ') + fmt(x.k) + ' ' + esc(t('kcal')) + '</span></span>' + '' + '</button>';
     }
     h += '</li>';
   });
@@ -180,7 +180,6 @@ renderToday = function () {
   h += '<div class="L-card L-water"><span class="L-wico">' + lsvg('glass', 22) + '</span><span class="flex1"><b class="block">' + esc(V('Water', 'الماء')) + '</b><span class="L-sub">' + esc(V(water + ' of ' + gGoal + ' glasses', water + ' من ' + gGoal + ' أكواب')) + '</span><span class="L-wbar"><i style="width:' + Math.min(100, Math.round(water / gGoal * 100)) + '%"></i></span></span><button class="L-round" data-act="water" data-i="' + Math.min(gGoal, water + 1) + '" aria-label="' + esc(V('Add a glass', 'أضف كوباً')) + '">' + lsvg('plus', 20) + '</button></div>';
   const mn = movedMin(l), n = v3Stars(), nh = nextHat();
   h += '<button class="L-card L-rowcard" data-act="tab" data-v="move"><span class="L-mvico">' + lsvg('move', 22) + '</span><span class="flex1"><b class="block">' + esc(V('Move', 'الحركة')) + '</b><span class="L-sub">' + esc(mn ? V(mn + ' min moved today, nice', mn + ' دقيقة حركة اليوم، رائع') : V('Quick 7 is ready when you are', 'تمرين ٧ دقائق جاهز متى ما أردت')) + '</span></span>' + lsvg('chev', 18) + '</button>';
-  h += '<button class="L-card L-rowcard" data-act="buddy"><span class="L-starico">' + LSTAR + '</span><span class="flex1"><b class="block">' + esc(starsTxt(n)) + '</b><span class="L-sub">' + esc(nh ? V((nh[2] - n) + ' more for a new hat', (nh[2] - n) + ' للقبعة الجديدة') : V('Every hat unlocked', 'كل القبعات مفتوحة')) + '</span></span><span class="L-link">' + esc(V('Dress up', 'لبّسه')) + '</span></button>';
   return h + lTodayExtras() + '</div>';
 };
 
@@ -207,7 +206,7 @@ openMealSheet = function (slot, date) {
   sheet('<div class="L-mtop"><button class="L-iconbtn" data-act="closeSheet" aria-label="' + esc(V('Back', 'رجوع')) + '">' + lsvg('back', 20) + '</button><div><span class="L-date">' + esc(day + (lang() === 'ar' ? '، ' : ', ') + fmtTime(x.time)) + '</span><div class="h2 L-orange">' + esc(slotName(slot)) + '</div></div></div>' +
     '<div class="L-hero">' + lArt(o, 120, '#FFFDF2') + '<div class="L-herotxt">' + kt + '<div class="L-ttl lg">' + esc(dispTitle(x)) + '</div><div class="L-kbig"><bdi>' + fmt(x.k) + '</bdi> <span>' + esc(t('kcal')) + '</span></div></div></div>' +
     allergenRow(o) + mealDetail(x, info.d, date) + sw +
-    (isToday ? '<div class="L-sticky"><button class="L-btn pri" data-act="toggle" data-slot="' + slot + '" data-close="1">' + esc(x.done ? t('notEaten') : t('ateAsPlanned')) + (x.done ? '' : ' <span class="L-plus1">' + LSTAR + '+1</span>') + '</button>' + (x.done ? '' : '<button class="L-link" data-act="ateSome" data-slot="' + slot + '">' + esc(t('ateSome')) + '</button>') + (o.recipe && plan().recipes.some(r => r.id === o.recipe) ? '<button class="L-link" data-act="recipe" data-id="' + esc(o.recipe) + '">' + esc(t('recipe')) + '</button>' : '') + '</div>' : ''), 'L-sheet L-meal');
+    (isToday ? '<div class="L-sticky"><button class="L-btn pri" data-act="toggle" data-slot="' + slot + '" data-close="1">' + esc(x.done ? t('notEaten') : t('ateAsPlanned')) + '' + '</button>' + (x.done ? '' : '<button class="L-link" data-act="ateSome" data-slot="' + slot + '">' + esc(t('ateSome')) + '</button>') + (o.recipe && plan().recipes.some(r => r.id === o.recipe) ? '<button class="L-link" data-act="recipe" data-id="' + esc(o.recipe) + '">' + esc(t('recipe')) + '</button>' : '') + '</div>' : ''), 'L-sheet L-meal');
 };
 
 /* ---------- Move (Lina: Move, MoveWorkout, MovePlayer, MoveDone; Tarek's plans) ---------- */
@@ -255,7 +254,7 @@ renderMove = function () {
   h += '<div class="L-tabs" role="tablist">' + ['easy', 'medium', 'harder'].map(lv => '<button role="tab" data-act="LmvLv" data-v="' + lv + '" aria-selected="' + (wantLv === lv) + '">' + esc(lvName(lv)) + '</button>').join('') + '</div>';
   if (heroW) {
     const first = heroW.steps.find(x => x.mv);
-    h += '<div class="L-mvhero"><div class="L-mvtop">' + rigStage(rigFor(mvEn(first)), false, 'sm') + '<div class="L-mvherotxt"><span class="L-lvl">' + esc(lvName(heroW.lv) + V(', at home', '، في البيت')) + '</span><b class="L-ttl lg">' + esc(mvName(heroW)) + '</b><span class="L-sub">' + esc(V(mvMins(heroW) + ' min, ' + mvMoveCount(heroW) + ' moves', mvMins(heroW) + ' دقيقة، ' + mvMoveCount(heroW) + ' حركة')) + '</span><span class="L-chip sm">' + LSTAR + esc(V('+1 star', '+نجمة')) + '</span></div></div>' +
+    h += '<div class="L-mvhero"><div class="L-mvtop">' + rigStage(rigFor(mvEn(first)), false, 'sm') + '<div class="L-mvherotxt"><span class="L-lvl">' + esc(lvName(heroW.lv) + V(', at home', '، في البيت')) + '</span><b class="L-ttl lg">' + esc(mvName(heroW)) + '</b><span class="L-sub">' + esc(V(mvMins(heroW) + ' min, ' + mvMoveCount(heroW) + ' moves', mvMins(heroW) + ' دقيقة، ' + mvMoveCount(heroW) + ' حركة')) + '</span></div></div>' +
       '<div class="L-chips"><span class="L-chip grn sm">' + esc(V('No equipment', 'بدون أدوات')) + '</span><span class="L-chip grn sm">' + esc(V('Warm-up and cool-down on', 'إحماء وتهدئة')) + '</span><span class="L-chip grn sm">' + esc(V('Easier button', 'زر أسهل')) + '</span></div>' +
       '<button class="L-btn grn wide" data-act="mvOpen" data-v="' + heroW.id + '">' + lsvg('play', 18) + esc(doneIds.includes(heroW.id) ? V('Go again', 'مرة ثانية') : V('Start with ' + buddyName(), 'ابدأ مع ' + buddyName())) + '</button></div>';
   }
@@ -284,7 +283,7 @@ mvIntro = function (id) {
   const work1 = w.steps.find(x => x.mv && w.steps[w.steps.indexOf(x) + 1] && w.steps[w.steps.indexOf(x) + 1].rest), rest1 = w.steps.find(x => x.rest);
   const rounds = circ.length ? Math.round(w.steps.filter(x => x.n === circ[0].n).length) : 1;
   const ico = x => '<span class="L-mini">' + esc(t(x.n)) + '</span>';
-  sheet('<div class="L-mtop"><button class="L-iconbtn" data-act="closeSheet" aria-label="' + esc(V('Back', 'رجوع')) + '">' + lsvg('back', 20) + '</button><div><span class="L-date">' + esc(lvName(w.lv) + V(', ' + mvMins(w) + ' min, no equipment', '، ' + mvMins(w) + ' دقيقة، بدون أدوات')) + '</span><div class="h2">' + esc(mvName(w)) + '</div></div><span class="L-chip yel sm">' + LSTAR + esc(V('+1 star', '+نجمة')) + '</span></div>' +
+  sheet('<div class="L-mtop"><button class="L-iconbtn" data-act="closeSheet" aria-label="' + esc(V('Back', 'رجوع')) + '">' + lsvg('back', 20) + '</button><div><span class="L-date">' + esc(lvName(w.lv) + V(', ' + mvMins(w) + ' min, no equipment', '، ' + mvMins(w) + ' دقيقة، بدون أدوات')) + '</span><div class="h2">' + esc(mvName(w)) + '</div></div></div>' +
     rigStage(rigFor(mvEn(work[0])), false) +
     '<p class="L-sub center">' + esc(t('mvd_' + w.id)) + (work1 && rest1 ? ' ' + esc(V(work1.s + ' sec work, ' + rest1.s + ' sec rest', work1.s + ' ثانية عمل، ' + rest1.s + ' ثانية راحة')) : '') + '</p>' +
     (w.where === 'home' ? '<button class="L-card L-quiet" data-act="v3quietIntro" data-v="' + w.id + '" aria-pressed="' + !!S.settings.quiet + '"><span class="flex1"><b class="block">' + esc(V('Quiet mode', 'الوضع الهادئ')) + '</b><span class="L-sub">' + esc(V('No jumps, slow steps instead', 'بدون قفز، خطوات بطيئة بدلاً منه')) + '</span></span><span class="L-switch' + (S.settings.quiet ? ' on' : '') + '"><i></i></span></button>' : '') +
@@ -359,7 +358,7 @@ mvFinishSheet = function (entry) {
   l.moves = (l.moves || []).concat([entry]); save('logs'); render();
   ui.mvDone = { date, idx: l.moves.length - 1, before, entry };
   const w = mvById(entry.id);
-  sheet('<div class="L-done">' + rigStage('jacks', false) + '<div class="h2">' + esc(V((w ? mvName(w) : mvLabel(entry)) + ', done!', (w ? mvName(w) : mvLabel(entry)) + '، تم!')) + '</div><p>' + esc(V('You showed up. That is the hard part.', 'حضرت، وهذا أصعب جزء.')) + '</p><span class="L-chip yel">' + LSTAR + esc(V('+1 star', '+نجمة')) + '</span><p class="L-sub">' + esc(V('Stars earn your buddy new hats.', 'النجوم تكسب رفيقك قبعات جديدة.')) + '</p>' +
+  sheet('<div class="L-done">' + rigStage('jacks', false) + '<div class="h2">' + esc(V((w ? mvName(w) : mvLabel(entry)) + ', done!', (w ? mvName(w) : mvLabel(entry)) + '، تم!')) + '</div><p>' + esc(V('You showed up. That is the hard part.', 'حضرت، وهذا أصعب جزء.')) + '</p>' +
     '<b class="block" style="margin-top:14px">' + esc(V('How did that feel?', 'كيف كان؟')) + '</b><div class="L-btnrow">' + [['easy', V('Too easy', 'سهل جداً')], ['ok', V('Just right', 'مناسب')], ['tough', V('Too hard', 'صعب جداً')]].map(f => '<button class="L-btn sec sm" data-act="mvFeel" data-v="' + f[0] + '">' + esc(f[1]) + '</button>').join('') + '</div>' + LSAFE() +
     '<button class="L-btn pri" data-act="mvFeel" data-v="">' + esc(t('done')) + '</button></div>', 'L-sheet mv-sheet');
   rigWake();
@@ -406,7 +405,7 @@ renderProgress = function () {
   const span = nh ? nh[2] - prev[2] : 1, pct = nh ? Math.round((n - prev[2]) / Math.max(1, span) * 100) : 100;
   const st = S.settings, hide = !!st.hideNums, ws = S.weights.slice().sort((a, b) => a.d < b.d ? -1 : 1);
   let h = '<div class="page L-prog"><div class="L-headrow"><h1 class="L-orange">' + esc(t('tabProgress')) + '</h1><span class="L-chip yel">' + LFLAME + esc(V(v3Day() + (v3Day() === 1 ? ' day' : ' days'), v3Day() + ' ' + (v3Day() === 1 ? 'يوم' : 'أيام'))) + '</span></div>';
-  h += '<button class="L-card L-budcard" data-act="buddy">' + buddySvg(BD, 64) + '<span class="flex1"><b class="block L-buddyl">' + esc(V('Your buddy, ', 'رفيقك، ') + starsTxt(n)) + '</b><span class="L-wbar yel"><i style="width:' + pct + '%"></i></span><span class="L-sub">' + esc(V('Grows with habits, never weight.', 'يكبر مع العادات، وليس مع الوزن.')) + '</span></span></button>';
+  h += '<button class="L-card L-budcard" data-act="buddy">' + buddySvg(BD, 64) + '<span class="flex1"><b class="block L-buddyl">' + esc(buddyName()) + '</b><span class="L-wbar yel"><i style="width:' + pct + '%"></i></span><span class="L-sub">' + esc(V('Grows with habits, never weight.', 'يكبر مع العادات، وليس مع الوزن.')) + '</span></span></button>';
   if (!st.noWeigh) {
     h += '<div class="L-card"><div class="L-row2"><b class="L-ttl">' + esc(V('Weight', 'الوزن')) + '</b><button class="L-hide" data-act="LhideNums" aria-pressed="' + hide + '"><span>' + esc(V('Hide numbers', 'إخفاء الأرقام')) + '</span><span class="L-switch"></span></button></div>';
     if (!ws.length) h += '<p class="L-sub">' + esc(t('firstWeigh')) + '</p>';
@@ -422,10 +421,7 @@ renderProgress = function () {
     ph.map((p, k) => '<button class="L-ph" data-act="photoView" data-i="' + (S.photos.length - ph.length + k) + '" style="background-image:url(\'' + esc(p.data) + '\')"><span>' + esc(prettyDate(p.date)) + '</span></button>').join('') +
     (ph.length < 2 ? '<span class="L-ph empty"></span>'.repeat(2 - ph.length) : '') +
     '<label class="L-ph add">' + UI.camera + '<b>' + esc(V('Add', 'أضف')) + '</b><input type="file" accept="image/*" class="sr photo-in"></label></div></div>';
-  const cnt = badgeCounts(), got = BADGES.filter(b => badgeLevel(b, cnt[b[0]]) > 0 && !(b[0] === 'kg' && (hide || st.noWeigh)));
-  const BC = ['#FFD21F', '#1E9BF0', '#3DBE3D', '#F24E12'];
-  h += '<button class="L-card L-badges" data-act="Lbadges"><span class="flex1"><b class="L-ttl block">' + esc(t('badges')) + '</b><span class="L-sub">' + esc(V(got.length + ' of ' + BADGES.length, got.length + ' من ' + BADGES.length)) + '</span></span><span class="L-bcircles">' +
-    [0, 1, 2, 3].map(k => got[k] ? '<i style="border-color:' + BC[k] + '">' + badgeSvg(got[k][5], got[k][6], true, 34) + '</i>' : '<i class="off"></i>').join('') + '</span></button>';
+  /* badges removed 22 Dec: the reward is Slice Party now */
   return h + '</div>';
 };
 function lBadgeSheet() {
@@ -477,8 +473,7 @@ renderSettings = function () {
 
 /* ---------- celebrations: 1 star grammar, claps for the big win of the day ---------- */
 celebrateMeal = function (m, slot) {
-  const n = v3Stars(), nh = nextHat();
-  pop('buddy', V(slotName(slot) + ' done! +1 star', 'تم ' + slotName(slot) + '! +نجمة'), starsTxt(n) + (nh ? (lang() === 'ar' ? '، ' : ', ') + V((nh[2] - n) + ' more and ' + buddyName() + ' gets a new hat', (nh[2] - n) + ' وتحصل ' + buddyName() + ' على قبعة جديدة') : ''), '#FFD21F',
+  pop('buddy', V(slotName(slot) + ' done!', 'تم ' + slotName(slot) + '!'), (typeof gameOpen === 'function' && gameOpen()) ? V('Slice Party is open today.', 'حفلة التقطيع مفتوحة اليوم.') : V('Nice one.', 'أحسنت.'), '#FFD21F',
     slot ? () => { const l = lg(today()); if (l.done[slot]) { l.done[slot] = false; save('logs'); render(); toast(t('undone', { m: slotName(slot) })); } } : null);
 };
 const _lDay = celebrateDay;

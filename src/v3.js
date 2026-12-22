@@ -31,9 +31,7 @@ bloomCount = function () { return v3Stars(); };
 const nextHat = () => HATS.find(h => h[2] > v3Stars());
 
 celebrateMeal = function (m, slot) {
-  const n = v3Stars(), nh = nextHat();
-  pop('buddy', V(slotName(slot) + ' done! +1 star', 'تم ' + slotName(slot) + '! +نجمة'),
-    V(n + ' stars', n + ' نجمة') + (nh ? ' · ' + V((nh[2] - n) + ' more and ' + buddyName() + ' gets a new hat', (nh[2] - n) + ' وتحصل ' + buddyName() + ' على قبعة جديدة') : ''), '#FFD21F',
+  pop('buddy', V(slotName(slot) + ' done!', 'تم ' + slotName(slot) + '!'), (typeof gameOpen === 'function' && gameOpen()) ? V('Slice Party is open today.', 'حفلة التقطيع مفتوحة اليوم.') : V('Nice one.', 'أحسنت.'), '#FFD21F',
     slot ? () => { const l = lg(today()); if (l.done[slot]) { l.done[slot] = false; save('logs'); render(); toast(t('undone', { m: slotName(slot) })); } } : null);
 };
 
@@ -98,7 +96,7 @@ function renderPaywall() {
   $('#root').innerHTML = '<main class="page v3pay">' +
     '<div class="center">' + buddySvg(BD, 120, { cheer: true, label: buddyName() }) + '</div>' +
     '<h1 class="center">' + esc(V('Your 2 free weeks are done', 'انتهى أسبوعاك المجانيان')) + '</h1>' +
-    '<p class="center muted">' + esc(V(v3Stars() + ' stars so far. Keep going with Shawki Plus: your plan, your meals, Move and ' + buddyName() + ', all in one place.', v3Stars() + ' نجمة حتى الآن. كمّل مع Shawki Plus: خطتك ووجباتك والحركة و' + buddyName() + ' في مكان واحد.')) + '</p>' +
+    '<p class="center muted">' + esc(V('Keep going with Shawki Plus: your plan, your meals, Move and ' + buddyName() + ', all in one place.', 'كمّل مع Shawki Plus: خطتك ووجباتك والحركة و' + buddyName() + ' في مكان واحد.')) + '</p>' +
     '<div class="stack">' + V3_PRICES.map(([mo, p, tag]) => '<button class="card v3price' + (sel === mo ? ' on' : '') + '" data-act="v3plan" data-v="' + mo + '" aria-pressed="' + (sel === mo) + '"><span class="flex1"><b class="block">' + esc(V(mo + ' months', mo + ' أشهر')) + '</b><span class="small muted">' + esc(V('$' + (p / mo).toFixed(2) + ' a month', '$' + (p / mo).toFixed(2) + ' شهرياً')) + '</span></span>' + (tag ? '<span class="v3chip plus">' + esc(V('Most picked', 'الأكثر اختياراً')) + '</span>' : '') + '<b>$' + p.toFixed(2) + '</b></button>').join('') + '</div>' +
     '<button class="btn pri block" data-act="v3buy" style="margin-top:14px">' + esc(V('Start Shawki Plus', 'ابدأ Shawki Plus')) + '</button>' +
     '<p class="tiny muted center">' + esc(V('No ads, ever. Cancel any time.', 'بدون إعلانات أبداً. ألغِ متى شئت.')) + '</p>' +
@@ -223,7 +221,7 @@ function openRhythm() {
   if (al.length === 1) h += '<p class="note info">' + esc(V('Fasting is off the menu for now, because of the health answers you gave. Your meals stay as they are.', 'الصيام غير متاح حالياً بسبب إجاباتك الصحية. وجباتك تبقى كما هي.')) + '</p>';
   else if (al.length === 2) h += '<p class="note info">' + esc(V('Let\'s start gently: 12:12 is the one for you right now.', 'لنبدأ بهدوء: ١٢:١٢ هو المناسب لك الآن.')) + '</p>';
   if (cur !== 'classic') h += '<label class="field"><span>' + esc(V('Window starts at', 'تبدأ النافذة الساعة')) + '</span><select class="inp" id="v3win">' + ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00'].map(x => '<option' + ((S.settings.win || '12:00') === x ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></label>';
-  h += '<p class="tiny muted">' + esc(V('No rewards for hours fasted. Stars come from meals and moving.', 'لا مكافآت على ساعات الصيام. النجوم من الوجبات والحركة.')) + '</p><button class="btn sec block" data-act="closeSheet">' + esc(t('close')) + '</button>';
+  h += '<p class="tiny muted">' + esc(V('No rewards for hours fasted.', 'لا مكافآت على ساعات الصيام.')) + '</p><button class="btn sec block" data-act="closeSheet">' + esc(t('close')) + '</button>';
   sheet(h);
 }
 function rhythmNote(r) {
@@ -320,7 +318,7 @@ renderMove = function () {
 };
 function v3LogWalk(min) {
   const l = lg(today()); l.moves = l.moves || []; l.moves.push({ id: 'walk', min, n: V('Walk', 'مشي') }); save('logs');
-  closeSheet(); render(); pop('buddy', V('Walk logged! +1 star', 'تم تسجيل المشي! +نجمة'), V(min + ' minutes count toward your week.', min + ' دقيقة تُحسب من أسبوعك.'), '#3DBE3D');
+  closeSheet(); render(); pop('buddy', V('Walk logged!', 'تم تسجيل المشي!'), V(min + ' minutes count toward your week.', min + ' دقيقة تُحسب من أسبوعك.'), '#3DBE3D');
 }
 
 /* ---------- groceries: sample prices + pretend checkout ---------- */
